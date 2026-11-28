@@ -66,19 +66,19 @@ this.nggh_mod_kraken_ensnare_effect <- ::inherit("scripts/skills/skill", {
 				id = 9,
 				type = "text",
 				icon = "ui/icons/action_points.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_ensnare_effect.Tooltip1, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_ensnare_effect.Tooltip1
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/action_points.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_ensnare_effect.Tooltip2, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_ensnare_effect.Tooltip2
 			},
 			{
 				id = 11,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_ensnare_effect.Tooltip3, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_ensnare_effect.Tooltip3
 			}
 		];
 	}

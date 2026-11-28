@@ -29,7 +29,7 @@ this.nggh_mod_rune_night_vision <- ::inherit("scripts/items/legend_helmets/legen
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rune_night_vision.Tooltip, ::Const.UI.Color.PositiveValue)
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_rune_night_vision.Tooltip
 		});
 		return result;
 	}
@@ -40,7 +40,7 @@ this.nggh_mod_rune_night_vision <- ::inherit("scripts/items/legend_helmets/legen
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rune_night_vision.Tooltip, ::Const.UI.Color.PositiveValue)
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_rune_night_vision.Tooltip
 		});
 	}
 

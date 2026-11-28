@@ -33,7 +33,7 @@ this.nggh_mod_world_cursed_badly_effect <- ::inherit("scripts/skills/effects_wor
 				id = 13,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_world_cursed_badly_effect.Tooltip1, ::Const.UI.Color.NegativeValue, penalty)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_world_cursed_badly_effect.Tooltip1, penalty)
 			},
 		];
 		
@@ -44,7 +44,7 @@ this.nggh_mod_world_cursed_badly_effect <- ::inherit("scripts/skills/effects_wor
 					id = 16,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_world_cursed_badly_effect.Tooltip2, ::Const.UI.Color.NegativeValue)
+					text = ::Nggh_MagicConcept.Strings.nggh_mod_world_cursed_badly_effect.Tooltip2
 				},
 				{
 					id = 10,

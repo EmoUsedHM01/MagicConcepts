@@ -81,7 +81,7 @@ this.nggh_mod_spawn_more_spiders <- ::inherit("scripts/skills/skill", {
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_spawn_more_spiders.Tooltip2, ::Const.UI.Color.NegativeValue, ::Const.MaximumSpiderling)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_spawn_more_spiders.Tooltip2, ::Const.MaximumSpiderling)
 			});
 		}
 

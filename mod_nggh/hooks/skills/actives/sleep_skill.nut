@@ -15,13 +15,13 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.sleep_skill.Tooltip1, ::Const.UI.Color.PositiveValue, this.getMaxRange())
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.sleep_skill.Tooltip1, this.getMaxRange())
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.sleep_skill.Tooltip2, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.sleep_skill.Tooltip2
 			}
 		]);
 

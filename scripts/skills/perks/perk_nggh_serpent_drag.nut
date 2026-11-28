@@ -25,7 +25,7 @@ this.perk_nggh_serpent_drag <- ::inherit("scripts/skills/skill", {
 		if (skill == null) return;
 
 		skill.m.DragMinDamage += 5;
-		skill.m.DragMinDamage += 15;
+		skill.m.DragMaxDamage += 15;
 	}
 
 });

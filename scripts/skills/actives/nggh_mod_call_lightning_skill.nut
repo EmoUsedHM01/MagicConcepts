@@ -47,13 +47,13 @@ this.nggh_mod_call_lightning_skill <- ::inherit("scripts/skills/skill", {
 				id = 4,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_call_lightning_skill.Tooltip1, ::Const.UI.Color.DamageValue, ::Const.UI.Color.DamageValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_call_lightning_skill.Tooltip1
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text =  ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_call_lightning_skill.Tooltip2, ::Const.UI.Color.PositiveValue, this.getMaxRange(), ::Const.UI.Color.PositiveValue)
+				text =  ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_call_lightning_skill.Tooltip2, this.getMaxRange())
 			}
 		]);
 		return ret;

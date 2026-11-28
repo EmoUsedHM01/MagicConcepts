@@ -597,7 +597,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 				this.List.push({
 					id = 17,
 					icon = "ui/icons/xp_received.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip5, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip5, _event.m.Luft.getName(), 100)
 				});
 			}
 
@@ -641,7 +641,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 				this.List.push({
 					id = 17,
 					icon = "ui/icons/xp_received.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip5, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip5, _event.m.Luft.getName(), 250)
 				});
 			}
 
@@ -706,7 +706,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 						{
 							id = 17,
 							icon = "ui/icons/bravery.png",
-							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip6, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip6, _event.m.Luft.getName())
 						}
 					]);
 				}
@@ -749,12 +749,12 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 						{
 							id = 17,
 							icon = "ui/icons/fatigue.png",
-							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip7, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip7, _event.m.Luft.getName())
 						},
 						{
 							id = 17,
-							icon = "ui/icons/melee_skill.png",
-							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip8, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
+							icon = "ui/icons/melee_defense.png",
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip23, _event.m.Luft.getName())
 						},
 					]);
 					break;
@@ -766,12 +766,12 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 						{
 							id = 17,
 							icon = "ui/icons/ranged_skill.png",
-							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip9, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip9, _event.m.Luft.getName())
 						},
 						{
 							id = 17,
 							icon = "ui/icons/ranged_defense.png",
-							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip10, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip10, _event.m.Luft.getName())
 						},
 					]);
 					break;
@@ -783,12 +783,12 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 						{
 							id = 17,
 							icon = "ui/icons/initiative.png",
-							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip11, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip11, _event.m.Luft.getName())
 						},
 						{
 							id = 17,
 							icon = "ui/icons/bravery.png",
-							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip12, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip12, _event.m.Luft.getName())
 						},
 					]);
 					break;
@@ -800,12 +800,12 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 						{
 							id = 17,
 							icon = "ui/icons/fatigue.png",
-							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip7, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip7, _event.m.Luft.getName())
 						},
 						{
 							id = 17,
 							icon = "ui/icons/bravery.png",
-							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip12, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip12, _event.m.Luft.getName())
 						},
 					]);
 					break;
@@ -817,12 +817,12 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 						{
 							id = 17,
 							icon = "ui/icons/health.png",
-							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip13, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip13, _event.m.Luft.getName())
 						},
 						{
 							id = 17,
 							icon = "ui/icons/melee_skill.png",
-							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip8, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip8, _event.m.Luft.getName())
 						},
 					]);
 					break;
@@ -834,12 +834,12 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 						{
 							id = 17,
 							icon = "ui/icons/health.png",
-							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip13, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip13, _event.m.Luft.getName())
 						},
 						{
 							id = 17,
 							icon = "ui/icons/bravery.png",
-							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip14, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip14, _event.m.Luft.getName())
 						},
 					]);
 					break;
@@ -851,12 +851,12 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 						{
 							id = 17,
 							icon = "ui/icons/health.png",
-							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip13, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip13, _event.m.Luft.getName())
 						},
 						{
 							id = 17,
 							icon = "ui/icons/fatigue.png",
-							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip15, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip15, _event.m.Luft.getName())
 						},
 					]);
 					break;
@@ -877,42 +877,42 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 						{
 							id = 17,
 							icon = "ui/icons/health.png",
-							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip16, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip16, _event.m.Luft.getName())
 						},
 						{
 							id = 17,
 							icon = "ui/icons/bravery.png",
-							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip14, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip14, _event.m.Luft.getName())
 						},
 						{
 							id = 17,
 							icon = "ui/icons/fatigue.png",
-							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip17, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip17, _event.m.Luft.getName())
 						},
 						{
 							id = 17,
 							icon = "ui/icons/initiative.png",
-							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip18, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip18, _event.m.Luft.getName())
 						},
 						{
 							id = 17,
 							icon = "ui/icons/melee_skill.png",
-							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip19, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip19, _event.m.Luft.getName())
 						},
 						{
 							id = 17,
 							icon = "ui/icons/ranged_skill.png",
-							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip20, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip20, _event.m.Luft.getName())
 						},
 						{
 							id = 17,
 							icon = "ui/icons/melee_defense.png",
-							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip21, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip21, _event.m.Luft.getName())
 						},
 						{
 							id = 17,
 							icon = "ui/icons/ranged_defense.png",
-							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip22, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip22, _event.m.Luft.getName())
 						},
 					]);
 					break;

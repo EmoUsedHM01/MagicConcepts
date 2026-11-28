@@ -86,7 +86,7 @@ this.nggh_mod_summon_flying_skulls_skill <- ::inherit("scripts/skills/skill", {
 					id = 8,
 					type = "text",
 					icon = "ui/icons/kills.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_summon_flying_skulls_skill.Tooltip1, ::Const.UI.Color.PositiveValue, count)
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_summon_flying_skulls_skill.Tooltip1, count)
 				});
 			}
 			else
@@ -105,7 +105,7 @@ this.nggh_mod_summon_flying_skulls_skill <- ::inherit("scripts/skills/skill", {
 					id = 8,
 					type = "text",
 					icon = "ui/tooltips/warning.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_summon_flying_skulls_skill.Tooltip3, ::Const.UI.Color.NegativeValue)
+					text = ::Nggh_MagicConcept.Strings.nggh_mod_summon_flying_skulls_skill.Tooltip3
 				});
 			}
 		}
@@ -116,7 +116,7 @@ this.nggh_mod_summon_flying_skulls_skill <- ::inherit("scripts/skills/skill", {
 				id = 8,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_summon_flying_skulls_skill.Tooltip4, ::Const.UI.Color.NegativeValue, this.m.Cooldown)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_summon_flying_skulls_skill.Tooltip4, this.m.Cooldown)
 			});
 
 			return ret;

@@ -26,13 +26,13 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.goblin_whip.Tooltip1, ::Const.UI.Color.PositiveValue, getMaxRange())
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.goblin_whip.Tooltip1, getMaxRange())
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.goblin_whip.Tooltip2, ::Const.UI.Color.DamageValue)
+				text = ::Nggh_MagicConcept.Strings.goblin_whip.Tooltip2
 			},
 			{
 				id = 7,

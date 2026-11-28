@@ -79,7 +79,7 @@ this.nggh_mod_orc_berserker_helmet <- ::inherit("scripts/items/legend_helmets/le
 					id = 12,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_orc_berserker_helmet.Tooltip3, ::Const.UI.Color.NegativeValue, ::Const.MoraleStateName[::Const.Orc.BerserkerArmorMoraleThreshold - 1], ::Const.UI.Color.PositiveValue, ::Const.MoraleStateName[::Const.Orc.BerserkerArmorMoraleThreshold])
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_orc_berserker_helmet.Tooltip3, ::Const.MoraleStateName[::Const.Orc.BerserkerArmorMoraleThreshold - 1], ::Const.MoraleStateName[::Const.Orc.BerserkerArmorMoraleThreshold])
 				}
 			]);
 

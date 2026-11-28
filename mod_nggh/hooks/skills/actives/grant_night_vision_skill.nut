@@ -21,7 +21,7 @@
 			id = 9,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.grant_night_vision_skill.Tooltip1, ::Const.UI.Color.NegativeValue)
+			text = ::Nggh_MagicConcept.Strings.grant_night_vision_skill.Tooltip1
 		});
 		
 		if (m.IsSpent)
@@ -29,7 +29,7 @@
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.grant_night_vision_skill.Tooltip2, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.grant_night_vision_skill.Tooltip2
 			});
 
 		return ret;

@@ -38,7 +38,7 @@ this.nggh_mod_kraken_enrage_skill <- ::inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_enrage_skill.Tooltip, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_enrage_skill.Tooltip
 			},
 		];
 	}

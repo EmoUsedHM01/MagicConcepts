@@ -56,7 +56,7 @@ this.nggh_mod_unhold_hand_to_hand <- ::inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/hitchance.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_hand_to_hand.Tooltip1, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_hand_to_hand.Tooltip1
 			});
 		}
 
@@ -64,7 +64,7 @@ this.nggh_mod_unhold_hand_to_hand <- ::inherit("scripts/skills/skill", {
 			id = 6,
 			type = "text",
 			icon = "ui/icons/hitchance.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_hand_to_hand.Tooltip2, ::Const.UI.Color.NegativeValue)
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_hand_to_hand.Tooltip2
 		});
 
 		return ret;

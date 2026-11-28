@@ -18,13 +18,13 @@
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.tail_slam_split_skill.Tooltip1, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.tail_slam_split_skill.Tooltip1
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.tail_slam_split_skill.Tooltip2, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.tail_slam_split_skill.Tooltip2
 			},
 			{
 				id = 6,

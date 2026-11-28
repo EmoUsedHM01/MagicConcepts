@@ -325,7 +325,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 				id = 10,
 				type = "text",
 				icon = "ui/icons/asset_food.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_units.Tooltip1, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.charmed_units.Tooltip1
 			})
 		}
 	}
@@ -1102,7 +1102,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 			id = 11,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_units.Tooltip2, ::Const.UI.Color.PositiveValue)
+			text = ::Nggh_MagicConcept.Strings.charmed_units.Tooltip2
 		});
 	}
 
@@ -1603,7 +1603,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 			id = 11,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_units.Tooltip2, ::Const.UI.Color.PositiveValue)
+			text = ::Nggh_MagicConcept.Strings.charmed_units.Tooltip2
 		});
 	}
 
@@ -1654,7 +1654,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 			id = 11,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_units.Tooltip2, ::Const.UI.Color.PositiveValue)
+			text = ::Nggh_MagicConcept.Strings.charmed_units.Tooltip2
 		});
 	}
 
@@ -1803,7 +1803,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	}
 
 	function onfillTalentsValues( _talents ) {
-		if (_talents[::Const.Attributes.MeleeDefense] < 2) _talents[::Const.Attributes.MeleeDefense] == 2;
+		if (_talents[::Const.Attributes.MeleeDefense] < 2) _talents[::Const.Attributes.MeleeDefense] = 2;
 	}
 
 });
@@ -2591,7 +2591,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 			id = 11,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_units.Tooltip3, ::Const.UI.Color.PositiveValue)
+			text = ::Nggh_MagicConcept.Strings.charmed_units.Tooltip3
 		});
 	}
 
@@ -2635,7 +2635,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 				id = 10,
 				type = "text",
 				icon = "ui/icons/asset_food.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_units.Tooltip1, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.charmed_units.Tooltip1
 			});
 	}
 
@@ -2724,7 +2724,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	}
 
 	function onfillTalentsValues( _talents ) {
-		if (_talents[::Const.Attributes.MeleeDefense] < 2) _talents[::Const.Attributes.MeleeDefense] == 2;
+		if (_talents[::Const.Attributes.MeleeDefense] < 2) _talents[::Const.Attributes.MeleeDefense] = 2;
 		if (_talents[::Const.Attributes.RangedDefense] < 2) _talents[::Const.Attributes.RangedDefense] += 1;
 	}
 
@@ -2737,7 +2737,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 			id = 11,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_units.Tooltip4, ::Const.UI.Color.PositiveValue)
+			text = ::Nggh_MagicConcept.Strings.charmed_units.Tooltip4
 		});
 	}
 
@@ -2961,7 +2961,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 			id = 10,
 			type = "text",
 			icon = "ui/icons/bravery.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_units.Tooltip5, ::Const.UI.Color.PositiveValue)
+			text = ::Nggh_MagicConcept.Strings.charmed_units.Tooltip5
 		});
 	}
 

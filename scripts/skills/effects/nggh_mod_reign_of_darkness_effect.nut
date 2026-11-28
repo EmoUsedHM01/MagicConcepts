@@ -47,19 +47,19 @@ this.nggh_mod_reign_of_darkness_effect <- ::inherit("scripts/skills/skill", {
 				id = 9,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_reign_of_darkness_effect.Tooltip1, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_reign_of_darkness_effect.Tooltip1
 			},
 			{
 				id = 9,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_reign_of_darkness_effect.Tooltip2, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_reign_of_darkness_effect.Tooltip2
 			},
 			{
 				id = 9,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_reign_of_darkness_effect.Tooltip3, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_reign_of_darkness_effect.Tooltip3
 			}
 		];
 	}

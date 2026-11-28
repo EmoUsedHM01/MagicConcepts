@@ -42,25 +42,25 @@ this.nggh_mod_banshee_scream <- ::inherit("scripts/skills/skill", {
 				id = 4,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_banshee_scream.Tooltip1, ::Const.UI.Color.DamageValue, damage_regular_min, ::Const.UI.Color.DamageValue, damage_regular_max)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_banshee_scream.Tooltip1, damage_regular_min, damage_regular_max)
 			},
 			{
 				id = 5,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_banshee_scream.Tooltip2, ::Const.UI.Color.PositiveValue, this.getMaxRange())
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_banshee_scream.Tooltip2, this.getMaxRange())
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_banshee_scream.Tooltip3, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_banshee_scream.Tooltip3
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_banshee_scream.Tooltip4, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_banshee_scream.Tooltip4
 			}
 		]);
 

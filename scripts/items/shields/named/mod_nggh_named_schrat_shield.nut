@@ -66,7 +66,7 @@ this.mod_nggh_named_schrat_shield <- ::inherit("scripts/items/shields/named/name
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.mod_nggh_named_schrat_shield.Tooltip, ::Const.UI.Color.PositiveValue)
+			text = ::Nggh_MagicConcept.Strings.mod_nggh_named_schrat_shield.Tooltip
 		});
 
 		return result;

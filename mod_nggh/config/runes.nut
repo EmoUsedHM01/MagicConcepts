@@ -60,9 +60,9 @@
 	IconLarge = "rune_sigils/rune_stone_1.png",
 	Effect = ::Legends.Effect.NgGHRswCorrosion,
 	Script = "scripts/items/rune_sigils/legend_vala_inscription_token",
-	Tooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.Tooltip1, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.NegativeValue),
-	ShortTooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.ShortTooltip1, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.NegativeValue),
-	RuneTooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.RuneTooltip1, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.NegativeValue),
+	Tooltip = ::Nggh_MagicConcept.Strings.runes.Tooltip1,
+	ShortTooltip = ::Nggh_MagicConcept.Strings.runes.ShortTooltip1,
+	RuneTooltip = ::Nggh_MagicConcept.Strings.runes.RuneTooltip1,
 	EffectValues = []
 });
 
@@ -74,9 +74,9 @@
 	IconLarge = "rune_sigils/rune_stone_1.png",
 	Effect = ::Legends.Effect.NgGHRswLucky,
 	Script = "scripts/items/rune_sigils/legend_vala_inscription_token",
-	Tooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.Tooltip2, ::Const.UI.Color.PositiveValue, ::Const.LuckyRuneChanceModifier),
-	ShortTooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.ShortTooltip2, ::Const.UI.Color.PositiveValue, ::Const.LuckyRuneChanceModifier),
-	RuneTooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.RuneTooltip2, ::Const.UI.Color.PositiveValue, ::Const.LuckyRuneChanceModifier),
+	Tooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.Tooltip2, ::Const.LuckyRuneChanceModifier),
+	ShortTooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.ShortTooltip2, ::Const.LuckyRuneChanceModifier),
+	RuneTooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.RuneTooltip2, ::Const.LuckyRuneChanceModifier),
 	EffectValues = []
 });
 
@@ -88,9 +88,9 @@
 	IconLarge = "rune_sigils/rune_stone_1.png",
 	Effect = ::Legends.Effect.NgGHRswUnstable,
 	Script = "scripts/items/rune_sigils/legend_vala_inscription_token",
-	Tooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.Tooltip3, ::Const.UI.Color.PositiveValue),
-	ShortTooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.ShortTooltip3, ::Const.UI.Color.PositiveValue),
-	RuneTooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.RuneTooltip3, ::Const.UI.Color.PositiveValue),
+	Tooltip = ::Nggh_MagicConcept.Strings.runes.Tooltip3,
+	ShortTooltip = ::Nggh_MagicConcept.Strings.runes.ShortTooltip3,
+	RuneTooltip = ::Nggh_MagicConcept.Strings.runes.RuneTooltip3,
 	EffectValues = []
 });
 
@@ -102,9 +102,9 @@
 	IconLarge = "rune_sigils/rune_stone_2.png",
 	Effect = ::Legends.Effect.NgGHRshNightVision,
 	Script = "scripts/items/legend_helmets/runes/nggh_mod_rune_night_vision",
-	Tooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.Tooltip4, ::Const.UI.Color.PositiveValue),
-	ShortTooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.ShortTooltip4, ::Const.UI.Color.PositiveValue),
-	RuneTooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.RuneTooltip4, ::Const.UI.Color.PositiveValue),
+	Tooltip = ::Nggh_MagicConcept.Strings.runes.Tooltip4,
+	ShortTooltip = ::Nggh_MagicConcept.Strings.runes.ShortTooltip4,
+	RuneTooltip = ::Nggh_MagicConcept.Strings.runes.RuneTooltip4,
 	EffectValues = []
 });
 
@@ -116,9 +116,9 @@
 	IconLarge = "rune_sigils/rune_stone_2.png",
 	Effect = ::Legends.Effect.NgGHRshShielding,
 	Script = "scripts/items/legend_helmets/runes/nggh_mod_rune_shielding",
-	Tooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.Tooltip5, ::Const.UI.Color.PositiveValue),
-	ShortTooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.ShortTooltip5, ::Const.UI.Color.PositiveValue),
-	RuneTooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.RuneTooltip5, ::Const.UI.Color.PositiveValue),
+	Tooltip = ::Nggh_MagicConcept.Strings.runes.Tooltip5,
+	ShortTooltip = ::Nggh_MagicConcept.Strings.runes.ShortTooltip5,
+	RuneTooltip = ::Nggh_MagicConcept.Strings.runes.RuneTooltip5,
 	EffectValues = []
 });
 
@@ -130,9 +130,9 @@
 	IconLarge = "rune_sigils/rune_stone_3.png",
 	Effect = ::Legends.Effect.NgGHRsaRepulsion,
 	Script = "scripts/items/legend_armor/runes/nggh_mod_rune_repulsion",
-	Tooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.Tooltip6, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue),
-	ShortTooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.ShortTooltip6, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue),
-	RuneTooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.RuneTooltip6, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue),
+	Tooltip = ::Nggh_MagicConcept.Strings.runes.Tooltip6,
+	ShortTooltip = ::Nggh_MagicConcept.Strings.runes.ShortTooltip6,
+	RuneTooltip = ::Nggh_MagicConcept.Strings.runes.RuneTooltip6,
 	EffectValues = []
 });
 
@@ -144,9 +144,9 @@
 	IconLarge = "rune_sigils/rune_stone_3.png",
 	Effect = ::Legends.Effect.NgGHRsaThorns,
 	Script = "scripts/items/legend_armor/runes/nggh_mod_rune_thorns",
-	Tooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.Tooltip7, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue),
-	ShortTooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.ShortTooltip7, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue),
-	RuneTooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.RuneTooltip7, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue),
+	Tooltip = ::Nggh_MagicConcept.Strings.runes.Tooltip7,
+	ShortTooltip = ::Nggh_MagicConcept.Strings.runes.ShortTooltip7,
+	RuneTooltip = ::Nggh_MagicConcept.Strings.runes.RuneTooltip7,
 	EffectValues = []
 });
 
@@ -158,9 +158,9 @@
 	IconLarge = "rune_sigils/rune_stone_4.png",
 	Effect = ::Legends.Effect.NgGHRssBrimstone,
 	Script = "scripts/items/rune_sigils/legend_vala_inscription_token",
-	Tooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.Tooltip8, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.NegativeValue),
-	ShortTooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.ShortTooltip8, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.NegativeValue),
-	RuneTooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.runes.RuneTooltip8, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.NegativeValue),
+	Tooltip = ::Nggh_MagicConcept.Strings.runes.Tooltip8,
+	ShortTooltip = ::Nggh_MagicConcept.Strings.runes.ShortTooltip8,
+	RuneTooltip = ::Nggh_MagicConcept.Strings.runes.RuneTooltip8,
 	EffectValues = []
 });
 

@@ -63,31 +63,31 @@ this.nggh_mod_day_effect <- ::inherit("scripts/skills/skill", {
 				id = 11,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_day_effect.Tooltip1, ::Const.UI.Color.NegativeValue, bravery)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_day_effect.Tooltip1, bravery)
 			},
 			{
 				id = 12,
 				type = "text",
 				icon = "ui/icons/melee_skill.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_day_effect.Tooltip2, ::Const.UI.Color.NegativeValue, meleeSkill)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_day_effect.Tooltip2, meleeSkill)
 			},
 			{
 				id = 13,
 				type = "text",
 				icon = "ui/icons/melee_defense.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_day_effect.Tooltip3, ::Const.UI.Color.NegativeValue, rangedSkill)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_day_effect.Tooltip3, rangedSkill)
 			}
 			{
 				id = 12,
 				type = "text",
 				icon = "ui/icons/ranged_skill.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_day_effect.Tooltip4, ::Const.UI.Color.NegativeValue, meleeDefense)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_day_effect.Tooltip4, meleeDefense)
 			},
 			{
 				id = 13,
 				type = "text",
 				icon = "ui/icons/ranged_defense.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_day_effect.Tooltip5, ::Const.UI.Color.NegativeValue, rangedDefense)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_day_effect.Tooltip5, rangedDefense)
 			}
 	    ]);
 

@@ -79,7 +79,7 @@ this.nggh_mod_hexe_origin_ritual_event <- ::inherit("scripts/events/event", {
 					this.List.push({
 						id = 10,
 						icon = "ui/icons/asset_money.png",
-						text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Tooltip1, ::Const.UI.Color.NegativeEventValue, _event.m.Money)
+						text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Tooltip1, _event.m.Money)
 					});
 					
 					::World.Assets.addMoney(-_event.m.Money);
@@ -307,7 +307,7 @@ this.nggh_mod_hexe_origin_ritual_event <- ::inherit("scripts/events/event", {
 				this.List.push({
 					id = 1,
 					icon = "ui/icons/nggh_dub.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Tooltip7, ::Const.UI.Color.DamageValue)
+					text = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Tooltip7
 				});
 
 				foreach (item in _event.m.ChosenItems)

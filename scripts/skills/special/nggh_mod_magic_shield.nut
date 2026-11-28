@@ -80,7 +80,7 @@ this.nggh_mod_magic_shield <- ::inherit("scripts/skills/skill", {
 				id = 5,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_magic_shield.Tooltip, ::Const.UI.Color.PositiveValue, this.m.Cooldown)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_magic_shield.Tooltip, this.m.Cooldown)
 			});
 		}
 		

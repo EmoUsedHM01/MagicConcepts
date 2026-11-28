@@ -70,19 +70,19 @@ this.nggh_mod_kraken_ensnare_skill <- ::inherit("scripts/skills/skill", {
 				id = 4,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_ensnare_skill.Tooltip1, ::Const.UI.Color.DamageValue, damage_regular_min, ::Const.UI.Color.DamageValue, damage_regular_max, ::Const.UI.Color.DamageValue, ::Const.UI.Color.DamageValue, damage_direct_max)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_ensnare_skill.Tooltip1, damage_regular_min, damage_regular_max, damage_direct_max)
 			},
 			{
 				id = 5,
 				type = "text",
 				icon = "ui/icons/armor_damage.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_ensnare_skill.Tooltip2, ::Const.UI.Color.DamageValue, damage_armor_min, ::Const.UI.Color.DamageValue, damage_armor_max)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_ensnare_skill.Tooltip2, damage_armor_min, damage_armor_max)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_ensnare_skill.Tooltip3, ::Const.UI.Color.PositiveValue, this.getMaxRange())
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_ensnare_skill.Tooltip3, this.getMaxRange())
 			}
 		]);
 		return ret;

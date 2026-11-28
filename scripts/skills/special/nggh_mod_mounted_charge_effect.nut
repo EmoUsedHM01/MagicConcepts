@@ -50,19 +50,19 @@ this.nggh_mod_mounted_charge_effect <- ::inherit("scripts/skills/skill", {
 					id = 6,
 					type = "text",
 					icon = "ui/icons/melee_skill.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_mounted_charge_effect.Tooltip1, ::Const.UI.Color.PositiveValue, meleeSkill)
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_mounted_charge_effect.Tooltip1, meleeSkill)
 				},
 				{
 					id = 6,
 					type = "text",
 					icon = "ui/icons/regular_damage.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_mounted_charge_effect.Tooltip2, ::Const.UI.Color.PositiveValue, meleeDamage)
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_mounted_charge_effect.Tooltip2, meleeDamage)
 				},
 				{
 					id = 6,
 					type = "text",
 					icon = "ui/icons/direct_damage.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_mounted_charge_effect.Tooltip3, ::Const.UI.Color.PositiveValue, damgeDirect)
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_mounted_charge_effect.Tooltip3, damgeDirect)
 				},
 			]);
 		}
@@ -74,13 +74,13 @@ this.nggh_mod_mounted_charge_effect <- ::inherit("scripts/skills/skill", {
 					id = 6,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_mounted_charge_effect.Tooltip4, ::Const.UI.Color.PositiveValue)
+					text = ::Nggh_MagicConcept.Strings.nggh_mod_mounted_charge_effect.Tooltip4
 				},
 				{
 					id = 6,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_mounted_charge_effect.Tooltip5, ::Const.UI.Color.PositiveValue)
+					text = ::Nggh_MagicConcept.Strings.nggh_mod_mounted_charge_effect.Tooltip5
 				},
 			]);
 		}

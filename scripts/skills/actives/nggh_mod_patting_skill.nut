@@ -45,7 +45,7 @@ this.nggh_mod_patting_skill <- ::inherit("scripts/skills/skill", {
 			id = 9,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_patting_skill.Tooltip1, ::Const.UI.Color.PositiveValue)
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_patting_skill.Tooltip1
 		});
 		
 		if (this.getContainer().getActor().getCurrentProperties().IsSpecializedInHammers)
@@ -53,14 +53,14 @@ this.nggh_mod_patting_skill <- ::inherit("scripts/skills/skill", {
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_patting_skill.Tooltip2, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_patting_skill.Tooltip2
 			});
 		else
 			ret.push({
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_patting_skill.Tooltip3, ::Const.UI.Color.PositiveValue, this.m.StunChance)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_patting_skill.Tooltip3, this.m.StunChance)
 			});
 
 		return ret;

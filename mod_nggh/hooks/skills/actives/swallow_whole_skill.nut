@@ -31,7 +31,7 @@
 				id = 4,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.swallow_whole_skill.Tooltip1, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.swallow_whole_skill.Tooltip1
 			}
 		]);
 
@@ -40,7 +40,7 @@
 				id = 6,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.swallow_whole_skill.Tooltip2, ::Const.UI.Color.NegativeValue, m.Cooldown)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.swallow_whole_skill.Tooltip2, m.Cooldown)
 			});
 
 		return ret;

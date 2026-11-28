@@ -19,7 +19,7 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.throw_balls.Tooltip, ::Const.UI.Color.PositiveValue, m.StaggerChance)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.throw_balls.Tooltip, m.StaggerChance)
 			});
 
 		return ret;

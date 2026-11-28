@@ -55,7 +55,7 @@ this.nggh_mod_toggle_mode_skill <- ::inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_toggle_mode_skill.Text2, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.NegativeValue);
+		return ::Nggh_MagicConcept.Strings.nggh_mod_toggle_mode_skill.Text2;
 	}
 
 	function getIcon()
@@ -89,7 +89,7 @@ this.nggh_mod_toggle_mode_skill <- ::inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/unlocked_small.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_toggle_mode_skill.Tooltip1, this.m.Name, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_toggle_mode_skill.Tooltip1, this.m.Name)
 			});
 
 			return ret;
@@ -99,7 +99,7 @@ this.nggh_mod_toggle_mode_skill <- ::inherit("scripts/skills/skill", {
 			id = 6,
 			type = "text",
 			icon = "ui/icons/cancel.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_toggle_mode_skill.Tooltip2, this.m.Name, ::Const.UI.Color.NegativeValue)
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_toggle_mode_skill.Tooltip2, this.m.Name)
 		});
 
 		return ret;

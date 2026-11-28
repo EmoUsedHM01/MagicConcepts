@@ -11,7 +11,7 @@ this.perk_nggh_basilisk_paralysing_poison <- ::inherit("scripts/skills/skill", {
 		if (_skill == null || !_skill.isAttack() || ::Legends.S.isEntityNullOrDead(_targetEntity))
 			return;
 
-		if (_targetEntity.getCurrentProperties().IsImmuneToPoison || _damageInflictedHitpoints <= ::Const.Combat.PoisonEffectMinDamage || _targetEntity.getHitpoints() <= 0)
+		if (_targetEntity.getCurrentProperties().IsImmuneToPoison || _damageInflictedHitpoints < ::Const.Combat.PoisonEffectMinDamage || _targetEntity.getHitpoints() <= 0)
 			return;
 
 		if (!_targetEntity.isHiddenToPlayer())

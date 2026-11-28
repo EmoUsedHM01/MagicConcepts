@@ -30,19 +30,19 @@ this.nggh_mod_favoured_night_effect <- ::inherit("scripts/skills/skill", {
 				id = 11,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_favoured_night_effect.Tooltip1, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_favoured_night_effect.Tooltip1
 			},
 			{
 				id = 13,
 				type = "text",
 				icon = "ui/icons/melee_defense.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_favoured_night_effect.Tooltip2, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_favoured_night_effect.Tooltip2
 			},
 			{
 				id = 13,
 				type = "text",
 				icon = "ui/icons/ranged_defense.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_favoured_night_effect.Tooltip3, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_favoured_night_effect.Tooltip3
 			}
 		];
 		

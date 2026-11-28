@@ -24,7 +24,7 @@ this.nggh_mod_named_alp_trophy_item <- ::inherit("scripts/items/accessory/named/
 			id = 15,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_alp_trophy_item.Tooltip, ::Const.UI.Color.PositiveValue, this.m.SpecialValue)
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_alp_trophy_item.Tooltip, this.m.SpecialValue)
 		});
 		return result;
 	}

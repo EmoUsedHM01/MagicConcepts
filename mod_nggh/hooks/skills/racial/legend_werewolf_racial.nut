@@ -32,7 +32,7 @@
 				id = 10,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_werewolf_racial.Tooltip, ::Const.UI.Color.PositiveValue, getBonus(getContainer().getActor()))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_werewolf_racial.Tooltip, getBonus(getContainer().getActor()))
 			}
 		];
 	}

@@ -77,7 +77,7 @@ this.nggh_mod_found_spider_eggs_event <- ::inherit("scripts/events/event", {
 				this.List.push({
 					id = 4,
 					icon = "ui/icons/asset_brothers.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_found_spider_eggs_event.Tooltip1, ::Const.UI.Color.PositiveValue, ::World.getPlayerRoster().getSize(), ::Const.UI.Color.NegativeValue, ::World.Assets.getBrothersMax()),
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_found_spider_eggs_event.Tooltip1, ::World.getPlayerRoster().getSize(), ::World.Assets.getBrothersMax()),
 				});
 				
 				if (_event.m.JustRecruit == 2)

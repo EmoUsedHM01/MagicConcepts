@@ -50,7 +50,7 @@ this.nggh_mod_mind_break_effect <- ::inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_mind_break_effect.Tooltip, ::Const.UI.Color.NegativeValue, (5 * this.m.Count))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_mind_break_effect.Tooltip, (5 * this.m.Count))
 			},
 		];
 	}

@@ -35,7 +35,7 @@ this.nggh_mod_horrific_scream <- ::inherit("scripts/skills/skill", {
 			id = 7,
 			type = "text",
 			icon = "ui/icons/vision.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_horrific_scream.Tooltip, ::Const.UI.Color.PositiveValue, this.getMaxRange())
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_horrific_scream.Tooltip, this.getMaxRange())
 		});
 		return ret;
 	}

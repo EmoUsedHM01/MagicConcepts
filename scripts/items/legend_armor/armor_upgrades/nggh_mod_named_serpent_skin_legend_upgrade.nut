@@ -67,7 +67,7 @@ this.nggh_mod_named_serpent_skin_legend_upgrade <- ::inherit("scripts/items/lege
 			id = 15,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_serpent_skin_legend_upgrade.Tooltip, ::Const.UI.Color.NegativeValue)
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_named_serpent_skin_legend_upgrade.Tooltip
 		});
 		return result;
 	}
@@ -78,7 +78,7 @@ this.nggh_mod_named_serpent_skin_legend_upgrade <- ::inherit("scripts/items/lege
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_serpent_skin_legend_upgrade.Tooltip, ::Const.UI.Color.NegativeValue)
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_named_serpent_skin_legend_upgrade.Tooltip
 		});
 	}
 

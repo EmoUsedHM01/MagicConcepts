@@ -35,13 +35,13 @@
 					id = 6,
 					type = "text",
 					icon = "ui/icons/melee_skill.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.alp_racial.Tooltip1, ::Const.UI.Color.NegativeValue)
+					text = ::Nggh_MagicConcept.Strings.alp_racial.Tooltip1
 				},
 				{
 					id = 7,
 					type = "text",
 					icon = "ui/icons/ranged_skill.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.alp_racial.Tooltip2, ::Const.UI.Color.NegativeValue)
+					text = ::Nggh_MagicConcept.Strings.alp_racial.Tooltip2
 				}
 			]);
 		}
@@ -51,13 +51,13 @@
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.alp_racial.Tooltip3, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.alp_racial.Tooltip3
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.alp_racial.Tooltip4, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.alp_racial.Tooltip4
 			},
 			{
 				id = 9,

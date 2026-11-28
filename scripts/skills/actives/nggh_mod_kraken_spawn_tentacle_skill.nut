@@ -42,13 +42,13 @@ this.nggh_mod_kraken_spawn_tentacle_skill <- ::inherit("scripts/skills/skill", {
 			id = 7,
 			type = "text",
 			icon = "ui/icons/vision.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_spawn_tentacle_skill.Tooltip1, ::Const.UI.Color.PositiveValue, this.getMaxRange())
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_spawn_tentacle_skill.Tooltip1, this.getMaxRange())
 		});
 		ret.push({
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_spawn_tentacle_skill.Tooltip2, ::Const.UI.Color.PositiveValue, this.getContainer().getActor().getTentacles().len())
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_spawn_tentacle_skill.Tooltip2, this.getContainer().getActor().getTentacles().len())
 		});
 		return ret;
 	}

@@ -15,7 +15,7 @@
 			id = 4,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.goblin_spiked_balls.Tooltip, ::Const.UI.Color.PositiveValue)
+			text = ::Nggh_MagicConcept.Strings.goblin_spiked_balls.Tooltip
 		});
 
 		return result;

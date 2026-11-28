@@ -60,13 +60,13 @@ this.nggh_mod_kraken_bite_skill <- ::inherit("scripts/skills/skill", {
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_bite_skill.Tooltip1, ::Const.UI.Color.PositiveValue, this.getMaxRange())
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_bite_skill.Tooltip1, this.getMaxRange())
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_bite_skill.Tooltip2, ::Const.UI.Color.DamageValue, (specialized ? 10 : 5))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_bite_skill.Tooltip2, (specialized ? 10 : 5))
 			}
 		]);
 

@@ -18,7 +18,7 @@
 			id = 7,
 			type = "text",
 			icon = "ui/icons/vision.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.insects_skill.Tooltip1, ::Const.UI.Color.PositiveValue, getMaxRange())
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.insects_skill.Tooltip1, getMaxRange())
 		});
 
 		if (::Tactical.isActive() && getContainer().getActor().isEngagedInMelee())
@@ -26,7 +26,7 @@
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.insects_skill.Tooltip2, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.insects_skill.Tooltip2
 			});
 		
 		return ret;

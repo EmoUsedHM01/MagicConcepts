@@ -91,7 +91,7 @@ this.nggh_mod_unhold_throw_rock <- ::inherit("scripts/skills/skill", {
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_throw_rock.Tooltip2, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_throw_rock.Tooltip2
 			});
 		}
 
@@ -101,7 +101,7 @@ this.nggh_mod_unhold_throw_rock <- ::inherit("scripts/skills/skill", {
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_throw_rock.Tooltip3, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_throw_rock.Tooltip3
 			});
 		}
 

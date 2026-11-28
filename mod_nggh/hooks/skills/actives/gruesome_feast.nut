@@ -21,13 +21,13 @@
 				id = 4,
 				type = "text",
 				icon = "ui/icons/days_wounded.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gruesome_feast.Tooltip1, ::Const.UI.Color.PositiveValue, getHPGain())
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gruesome_feast.Tooltip1, getHPGain())
 			},
 			{
 				id = 5,
 				type = "text",
 				icon = "ui/icons/days_wounded.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gruesome_feast.Tooltip2, (!::Nggh_MagicConcept.Mod.ModSettings.getSetting("balance_mode").getValue() ? "every" : ::Nggh_MagicConcept.Strings.gruesome_feast.Text), ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gruesome_feast.Tooltip2, (!::Nggh_MagicConcept.Mod.ModSettings.getSetting("balance_mode").getValue() ? "every" : ::Nggh_MagicConcept.Strings.gruesome_feast.Text))
 			}
 		]);
 
@@ -38,7 +38,7 @@
 				id = 4,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gruesome_feast.Tooltip3, ::Const.UI.Color.PositiveValue, corpses.len())
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gruesome_feast.Tooltip3, corpses.len())
 			});
 		
 		if (::Nggh_MagicConcept.Mod.ModSettings.getSetting("balance_mode").getValue() && getContainer().hasSkill("effects.swallowed_whole"))
@@ -46,7 +46,7 @@
 				id = 4,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gruesome_feast.Tooltip4, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.gruesome_feast.Tooltip4
 			});
 		
 		return ret;

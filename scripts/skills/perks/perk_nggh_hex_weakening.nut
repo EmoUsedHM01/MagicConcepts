@@ -20,19 +20,19 @@ this.perk_nggh_hex_weakening <- ::inherit("scripts/skills/perk_nggh_hex", {
 				id = 11,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_hex_weakening.Tooltip1, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.perk_nggh_hex_weakening.Tooltip1
 			},
 			{
 				id = 12,
 				type = "text",
 				icon = "ui/icons/fatigue.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_hex_weakening.Tooltip2, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.perk_nggh_hex_weakening.Tooltip2
 			},
 			{
 				id = 11,
 				type = "text",
 				icon = "ui/icons/fatigue.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_hex_weakening.Tooltip3, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.perk_nggh_hex_weakening.Tooltip3
 			}
 		];
 	}

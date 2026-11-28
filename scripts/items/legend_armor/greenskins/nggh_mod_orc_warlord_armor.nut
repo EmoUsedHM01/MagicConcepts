@@ -42,7 +42,7 @@ this.nggh_mod_orc_warlord_armor <- ::inherit("scripts/items/legend_armor/legend_
 			id = 10,
 			type = "text",
 			icon = "ui/icons/bravery.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_orc_warlord_armor.Tooltip, ::Const.UI.Color.PositiveValue)
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_orc_warlord_armor.Tooltip
 		});
 		return result;
 	}

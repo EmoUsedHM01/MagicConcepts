@@ -58,7 +58,7 @@
 				id = 6,
 				type = "text",
 				icon = "ui/icons/health.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nine_lives.Tooltip, ::Const.UI.Color.PositiveValue, m.NineLivesCount)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nine_lives.Tooltip, m.NineLivesCount)
 			}
 		];
 	}

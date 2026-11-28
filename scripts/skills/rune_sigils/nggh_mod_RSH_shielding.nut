@@ -82,7 +82,7 @@ nggh_mod_RSH_shielding <- ::inherit("scripts/skills/skill", {
 				id = 5,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_RSH_shielding.Tooltip, ::Const.UI.Color.PositiveValue, m.Cooldown)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_RSH_shielding.Tooltip, m.Cooldown)
 			});
 		}
 		

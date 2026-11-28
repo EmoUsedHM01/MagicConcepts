@@ -71,7 +71,7 @@ this.nggh_mod_named_unhold_fur_legend_upgrade <- ::inherit("scripts/items/legend
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_unhold_fur_legend_upgrade.Tooltip, ::Const.UI.Color.NegativeValue, this.m.SpecialValue)
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_unhold_fur_legend_upgrade.Tooltip, this.m.SpecialValue)
 		});
 		return result;
 	}
@@ -82,7 +82,7 @@ this.nggh_mod_named_unhold_fur_legend_upgrade <- ::inherit("scripts/items/legend
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_unhold_fur_legend_upgrade.Tooltip, ::Const.UI.Color.NegativeValue, this.m.SpecialValue)
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_unhold_fur_legend_upgrade.Tooltip, this.m.SpecialValue)
 		});
 	}
 

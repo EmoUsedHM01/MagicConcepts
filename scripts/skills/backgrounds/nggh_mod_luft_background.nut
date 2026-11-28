@@ -248,7 +248,7 @@ this.nggh_mod_luft_background <- ::inherit("scripts/skills/backgrounds/character
 				id = 10,
 				type = "text",
 				icon = "ui/icons/asset_food.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_background.Tooltip4, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_background.Tooltip4
 			})
 		}
 
@@ -256,7 +256,7 @@ this.nggh_mod_luft_background <- ::inherit("scripts/skills/backgrounds/character
 			id = 13,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_background.Tooltip5, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue)
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_background.Tooltip5
 		});
 		ret.extend(::Const.CharmedUtilities.getTooltip(actor));
 		ret.extend(this.getAttributesTooltip());

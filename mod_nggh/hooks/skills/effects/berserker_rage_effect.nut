@@ -29,31 +29,31 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/mood_01.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.berserker_rage_effect.Tooltip1, ::Const.UI.Color.NegativeValue, m.RageStacks)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.berserker_rage_effect.Tooltip1, m.RageStacks)
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/damage_dealt.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.berserker_rage_effect.Tooltip2, ::Const.UI.Color.PositiveValue, m.RageStacks)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.berserker_rage_effect.Tooltip2, m.RageStacks)
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.berserker_rage_effect.Tooltip3, ::Const.UI.Color.PositiveValue, m.RageStacks)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.berserker_rage_effect.Tooltip3, m.RageStacks)
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.berserker_rage_effect.Tooltip4, ::Const.UI.Color.PositiveValue, m.RageStacks)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.berserker_rage_effect.Tooltip4, m.RageStacks)
 			},
 			{
 				id = 9,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.berserker_rage_effect.Tooltip5, ::Const.UI.Color.PositiveValue, ::Math.round(100 - i))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.berserker_rage_effect.Tooltip5, ::Math.round(100 - i))
 			}
 		];
 	}

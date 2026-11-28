@@ -16,13 +16,13 @@
 				id = 6,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.unstoppable_charge_skill.Tooltip1, ::Const.UI.Color.PositiveValue, getMaxRange())
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.unstoppable_charge_skill.Tooltip1, getMaxRange())
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.unstoppable_charge_skill.Tooltip2, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.unstoppable_charge_skill.Tooltip2
 			}
 		]);
 		
@@ -31,7 +31,7 @@
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.unstoppable_charge_skill.Tooltip3, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.unstoppable_charge_skill.Tooltip3
 			});
 
 		if (m.IsSpent)
@@ -39,7 +39,7 @@
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.unstoppable_charge_skill.Tooltip4, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.unstoppable_charge_skill.Tooltip4
 			});
 		
 		return ret;

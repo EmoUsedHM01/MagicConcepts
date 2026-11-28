@@ -36,13 +36,13 @@
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.spider_racial.Tooltip1, ::Const.UI.Color.DamageValue, poison, (getContainer().getActor().getCurrentProperties().IsSpecializedInDaggers ? 3 : 4))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.spider_racial.Tooltip1, poison, (getContainer().getActor().getCurrentProperties().IsSpecializedInDaggers ? 3 : 4))
 			},
 			{
 				id = 9,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.spider_racial.Tooltip2, ::Const.UI.Color.DamageValue, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.spider_racial.Tooltip2
 			}
 		];
 	}

@@ -81,7 +81,7 @@ this.perk_nggh_hex_suffering <- ::inherit("scripts/skills/perk_nggh_hex", {
 			id = 8,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_hex_suffering.Tooltip1, ::Const.UI.Color.NegativeValue)
+			text = ::Nggh_MagicConcept.Strings.perk_nggh_hex_suffering.Tooltip1
 		});
 
 		foreach (id in ::Const.Hex.Suffering_AffectedEffects)
@@ -111,7 +111,7 @@ this.perk_nggh_hex_suffering <- ::inherit("scripts/skills/perk_nggh_hex", {
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_hex_suffering.Tooltip2, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.perk_nggh_hex_suffering.Tooltip2
 			}
 		];
 	}

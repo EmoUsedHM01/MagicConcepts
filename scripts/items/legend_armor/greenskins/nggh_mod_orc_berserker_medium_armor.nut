@@ -58,7 +58,7 @@ this.nggh_mod_orc_berserker_medium_armor <- ::inherit("scripts/items/legend_armo
 			id = 10,
 			type = "text",
 			icon = "ui/icons/bravery.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_orc_berserker_medium_armor.Tooltip1, ::Const.UI.Color.PositiveValue)
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_orc_berserker_medium_armor.Tooltip1
 		});
 
 		local c = this.getContainer();
@@ -77,7 +77,7 @@ this.nggh_mod_orc_berserker_medium_armor <- ::inherit("scripts/items/legend_armo
 					id = 12,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_orc_berserker_medium_armor.Tooltip3, ::Const.UI.Color.NegativeValue, ::Const.MoraleStateName[::Const.Orc.BerserkerArmorMoraleThreshold - 1], ::Const.UI.Color.PositiveValue, ::Const.MoraleStateName[::Const.Orc.BerserkerArmorMoraleThreshold])
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_orc_berserker_medium_armor.Tooltip3, ::Const.MoraleStateName[::Const.Orc.BerserkerArmorMoraleThreshold - 1], ::Const.MoraleStateName[::Const.Orc.BerserkerArmorMoraleThreshold])
 				}
 			]);
 

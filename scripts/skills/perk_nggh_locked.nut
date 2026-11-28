@@ -53,7 +53,7 @@ this.perk_nggh_locked <- ::inherit("scripts/skills/skill", {
 					this.m.OldTooltip = perk.Tooltip;
 
 					perk.Icon = this.m.Icon;
-					perk.Tooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_locked.Tooltip, ::Const.UI.Color.NegativeValue, this.m.Description);
+					perk.Tooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_locked.Tooltip, this.m.Description);
 					perk.IsRefundable = false;
 				}
 			}

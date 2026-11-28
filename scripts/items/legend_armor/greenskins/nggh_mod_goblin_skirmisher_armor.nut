@@ -61,7 +61,7 @@ this.nggh_mod_goblin_skirmisher_armor <- ::inherit("scripts/items/legend_armor/l
 			id = 6,
 			type = "text",
 			icon = "ui/icons/ranged_defense.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_goblin_skirmisher_armor.Tooltip1, ::Const.UI.Color.PositiveValue)
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_skirmisher_armor.Tooltip1
 		});
 		
 		local c = this.getContainer();
@@ -81,13 +81,13 @@ this.nggh_mod_goblin_skirmisher_armor <- ::inherit("scripts/items/legend_armor/l
 					id = 6,
 					type = "text",
 					icon = "ui/icons/ranged_skill.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_goblin_skirmisher_armor.Tooltip3, ::Const.UI.Color.PositiveValue)
+					text = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_skirmisher_armor.Tooltip3
 				},
 				{
 					id = 6,
 					type = "text",
 					icon = "ui/icons/ranged_defense.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_goblin_skirmisher_armor.Tooltip1, ::Const.UI.Color.PositiveValue)
+					text = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_skirmisher_armor.Tooltip1
 				},
 				{
 					id = 12,

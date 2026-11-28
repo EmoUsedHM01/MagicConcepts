@@ -40,13 +40,13 @@
 					id = 4,
 					type = "text",
 					icon = "ui/icons/bravery.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.swallowed_whole_effect.Tooltip1, ::Const.UI.Color.PositiveValue)
+					text = ::Nggh_MagicConcept.Strings.swallowed_whole_effect.Tooltip1
 				},
 				{
 					id = 4,
 					type = "text",
 					icon = "ui/icons/sturdiness.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.swallowed_whole_effect.Tooltip2, ::Const.UI.Color.PositiveValue)
+					text = ::Nggh_MagicConcept.Strings.swallowed_whole_effect.Tooltip2
 				}
 			]);
 

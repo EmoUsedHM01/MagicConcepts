@@ -46,13 +46,13 @@ this.nggh_mod_goblin_armor_penalty <- ::inherit("scripts/skills/skill", {
 					id = 6,
 					type = "text",
 					icon = "ui/icons/initiative.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_goblin_armor_penalty.Tooltip1, ::Const.UI.Color.NegativeValue, fm)
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_goblin_armor_penalty.Tooltip1, fm)
 				},
 				{
 					id = 6,
 					type = "text",
 					icon = "ui/icons/fatigue.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_goblin_armor_penalty.Tooltip2, ::Const.UI.Color.NegativeValue, fm)
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_goblin_armor_penalty.Tooltip2, fm)
 				},
 			]);
 			
@@ -63,7 +63,7 @@ this.nggh_mod_goblin_armor_penalty <- ::inherit("scripts/skills/skill", {
 						id = 6,
 						type = "text",
 						icon = "ui/icons/tracking_disabled.png",
-						text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_goblin_armor_penalty.Tooltip3, ::Const.UI.Color.NegativeValue, mm)
+						text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_goblin_armor_penalty.Tooltip3, mm)
 					},
 				]);
 			}
@@ -74,7 +74,7 @@ this.nggh_mod_goblin_armor_penalty <- ::inherit("scripts/skills/skill", {
 					id = 6,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_goblin_armor_penalty.Tooltip4, ::Const.UI.Color.NegativeValue)
+					text = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_armor_penalty.Tooltip4
 				});
 			}
 			
@@ -84,7 +84,7 @@ this.nggh_mod_goblin_armor_penalty <- ::inherit("scripts/skills/skill", {
 					id = 6,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_goblin_armor_penalty.Tooltip5, ::Const.UI.Color.NegativeValue)
+					text = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_armor_penalty.Tooltip5
 				});
 			}
 		}

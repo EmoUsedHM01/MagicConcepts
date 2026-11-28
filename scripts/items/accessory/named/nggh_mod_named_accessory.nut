@@ -63,7 +63,7 @@ this.nggh_mod_named_accessory <- ::inherit("scripts/items/accessory/accessory", 
 				id = 10,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_accessory.Tooltip1, ::Const.UI.Color.PositiveValue, (::Math.floor(this.m.DamageMult * 100) - 100))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_accessory.Tooltip1, (::Math.floor(this.m.DamageMult * 100) - 100))
 			});
 		}
 
@@ -73,7 +73,7 @@ this.nggh_mod_named_accessory <- ::inherit("scripts/items/accessory/accessory", 
 				id = 10,
 				type = "text",
 				icon = "ui/icons/armor_damage.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_accessory.Tooltip2, ::Const.UI.Color.PositiveValue, (::Math.floor(this.m.ArmorDamageMult * 100) - 100))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_accessory.Tooltip2, (::Math.floor(this.m.ArmorDamageMult * 100) - 100))
 			});
 		}
 
@@ -83,7 +83,7 @@ this.nggh_mod_named_accessory <- ::inherit("scripts/items/accessory/accessory", 
 				id = 10,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_accessory.Tooltip3, ::Const.UI.Color.PositiveValue, this.m.Initiative)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_accessory.Tooltip3, this.m.Initiative)
 			});
 		}
 
@@ -93,7 +93,7 @@ this.nggh_mod_named_accessory <- ::inherit("scripts/items/accessory/accessory", 
 				id = 10,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_accessory.Tooltip4, ::Const.UI.Color.PositiveValue, this.m.Bravery)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_accessory.Tooltip4, this.m.Bravery)
 			});
 		}
 

@@ -55,13 +55,13 @@ this.nggh_mod_unstoppable_charge <- ::inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unstoppable_charge.Tooltip1, ::Const.UI.Color.PositiveValue, this.getMaxRange())
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unstoppable_charge.Tooltip1, this.getMaxRange())
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unstoppable_charge.Tooltip2, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_unstoppable_charge.Tooltip2
 			}
 		]);
 		
@@ -71,7 +71,7 @@ this.nggh_mod_unstoppable_charge <- ::inherit("scripts/skills/skill", {
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unstoppable_charge.Tooltip3, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_unstoppable_charge.Tooltip3
 			});
 		}
 		

@@ -32,7 +32,7 @@
 				id = 10,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.goblin_shaman_racial.Tooltip, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.goblin_shaman_racial.Tooltip
 			}
 		];
 	}

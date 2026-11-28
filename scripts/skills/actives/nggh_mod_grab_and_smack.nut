@@ -48,25 +48,25 @@ this.nggh_mod_grab_and_smack <- ::inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/hitchance.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_grab_and_smack.Tooltip1, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_grab_and_smack.Tooltip1
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/hitchance.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_grab_and_smack.Tooltip2, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_grab_and_smack.Tooltip2
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_grab_and_smack.Tooltip3, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_grab_and_smack.Tooltip3
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_grab_and_smack.Tooltip4, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_grab_and_smack.Tooltip4
 			}
 		]);
 		

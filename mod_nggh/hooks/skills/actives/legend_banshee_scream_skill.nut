@@ -16,7 +16,7 @@
 			id = 7,
 			type = "text",
 			icon = "ui/icons/vision.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_banshee_scream_skill.Tooltip, ::Const.UI.Color.PositiveValue, getMaxRange())
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_banshee_scream_skill.Tooltip, getMaxRange())
 		});
 		return ret;
 	}

@@ -31,13 +31,13 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charge.Tooltip1, ::Const.UI.Color.PositiveValue, getMaxRange())
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charge.Tooltip1, getMaxRange())
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charge.Tooltip2, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.charge.Tooltip2
 			}
 		])
 
@@ -46,7 +46,7 @@
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charge.Tooltip3, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.charge.Tooltip3
 			});
 
 		return ret;

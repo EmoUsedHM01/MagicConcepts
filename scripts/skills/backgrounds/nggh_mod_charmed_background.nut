@@ -458,7 +458,7 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 					id = 9,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charmed_background.Tooltip1, ::Const.UI.Color.PositiveValue)
+					text = ::Nggh_MagicConcept.Strings.nggh_mod_charmed_background.Tooltip1
 				})
 			}
 
@@ -466,7 +466,7 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 				id = 10,
 				type = "text",
 				icon = "ui/icons/warning.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charmed_background.Tooltip2, ::Const.UI.Color.NegativeValue, ::Const.Goblin.ArmorFatigueThreshold)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charmed_background.Tooltip2, ::Const.Goblin.ArmorFatigueThreshold)
 			});
 		}
 		

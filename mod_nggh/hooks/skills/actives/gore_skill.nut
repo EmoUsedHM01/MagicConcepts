@@ -38,19 +38,19 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/stat_screen_dmg_dealt.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gore_skill.Tooltip1, ::Const.UI.Color.DamageValue, m.ModMinDamage)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gore_skill.Tooltip1, m.ModMinDamage)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gore_skill.Tooltip2, ::Const.UI.Color.PositiveValue, getMinRange(), ::Const.UI.Color.PositiveValue, getMaxRange())
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gore_skill.Tooltip2, getMinRange(), getMaxRange())
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gore_skill.Tooltip3, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.gore_skill.Tooltip3
 			},
 			{
 				id = 6,

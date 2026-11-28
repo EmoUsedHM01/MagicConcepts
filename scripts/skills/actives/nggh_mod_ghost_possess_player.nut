@@ -51,7 +51,7 @@ this.nggh_mod_ghost_possess_player <- ::inherit("scripts/skills/skill", {
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_ghost_possess_player.Tooltip1, ::Const.UI.Color.PositiveValue, this.getMaxRange())
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_ghost_possess_player.Tooltip1, this.getMaxRange())
 			},
 			{
 				id = 8,

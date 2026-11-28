@@ -72,7 +72,7 @@ this.nggh_mod_named_white_wolf_pelt_legend_upgrade <- ::inherit("scripts/items/l
 			id = 15,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_white_wolf_pelt_legend_upgrade.Tooltip, ::Const.UI.Color.NegativeValue, this.m.SpecialValue)
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_white_wolf_pelt_legend_upgrade.Tooltip, this.m.SpecialValue)
 		});
 		return result;
 	}
@@ -83,7 +83,7 @@ this.nggh_mod_named_white_wolf_pelt_legend_upgrade <- ::inherit("scripts/items/l
 			id = 15,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_white_wolf_pelt_legend_upgrade.Tooltip, ::Const.UI.Color.NegativeValue, this.m.SpecialValue)
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_white_wolf_pelt_legend_upgrade.Tooltip, this.m.SpecialValue)
 		});
 	}
 

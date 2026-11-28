@@ -16,7 +16,7 @@
 				id = 10,
 				type = "text",
 				icon = "ui/icons/health.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_seductive_trait.Tooltip, ::Const.UI.Color.PositiveValue, m.Bonus)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_seductive_trait.Tooltip, m.Bonus)
 			});
 
 		return ret;

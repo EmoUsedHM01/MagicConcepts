@@ -70,7 +70,7 @@ this.nggh_mod_alp_teleport_skill <- ::inherit("scripts/skills/skill", {
 				id = 11,
 				type = "text",
 				icon = "ui/icons/cancel.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_alp_teleport_skill.Tooltip, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_alp_teleport_skill.Tooltip
 			});
 		}
 		

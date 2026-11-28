@@ -66,7 +66,7 @@ this.nggh_mod_hex_slave_effect <- ::inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hex_slave_effect.Text, ::Const.UI.Color.NegativeValue);
+		return ::Nggh_MagicConcept.Strings.nggh_mod_hex_slave_effect.Text;
 	}
 
 	function getTooltip()

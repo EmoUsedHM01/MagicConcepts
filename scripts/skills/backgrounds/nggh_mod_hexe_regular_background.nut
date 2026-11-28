@@ -176,7 +176,7 @@ this.nggh_mod_hexe_regular_background <- ::inherit("scripts/skills/backgrounds/n
 				id = 4,
 				type = "text",
 				icon = "ui/icons/health.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_regular_background.Tooltip, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_regular_background.Tooltip
 			});
 		}
 

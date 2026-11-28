@@ -58,13 +58,13 @@ this.nggh_mod_unhold_grapple <- this.inherit("scripts/skills/skill", {
 					id = 6,
 					type = "text",
 					icon = "ui/icons/hitchance.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Tooltip1, ::Const.UI.Color.PositiveValue)
+					text = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Tooltip1
 				},
 				{
 					id = 7,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Tooltip2, ::Const.UI.Color.PositiveValue)
+					text = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Tooltip2
 				},
 			]);
 		}
@@ -74,7 +74,7 @@ this.nggh_mod_unhold_grapple <- this.inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Tooltip3, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Tooltip3
 			});
 		}
 
@@ -83,7 +83,7 @@ this.nggh_mod_unhold_grapple <- this.inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Tooltip4, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Tooltip4
 			},
 			{
 				id = 6,
@@ -449,17 +449,17 @@ this.nggh_mod_unhold_grapple <- this.inherit("scripts/skills/skill", {
 
 		_tooltip.insert(0, {
 			icon = "ui/icons/regular_damage.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Tooltip9, ::Const.UI.Color.DamageValue, ::Const.UI.Color.DamageValue, data.HitpointDamage)
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Tooltip9, data.HitpointDamage)
 		});
 
 		_tooltip.insert(1, {
 			icon = "ui/icons/direct_damage.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Tooltip10, ::Const.UI.Color.DamageValue, ::Const.UI.Color.DamageValue, data.DirectDamage)
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Tooltip10, data.DirectDamage)
 		});
 
 		_tooltip.insert(2, {
 			icon = "ui/icons/armor_damage.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Tooltip11, ::Const.UI.Color.DamageValue, ::Const.UI.Color.DamageValue, data.ArmorDamage)
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Tooltip11, data.ArmorDamage)
 		});
 	}
 

@@ -86,19 +86,19 @@ this.nggh_mod_hex_spell <- ::inherit("scripts/skills/skill", {
 				id = 3,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hex_spell.Tooltip1, ::Const.UI.Color.PositiveValue, this.getMaxRange())
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hex_spell.Tooltip1, this.getMaxRange())
 			},
 			{
 				id = 4,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hex_spell.Tooltip2, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_hex_spell.Tooltip2
 			},
 			{
 				id = 5,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hex_spell.Tooltip3, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_hex_spell.Tooltip3
 			}
 		]);
 
@@ -114,7 +114,7 @@ this.nggh_mod_hex_spell <- ::inherit("scripts/skills/skill", {
 				id = 12,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hex_spell.Tooltip4, ::Const.UI.Color.NegativeValue, this.m.Cooldown)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hex_spell.Tooltip4, this.m.Cooldown)
 			});
 		}
 

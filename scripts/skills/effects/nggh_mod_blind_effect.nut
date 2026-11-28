@@ -28,7 +28,7 @@ this.nggh_mod_blind_effect <- ::inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blind_effect.Text, ::Const.UI.Color.NegativeValue, this.m.TurnsLeft);
+		return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blind_effect.Text, this.m.TurnsLeft);
 	}
 
 	function getTooltip()
@@ -48,43 +48,43 @@ this.nggh_mod_blind_effect <- ::inherit("scripts/skills/skill", {
 				id = 10,
 				type = "text",
 				icon = "ui/icons/melee_skill.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blind_effect.Tooltip1, ::Const.UI.Color.NegativeValue, (this.m.TurnsLeft * 25))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blind_effect.Tooltip1, (this.m.TurnsLeft * 25))
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/ranged_skill.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blind_effect.Tooltip2, ::Const.UI.Color.NegativeValue, (this.m.TurnsLeft * 45))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blind_effect.Tooltip2, (this.m.TurnsLeft * 45))
 			},
 			{
 				id = 12,
 				type = "text",
 				icon = "ui/icons/melee_defense.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blind_effect.Tooltip3, ::Const.UI.Color.NegativeValue, (this.m.TurnsLeft * 25))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blind_effect.Tooltip3, (this.m.TurnsLeft * 25))
 			},
 			{
 				id = 12,
 				type = "text",
 				icon = "ui/icons/ranged_defense.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blind_effect.Tooltip4, ::Const.UI.Color.NegativeValue, (this.m.TurnsLeft * 45))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blind_effect.Tooltip4, (this.m.TurnsLeft * 45))
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blind_effect.Tooltip5, ::Const.UI.Color.NegativeValue, (this.m.TurnsLeft * 15))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blind_effect.Tooltip5, (this.m.TurnsLeft * 15))
 			}
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blind_effect.Tooltip6, ::Const.UI.Color.NegativeValue, (this.m.TurnsLeft * 25))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blind_effect.Tooltip6, (this.m.TurnsLeft * 25))
 			}
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blind_effect.Tooltip7, ::Const.UI.Color.NegativeValue, (this.m.TurnsLeft * 45))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blind_effect.Tooltip7, (this.m.TurnsLeft * 45))
 			}
 		];
 	}

@@ -19,7 +19,7 @@ this.nggh_mod_frenzy_effect <- ::inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_frenzy_effect.Text, ::Const.UI.Color.PositiveValue, this.m.TurnsLeft);
+		return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_frenzy_effect.Text, this.m.TurnsLeft);
 	}
 
 	function getTooltip()
@@ -39,37 +39,37 @@ this.nggh_mod_frenzy_effect <- ::inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_frenzy_effect.Tooltip1, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_frenzy_effect.Tooltip1
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/melee_skill.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_frenzy_effect.Tooltip2, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_frenzy_effect.Tooltip2
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_frenzy_effect.Tooltip3, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_frenzy_effect.Tooltip3
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/melee_defense.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_frenzy_effect.Tooltip4, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_frenzy_effect.Tooltip4
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_frenzy_effect.Tooltip5, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_frenzy_effect.Tooltip5
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_frenzy_effect.Tooltip6, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_frenzy_effect.Tooltip6
 			},
 			{
 				id = 6,

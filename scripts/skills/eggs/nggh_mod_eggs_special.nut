@@ -69,7 +69,7 @@ this.nggh_mod_eggs_special <- ::inherit("scripts/skills/skill", {
 				id = 9,
 				type = "text",
 				icon = "ui/icons/relations.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_eggs_special.Tooltip, ::Const.UI.Color.PositiveValue, this.countSpiderlingNum())
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_eggs_special.Tooltip, this.countSpiderlingNum())
 			},
 		];
 		

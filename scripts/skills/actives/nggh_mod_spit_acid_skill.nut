@@ -75,25 +75,25 @@ this.nggh_mod_spit_acid_skill <- ::inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/health.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_spit_acid_skill.Tooltip1, ::Const.UI.Color.NegativeValue, this.m.HpCost)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_spit_acid_skill.Tooltip1, this.m.HpCost)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_spit_acid_skill.Tooltip2, ::Const.UI.Color.PositiveValue, this.getMaxRange())
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_spit_acid_skill.Tooltip2, this.getMaxRange())
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_spit_acid_skill.Tooltip3, ::Const.UI.Color.DamageValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_spit_acid_skill.Tooltip3
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_spit_acid_skill.Tooltip4, ::Const.UI.Color.DamageValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_spit_acid_skill.Tooltip4
 			}
 		]);
 
@@ -103,7 +103,7 @@ this.nggh_mod_spit_acid_skill <- ::inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_spit_acid_skill.Tooltip5, ::Const.UI.Color.DamageValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_spit_acid_skill.Tooltip5
 			});
 		}
 

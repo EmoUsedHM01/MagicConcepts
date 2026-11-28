@@ -31,7 +31,7 @@
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.skeleton_racial.Tooltip1, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.skeleton_racial.Tooltip1
 			}
 		];
 
@@ -40,7 +40,7 @@
 				id = 9,
 				type = "text",
 				icon = "ui/icons/sturdiness.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.skeleton_racial.Tooltip2, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.skeleton_racial.Tooltip2
 			});
 
 		return ret;

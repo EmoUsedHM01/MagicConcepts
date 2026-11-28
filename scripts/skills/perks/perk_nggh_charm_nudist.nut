@@ -51,13 +51,13 @@ this.perk_nggh_charm_nudist <- ::inherit("scripts/skills/skill", {
 					id = 6,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_charm_nudist.Tooltip1, ::Const.UI.Color.PositiveValue, fm)
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_charm_nudist.Tooltip1, fm)
 				},
 				{
 					id = 6,
 					type = "text",
 					icon = "ui/icons/health.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_charm_nudist.Tooltip2, ::Const.UI.Color.PositiveValue)
+					text = ::Nggh_MagicConcept.Strings.perk_nggh_charm_nudist.Tooltip2
 				},
 			]);
 
@@ -68,7 +68,7 @@ this.perk_nggh_charm_nudist <- ::inherit("scripts/skills/skill", {
 			id = 6,
 			type = "text",
 			icon = "ui/tooltips/warning.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_charm_nudist.Tooltip3, ::Const.UI.Color.NegativeValue)
+			text = ::Nggh_MagicConcept.Strings.perk_nggh_charm_nudist.Tooltip3
 		});
 
 		return tooltip;

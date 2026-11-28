@@ -19,19 +19,19 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/hitchance.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.tail_slam_big_skill.Tooltip1, ::Const.UI.Color.NegativeValue, m.HitChanceBonus)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.tail_slam_big_skill.Tooltip1, m.HitChanceBonus)
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.tail_slam_big_skill.Tooltip2, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.tail_slam_big_skill.Tooltip2
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.tail_slam_big_skill.Tooltip3, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.tail_slam_big_skill.Tooltip3
 			},
 			{
 				id = 9,

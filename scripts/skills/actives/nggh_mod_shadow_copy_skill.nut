@@ -133,7 +133,7 @@ this.nggh_mod_shadow_copy_skill <- ::inherit("scripts/skills/skill", {
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_shadow_copy_skill.Tooltip1, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_shadow_copy_skill.Tooltip1
 			});
 
 			return ret;

@@ -67,55 +67,55 @@
 				id = 10,
 				type = "text",
 				icon = "ui/icons/health.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip1, ::Const.UI.Color.PositiveValue, ::Math.floor((m.GainHP ? 1.35 : 1.0) * 35 * mult))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip1, ::Math.floor((m.GainHP ? 1.35 : 1.0) * 35 * mult))
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip2, ::Const.UI.Color.PositiveValue, ::Math.floor(15 * mult))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip2, ::Math.floor(15 * mult))
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip3, ::Const.UI.Color.PositiveValue, ::Math.floor(15 * mult))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip3, ::Math.floor(15 * mult))
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/melee_skill.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip4, ::Const.UI.Color.PositiveValue, ::Math.floor(15 * mult))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip4, ::Math.floor(15 * mult))
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/ranged_skill.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip5, ::Const.UI.Color.PositiveValue, ::Math.floor((m.GainHP ? 1.0 : 1.25) * 25 * mult))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip5, ::Math.floor((m.GainHP ? 1.0 : 1.25) * 25 * mult))
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/melee_defense.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip6, ::Const.UI.Color.PositiveValue, ::Math.floor((m.GainHP ? 1.0 : 1.25) * 25 * mult))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip6, ::Math.floor((m.GainHP ? 1.0 : 1.25) * 25 * mult))
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/ranged_defense.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip7, ::Const.UI.Color.PositiveValue, ::Math.floor(15 * mult))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip7, ::Math.floor(15 * mult))
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip8, ::Const.UI.Color.PositiveValue, ::Math.floor(50 * mult))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip8, ::Math.floor(50 * mult))
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/fatigue.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip9, ::Const.UI.Color.PositiveValue, ::Math.floor(50 * mult))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip9, ::Math.floor(50 * mult))
 			}
 		];
 	}

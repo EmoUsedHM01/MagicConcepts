@@ -23,7 +23,7 @@ this.nggh_mod_named_ghoul_trophy_item <- ::inherit("scripts/items/accessory/name
 			id = 15,
 			type = "text",
 			icon = "ui/icons/bravery.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_ghoul_trophy_item.Tooltip, ::Const.UI.Color.NegativeValue)
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_named_ghoul_trophy_item.Tooltip
 		});
 		return result;
 	}

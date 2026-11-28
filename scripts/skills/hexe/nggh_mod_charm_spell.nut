@@ -54,7 +54,7 @@ this.nggh_mod_charm_spell <- ::inherit("scripts/skills/skill", {
 	{
 		this.m.ID = "spells.charm";
 		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_charm_spell.Name;
-		this.m.Description = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_spell.Description, ::Const.UI.Color.NegativeValue);
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_charm_spell.Description;
 		this.m.Icon = "skills/active_120.png";
 		this.m.IconDisabled = "skills/nggh_active_120_sw.png";
 		this.m.Overlay = "active_120";
@@ -101,25 +101,25 @@ this.nggh_mod_charm_spell <- ::inherit("scripts/skills/skill", {
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_spell.Tooltip1, ::Const.UI.Color.PositiveValue, this.getMaxRange())
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_spell.Tooltip1, this.getMaxRange())
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/hitchance.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_spell.Tooltip2, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_charm_spell.Tooltip2
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_spell.Tooltip3, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_charm_spell.Tooltip3
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_spell.Tooltip4, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_charm_spell.Tooltip4
 			}
 		]);
 
@@ -129,7 +129,7 @@ this.nggh_mod_charm_spell <- ::inherit("scripts/skills/skill", {
 				id = 12,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_spell.Tooltip5, ::Const.UI.Color.NegativeValue, this.m.Cooldown)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_spell.Tooltip5, this.m.Cooldown)
 			});
 		}
 
@@ -139,7 +139,7 @@ this.nggh_mod_charm_spell <- ::inherit("scripts/skills/skill", {
 				id = 99,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_spell.Tooltip6, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_charm_spell.Tooltip6
 			});
 		}
 

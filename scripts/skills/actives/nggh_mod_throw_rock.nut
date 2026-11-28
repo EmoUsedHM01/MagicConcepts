@@ -66,14 +66,14 @@ this.nggh_mod_throw_rock <- ::inherit("scripts/skills/skill", {
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_throw_rock.Tooltip1, ::Const.UI.Color.NegativeValue)
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_throw_rock.Tooltip1
 		});
 		
 		ret.push({
 			id = 8,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_throw_rock.Tooltip2, ::Const.UI.Color.NegativeValue)
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_throw_rock.Tooltip2
 		});
 
 		if (::Tactical.isActive() && this.getContainer().getActor().getTile().hasZoneOfControlOtherThan(this.getContainer().getActor().getAlliedFactions()))
@@ -82,7 +82,7 @@ this.nggh_mod_throw_rock <- ::inherit("scripts/skills/skill", {
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_throw_rock.Tooltip3, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_throw_rock.Tooltip3
 			});
 		}
 

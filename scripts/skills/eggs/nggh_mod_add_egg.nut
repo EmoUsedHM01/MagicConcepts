@@ -73,7 +73,7 @@ this.nggh_mod_add_egg <- ::inherit("scripts/skills/skill", {
 				id = 12,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_add_egg.Tooltip, ::Const.UI.Color.NegativeValue, this.m.Cooldown)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_add_egg.Tooltip, this.m.Cooldown)
 			});
 		}
 

@@ -27,7 +27,7 @@
 				id = 10,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.fake_charmed_effect.Tooltip, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.fake_charmed_effect.Tooltip
 			}
 		];
 	}

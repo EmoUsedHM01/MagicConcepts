@@ -14,7 +14,7 @@ this.nggh_mod_sleep_spell <- ::inherit("scripts/skills/skill", {
 	{
 		this.m.ID = "spells.sleep";
 		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Name;
-		this.m.Description = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Description, ::Const.UI.Color.NegativeValue);
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Description;
 		this.m.Icon = "skills/active_116.png";
 		this.m.IconDisabled = "skills/active_116_bw.png";
 		this.m.Overlay = "active_116";
@@ -63,19 +63,19 @@ this.nggh_mod_sleep_spell <- ::inherit("scripts/skills/skill", {
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Tooltip1, ::Const.UI.Color.PositiveValue, this.getMaxRange())
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Tooltip1, this.getMaxRange())
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/hitchance.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Tooltip2, ::Const.UI.Color.PositiveValue, this.m.BonusChance)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Tooltip2, this.m.BonusChance)
 			},
 			{
 				id = 9,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Tooltip3, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Tooltip3
 			}
 		]);
 		return ret;

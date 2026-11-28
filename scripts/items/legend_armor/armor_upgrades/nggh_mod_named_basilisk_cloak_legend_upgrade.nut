@@ -76,13 +76,13 @@ this.nggh_mod_named_basilisk_cloak_legend_upgrade <- ::inherit("scripts/items/le
 			id = 15,
 			type = "text",
 			icon = "ui/icons/chance_to_hit_head.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_basilisk_cloak_legend_upgrade.Tooltip1, ::Const.UI.Color.PositiveValue, this.m.SpecialValue)
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_basilisk_cloak_legend_upgrade.Tooltip1, this.m.SpecialValue)
 		});
 		_result.push({
 			id = 16,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_basilisk_cloak_legend_upgrade.Tooltip2, ::Const.UI.Color.PositiveValue)
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_named_basilisk_cloak_legend_upgrade.Tooltip2
 		});
 	}
 

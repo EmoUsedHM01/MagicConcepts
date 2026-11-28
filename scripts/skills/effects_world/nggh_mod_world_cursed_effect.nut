@@ -44,7 +44,7 @@ this.nggh_mod_world_cursed_effect <- ::inherit("scripts/skills/skill", {
 				id = 13,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_world_cursed_effect.Tooltip, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_world_cursed_effect.Tooltip
 			},
 		];
 	}

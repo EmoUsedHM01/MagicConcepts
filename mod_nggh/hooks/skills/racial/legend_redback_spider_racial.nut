@@ -51,13 +51,13 @@
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_redback_spider_racial.Tooltip2, ::Const.UI.Color.PositiveValue, getStunChance())
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_redback_spider_racial.Tooltip2, getStunChance())
 			},
 			{
 				id = 9,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_redback_spider_racial.Tooltip3, ::Const.UI.Color.DamageValue, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.legend_redback_spider_racial.Tooltip3
 			}
 		];
 	}

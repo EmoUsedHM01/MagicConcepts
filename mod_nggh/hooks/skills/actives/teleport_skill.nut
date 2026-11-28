@@ -37,7 +37,7 @@
 				id = 6,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.teleport_skill.Tooltip1, ::Const.UI.Color.PositiveValue, getMaxRange())
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.teleport_skill.Tooltip1, getMaxRange())
 			},
 			{
 				id = 6,

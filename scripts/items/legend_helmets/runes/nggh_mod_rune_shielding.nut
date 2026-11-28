@@ -29,7 +29,7 @@ this.nggh_mod_rune_shielding <- ::inherit("scripts/items/legend_helmets/legend_h
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rune_shielding.Tooltip, ::Const.UI.Color.PositiveValue)
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_rune_shielding.Tooltip
 		});
 		return result;
 	}
@@ -40,7 +40,7 @@ this.nggh_mod_rune_shielding <- ::inherit("scripts/items/legend_helmets/legend_h
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rune_shielding.Tooltip, ::Const.UI.Color.PositiveValue)
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_rune_shielding.Tooltip
 		});
 	}
 

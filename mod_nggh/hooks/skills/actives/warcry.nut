@@ -27,7 +27,7 @@
 				id = 6,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.warcry.Tooltip1, ::Const.UI.Color.PositiveValue, (!::Nggh_MagicConcept.Mod.ModSettings.getSetting("balance_mode").getValue() ? getMaxRange() + 5 : getMaxRange()))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.warcry.Tooltip1, (!::Nggh_MagicConcept.Mod.ModSettings.getSetting("balance_mode").getValue() ? getMaxRange() + 5 : getMaxRange()))
 			},
 			{
 				id = 7,
@@ -54,7 +54,7 @@
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.warcry.Tooltip5, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.warcry.Tooltip5
 			});
 
 		return ret;

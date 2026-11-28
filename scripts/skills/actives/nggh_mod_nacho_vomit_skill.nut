@@ -68,7 +68,7 @@ this.nggh_mod_nacho_vomit_skill <- ::inherit("scripts/skills/skill", {
 					id = 6,
 					type = "text",
 					icon = "ui/tooltips/warning.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_nacho_vomit_skill.Tooltip1, ::Const.UI.Color.NegativeValue)
+					text = ::Nggh_MagicConcept.Strings.nggh_mod_nacho_vomit_skill.Tooltip1
 				}
 			]);
 		}
@@ -80,7 +80,7 @@ this.nggh_mod_nacho_vomit_skill <- ::inherit("scripts/skills/skill", {
 					id = 6,
 					type = "text",
 					icon = "ui/tooltips/warning.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_nacho_vomit_skill.Tooltip2, ::Const.UI.Color.NegativeValue, this.m.Cooldown)
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_nacho_vomit_skill.Tooltip2, this.m.Cooldown)
 				}
 			]);
 		}

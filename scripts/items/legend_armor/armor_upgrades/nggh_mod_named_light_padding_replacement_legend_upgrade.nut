@@ -70,7 +70,7 @@ this.nggh_mod_named_light_padding_replacement_legend_upgrade <- ::inherit("scrip
 			id = 14,
 			type = "text",
 			icon = "ui/icons/fatigue.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_light_padding_replacement_legend_upgrade.Tooltip, ::Const.UI.Color.NegativeValue, this.m.SpecialValue)
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_light_padding_replacement_legend_upgrade.Tooltip, this.m.SpecialValue)
 		});
 		return result;
 	}
@@ -81,7 +81,7 @@ this.nggh_mod_named_light_padding_replacement_legend_upgrade <- ::inherit("scrip
 			id = 14,
 			type = "text",
 			icon = "ui/icons/fatigue.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_light_padding_replacement_legend_upgrade.Tooltip, ::Const.UI.Color.NegativeValue, this.m.SpecialValue)
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_light_padding_replacement_legend_upgrade.Tooltip, this.m.SpecialValue)
 		});
 	}
 

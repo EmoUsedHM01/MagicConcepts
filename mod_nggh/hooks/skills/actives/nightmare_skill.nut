@@ -22,19 +22,19 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip1, ::Const.UI.Color.PositiveValue, getMaxRange())
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip1, getMaxRange())
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip2, ::Const.UI.Color.PositiveValue, (m.ConvertRate * 100))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip2, (m.ConvertRate * 100))
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip3, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip3
 			}
 		]);
 		
@@ -148,7 +148,7 @@
 			},
 			{
 				icon = "ui/icons/regular_damage.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip5, ::Const.UI.Color.DamageValue, totaldamage, ::Const.UI.Color.DamageValue, totaldamageMax) 
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip5, totaldamage, totaldamageMax) 
 			},
 		]);
 
@@ -162,7 +162,7 @@
 			if (perk != null) {
 				ret.push({
 					icon = "ui/icons/days_wounded.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip7, ::Const.UI.Color.PositiveValue, ::Math.max(1, totaldamage * perk.m.HPDrainMin * 0.01), ::Const.UI.Color.PositiveValue, ::Math.max(1, totaldamageMax * perk.m.HPDrainMax * 0.01))
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip7, ::Math.max(1, totaldamage * perk.m.HPDrainMin * 0.01), ::Math.max(1, totaldamageMax * perk.m.HPDrainMax * 0.01))
 				});
 			}
 		}
@@ -179,14 +179,14 @@
 		{
 			ret.push({
 				icon = "ui/tooltips/positive.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip9, ::Const.UI.Color.PositiveValue, ::Math.floor(damMod * 100))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip9, ::Math.floor(damMod * 100))
 			});
 		}
 		else if (damMod > 0 && ::Math.floor(damMod * 100) != 100)
 		{
 		    ret.push({
 				icon = "ui/tooltips/negative.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip9, ::Const.UI.Color.PositiveValue, ::Math.floor(damMod * 100))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip9, ::Math.floor(damMod * 100))
 			});
 		}
 
@@ -211,7 +211,7 @@
 		{
 			ret.push({
 				icon = "ui/icons/mood_06.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip11, ::Const.UI.Color.PositiveValue, a)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip11, a)
 			});
 		}
 		else if (a == 0)
@@ -225,7 +225,7 @@
 		{
 		    ret.push({
 				icon = "ui/icons/mood_02.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip13, ::Const.UI.Color.NegativeValue, ::Math.abs(a))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip13, ::Math.abs(a))
 			});
 		}
 	}

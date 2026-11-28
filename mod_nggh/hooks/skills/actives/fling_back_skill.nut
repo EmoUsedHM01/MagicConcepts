@@ -18,13 +18,13 @@
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.fling_back_skill.Tooltip1, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.fling_back_skill.Tooltip1
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.fling_back_skill.Tooltip2, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.fling_back_skill.Tooltip2
 			}
 		]);
 
@@ -33,7 +33,7 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.fling_back_skill.Tooltip3, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.fling_back_skill.Tooltip3
 			});
 		
 		return ret;

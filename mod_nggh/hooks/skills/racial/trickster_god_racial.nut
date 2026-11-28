@@ -31,7 +31,7 @@
 				id = 10,
 				type = "text",
 				icon = "ui/icons/days_wounded.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.trickster_god_racial.Tooltip, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.trickster_god_racial.Tooltip
 			}
 		];
 	}

@@ -54,25 +54,25 @@
 				id = 10,
 				type = "text",
 				icon = "ui/icons/sturdiness.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.schrat_racial.Tooltip1, ::Const.UI.Color.PositiveValue, ::Math.round((1.0 - getDamageRec()) * 100))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.schrat_racial.Tooltip1, ::Math.round((1.0 - getDamageRec()) * 100))
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.schrat_racial.Tooltip2, ::Const.UI.Color.PositiveValue, chance, ::Const.UI.Color.PositiveValue, ::Math.floor(actor.getHitpointsMax() * m.HPThresholdToProc))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.schrat_racial.Tooltip2, chance, ::Math.floor(actor.getHitpointsMax() * m.HPThresholdToProc))
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.schrat_racial.Tooltip3, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.schrat_racial.Tooltip3
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.schrat_racial.Tooltip4, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.schrat_racial.Tooltip4
 			}
 		];
 

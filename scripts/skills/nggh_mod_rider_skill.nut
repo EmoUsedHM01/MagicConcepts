@@ -145,7 +145,7 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 					id = 10,
 					type = "text",
 					icon = "ui/icons/action_points.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip4, ::Const.UI.Color.PositiveValue, ::Const.GoblinRiderMounts[type].MountedBonus.ActionPoints)
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip4, ::Const.GoblinRiderMounts[type].MountedBonus.ActionPoints)
 				}
 			]);
 
@@ -157,7 +157,7 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 					id = 11,
 					type = "text",
 					icon = "ui/icons/fatigue.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip5, ::Const.UI.Color.PositiveValue, a)
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip5, a)
 				});
 			}
 			else if (a < 0) 
@@ -166,7 +166,7 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 					id = 12,
 					type = "text",
 					icon = "ui/icons/fatigue.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip6, ::Const.UI.Color.NegativeValue, a)
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip6, a)
 				});
 			}
 				
@@ -178,7 +178,7 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 					id = 13,
 					type = "text",
 					icon = "ui/icons/initiative.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip7, ::Const.UI.Color.PositiveValue, a)
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip7, a)
 				});
 			}
 			else if (a < 0) 
@@ -187,7 +187,7 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 					id = 14,
 					type = "text",
 					icon = "ui/icons/initiative.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip8, ::Const.UI.Color.NegativeValue, a)
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip8, a)
 				});
 			}
 
@@ -197,7 +197,7 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 					id = 15,
 					type = "text",
 					icon = "ui/icons/ranged_skill.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip9, ::Const.UI.Color.NegativeValue)
+					text = ::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip9
 				});
 			}
 			else
@@ -207,13 +207,13 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 						id = 16,
 						type = "text",
 						icon = "ui/icons/ranged_skill.png",
-						text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip10, ::Const.UI.Color.NegativeValue)
+						text = ::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip10
 					},
 					{
 						id = 17,
 						type = "text",
 						icon = "ui/icons/direct_damage.png",
-						text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip11, ::Const.UI.Color.NegativeValue)
+						text = ::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip11
 					}
 				]);
 			}
@@ -226,7 +226,7 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 					id = 18,
 					type = "text",
 					icon = "ui/icons/melee_defense.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip12, ::Const.UI.Color.PositiveValue, a)
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip12, a)
 				});
 			}
 			else if (a < 0) 
@@ -235,19 +235,19 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 					id = 19,
 					type = "text",
 					icon = "ui/icons/melee_defense.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip13, ::Const.UI.Color.NegativeValue, a)
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip13, a)
 				});
 			}
 				
 			a = ::Const.GoblinRiderMounts[type].MountedBonus.RangedDefense;
 			
-			if (a != 0)
+			if (a > 0)
 			{
 				ret.push({
 					id = 20,
 					type = "text",
 					icon = "ui/icons/ranged_defense.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip14, ::Const.UI.Color.PositiveValue, a)
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip14, a)
 				});
 			}
 			else if (a < 0) 
@@ -256,7 +256,7 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 					id = 21,
 					type = "text",
 					icon = "ui/icons/ranged_defense.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip15, ::Const.UI.Color.NegativeValue, a)
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip15, a)
 				});
 			}
 
@@ -268,7 +268,7 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 					id = 22,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip16, ::Const.UI.Color.NegativeValue, a)
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip16, a)
 				
 				});
 			}
@@ -278,7 +278,7 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 			id = 23,
 			type = "text",
 			icon = "ui/tooltips/warning.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip17, ::Const.UI.Color.NegativeValue)
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip17
 		});
 		
 		return ret;

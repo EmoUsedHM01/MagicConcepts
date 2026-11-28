@@ -23,7 +23,7 @@ this.perk_nggh_basilisk_aim_head <- ::inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_basilisk_aim_head.Text2, ::Const.UI.Color.PositiveValue, getBonusDamageToHead() * 100.0);
+		return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_basilisk_aim_head.Text2, getBonusDamageToHead() * 100.0);
 	}
 
 	function getBonusDamageToHead()

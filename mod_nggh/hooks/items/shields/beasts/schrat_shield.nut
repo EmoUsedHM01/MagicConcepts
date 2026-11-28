@@ -23,13 +23,13 @@
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.schrat_shield.Tooltip1, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.schrat_shield.Tooltip1
 			},
 			{
 				id = 100,
 				type = "hint",
 				icon = "ui/icons/warning.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.schrat_shield.Tooltip2, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.schrat_shield.Tooltip2
 			}
 		]);
 		return result;

@@ -15,7 +15,7 @@
 			id = 6,
 			type = "text",
 			icon = "ui/icons/fatigue.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.drums_of_war_skill.Tooltip, ::Const.UI.Color.NegativeValue)
+			text = ::Nggh_MagicConcept.Strings.drums_of_war_skill.Tooltip
 		});
 		return ret;
 	}

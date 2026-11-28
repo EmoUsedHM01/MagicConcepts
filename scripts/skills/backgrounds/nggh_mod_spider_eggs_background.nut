@@ -106,7 +106,7 @@ this.nggh_mod_spider_eggs_background <- ::inherit("scripts/skills/backgrounds/ch
 				id = 10,
 				type = "text",
 				icon = "ui/orientation/spider_01_orientation.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_spider_eggs_background.Tooltip, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_spider_eggs_background.Tooltip
 			}
 		];
 		

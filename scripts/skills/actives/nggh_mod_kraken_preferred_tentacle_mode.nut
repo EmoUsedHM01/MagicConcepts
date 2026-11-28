@@ -41,7 +41,7 @@ this.nggh_mod_kraken_preferred_tentacle_mode <- ::inherit("scripts/skills/nggh_m
 
 	function getDescription()
 	{
-		return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_preferred_tentacle_mode.Text, ::Const.UI.Color.NegativeValue);
+		return ::Nggh_MagicConcept.Strings.nggh_mod_kraken_preferred_tentacle_mode.Text;
 	}
 
 	function getIcon()
@@ -75,7 +75,7 @@ this.nggh_mod_kraken_preferred_tentacle_mode <- ::inherit("scripts/skills/nggh_m
 				id = 6,
 				type = "text",
 				icon = "ui/icons/nggh_net.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_preferred_tentacle_mode.Tooltip1, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_preferred_tentacle_mode.Tooltip1
 			});
 
 			return ret;
@@ -85,7 +85,7 @@ this.nggh_mod_kraken_preferred_tentacle_mode <- ::inherit("scripts/skills/nggh_m
 			id = 6,
 			type = "text",
 			icon = "ui/icons/damage_dealt.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_preferred_tentacle_mode.Tooltip2, ::Const.UI.Color.NegativeValue)
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_preferred_tentacle_mode.Tooltip2
 		});
 
 		return ret;

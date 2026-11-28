@@ -97,7 +97,7 @@ this.nggh_mod_spawn_spider <- ::inherit("scripts/skills/skill", {
 					id = 9,
 					type = "text",
 					icon = "ui/icons/level.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_spawn_spider.Tooltip3, ::Const.UI.Color.PositiveValue, m)
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_spawn_spider.Tooltip3, m)
 				});
 			}
 		}
@@ -108,7 +108,7 @@ this.nggh_mod_spawn_spider <- ::inherit("scripts/skills/skill", {
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_spawn_spider.Tooltip4, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_spawn_spider.Tooltip4
 			});
 		}
 

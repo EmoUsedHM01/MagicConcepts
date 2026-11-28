@@ -32,13 +32,13 @@ this.nggh_mod_named_basilisk_trophy_item <- ::inherit("scripts/items/accessory/n
 				id = 15,
 				type = "text",
 				icon = "ui/icons/chance_to_hit_head.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_basilisk_trophy_item.Tooltip1, ::Const.UI.Color.PositiveValue, this.m.SpecialValue)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_basilisk_trophy_item.Tooltip1, this.m.SpecialValue)
 			},
 			{
 				id = 16,
 				type = "text",
 				icon = "ui/icons/damage_dealt.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_basilisk_trophy_item.Tooltip2, ::Const.UI.Color.PositiveValue, ::Math.round(this.m.HeadDamage * 100))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_basilisk_trophy_item.Tooltip2, ::Math.round(this.m.HeadDamage * 100))
 			}
 		]);
 		return result;

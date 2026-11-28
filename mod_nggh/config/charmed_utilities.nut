@@ -258,7 +258,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/fatigue.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip1, ::Const.UI.Color.PositiveValue, (_baseProperties.FatigueRecoveryRate - 15))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip1, (_baseProperties.FatigueRecoveryRate - 15))
 			});
 		}
 		else if (_baseProperties.FatigueRecoveryRate < 15)
@@ -267,7 +267,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/fatigue.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip2, ::Const.UI.Color.NegativeValue, (15 - _baseProperties.FatigueRecoveryRate))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip2, (15 - _baseProperties.FatigueRecoveryRate))
 			});
 		}
 
@@ -279,7 +279,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip3, ::Const.UI.Color.PositiveValue, (value - 100))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip3, (value - 100))
 			});
 		}
 		else if (value < 100)
@@ -288,7 +288,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip4, ::Const.UI.Color.NegativeValue, (100 - value))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip4, (100 - value))
 			});
 		}
 
@@ -300,7 +300,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/direct_damage.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip5, ::Const.UI.Color.PositiveValue, (value - 100))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip5, (value - 100))
 			});
 		}
 		else if (value < 100)
@@ -309,7 +309,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/direct_damage.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip6, ::Const.UI.Color.NegativeValue, (100 - value))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip6, (100 - value))
 			});
 		}
 
@@ -319,7 +319,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip7, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip7
 			});
 		}
 		
@@ -329,7 +329,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip8, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip8
 			});
 		}
 		
@@ -339,7 +339,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip9, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip9
 			});
 		}
 		
@@ -349,7 +349,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip10, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip10
 			});
 		}
 		
@@ -359,7 +359,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip11, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip11
 			});
 		}
 		
@@ -369,7 +369,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip12, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip12
 			});
 		}
 		
@@ -379,7 +379,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip13, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip13
 			});
 		}
 		
@@ -389,7 +389,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip14, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip14
 			});
 		}
 		
@@ -399,7 +399,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip15, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip15
 			});
 		}
 		
@@ -409,7 +409,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip16, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip16
 			});
 		}
 			
@@ -419,7 +419,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip17, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip17
 			});
 		}	
 		
@@ -429,7 +429,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip18, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip18
 			});
 		}
 		
@@ -439,7 +439,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip19, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip19
 			});
 		}
 		
@@ -449,7 +449,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip20, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip20
 			});
 		}
 

@@ -50,13 +50,13 @@ this.nggh_mod_afterimage_effect <- ::inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/melee_defense.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_afterimage_effect.Tooltip1, ::Const.UI.Color.PositiveValue, (15 + 5 * this.m.Count))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_afterimage_effect.Tooltip1, (15 + 5 * this.m.Count))
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/ranged_defense.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_afterimage_effect.Tooltip2, ::Const.UI.Color.PositiveValue, (15 + 5 * this.m.Count))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_afterimage_effect.Tooltip2, (15 + 5 * this.m.Count))
 			},
 		];
 	}

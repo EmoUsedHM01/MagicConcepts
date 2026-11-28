@@ -314,7 +314,7 @@ this.nggh_mod_hexe_background <- ::inherit("scripts/skills/backgrounds/character
 				id = 3,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_background.Tooltip, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_background.Tooltip
 			},
 		];
 

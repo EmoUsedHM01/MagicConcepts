@@ -20,13 +20,13 @@ this.perk_nggh_hex_misfortune <- ::inherit("scripts/skills/perk_nggh_hex", {
 				id = 11,
 				type = "text",
 				icon = "ui/icons/hitchance.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_hex_misfortune.Tooltip1, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.perk_nggh_hex_misfortune.Tooltip1
 			},
 			{
 				id = 12,
 				type = "text",
 				icon = "ui/icons/melee_defense.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_hex_misfortune.Tooltip2, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.perk_nggh_hex_misfortune.Tooltip2
 			}
 		];
 	}

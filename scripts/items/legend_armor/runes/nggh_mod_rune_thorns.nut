@@ -30,7 +30,7 @@ this.nggh_mod_rune_thorns <- ::inherit("scripts/items/legend_armor/legend_armor_
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rune_thorns.Tooltip, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue)
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_rune_thorns.Tooltip
 		});
 		return result;
 	}
@@ -41,7 +41,7 @@ this.nggh_mod_rune_thorns <- ::inherit("scripts/items/legend_armor/legend_armor_
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rune_thorns.Tooltip, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue)
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_rune_thorns.Tooltip
 		});
 	}
 

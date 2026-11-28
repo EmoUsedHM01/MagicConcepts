@@ -19,7 +19,7 @@
 			id = 4,
 			type = "text",
 			icon = "ui/icons/melee_defense.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.grow_shield_skill.Tooltip1, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue)
+			text = ::Nggh_MagicConcept.Strings.grow_shield_skill.Tooltip1
 		});
 
 		if (getContainer().getActor().getCurrentProperties().IsSpecializedInHammers)
@@ -27,7 +27,7 @@
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.grow_shield_skill.Tooltip2, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.grow_shield_skill.Tooltip2
 			});
 		
 		return ret;

@@ -59,7 +59,7 @@ this.nggh_mod_uproot_aoe_skill <- ::inherit("scripts/skills/skill", {
 				id = 7,
 				type = "text",
 				icon = "ui/icons/hitchance.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_uproot_aoe_skill.Tooltip1, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_uproot_aoe_skill.Tooltip1
 			},
 			{
 				id = 9,
@@ -71,7 +71,7 @@ this.nggh_mod_uproot_aoe_skill <- ::inherit("scripts/skills/skill", {
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_uproot_aoe_skill.Tooltip3, ::Const.UI.Color.PositiveValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_uproot_aoe_skill.Tooltip3
 			}
 		]);
 		return ret;

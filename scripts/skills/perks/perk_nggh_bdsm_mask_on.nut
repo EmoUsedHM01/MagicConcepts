@@ -39,13 +39,13 @@ this.perk_nggh_bdsm_mask_on <- ::inherit("scripts/skills/skill", {
 					id = 6,
 					type = "text",
 					icon = "ui/icons/bravery.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_bdsm_mask_on.Tooltip1, ::Const.UI.Color.PositiveValue, (this.m.Bonus * this.m.Mult))
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_bdsm_mask_on.Tooltip1, (this.m.Bonus * this.m.Mult))
 				},
 				{
 					id = 6,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_bdsm_mask_on.Tooltip2, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.PositiveValue, this.m.Bonus)
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_bdsm_mask_on.Tooltip2, this.m.Bonus)
 				},
 			]);
 		}
@@ -56,13 +56,13 @@ this.perk_nggh_bdsm_mask_on <- ::inherit("scripts/skills/skill", {
 					id = 6,
 					type = "text",
 					icon = "ui/icons/bravery.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_bdsm_mask_on.Tooltip3, ::Const.UI.Color.NegativeValue, (this.m.Bonus * this.m.Mult))
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_bdsm_mask_on.Tooltip3, (this.m.Bonus * this.m.Mult))
 				},
 				{
 					id = 6,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_bdsm_mask_on.Tooltip4, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue, this.m.Bonus)
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_bdsm_mask_on.Tooltip4, this.m.Bonus)
 				},
 			]);
 		}

@@ -46,7 +46,7 @@
 			id = 8,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.hyena_bite_skill.Tooltip, ::Const.UI.Color.DamageValue, damage)
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.hyena_bite_skill.Tooltip, damage)
 		});
 		return ret;
 	}

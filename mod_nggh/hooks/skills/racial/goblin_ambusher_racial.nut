@@ -45,7 +45,7 @@
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.goblin_ambusher_racial.Tooltip, ::Const.UI.Color.PositiveValue, getChance(), ::Const.UI.Color.DamageValue)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.goblin_ambusher_racial.Tooltip, getChance())
 			}
 		];
 	}

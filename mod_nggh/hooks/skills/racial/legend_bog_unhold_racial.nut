@@ -45,13 +45,13 @@
 				id = 10,
 				type = "text",
 				icon = "ui/icons/days_wounded.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_bog_unhold_racial.Tooltip1, ::Const.UI.Color.PositiveValue, getRecoverMult())
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_bog_unhold_racial.Tooltip1, getRecoverMult())
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_bog_unhold_racial.Tooltip2, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.legend_bog_unhold_racial.Tooltip2
 			}
 		];
 	}

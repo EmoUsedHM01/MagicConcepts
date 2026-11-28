@@ -23,13 +23,13 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.miasma_skill.Tooltip1, ::Const.UI.Color.PositiveValue, getMaxRange())
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.miasma_skill.Tooltip1, getMaxRange())
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/damage_received.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.miasma_skill.Tooltip2, ::Const.UI.Color.DamageValue, ::Const.UI.Color.DamageValue)
+				text = ::Nggh_MagicConcept.Strings.miasma_skill.Tooltip2
 			}
 		]);
 

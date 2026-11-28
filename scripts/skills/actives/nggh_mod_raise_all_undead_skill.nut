@@ -43,7 +43,7 @@ this.nggh_mod_raise_all_undead_skill <- ::inherit("scripts/skills/skill", {
 				id = 8,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_raise_all_undead_skill.Tooltip1, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_raise_all_undead_skill.Tooltip1
 			});
 
 			return ret;
@@ -59,7 +59,7 @@ this.nggh_mod_raise_all_undead_skill <- ::inherit("scripts/skills/skill", {
 					id = 8,
 					type = "text",
 					icon = "ui/icons/kills.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_raise_all_undead_skill.Tooltip2, ::Const.UI.Color.PositiveValue, count)
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_raise_all_undead_skill.Tooltip2, count)
 				});
 			}
 			else
@@ -68,7 +68,7 @@ this.nggh_mod_raise_all_undead_skill <- ::inherit("scripts/skills/skill", {
 					id = 8,
 					type = "text",
 					icon = "ui/tooltips/warning.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_raise_all_undead_skill.Tooltip3, ::Const.UI.Color.NegativeValue)
+					text = ::Nggh_MagicConcept.Strings.nggh_mod_raise_all_undead_skill.Tooltip3
 				});
 			}
 		}

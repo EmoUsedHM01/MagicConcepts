@@ -48,7 +48,7 @@ this.nggh_mod_kraken_devour_skill <- ::inherit("scripts/skills/skill", {
 			id = 7,
 			type = "text",
 			icon = "ui/icons/chance_to_hit_head.png",
-			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_devour_skill.Tooltip1, ::Const.UI.Color.PositiveValue)
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_devour_skill.Tooltip1
 		});
 
 		if (this.m.Cooldown != 0)
@@ -57,7 +57,7 @@ this.nggh_mod_kraken_devour_skill <- ::inherit("scripts/skills/skill", {
 				id = 7,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_devour_skill.Tooltip2, ::Const.UI.Color.NegativeValue, this.m.Cooldown)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_devour_skill.Tooltip2, this.m.Cooldown)
 			});
 		}
 

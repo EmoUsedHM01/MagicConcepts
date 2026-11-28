@@ -50,13 +50,13 @@ this.nggh_mod_hexe_whip <- ::inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_whip.Tooltip1, ::Const.UI.Color.DamageValue, ::Const.UI.Color.DamageValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_whip.Tooltip1
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_whip.Tooltip2, ::Const.UI.Color.PositiveValue, this.getMaxRange())
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_whip.Tooltip2, this.getMaxRange())
 			},
 			{
 				id = 8,
@@ -68,7 +68,7 @@ this.nggh_mod_hexe_whip <- ::inherit("scripts/skills/skill", {
 				id = 9,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_whip.Tooltip4, ::Const.UI.Color.NegativeValue)
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_whip.Tooltip4
 			},
 			{
 				id = 10,
@@ -84,7 +84,7 @@ this.nggh_mod_hexe_whip <- ::inherit("scripts/skills/skill", {
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_whip.Tooltip6, ::Const.UI.Color.PositiveValue, ::Const.Strings.PerkName.NggH_BDSM_DommyMommy)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_whip.Tooltip6, ::Const.Strings.PerkName.NggH_BDSM_DommyMommy)
 			})
 		}
 

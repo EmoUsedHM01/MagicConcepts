@@ -158,7 +158,7 @@ this.nggh_mod_hex_master_effect <- ::inherit("scripts/skills/skill", {
 				id = 3,
 				type = "text",
 				icon = "ui/icons/sturdiness.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hex_master_effect.Tooltip, ::Const.UI.Color.PositiveValue, this.m.Count)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hex_master_effect.Tooltip, this.m.Count)
 			}
 		];
 

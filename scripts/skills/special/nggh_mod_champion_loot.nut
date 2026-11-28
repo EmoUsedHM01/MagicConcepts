@@ -154,7 +154,7 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 	    case ::Const.EntityType.LegendRedbackSpider:
 	    	this.m.LootScript.extend([
 	    		[2, ["loot/webbed_valuables_item"]],
-        		[1, ["legend_armor/armor/legend_armor_redback_cloak_upgrade"]]
+        		[1, ["weapons/named/nggh_mod_named_redback_dagger"]]
         	]);
 	        break;
 
@@ -205,6 +205,14 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 	    	this.m.LootScript.extend([
 	    		[1, ["legend_armor/legendary/legend_ijirok_armor"]],
 	    		[1, ["helmets/legendary/ijirok_helmet"]],
+	    	]);
+	        break;
+
+	    case ::Const.EntityType.LegendBasiliskDrone:
+	    case ::Const.EntityType.LegendBasiliskSentry:
+	    	this.m.LootScript.extend([
+	    		[1, ["misc/legend_basilisk_feathers_item", "loot/legend_basilisk_talon_item"]],
+	    		[1, ["accessory/named/nggh_mod_named_basilisk_trophy_item", "legend_armor/armor_upgrades/nggh_mod_named_basilisk_cloak_legend_upgrade"]]
 	    	]);
 	        break;
 

@@ -7,26 +7,37 @@ this.nggh_mod_named_hyena_fur_legend_upgrade <- ::inherit("scripts/items/legend_
 	{
 		this.legend_named_armor_upgrade.create();
 		this.m.ID = "legend_named_armor_upgrade.hyena_fur";
-		this.m.Type = ::Const.Items.ArmorUpgrades.Attachment;
+		this.m.Type = ::Const.Items.ArmorUpgrades.Cloak;
 		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_named_hyena_fur_legend_upgrade.Name1;
 		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_named_hyena_fur_legend_upgrade.Description;
 		this.m.ArmorDescription = ::Nggh_MagicConcept.Strings.nggh_mod_named_hyena_fur_legend_upgrade.ArmorDescription;
-		this.m.Icon = "armor_upgrades/nggh_named_upgrade_26.png";
-		this.m.IconLarge = this.m.Icon;
-		this.m.OverlayIcon = "armor_upgrades/nggh_icon_named_upgrade_26.png";
-		this.m.OverlayIconLarge = "armor_upgrades/nggh_inventory_named_upgrade_26.png";
-		this.m.SpriteFront = "upgrade_26_front";
-		this.m.SpriteBack = "upgrade_26_back";
-		this.m.SpriteDamagedFront = "upgrade_26_front_damaged";
-		this.m.SpriteDamagedBack = "upgrade_26_back";
-		this.m.SpriteCorpseFront = "upgrade_26_front_dead";
-		this.m.SpriteCorpseBack = "upgrade_26_back_dead";
+		this.m.Variants = [1];
+		this.m.Variant = this.m.Variants[::Math.rand(0, this.m.Variants.len() - 1)];
+		this.updateVariant();
 		this.m.Value = 600;
 		this.m.Condition = 15;
 		this.m.ConditionMax = 15;
 		this.m.ConditionModifier = 15;
 		this.m.StaminaModifier = 0;
 		this.randomizeValues();
+	}
+
+	function updateVariant()
+	{
+		if (this.m.Variants.find(this.m.Variant) == null)
+			this.m.Variant = this.m.Variants[0];
+
+		local variant = this.m.Variant > 9 ? this.m.Variant : "0" + this.m.Variant;
+		this.m.SpriteBack = "cloak_fur_hyena_" + variant + "_back";
+		this.m.SpriteDamagedBack = "cloak_fur_hyena_" + variant + "_back_damaged";
+		this.m.SpriteCorpseBack = "cloak_fur_hyena_" + variant + "_back_dead";
+		this.m.SpriteFront = "cloak_fur_hyena_" + variant + "_front";
+		this.m.SpriteDamagedFront = "cloak_fur_hyena_" + variant + "_front_damaged";
+		this.m.SpriteCorpseFront = "cloak_fur_hyena_" + variant + "_front_dead";
+		this.m.Icon = "legend_armor/icon_cloak_fur_hyena_" + variant + ".png";
+		this.m.IconLarge = "legend_armor/inventory_cloak_fur_hyena_"  + variant + ".png";
+		this.m.OverlayIcon = "legend_armor/icon_cloak_fur_hyena_" + variant + ".png";
+		this.m.OverlayIconLarge = "legend_armor/inventory_cloak_fur_hyena_"  + variant + ".png";
 	}
 
 	function randomizeValues()

@@ -8,7 +8,7 @@ this.perk_nggh_basilisk_aim_head <- ::inherit("scripts/skills/skill", {
 	},
 	function create()
 	{
-		::Const.Perks.setup(this.m, ::Legends.Perk.NggH_Basilisk_AimTheHead);
+		::Legends.Perks.onCreate(this, ::Legends.Perk.NggH_Basilisk_AimTheHead);
 		m.Type = ::Const.SkillType.Perk | ::Const.SkillType.StatusEffect;
 		m.Order = ::Const.SkillOrder.Perk | ::Const.SkillOrder.Any;
 		m.IsActive = false;

@@ -11,22 +11,29 @@ this.nggh_mod_named_horn_plate_legend_upgrade <- ::inherit("scripts/items/legend
 		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_named_horn_plate_legend_upgrade.Name1;
 		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_named_horn_plate_legend_upgrade.Description;
 		this.m.ArmorDescription = ::Nggh_MagicConcept.Strings.nggh_mod_named_horn_plate_legend_upgrade.ArmorDescription;
-		this.m.Icon = "armor_upgrades/nggh_named_upgrade_22.png";
-		this.m.IconLarge = this.m.Icon;
-		this.m.OverlayIcon = "armor_upgrades/nggh_icon_named_upgrade_22.png";
-		this.m.OverlayIconLarge = "armor_upgrades/nggh_inventory_named_upgrade_22.png";
-		this.m.SpriteFront = null;
-		this.m.SpriteBack = "upgrade_22_back";
-		this.m.SpriteDamagedFront = null;
-		this.m.SpriteDamagedBack = "upgrade_22_back";
-		this.m.SpriteCorpseFront = null;
-		this.m.SpriteCorpseBack = "upgrade_22_back_dead";
+		this.m.Variants = [1];
+		this.m.Variant = this.m.Variants[::Math.rand(0, this.m.Variants.len() - 1)];
+		this.updateVariant();
 		this.m.Value = 1200;
 		this.m.Condition = 25;
 		this.m.ConditionMax = 25;
 		this.m.ConditionModifier = 25;
 		this.m.StaminaModifier = -1;
 		this.randomizeValues();
+	}
+
+	function updateVariant()
+	{
+		if (this.m.Variants.find(this.m.Variant) == null)
+			this.m.Variant = this.m.Variants[0];
+
+		this.m.Icon = "armor_upgrades/upgrade_22.png";
+		this.m.IconLarge = "armor_upgrades/inventory_upgrade_22.png";
+		this.m.OverlayIcon = "armor_upgrades/icon_upgrade_22.png";
+		this.m.OverlayIconLarge = "armor_upgrades/inventory_upgrade_22.png";
+		this.m.SpriteBack = "upgrade_22_back";
+		this.m.SpriteDamagedBack = "upgrade_22_back";
+		this.m.SpriteCorpseBack = "upgrade_22_back_dead";
 	}
 
 	function randomizeValues()

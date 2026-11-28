@@ -1522,7 +1522,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 //Serpent = 81,
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.Serpent, {
 	StatMod = { Hitpoints = [-10, -10], Bravery = [-15, -10], Stamina = [0, 0], MeleeSkill = [0, 0], RangedSkill = [0, 0], MeleeDefense = [0, 0], RangedDefense = [0, 0], Initiative = [25, 25] },
-	Requirements = [],
+	Requirements = ["NggHCharmEnemyLindwurm"],
 	Script = "player_beast/nggh_mod_serpent_player",
 	PerkTree = "SerpentTree", 
 	Difficulty = -15,

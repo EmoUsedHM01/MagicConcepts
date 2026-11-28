@@ -34,8 +34,28 @@ this.mod_nggh_named_schrat_shield <- ::inherit("scripts/items/shields/named/name
 		this.m.Sprite = "bust_schrat_shield_0" + this.m.Variant;
 		this.m.SpriteDamaged = "bust_schrat_shield_0" + this.m.Variant + "_damaged";
 		this.m.ShieldDecal = "bust_schrat_shield_0" + this.m.Variant + "_dead";
-		this.m.IconLarge = "shields/nggh_inventory_named_schrat_shield_0" + this.m.Variant + ".png";
-		this.m.Icon = "shields/nggh_icon_named_schrat_shield_0" + this.m.Variant + ".png";
+		this.m.IconLarge = "shields/nggh_inventory_schrat_shield_0" + this.m.Variant + ".png";
+		this.m.Icon = "shields/nggh_icon_schrat_shield_0" + this.m.Variant + ".png";
+	}
+
+	function getIconOverlay()
+	{
+		local L = ["layers/named_icon_glow.png", this.m.Icon];
+
+		if (this.isRuned())
+			L.push("layers/glow_runed_icon.png");
+
+		return L;
+	}
+
+	function getIconLargeOverlay()
+	{
+		local L = ["layers/named_inventory_glow.png", this.m.IconLarge];
+
+		if (this.isRuned())
+			L.push("layers/glow_runed_inventory.png");
+
+		return L;
 	}
 
 	function getTooltip()

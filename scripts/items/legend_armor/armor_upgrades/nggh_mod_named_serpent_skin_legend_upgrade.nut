@@ -10,22 +10,30 @@ this.nggh_mod_named_serpent_skin_legend_upgrade <- ::inherit("scripts/items/lege
 		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_named_serpent_skin_legend_upgrade.Name1;
 		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_named_serpent_skin_legend_upgrade.Description;
 		this.m.ArmorDescription = ::Nggh_MagicConcept.Strings.nggh_mod_named_serpent_skin_legend_upgrade.ArmorDescription;
-		this.m.Icon = "armor_upgrades/nggh_named_upgrade_27.png";
-		this.m.IconLarge = this.m.Icon;
-		this.m.OverlayIcon = "armor_upgrades/nggh_icon_named_upgrade_27.png";
-		this.m.OverlayIconLarge = "armor_upgrades/nggh_inventory_named_upgrade_27.png";
-		this.m.SpriteFront = null;
-		this.m.SpriteBack = "upgrade_27_back";
-		this.m.SpriteDamagedFront = null;
-		this.m.SpriteDamagedBack = "upgrade_27_back_damaged";
-		this.m.SpriteCorpseFront = null;
-		this.m.SpriteCorpseBack = "upgrade_27_back_dead";
+		this.m.Variants = [1];
+		this.m.Variant = this.m.Variants[::Math.rand(0, this.m.Variants.len() - 1)];
+		this.updateVariant();
 		this.m.Value = 600;
 		this.m.ConditionModifier = 25;
 		this.m.Condition = 25;
 		this.m.ConditionMax = 25;
 		this.m.StaminaModifier = -1;
 		this.randomizeValues();
+	}
+
+	function updateVariant()
+	{
+		if (this.m.Variants.find(this.m.Variant) == null)
+			this.m.Variant = this.m.Variants[0];
+
+		local variant = this.m.Variant > 9 ? this.m.Variant : "0" + this.m.Variant;
+		this.m.SpriteBack = "cloak_serpent_" + variant + "";
+		this.m.SpriteDamagedBack = "cloak_serpent_" + variant + "_damaged";
+		this.m.SpriteCorpseBack = "cloak_serpent_" + variant + "_dead";
+		this.m.Icon = "legend_armor/icon_cloak_serpent_" + variant + ".png";
+		this.m.IconLarge = "legend_armor/inventory_cloak_serpent_"  + variant + ".png";
+		this.m.OverlayIcon = "legend_armor/icon_cloak_serpent_" + variant + ".png";
+		this.m.OverlayIconLarge = "legend_armor/inventory_cloak_serpent_"  + variant + ".png";
 	}
 
 	function randomizeValues()

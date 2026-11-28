@@ -7,26 +7,37 @@ this.nggh_mod_named_white_wolf_pelt_legend_upgrade <- ::inherit("scripts/items/l
 	{
 		this.legend_named_armor_upgrade.create();
 		this.m.ID = "legend_named_armor_upgrade.legend_white_wolf_pelt";
-		this.m.Type = ::Const.Items.ArmorUpgrades.Attachment;
+		this.m.Type = ::Const.Items.ArmorUpgrades.Cloak;
 		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_named_white_wolf_pelt_legend_upgrade.Name1;
 		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_named_white_wolf_pelt_legend_upgrade.Description;
 		this.m.ArmorDescription = ::Nggh_MagicConcept.Strings.nggh_mod_named_white_wolf_pelt_legend_upgrade.ArmorDescription;
-		this.m.Icon = "armor_upgrades/nggh_named_upgrade_white_wolf.png";
-		this.m.IconLarge = this.m.Icon;
-		this.m.OverlayIcon = "armor_upgrades/nggh_icon_named_upgrade_white_wolf.png";
-		this.m.OverlayIconLarge = "armor_upgrades/nggh_inventory_named_upgrade_white_wolf.png";
-		this.m.SpriteFront = "upgrade_white_wolf_front";
-		this.m.SpriteBack = "upgrade_white_wolf_back";
-		this.m.SpriteDamagedFront = "upgrade_white_wolf_front_damaged";
-		this.m.SpriteDamagedBack = "upgrade_white_wolf_back";
-		this.m.SpriteCorpseFront = "upgrade_white_wolf_front_dead";
-		this.m.SpriteCorpseBack = "upgrade_white_wolf_back_dead";
+		this.m.Variants = [1];
+		this.m.Variant = this.m.Variants[::Math.rand(0, this.m.Variants.len() - 1)];
+		this.updateVariant();
 		this.m.Value = 6000;
 		this.m.Condition = 25;
 		this.m.ConditionMax = 25;
 		this.m.ConditionModifier = 25;
 		this.m.StaminaModifier = -1;
 		this.randomizeValues();
+	}
+
+	function updateVariant()
+	{
+		if (this.m.Variants.find(this.m.Variant) == null)
+			this.m.Variant = this.m.Variants[0];
+
+		local variant = this.m.Variant > 9 ? this.m.Variant : "0" + this.m.Variant;
+		this.m.SpriteBack = "cloak_pelt_wolf_white_" + variant + "_back";
+		this.m.SpriteDamagedBack = "cloak_pelt_wolf_white_" + variant + "_back_damaged";
+		this.m.SpriteCorpseBack = "cloak_pelt_wolf_white_" + variant + "_back_dead";
+		this.m.SpriteFront = "cloak_pelt_wolf_white_" + variant + "_front";
+		this.m.SpriteDamagedFront = "cloak_pelt_wolf_white_" + variant + "_front_damaged";
+		this.m.SpriteCorpseFront = "cloak_pelt_wolf_white_" + variant + "_front_dead";
+		this.m.Icon = "legend_armor/icon_cloak_pelt_wolf_white_" + variant + ".png";
+		this.m.IconLarge = "legend_armor/inventory_cloak_pelt_wolf_white_"  + variant + ".png";
+		this.m.OverlayIcon = "legend_armor/icon_cloak_pelt_wolf_white_" + variant + ".png";
+		this.m.OverlayIconLarge = "legend_armor/inventory_cloak_pelt_wolf_white_"  + variant + ".png";
 	}
 
 	function randomizeValues()

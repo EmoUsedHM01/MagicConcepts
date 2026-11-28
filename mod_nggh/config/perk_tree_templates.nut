@@ -483,22 +483,26 @@ if (!("PerksCharmedUnit" in ::Const)) {
 		::Const.Perks.PerkDefs.CoupDeGrace,
 		::Const.Perks.PerkDefs.Backstabber,
 		::Const.Perks.PerkDefs.SteelBrow,
+		::Const.Perks.PerkDefs.NggH_Basilisk_Preening,
 	],
 	[
 		::Const.Perks.PerkDefs.Overwhelm,
 		::Const.Perks.PerkDefs.Footwork,
 		::Const.Perks.PerkDefs.Rotation,
 		::Const.Perks.PerkDefs.Relentless,
+		::Const.Perks.PerkDefs.NggH_Basilisk_Stomp,
 	],
 	[
 		::Const.Perks.PerkDefs.Berserk,
 		::Const.Perks.PerkDefs.HeadHunter,
 		::Const.Perks.PerkDefs.LegendSmackdown,
+		::Const.Perks.PerkDefs.NggH_Basilisk_AimTheHead,
 	],
 	[
 		::Const.Perks.PerkDefs.LegendOnslaught,
 		::Const.Perks.PerkDefs.DevastatingStrikes,
 		::Const.Perks.PerkDefs.Fearsome,
+		::Const.Perks.PerkDefs.NggH_Basilisk_ParalysingPoison,
 	],
 	[
 		::Const.Perks.PerkDefs.LegendSecondWind,
@@ -526,22 +530,26 @@ if (!("PerksCharmedUnit" in ::Const)) {
 		::Const.Perks.PerkDefs.Backstabber,
 		::Const.Perks.PerkDefs.SteelBrow,
 		::Const.Perks.PerkDefs.ReachAdvantage,
+		::Const.Perks.PerkDefs.NggH_Basilisk_Preening,
 	],
 	[
 		::Const.Perks.PerkDefs.Dodge,
 		::Const.Perks.PerkDefs.Footwork,
 		::Const.Perks.PerkDefs.Rotation,
 		::Const.Perks.PerkDefs.Anticipation,
+		::Const.Perks.PerkDefs.NggH_Basilisk_Stomp,
 	],
 	[
 		::Const.Perks.PerkDefs.CoupDeGrace,
 		::Const.Perks.PerkDefs.LegendFeint,
 		::Const.Perks.PerkDefs.HeadHunter,
+		::Const.Perks.PerkDefs.NggH_Basilisk_AimTheHead,
 	],
 	[
 		::Const.Perks.PerkDefs.LegendPushTheAdvantage,
 		::Const.Perks.PerkDefs.Nimble,
 		::Const.Perks.PerkDefs.DevastatingStrikes,
+		::Const.Perks.PerkDefs.NggH_Basilisk_ParalysingPoison,
 	],
 	[
 		::Const.Perks.PerkDefs.LegendEscapeArtist,

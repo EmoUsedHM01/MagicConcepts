@@ -1044,6 +1044,9 @@
 ::Const.Strings.PerkName.NggH_Spider_ToughCarapace <- "Harden Carapace";
 // basilisk
 ::Const.Strings.PerkName.NggH_Basilisk_AimTheHead <- "Aim For The Head";
+::Const.Strings.PerkName.NggH_Basilisk_ParalysingPoison <- "Paralysing Poison";
+::Const.Strings.PerkName.NggH_Basilisk_Preening <- "Preening";
+::Const.Strings.PerkName.NggH_Basilisk_Stomp <- "Stomp";
 // serpent
 ::Const.Strings.PerkName.NggHSerpentBite <- "Gorge";
 ::Const.Strings.PerkName.NggHSerpentDrag <- "Constricting Grip";
@@ -1163,7 +1166,7 @@
 
 ::Const.Strings.PerkDescription.NggHCharmEnemyLindwurm <- "\'Some say they are giant serpents, some call them as dragons. All to describe certain fearsome beasts that have acidic blood and a towering body. Imagine of having one under your command.\'"
 	+ "\n\n[color=" + ::Const.UI.Color.Passive + "][u]Passive:[/u][/color]"
-		+ "\n• Allows you to permanently charm Lindwurm."
+		+ "\n• Allows you to permanently charm Lindwurm and Serpent."
 		+ "\n• Satisfies one of two conditions to permanently charm Stollwurm."
 		+ "\n• Reduces the Resolve of any opponent engaged in melee by the amount equals to [color=" + ::Const.UI.Color.PositiveValue + "]10%[/color] of your current Resolve.";
 
@@ -1766,6 +1769,22 @@
 		+ "\n• For each successful hit to head, gains a stack of \"Aim For The Head\"."
 		+ "\n• For each stack of \"Aim For The Head\", gains [color=" + ::Const.UI.Color.PositiveValue + "]+12.5%[/color] damage on hit to head. Double the bonus if you have [color=" + ::Const.UI.Color.NegativeValue + "]Head Hunter[/color] perk too."
 		+ "\n• Upon reaching the sixth stacks or more, stack count will be reset down to [color=" + ::Const.UI.Color.NegativeValue + "]1[/color]. [color=" + ::Const.UI.Color.NegativeValue + "]Landing a hit to body[/color] will reset the stack count down to [color=" + ::Const.UI.Color.NegativeValue + "]0[/color]";
+
+::Const.Strings.PerkDescription.NggH_Basilisk_ParalysingPoison <- "\'A sting that starts as an itch and ends as a statue.\'"
+	+ "\n\n[color=" + ::Const.UI.Color.Passive + "][u]Passive:[/u][/color]"
+		+ "\n• Attacks that deal at least [color=" + ::Const.UI.Color.NegativeValue + "]" + ::Const.Combat.PoisonEffectMinDamage + "[/color] Hitpoint damage inflict [color=" + ::Const.UI.Color.NegativeValue + "]Paralysing Poison[/color], dealing [color=" + ::Const.UI.Color.NegativeValue + "]10[/color] damage every turn."
+		+ "\n• The poison takes hold a little more every turn: first the target is Baffled, then Dazed, and finally Stunned."
+		+ "\n• Hitting a poisoned target again resets the duration.";
+
+::Const.Strings.PerkDescription.NggH_Basilisk_Preening <- "\'A moment spent fussing over feathers is a moment spent mending scales.\'"
+	+ "\n\n[color=" + ::Const.UI.Color.Passive + "][u]Passive:[/u][/color]"
+		+ "\n• At the end of each turn, recover [color=" + ::Const.UI.Color.PositiveValue + "]5[/color] Hitpoints and [color=" + ::Const.UI.Color.PositiveValue + "]10[/color] Armor for every Action Point left unspent."
+		+ "\n• Body armor is repaired first, then head armor.";
+
+::Const.Strings.PerkDescription.NggH_Basilisk_Stomp <- "\'Clawed feet, heavy body, bad mood.\'"
+	+ "\n\n[color=" + ::Const.UI.Color.Active + "][u]Active:[/u][/color]"
+		+ "\n• Unlocks the [color=" + ::Const.UI.Color.NegativeValue + "]Stomp[/color] skill, a blunt attack that knocks the target back one tile and moves you into the tile they left."
+		+ "\n• Stomp can never hit the head.";
 
 // add more 
 ::Const.Strings.PerkDescription.LegendLithe = "Medium armor provides a sweet spot between movement and protection."
@@ -3069,6 +3088,35 @@
 	Tooltip = "[color={1}]+{2}[/color] Resolve at morale checks against fear, panic or mind control effects.",
 };
 
+// scripts\items\accessory\named\nggh_mod_named_basilisk_trophy_item.nut
+::Nggh_MagicConcept.Strings.nggh_mod_named_basilisk_trophy_item <- {
+	Name = "Basilisk Trophy Necklace",
+	DefaultName = "Trophy Necklace",
+	Description = "Fashioned from the eye and finest feathers of a fearsome basilisk, this necklace stares unblinking at whoever is next to fall. Its wearer has a knack for finding the weak spot under a helmet.",
+	Tooltip1 = "[color={1}]+{2}%[/color] chance to hit the head",
+	Tooltip2 = "Deal [color={1}]+{2}%[/color] more damage when hitting the head",
+};
+
+// scripts\items\legend_armor\armor_upgrades\nggh_mod_named_basilisk_cloak_legend_upgrade.nut
+::Nggh_MagicConcept.Strings.nggh_mod_named_basilisk_cloak_legend_upgrade <- {
+	DefaultName = "Feathered Cloak",
+	Name1 = "Basilisk Cloak",
+	Description = "A heavy cloak of glossy basilisk feathers taken from a truly monstrous specimen. The weave offers additional padding, protects the wearer from poison, and lends them some of the beast\'s uncanny eye for a weak spot.",
+	ArmorDescription = "A cloak of basilisk feathers protects the wearer from poison and sharpens their aim.",
+	Name2 = "{1}\'s {2}",
+	Tooltip1 = "[color={1}]+{2}%[/color] chance to hit the head",
+	Tooltip2 = "Unaffected by poison",
+};
+
+// scripts\items\weapons\named\nggh_mod_named_redback_dagger.nut
+::Nggh_MagicConcept.Strings.nggh_mod_named_redback_dagger <- {
+	Name = "{1}\'s {2}",
+	Description = "A wicked dagger fashioned from the fang and poison gland of an enormous redback spider. Its venom still drips from the tip, ready to be pushed into anyone unlucky enough to be pricked.",
+	Tooltip1 = "Applies redback poison to the target on any successful attack, dealing [color=%damage%]10[/color] damage a turn for [color=%damage%]3[/color] turns. The poison leaves the target Baffled on the first turn, Dazed on the second and Stunned on the third.",
+	Tooltip2 = "Puncture damage is increased by [color=%positive%]33%[/color] vs Rooted targets",
+	Log = "{1} is poisoned",
+};
+
 // scripts\items\accessory\named\nggh_mod_named_ghoul_trophy_item.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_named_ghoul_trophy_item <- {
 	Name = "Nachzehrer Trophy Necklace",
@@ -3082,117 +3130,6 @@
 	Name = "Webknecht",
 	Description = "A Spider, that\'s all.",
 	Tooltip = "Priceless",
-};
-
-// scripts\items\armor_upgrades\named\nggh_mod_named_armor_upgrade.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_armor_upgrade <- {
-	Text = "{1}\'s {2}",
-	Name = "{1}\'s {2}",
-};
-
-// scripts\items\armor_upgrades\named\nggh_mod_named_bone_platings_upgrade.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_bone_platings_upgrade <- {
-	DefaultName = "Bone Plating",
-	Description = "Crafted from strong but surprisingly light bones, these ornate platings make for an ablative armor to be worn ontop of regular armor.",
-	ArmorDescription = "A layer of ornate bone plates is attached to this armor.",
-	Tooltip1 = "[color={1}]+{2}[/color] Durability",
-	Tooltip2 = "[color={1}]{2}[/color] Maximum Fatigue",
-	Text1 = "up to [color={1}]{2}[/color] hits",
-	Text2 = "[color={1}]1[/color] hit",
-	Tooltip3 = "Can Completely absorbs {1} of every combat encounter which doesn\'t ignore armor",
-};
-
-// scripts\items\armor_upgrades\named\nggh_mod_named_direwolf_pelt_upgrade.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_direwolf_pelt_upgrade <- {
-	DefaultName = "Pelt Mantle",
-	Description = "Pelts taken from ferocious direwolves, cured and sewn together to be worn as a beast hunter\'s trophy around the neck. Donning the skin of a beast like this can turn one into an imposing figure.",
-	ArmorDescription = "A mantle of direwolf pelts has been attached to this armor, which transforms the wearer into an imposing figure.",
-	Tooltip1 = "[color={1}]+{2}[/color] Durability",
-	Tooltip2 = "Reduces the Resolve of any opponent engaged in melee by [color={1}]-{2}[/color]",
-};
-
-// scripts\items\armor_upgrades\named\nggh_mod_named_horn_plate_upgrade.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_horn_plate_upgrade <- {
-	DefaultName = "Horn Plate",
-	Description = "These segments of horn plate are made from one of the hardest yet flexible materials nature has to offer. Worn over common armor, they can help to deflect incoming blows.",
-	ArmorDescription = "Segments of horn plate provide additional protection.",
-	Tooltip1 = "[color={1}]+{2}[/color] Durability",
-	Tooltip2 = "Reduces any melee damage to the body by [color={1}]-{2}%[/color]",
-};
-
-// scripts\items\armor_upgrades\named\nggh_mod_named_hyena_fur_upgrade.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_hyena_fur_upgrade <- {
-	DefaultName = "Fur Mantle",
-	Description = "Furs taken from ferocious hyenas, cured and sewn together to be worn as a beast hunter\'s trophy around the neck. Donning the skin of a beast like this bolsters one\'s drive to action.",
-	ArmorDescription = "A mantle of hyena furs has been attached to this armor, which bolsters the wearer\'s drive to action.",
-	Tooltip1 = "[color={1}]+{2}[/color] Durability",
-	Tooltip2 = "[color={1}]+{2}[/color] Initiative",
-};
-
-// scripts\items\armor_upgrades\named\nggh_mod_named_light_padding_replacement_upgrade.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_light_padding_replacement_upgrade <- {
-	DefaultName = "Silk Padding",
-	Description = "Crafted from exotic materials, this replacement padding can provide the same amount of protection as regular padding at less weight.",
-	ArmorDescription = "This armor has its padding replaced by a lighter but no less durable one.",
-	Tooltip1 = "[color={1}]+{2}[/color] Durability",
-	Tooltip2 = "Reduces an armor\'s penalty to Maximum Fatigue by [color={1}]{2}%[/color]",
-};
-
-// scripts\items\armor_upgrades\named\nggh_mod_named_lindwurm_scales_upgrade.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_lindwurm_scales_upgrade <- {
-	DefaultName = "Scale Cloak",
-	Description = "A cloak made out of the scales of a Lindwurm. Not only is it a rare and impressive trophy, it also offers additional protection and is untouchable by corroding Lindwurm blood.",
-	ArmorDescription = "A cloak made out of Lindwurm scales is worn over this armor for additional protection, including from the corrosive effects of Lindwurm blood.",
-	Tooltip1 = "[color={1}]+{2}[/color] Durability",
-	Tooltip2 = "[color={1}]{2}[/color] Maximum Fatigue",
-	Tooltip3 = "Unaffected by acidic Lindwurm blood",
-};
-
-// scripts\items\armor_upgrades\named\nggh_mod_named_redback_cloak_upgrade.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_redback_cloak_upgrade <- {
-	DefaultName = "Silk Cloak",
-	Description = "This flowing cloak is made from spider web, and offers excellent protection against ranged attacks.",
-	ArmorDescription = "A cloak of spider silk offers extra protection",
-	Tooltip1 = "[color={1}]+{2}[/color] Durability",
-	Tooltip2 = "Reduces any ranged damage to the body by [color={1}]-{2}%[/color]",
-};
-
-// scripts\items\armor_upgrades\named\nggh_mod_named_serpent_skin_upgrade.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_serpent_skin_upgrade <- {
-	DefaultName = "Skin Mantle",
-	Description = "A mantle crafted from the thin and shimmering scales of desert serpents, especially resistant to heat and flames.",
-	ArmorDescription = "A mantle of serpent skin has been attached to this armor, which makes it more resistant to heat and flames.",
-	Tooltip1 = "[color={1}]+{2}[/color] Durability",
-	Tooltip2 = "[color={1}]{2}[/color] Maximum Fatigue",
-	Tooltip3 = "Reduces damage from fire and firearms by [color={1}]33%[/color]",
-};
-
-// scripts\items\armor_upgrades\named\nggh_mod_named_stollwurm_scales_upgrade.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_stollwurm_scales_upgrade <- {
-	DefaultName = "Scale Cloak",
-	Description = "A cloak made out of the scales of a Stollwurm. Not only is it a rare and impressive trophy, it also offers additional protection",
-	ArmorDescription = "A cloak made out of Stollwurm scales is worn over this armor for additional protection.",
-	Tooltip1 = "[color={1}]+{2}[/color] Durability",
-	Tooltip2 = "[color={1}]{2}[/color] Maximum Fatigue",
-	Tooltip3 = "Immune to stun, knockback and grab, and acid",
-};
-
-// scripts\items\armor_upgrades\named\nggh_mod_named_unhold_fur_upgrade.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_unhold_fur_upgrade <- {
-	Name = "Unhold Fur Cloak",
-	Description = "A thick cloak made out of a Frost Unhold\'s majestic white fur. Can be worn atop any armor to make the wearer more resilient against ranged weapons.",
-	ArmorDescription = "A cloak of thick white fur has been attached to this armor to make it more resilient against ranged weapons.",
-	Tooltip1 = "[color={1}]+{2}[/color] Durability",
-	Tooltip2 = "Reduces any ranged damage to the body by [color={1}]-{2}%[/color]",
-};
-
-// scripts\items\armor_upgrades\named\nggh_mod_named_white_wolf_pelt_upgrade.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_white_wolf_pelt_upgrade <- {
-	DefaultName = "Pelt Mantle",
-	Description = "A pelt taken from a white wolf, cured and sewn together to be worn as a beast hunter\'s trophy around the neck. Donning the skin of a beast like this can turn one into an imposing figure.",
-	ArmorDescription = "A mantle of the white wolf has been attached to this armor, which transforms the wearer into an imposing figure.",
-	Tooltip1 = "[color={1}]+{2}[/color] Durability",
-	Tooltip2 = "Reduces the Resolve of any opponent engaged in melee by [color={1}]-{2}[/color]",
 };
 
 // scripts\items\legend_armor\armor_upgrades\nggh_mod_named_bone_platings_legend_upgrade.nut
@@ -4750,6 +4687,37 @@
 };
 
 // scripts\skills\perks\perk_nggh_basilisk_aim_head.nut
+::Nggh_MagicConcept.Strings.nggh_mod_basilisk_poison_effect <- {
+	Name = "Poisoned (basilisk)",
+	Description = "A paralysing poison is running through %their% veins. It takes hold a little more every turn: first it leaves %them% Baffled, then Dazed, and finally Stunned.",
+	KilledString = "Died from basilisk poison",
+	Tooltip1 = "[color=%negative%]%_damage%[/color] Hitpoints Damage Received every turn",
+	Tooltip2 = "Will leave this character [color=%status%]%_stage%[/color] at the start of their next turn",
+	Tooltip3 = "Wears off in [color=%negative%]%_turnsLeft%[/color] turn(s)",
+	Stage1 = "Baffled",
+	Stage2 = "Dazed",
+	Stage3 = "Stunned",
+	Log = "{1} is {2} by paralysing poison",
+	Hover = " every turn",
+};
+
+::Nggh_MagicConcept.Strings.perk_nggh_basilisk_paralysing_poison <- {
+	Log = "{1} is poisoned",
+};
+
+::Nggh_MagicConcept.Strings.perk_nggh_basilisk_preening <- {
+	Log = "{1} preens, recovering {2} Hitpoints and {3} Armor",
+};
+
+::Nggh_MagicConcept.Strings.nggh_mod_basilisk_stomp_skill <- {
+	Name = "Stomp",
+	Description = "Bring a heavy clawed foot down on the target, knocking them back and stepping into the space they leave behind.",
+	KilledString = "Stomped to death",
+	Tooltip1 = "Knocks the target back by one tile on a hit during your own turn and moves you into the emptied tile",
+	Tooltip2 = "Can [color={1}]not[/color] hit the head",
+	Log = "{1} stomps {2} back",
+};
+
 ::Nggh_MagicConcept.Strings.perk_nggh_basilisk_aim_head <- {
 	Text1 = "%s (x%i)",
 	Text2 = "This character is aiming at the weakest spot of their opponent and gains an additional [color={1}]+{2}%[/color] damage on hit to head.",

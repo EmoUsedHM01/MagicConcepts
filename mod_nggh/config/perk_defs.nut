@@ -273,6 +273,39 @@ if (!::Is_PTR_Exist)
 		Icon = "skills/status_effect_54.png",
 		IconDisabled = "ui/perks/nggh_perk_venomous_sw.png"
 	},
+	// basilisk
+	NggH_Basilisk_AimTheHead = {
+		ID = "perk.nggh_basilisk_aim_head",
+		Script = "scripts/skills/perks/perk_nggh_basilisk_aim_head",
+		Name = ::Const.Strings.PerkName.NggH_Basilisk_AimTheHead,
+		Tooltip = ::Const.Strings.PerkDescription.NggH_Basilisk_AimTheHead,
+		Icon = "ui/perks/nggh_perk_basilisk_aim_for_the_head.png",
+		IconDisabled = "ui/perks/nggh_perk_basilisk_aim_for_the_head_sw.png"
+	},
+	NggH_Basilisk_ParalysingPoison = {
+		ID = "perk.nggh_basilisk_paralysing_poison",
+		Script = "scripts/skills/perks/perk_nggh_basilisk_paralysing_poison",
+		Name = ::Const.Strings.PerkName.NggH_Basilisk_ParalysingPoison,
+		Tooltip = ::Const.Strings.PerkDescription.NggH_Basilisk_ParalysingPoison,
+		Icon = "ui/perks/nggh_perk_basilisk_paralysing_poison.png",
+		IconDisabled = "ui/perks/nggh_perk_basilisk_paralysing_poison_sw.png"
+	},
+	NggH_Basilisk_Preening = {
+		ID = "perk.nggh_basilisk_preening",
+		Script = "scripts/skills/perks/perk_nggh_basilisk_preening",
+		Name = ::Const.Strings.PerkName.NggH_Basilisk_Preening,
+		Tooltip = ::Const.Strings.PerkDescription.NggH_Basilisk_Preening,
+		Icon = "ui/perks/nggh_perk_basilisk_preening.png",
+		IconDisabled = "ui/perks/nggh_perk_basilisk_preening_sw.png"
+	},
+	NggH_Basilisk_Stomp = {
+		ID = "perk.nggh_basilisk_stomp",
+		Script = "scripts/skills/perks/perk_nggh_basilisk_stomp",
+		Name = ::Const.Strings.PerkName.NggH_Basilisk_Stomp,
+		Tooltip = ::Const.Strings.PerkDescription.NggH_Basilisk_Stomp,
+		Icon = "ui/perks/nggh_perk_basilisk_stomp.png",
+		IconDisabled = "ui/perks/nggh_perk_basilisk_stomp_sw.png"
+	},
 	NggH_Spider_Web = {
 		ID = "perk.spider_web",
 		Script = "scripts/skills/perks/perk_nggh_spider_web",

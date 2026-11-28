@@ -14,6 +14,7 @@
 ::include("mod_nggh/config/lucky_rune_loot_table.nut")
 ::include("mod_nggh/config/spawnlist_witchhunter.nut")
 ::include("mod_nggh/config/runes.nut")
+::include("mod_nggh/config/effect_defs.nut")
 
 // perk stuffs
 ::include("mod_nggh/config/perk_defs.nut")

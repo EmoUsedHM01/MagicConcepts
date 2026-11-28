@@ -111,6 +111,15 @@
 ::Const.World.Spawn.Troops.LegendRedbackSpider.TitleList <- null;
 ::Const.World.Spawn.Troops.LegendRedbackSpider.Variant = 3;
 
+// basilisk
+::Const.World.Spawn.Troops.LegendBasiliskDrone.NameList <- ::Const.Strings.SerpentNames;
+::Const.World.Spawn.Troops.LegendBasiliskDrone.TitleList <- null;
+::Const.World.Spawn.Troops.LegendBasiliskDrone.Variant = 3;
+
+::Const.World.Spawn.Troops.LegendBasiliskSentry.NameList <- ::Const.Strings.SerpentNames;
+::Const.World.Spawn.Troops.LegendBasiliskSentry.TitleList <- null;
+::Const.World.Spawn.Troops.LegendBasiliskSentry.Variant = 3;
+
 // alp
 ::Const.World.Spawn.Troops.Alp.NameList <- ::Const.Strings.GoblinNames;
 ::Const.World.Spawn.Troops.Alp.TitleList <- null;

@@ -11,21 +11,32 @@ this.nggh_mod_named_unhold_fur_legend_upgrade <- ::inherit("scripts/items/legend
 		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_named_unhold_fur_legend_upgrade.Name1;
 		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_named_unhold_fur_legend_upgrade.Description;
 		this.m.ArmorDescription = ::Nggh_MagicConcept.Strings.nggh_mod_named_unhold_fur_legend_upgrade.ArmorDescription;
-		this.m.Icon = "armor_upgrades/nggh_named_upgrade_02.png";
-		this.m.IconLarge = this.m.Icon;
-		this.m.OverlayIcon = "armor_upgrades/nggh_icon_named_upgrade_02.png";
-		this.m.OverlayIconLarge = "armor_upgrades/nggh_inventory_named_upgrade_02.png";
-		this.m.SpriteFront = "upgrade_02_front";
-		this.m.SpriteBack = "upgrade_02_back";
-		this.m.SpriteDamagedFront = "upgrade_02_front_damaged";
-		this.m.SpriteDamagedBack = "upgrade_02_back";
-		this.m.SpriteCorpseFront = "upgrade_02_front_dead";
-		this.m.SpriteCorpseBack = "upgrade_02_back_dead";
+		this.m.Variants = [1];
+		this.m.Variant = this.m.Variants[::Math.rand(0, this.m.Variants.len() - 1)];
+		this.updateVariant();
 		this.m.Value = 1000;
 		this.m.Condition = 10;
 		this.m.ConditionMax = 10;
 		this.m.ConditionModifier = 10;
 		this.randomizeValues();
+	}
+
+	function updateVariant()
+	{
+		if (this.m.Variants.find(this.m.Variant) == null)
+			this.m.Variant = this.m.Variants[0];
+
+		local variant = this.m.Variant > 9 ? this.m.Variant : "0" + this.m.Variant;
+		this.m.SpriteBack = "cloak_fur_unhold_" + variant + "_back";
+		this.m.SpriteDamagedBack = "cloak_fur_unhold_" + variant + "_back_damaged";
+		this.m.SpriteCorpseBack = "cloak_fur_unhold_" + variant + "_back_dead";
+		this.m.SpriteFront = "cloak_fur_unhold_" + variant + "_front";
+		this.m.SpriteDamagedFront = "cloak_fur_unhold_" + variant + "_front_damaged";
+		this.m.SpriteCorpseFront = "cloak_fur_unhold_" + variant + "_front_dead";
+		this.m.Icon = "legend_armor/icon_cloak_fur_unhold_" + variant + ".png";
+		this.m.IconLarge = "legend_armor/inventory_cloak_fur_unhold_"  + variant + ".png";
+		this.m.OverlayIcon = "legend_armor/icon_cloak_fur_unhold_" + variant + ".png";
+		this.m.OverlayIconLarge = "legend_armor/inventory_cloak_fur_unhold_"  + variant + ".png";
 	}
 
 	function randomizeValues()

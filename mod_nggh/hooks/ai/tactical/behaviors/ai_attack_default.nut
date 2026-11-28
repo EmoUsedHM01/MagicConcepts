@@ -4,6 +4,7 @@
 		"actives.unhold_hand_to_hand",
 		"actives.spit_acid",
 		"actives.mind_break",
+		"actives.nggh_basilisk_stomp",
 		//"actives.death",
 	]);
 

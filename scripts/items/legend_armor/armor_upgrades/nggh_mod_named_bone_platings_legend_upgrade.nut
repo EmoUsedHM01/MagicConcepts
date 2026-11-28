@@ -11,22 +11,30 @@ this.nggh_mod_named_bone_platings_legend_upgrade <- ::inherit("scripts/items/leg
 		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_named_bone_platings_legend_upgrade.Name1;
 		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_named_bone_platings_legend_upgrade.Description;
 		this.m.ArmorDescription = ::Nggh_MagicConcept.Strings.nggh_mod_named_bone_platings_legend_upgrade.ArmorDescription;
-		this.m.Icon = "armor_upgrades/nggh_named_upgrade_06.png";
-		this.m.IconLarge = this.m.Icon;
-		this.m.OverlayIcon = "armor_upgrades/nggh_icon_named_upgrade_06.png";
-		this.m.OverlayIconLarge = "armor_upgrades/nggh_inventory_named_upgrade_06.png";
-		this.m.SpriteFront = null;
-		this.m.SpriteBack = "upgrade_06_back";
-		this.m.SpriteDamagedFront = null;
-		this.m.SpriteDamagedBack = "upgrade_06_back_damaged";
-		this.m.SpriteCorpseFront = null;
-		this.m.SpriteCorpseBack = "upgrade_06_back_dead";
+		this.m.Variants = [1, 2, 3];
+		this.m.Variant = this.m.Variants[::Math.rand(0, this.m.Variants.len() - 1)];
+		this.updateVariant();
 		this.m.Value = 850;
 		this.m.Condition = 10;
 		this.m.ConditionMax = 10;
 		this.m.ConditionModifier = 10;
 		this.m.StaminaModifier = -2;
 		this.randomizeValues();
+	}
+
+	function updateVariant()
+	{
+		if (this.m.Variants.find(this.m.Variant) == null)
+			this.m.Variant = this.m.Variants[0];
+
+		local variant = this.m.Variant > 9 ? this.m.Variant : "0" + this.m.Variant;
+		this.m.SpriteBack = "pauldrons_bone_platings_" + variant + "";
+		this.m.SpriteDamagedBack = "pauldrons_bone_platings_" + variant + "_damaged";
+		this.m.SpriteCorpseBack = "pauldrons_bone_platings_" + variant + "_dead";
+		this.m.Icon = "legend_armor/upgrades/pauldrons_bone_platings_" + variant + "_upgrade.png";
+		this.m.IconLarge = "legend_armor/inventory_pauldrons_bone_platings_" + variant + ".png";
+		this.m.OverlayIcon = "legend_armor/icon_pauldrons_bone_platings_" + variant + ".png";
+		this.m.OverlayIconLarge = "legend_armor/inventory_pauldrons_bone_platings_" + variant + ".png";
 	}
 
 	function randomizeValues()

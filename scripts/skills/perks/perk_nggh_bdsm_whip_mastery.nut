@@ -12,7 +12,7 @@ this.perk_nggh_bdsm_whip_mastery <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.bdsm_whip_mastery";
 		this.m.Name = ::Const.Strings.PerkName.NggH_BDSM_WhipMastery;
 		this.m.Description = ::Const.Strings.PerkDescription.NggH_BDSM_WhipMastery;
-		this.m.Icon = "ui/perks/perk_whip_mastery.png";
+		this.m.Icon = "ui/perks/nggh_perk_whip_mastery.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;
@@ -48,7 +48,7 @@ this.perk_nggh_bdsm_whip_mastery <- ::inherit("scripts/skills/skill", {
 		
 		local skills = _targetEntity.getSkills();
 		local n = skills.getNumOfSkill("effects.bleeding");
-		n += skills.getNumOfSkill("effects.legend_grazed_effect");
+		n += skills.getNumOfSkill("effects.legend_grazed");
 		n += skills.getNumOfSkill("ptr_internal_hemorrhage");
 		_properties.MeleeDamageMult *= 1.0 + (0.05 * n);
 	}

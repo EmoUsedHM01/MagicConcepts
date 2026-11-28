@@ -81,7 +81,7 @@ this.nggh_mod_schrat_small_minion <- ::inherit("scripts/entity/tactical/nggh_mod
 			decal.Scale = 0.95;
 			this.spawnTerrainDropdownEffect(_tile);
 			local corpse = clone ::Const.Corpse;
-			corpse.CorpseName = "A " + this.getName();
+			corpse.CorpseName = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_schrat_small_minion.CorpseName, this.getName());
 			corpse.IsHeadAttached = true;
 			_tile.Properties.set("Corpse", corpse);
 			::Tactical.Entities.addCorpse(_tile);

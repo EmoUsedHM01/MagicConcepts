@@ -3,10 +3,10 @@ this.nggh_mod_kraken_enrage_skill <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.kraken_enrage";
-		this.m.Name = "Enrage";
-		this.m.Description = "Enters a state of aggression, become more and more ferocious.";
-		this.m.Icon = "ui/perks/perk_madden_active.png";
-		this.m.IconDisabled = "ui/perks/perk_madden_active_sw.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_enrage_skill.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_enrage_skill.Description;
+		this.m.Icon = "ui/perks/nggh_perk_madden_active.png";
+		this.m.IconDisabled = "ui/perks/nggh_perk_madden_active_sw.png";
 		this.m.Overlay = "perk_madden_active";
 		this.m.Type = ::Const.SkillType.Active;
 		this.m.Order = ::Const.SkillOrder.Any;
@@ -38,7 +38,7 @@ this.nggh_mod_kraken_enrage_skill <- ::inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Become [color=" + ::Const.UI.Color.NegativeValue + "]Enraged[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_enrage_skill.Tooltip, ::Const.UI.Color.NegativeValue)
 			},
 		];
 	}
@@ -59,7 +59,7 @@ this.nggh_mod_kraken_enrage_skill <- ::inherit("scripts/skills/skill", {
 
 		if (!_user.isHiddenToPlayer())
 		{
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " becomes enraged");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_enrage_skill.Log, ::Const.UI.getColorizedEntityName(_user)));
 		}
 
 		return true;

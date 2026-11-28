@@ -1,6 +1,6 @@
 this.nggh_mod_named_direwolf_pelt_legend_upgrade <- ::inherit("scripts/items/legend_armor/legend_named_armor_upgrade", {
 	m = {
-		DefaultName = "Pelt Mantle",
+		DefaultName = ::Nggh_MagicConcept.Strings.nggh_mod_named_direwolf_pelt_legend_upgrade.DefaultName,
 		SpecialValue = 5
 	},
 	function create()
@@ -8,13 +8,13 @@ this.nggh_mod_named_direwolf_pelt_legend_upgrade <- ::inherit("scripts/items/leg
 		this.legend_named_armor_upgrade.create();
 		this.m.ID = "legend_named_armor_upgrade.direwolf_pelt";
 		this.m.Type = ::Const.Items.ArmorUpgrades.Attachment;
-		this.m.Name = "Direwolf Pelt Mantle";
-		this.m.Description = "Pelts taken from ferocious direwolves, cured and sewn together to be worn as a beast hunter\'s trophy around the neck. Donning the skin of a beast like this can turn one into an imposing figure.";
-		this.m.ArmorDescription = "A mantle of direwolf pelts has been attached to this armor, which transforms the wearer into an imposing figure.";
-		this.m.Icon = "armor_upgrades/named_upgrade_01.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_named_direwolf_pelt_legend_upgrade.Name1;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_named_direwolf_pelt_legend_upgrade.Description;
+		this.m.ArmorDescription = ::Nggh_MagicConcept.Strings.nggh_mod_named_direwolf_pelt_legend_upgrade.ArmorDescription;
+		this.m.Icon = "armor_upgrades/nggh_named_upgrade_01.png";
 		this.m.IconLarge = this.m.Icon;
-		this.m.OverlayIcon = "armor_upgrades/icon_named_upgrade_01.png";
-		this.m.OverlayIconLarge = "armor_upgrades/inventory_named_upgrade_01.png";
+		this.m.OverlayIcon = "armor_upgrades/nggh_icon_named_upgrade_01.png";
+		this.m.OverlayIconLarge = "armor_upgrades/nggh_inventory_named_upgrade_01.png";
 		this.m.SpriteFront = "upgrade_01_front";
 		this.m.SpriteBack = "upgrade_01_back";
 		this.m.SpriteDamagedFront = "upgrade_01_front_damaged";
@@ -51,7 +51,7 @@ this.nggh_mod_named_direwolf_pelt_legend_upgrade <- ::inherit("scripts/items/leg
 			return;
 		}
 
-		this.m.Name = _prefix + "\'s " + this.m.DefaultName;
+		this.m.Name = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_direwolf_pelt_legend_upgrade.Name2, _prefix, this.m.DefaultName);
 	}
 
 	function getTooltip()
@@ -61,7 +61,7 @@ this.nggh_mod_named_direwolf_pelt_legend_upgrade <- ::inherit("scripts/items/leg
 			id = 15,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Reduces the Resolve of any opponent engaged in melee by [color=" + ::Const.UI.Color.NegativeValue + "]-" + this.m.SpecialValue + "[/color]"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_direwolf_pelt_legend_upgrade.Tooltip, ::Const.UI.Color.NegativeValue, this.m.SpecialValue)
 		});
 		return result;
 	}
@@ -72,7 +72,7 @@ this.nggh_mod_named_direwolf_pelt_legend_upgrade <- ::inherit("scripts/items/leg
 			id = 15,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Reduces the Resolve of any opponent engaged in melee by [color=" + ::Const.UI.Color.NegativeValue + "]-" + this.m.SpecialValue + "[/color]"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_direwolf_pelt_legend_upgrade.Tooltip, ::Const.UI.Color.NegativeValue, this.m.SpecialValue)
 		});
 	}
 

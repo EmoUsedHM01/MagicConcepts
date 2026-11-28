@@ -7,9 +7,9 @@ this.nggh_mod_goblin_medium_armor <- ::inherit("scripts/items/legend_armor/legen
 		this.m.Variant = 3;
 		this.updateVariant();
 		this.m.ID = "armor.body.goblin_medium_armor";
-		this.m.Name = "Goblin Leather Armor";
-		this.m.Description = "A thick small leather armor covered with additional leather patches.";
-		this.m.IconLarge = "armor/inventory_goblin_body_armor.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_medium_armor.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_medium_armor.Description;
+		this.m.IconLarge = "armor/nggh_inventory_goblin_body_armor.png";
 		this.m.SlotType = ::Const.ItemSlot.Body;
 		this.m.ShowOnCharacter = true;
 		this.m.ImpactSound = ::Const.Sound.ArmorLeatherImpact;
@@ -26,7 +26,7 @@ this.nggh_mod_goblin_medium_armor <- ::inherit("scripts/items/legend_armor/legen
 		this.m.Sprite = "bust_goblin_01_armor_03";
 		this.m.SpriteDamaged = "bust_goblin_01_armor_03_damaged";
 		this.m.SpriteCorpse = "bust_goblin_01_armor_03_dead";
-		this.m.Icon = "armor/icon_goblin_01_armor_03.png";
+		this.m.Icon = "armor/nggh_icon_goblin_01_armor_03.png";
 	}
 
 	function onEquip()

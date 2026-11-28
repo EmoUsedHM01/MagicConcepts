@@ -4,7 +4,7 @@ this.nggh_mod_hexe_regular_background <- ::inherit("scripts/skills/backgrounds/n
 	function create() {
 		this.nggh_mod_hexe_background.create();
 		this.m.ID = "background.hexe";
-		this.m.Name = "Hexe";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_regular_background.Name;
 		this.m.Bodies = ["bust_hexen_true_body"];
 		this.m.Faces = ::Const.HexeOrigin.TrueHead;
 		this.m.Hairs = ::Const.HexeOrigin.TrueHair;
@@ -32,8 +32,6 @@ this.nggh_mod_hexe_regular_background <- ::inherit("scripts/skills/backgrounds/n
 		};
 
 		if (::Math.rand(0, 1) == 0) {
-			this.m.PerkTreeDynamic.Profession.push(::Const.Perks.ChefProfessionTree);
-		} else {
 			this.m.PerkTreeDynamic.Magic.push(::Const.Perks.BardMagicTree);
 		}
 
@@ -178,7 +176,7 @@ this.nggh_mod_hexe_regular_background <- ::inherit("scripts/skills/backgrounds/n
 				id = 4,
 				type = "text",
 				icon = "ui/icons/health.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]Member of Nacho fanclub[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_regular_background.Tooltip, ::Const.UI.Color.PositiveValue)
 			});
 		}
 
@@ -186,7 +184,7 @@ this.nggh_mod_hexe_regular_background <- ::inherit("scripts/skills/backgrounds/n
 	}
 
 	function onBuildDescription() {
-		return "The Hexe is a malevolent old crone living in swamps and forests outside of villages alone or in a coven with other Hexen. They’re human, but have long sacrificed their humanity for otherworldly powers. They’re feared, but also worshiped by some. They’re burned at the stake, and yet people seek them out to plead for miracles. They lure and abduct little children to make broth and concoctions out of, they strike terrible pacts with villagers to receive their firstborn, they weave curses and cast hexes. Their huts may or may not be made of candy. With her sorcery, a Hexe can enthrall wild beasts, and even warp the mind of humans, and so will often be found in the company of creatures that serve her";
+		return ::Nggh_MagicConcept.Strings.nggh_mod_hexe_regular_background.Text;
 	}
 
 	function randomizeStartingStats(_properties) {
@@ -203,10 +201,10 @@ this.nggh_mod_hexe_regular_background <- ::inherit("scripts/skills/backgrounds/n
 
 	function onAddEquipment() {
 		local items = this.getContainer().getActor().getItems();
-		items.equip(::Const.World.Common.pickArmor([
+		items.equip(::Legends.Items.pickArmor([
 			[1, "thick_dark_tunic"]
 		]));
-		items.equip(::Const.World.Common.pickHelmet([
+		items.equip(::Legends.Items.pickHelmet([
 			[1, "witchhunter_hat"],
 			[1, "dark_cowl"],
 			[1, "hood"],
@@ -225,8 +223,7 @@ this.nggh_mod_hexe_regular_background <- ::inherit("scripts/skills/backgrounds/n
 	function onFinishingPerkTree() {
 		this.addPerk(::Const.Perks.PerkDefs.LegendMagicMissile);
 		this.addPerk(::Const.Perks.PerkDefs.LegendMagicMissileFocus, 3);
-		this.addPerk(::Const.Perks.PerkDefs.LegendMagicMissileMastery, 6);
-		this.addPerk(::Const.Perks.PerkDefs.LegendPotionBrewer, 3);
+		this.addPerk(::Const.Perks.PerkDefs.LegendMasteryMagicMissile, 6);
 
 		this.addPerkGroup(::Const.Perks.HexeHexTree.Tree);
 		this.addPerkGroup(::Const.Perks.HexeSpecializedHexTree.Tree);

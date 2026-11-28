@@ -16,7 +16,7 @@
 				id = 10,
 				type = "text",
 				icon = "ui/icons/health.png",
-				text = "Has a [color=" + ::Const.UI.Color.PositiveValue + "]+" + m.Bonus + "%[/color] chance to successfully charm a target"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_seductive_trait.Tooltip, ::Const.UI.Color.PositiveValue, m.Bonus)
 			});
 
 		return ret;

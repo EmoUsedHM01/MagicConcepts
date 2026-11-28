@@ -10,9 +10,9 @@ this.nggh_mod_spider_eggs_background <- ::inherit("scripts/skills/backgrounds/ch
 	{
 		this.character_background.create();
 		this.m.ID = "background.spider_eggs";
-		this.m.Name = "Webknecht Eggs"
-		this.m.Icon = "ui/backgrounds/background_spider_eggs.png";
-		this.m.BackgroundDescription = "Please don\'t turn me into scrambled eggs.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_spider_eggs_background.Name
+		this.m.Icon = "ui/backgrounds/nggh_background_spider_eggs.png";
+		this.m.BackgroundDescription = ::Nggh_MagicConcept.Strings.nggh_mod_spider_eggs_background.BackgroundDescription;
 		this.m.HiringCost = 0;
 		this.m.DailyCost = 0;
 		this.m.Faces = null;
@@ -25,9 +25,8 @@ this.nggh_mod_spider_eggs_background <- ::inherit("scripts/skills/backgrounds/ch
 		this.m.Excluded = ::Const.Nggh_ExcludedTraits.SpiderEggs;
 		this.m.AlignmentMin = ::Const.LegendMod.Alignment.NeutralMin;
 		this.m.AlignmentMax = ::Const.LegendMod.Alignment.NeutralMax;
+		this.m.Modifiers <- ::Nggh_MagicConcept.newBgModifiers();
 		this.m.Modifiers.Healing = ::Const.LegendMod.ResourceModifiers.Healing[1];
-		this.m.Modifiers.Hunting = ::Const.LegendMod.ResourceModifiers.Hunting[0];
-		this.m.Modifiers.Scout = ::Const.LegendMod.ResourceModifiers.Scout[0];
 		
 		this.m.CustomPerkTree = [
 			[
@@ -85,6 +84,7 @@ this.nggh_mod_spider_eggs_background <- ::inherit("scripts/skills/backgrounds/ch
 
 	function onUpdate( _properties )
 	{
+		::Nggh_MagicConcept.applyBgModifiers(_properties, this.m.Modifiers);
 		_properties.TargetAttractionMult *= 2.0;
 		_properties.IsContentWithBeingInReserve = true;
 	}
@@ -106,7 +106,7 @@ this.nggh_mod_spider_eggs_background <- ::inherit("scripts/skills/backgrounds/ch
 				id = 10,
 				type = "text",
 				icon = "ui/orientation/spider_01_orientation.png",
-				text = "Spawns a [color=" + ::Const.UI.Color.NegativeValue + "]Webknecht[/color] every week, and add it to your roster"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_spider_eggs_background.Tooltip, ::Const.UI.Color.NegativeValue)
 			}
 		];
 		
@@ -195,7 +195,7 @@ this.nggh_mod_spider_eggs_background <- ::inherit("scripts/skills/backgrounds/ch
 	function onNewDay()
 	{
 		this.m.DayCount = ::Math.min(7, this.m.DayCount + 1);
-		this.getContainer().getActor().improveMood(6.0, "Want an egg?");
+		this.getContainer().getActor().improveMood(6.0, ::Nggh_MagicConcept.Strings.nggh_mod_spider_eggs_background.Text1);
 		
 		if (::World.getPlayerRoster().getSize() >= ::World.Assets.getBrothersMax() || this.m.DayCount < 7)
 		{
@@ -203,7 +203,7 @@ this.nggh_mod_spider_eggs_background <- ::inherit("scripts/skills/backgrounds/ch
 		}
 		
 		local spider = ::World.getPlayerRoster().create("scripts/entity/tactical/player_beast/nggh_mod_spider_player");
-		spider.improveMood(1.0, "Hatched a few minutes ago");
+		spider.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_spider_eggs_background.Text2);
 		spider.setStartValuesEx();
 		spider.onHired();
 

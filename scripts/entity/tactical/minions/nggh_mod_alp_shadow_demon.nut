@@ -49,7 +49,7 @@ this.nggh_mod_alp_shadow_demon <- ::inherit("scripts/entity/tactical/nggh_mod_mi
 			break;
 
 		case 3:
-			this.m.Skills.add(::new("scripts/skills/effects/perk_nggh_afterimage_effect"));
+			this.m.Skills.add(::new("scripts/skills/effects/nggh_mod_afterimage_effect"));
 			this.m.Skills.getSkillByID("effects.afterimage").m.TurnsLeft = 2;
 			break;
 		}
@@ -74,7 +74,7 @@ this.nggh_mod_alp_shadow_demon <- ::inherit("scripts/entity/tactical/nggh_mod_mi
 		{
 			if (power >= entry[0])
 			{
-				this.getSkills().add(::new("scripts/skill/" + entry[1]));
+				this.getSkills().add(::new("scripts/skills/" + entry[1]));
 			}
 			else
 			{
@@ -141,7 +141,7 @@ this.nggh_mod_alp_shadow_demon <- ::inherit("scripts/entity/tactical/nggh_mod_mi
 				],
 				[ // 5
 					1.50,
-					"perks/perk_last_stand"
+					"perks/perk_legend_last_stand"
 				],
 			];
 	
@@ -153,23 +153,23 @@ this.nggh_mod_alp_shadow_demon <- ::inherit("scripts/entity/tactical/nggh_mod_mi
 				],
 				[ // 1
 					1.30,
-					"perks/perk_legend_levitation"
+					"perks/perk_legend_levitate"
 				],
 				[ // 2
 					1.35,
-					"perks/perk_mar_lithe"
+					"perks/perk_legend_lithe"
 				],
 				[ // 3
 					1.40,
-					"perks/perk_push_the_advantage"
+					"perks/perk_legend_push_the_advantage"
 				], 
 				[ // 4
 					1.45,
-					"perks/perk_legend_call_lightning"
+					"perks/perk_legend_chain_lightning"
 				],
 				[ // 5
 					1.50,
-					"perks/perk_mage_legend_magic_web_bolt"
+					"perks/perk_legend_paralyze"
 				],
 			];	
 		}
@@ -195,7 +195,7 @@ this.nggh_mod_alp_shadow_demon <- ::inherit("scripts/entity/tactical/nggh_mod_mi
 		this.m.AIAgent.setActor(this);
 		this.m.Flags.add("alp");
 		this.m.Flags.add("shadow");
-		this.setName("Shadow Demon");
+		this.setName(::Nggh_MagicConcept.Strings.nggh_mod_alp_shadow_demon.Text);
 	}
 
 	function onDeath( _killer, _skill, _tile, _fatalityType )
@@ -307,7 +307,7 @@ this.nggh_mod_alp_shadow_demon <- ::inherit("scripts/entity/tactical/nggh_mod_mi
 		}
 		else 
 		{
-			this.m.AIAgent = ::new("scripts/ai/tactical/agents/alp_shadow_agent");
+			this.m.AIAgent = ::new("scripts/ai/tactical/agents/legend_alp_shadow_agent");
 			this.m.AIAgent.setActor(this);    
 		}
 	}
@@ -388,18 +388,18 @@ this.nggh_mod_alp_shadow_demon <- ::inherit("scripts/entity/tactical/nggh_mod_mi
 	    	}
 	    	else
 	    	{
-	    		this.m.Skills.add(::new("scripts/skills/actives/legend_rust"));
+	    		this.m.Skills.add(::new("scripts/skills/actives/legend_rust_skill"));
 	    	}
 	        break;
 
 	    case 2: // tank
 	    	if (::Math.rand(1, 100) <= 50)
 	    	{
-	    		this.m.Skills.add(::new("scripts/skills/actives/legend_drain"));
+	    		this.m.Skills.add(::new("scripts/skills/actives/legend_draining_touch_skill"));
 	    	}
 	    	else
 	    	{
-	    		local skill = ::new("scripts/skills/actives/legend_hex_skill");
+	    		local skill = ::new("scripts/skills/actives/hex_skill");
 	    		skill.m.Cooldown = 0;
 	    		skill.m.Delay = 0;
 		    	this.m.Skills.add(skill);
@@ -409,7 +409,7 @@ this.nggh_mod_alp_shadow_demon <- ::inherit("scripts/entity/tactical/nggh_mod_mi
 	    case 3: // debuff
 	    	if (::Math.rand(1, 100) <= 50)
 	    	{
-	    		this.m.Skills.add(::new("scripts/skills/actives/legend_wither"));
+	    		this.m.Skills.add(::new("scripts/skills/actives/wither_skill"));
 	    	}
 	    	else
 	    	{
@@ -420,7 +420,7 @@ this.nggh_mod_alp_shadow_demon <- ::inherit("scripts/entity/tactical/nggh_mod_mi
 
 		if (::Math.rand(1, 100) <= 25)
 		{
-			this.m.Skills.add(::new("scripts/skills/actives/legend_darkflight"));
+			this.m.Skills.add(::new("scripts/skills/actives/darkflight"));
 		}
 	}
 
@@ -538,7 +538,7 @@ this.nggh_mod_alp_shadow_demon <- ::inherit("scripts/entity/tactical/nggh_mod_mi
 		local myTile = _tile != null ? _tile : this.getTile();
 		local p = {
 			Type = "shadows",
-			Tooltip = "Darkness reigns this place, be fear and be cautious.",
+			Tooltip = ::Nggh_MagicConcept.Strings.nggh_mod_alp_shadow_demon.Tooltip,
 			IsAppliedAtRoundStart = false,
 			IsAppliedAtTurnEnd = false,
 			IsAppliedOnMovement = true,

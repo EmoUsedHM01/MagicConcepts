@@ -5,7 +5,7 @@ this.perk_nggh_misc_champion <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.champion";
 		this.m.Name = ::Const.Strings.PerkName.NggHMiscChampion;
 		this.m.Description = ::Const.Strings.PerkDescription.NggHMiscChampion;
-		this.m.Icon = "ui/perks/perk_champion.png";
+		this.m.Icon = "skills/status_effect_108.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;

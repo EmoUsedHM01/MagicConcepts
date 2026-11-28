@@ -465,7 +465,7 @@ this.nggh_mod_kraken_player <- inherit("scripts/entity/tactical/nggh_mod_player_
 		tentacle.setParent(this);
 		tentacle.setFaction(this.getFaction());
 		tentacle.setMode(this.getTentacleBattleMode());
-		tentacle.setName(this.getNameOnly() + "\'s Irrlicht");
+		tentacle.setName(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_player.Text, this.getNameOnly()));
 		tentacle.getFlags().set("Source", this.getID());
 
 		if (!_isInstant)

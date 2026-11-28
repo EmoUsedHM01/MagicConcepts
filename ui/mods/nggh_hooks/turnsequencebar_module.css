@@ -13,14 +13,14 @@
 
 .ui-control-stats-progressbar.magic-points
 {
-	background-image: url("coui://gfx/ui/skin/bar_fill_magic_preview.png");
+	background-image: url("coui://gfx/ui/skin/nggh_bar_fill_magic_preview.png");
 	background-repeat: no-repeat;
 	background-size: 15.5rem 2.6rem;
 }
 
 .ui-control-stats-progressbar-preview.magic-points
 {
-	background-image: url("coui://gfx/ui/skin/bar_fill_magic.png");
+	background-image: url("coui://gfx/ui/skin/nggh_bar_fill_magic.png");
 	background-repeat: no-repeat;
 	background-size: 15.5rem 2.6rem;
 }

@@ -11,12 +11,12 @@ if (!("HexeOrigin" in ::Const))
 ::Const.HexeOrigin.NameKeywords <- [
 	[
 		//0
-		"EGGS EGGS EGGS",
+		::Nggh_MagicConcept.Strings.hexe_origin.Text1,
 		"EGG",
-		"SCRAMBLED EGG",
+		::Nggh_MagicConcept.Strings.hexe_origin.Text2,
 		"EGGSCELLENT",
 		"EGGMANIAC",
-		"EGG EDGE ECT",
+		::Nggh_MagicConcept.Strings.hexe_origin.Text3,
 	],
 	[
 		//1
@@ -84,14 +84,14 @@ if (!("HexeOrigin" in ::Const))
 	[
 		//13
 		"IJIROK",
-		"TRICKTER GOD",
+		::Nggh_MagicConcept.Strings.hexe_origin.Text4,
 		"GOD",
 		"DEITY"
 	],
 	[
 		//14
 		"DRAGON",
-		"EARTHEN DRAGON",
+		::Nggh_MagicConcept.Strings.hexe_origin.Text5,
 		"LINDWURM",
 	],
 	[
@@ -130,8 +130,8 @@ if (!("HexeOrigin" in ::Const))
 	[
 		//21
 		"WITCHES",
-		"WITCH COVEN",
-		"HEXEN COVEN",
+		::Nggh_MagicConcept.Strings.hexe_origin.Text6,
+		::Nggh_MagicConcept.Strings.hexe_origin.Text7,
 	],
 	[
 		//22
@@ -172,9 +172,9 @@ if (!("HexeOrigin" in ::Const))
 ::Const.HexeOrigin.StartingRollNames <- [
 	"EGGS", //0
 	"SPIDER", //1
-	"REDBACK SPIDER", //2
+	::Nggh_MagicConcept.Strings.hexe_origin.Text8, //2
 	"WOLF", //3
-	"WHITE DIREWOLF" //4
+	::Nggh_MagicConcept.Strings.hexe_origin.Text9 //4
 	"HYENA", //5
 	"SERPENT", //6
 	"UNHOLD", //7
@@ -189,11 +189,11 @@ if (!("HexeOrigin" in ::Const))
 	"BEAR", //16
 	"CIRCUS",
 	"GREENSKINS",
-	"AMOURANTH TWITCH",
+	::Nggh_MagicConcept.Strings.hexe_origin.Text10,
 	"BERSERK",
-	"HEXEN COVEN",
-	"DEMON ALP",
-	"HEDGE KNIGHT"
+	::Nggh_MagicConcept.Strings.hexe_origin.Text7,
+	::Nggh_MagicConcept.Strings.hexe_origin.Text11,
+	::Nggh_MagicConcept.Strings.hexe_origin.Text12
 ];
 ::Const.HexeOrigin.SeedsStartWithWhip <- [
 	12,

@@ -32,8 +32,8 @@ this.nggh_mod_kraken_ensnare_effect <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "effects.kraken_ensnare";
-		this.m.Name = "Entangled";
-		this.m.Description = "This character is entangled in a giant tentacle, drawing them ever closer to a gaping maw that threatens to devour them whole.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_ensnare_effect.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_ensnare_effect.Description;
 		this.m.Icon = "skills/status_effect_95.png";
 		this.m.IconMini = "status_effect_95_mini";
 		this.m.Overlay = "status_effect_95";
@@ -60,25 +60,25 @@ this.nggh_mod_kraken_ensnare_effect <- ::inherit("scripts/skills/skill", {
 			{
 				id = 2,
 				type = "description",
-				text = this.m.Mode == 0 ? this.getDescription() : "This character is entangled in a giant tentacle, drawing them ever closer to a gaping maw that threatens to devour them whole. Each turn, the tentacle threatens to crush them by gripping ever tighter, resulting in the loss of [color=" + this.Const.UI.Color.NegativeValue + "]" + this.Math.floor(this.m.DamageMult * 15) + "[/color] - [color=" + this.Const.UI.Color.NegativeValue + "]" + this.Math.floor(this.m.DamageMult * 20) + "[/color] hitpoints."
+				text = this.m.Mode == 0 ? this.getDescription() : ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_ensnare_effect.Text, this.Const.UI.Color.NegativeValue, this.Math.floor(this.m.DamageMult * 15), this.Const.UI.Color.NegativeValue, this.Math.floor(this.m.DamageMult * 20))
 			},
 			{
 				id = 9,
 				type = "text",
 				icon = "ui/icons/action_points.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Unable to move[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_ensnare_effect.Tooltip1, ::Const.UI.Color.NegativeValue)
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/action_points.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Unable to use skills[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_ensnare_effect.Tooltip2, ::Const.UI.Color.NegativeValue)
 			},
 			{
 				id = 11,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-50%[/color] Initiative"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_ensnare_effect.Tooltip3, ::Const.UI.Color.NegativeValue)
 			}
 		];
 	}

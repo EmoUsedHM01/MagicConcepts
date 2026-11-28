@@ -5,7 +5,7 @@ this.perk_nggh_ghost_soul_eater <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.ghost_soul_eater";
 		this.m.Name = ::Const.Strings.PerkName.NggHGhostSoulEater;
 		this.m.Description = ::Const.Strings.PerkDescription.NggHGhostSoulEater;
-		this.m.Icon = "ui/perks/siphon_circle.png";
+		this.m.Icon = "ui/perks/legend_draining_touch.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;
@@ -47,7 +47,7 @@ this.perk_nggh_ghost_soul_eater <- ::inherit("scripts/skills/skill", {
 		{
 			if (!actor.isHiddenToPlayer())
 			{
-				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + " feasts on the soul of " + ::Const.UI.getColorizedEntityName(_targetEntity));
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_ghost_soul_eater.Log, ::Const.UI.getColorizedEntityName(actor), ::Const.UI.getColorizedEntityName(_targetEntity)));
 			}
 
 			NineLives.addNineLivesCount();

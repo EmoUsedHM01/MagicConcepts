@@ -5,10 +5,10 @@ this.nggh_mod_ghost_possess <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.ghost_possess";
-		this.m.Name = "Possess";
-		this.m.Description = "Take control of a living creature.";
-		this.m.Icon = "skills/active_ghost_possess.png";
-		this.m.IconDisabled = "skills/active_ghost_possess_sw.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_ghost_possess.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_ghost_possess.Description;
+		this.m.Icon = "skills/nggh_active_ghost_possess.png";
+		this.m.IconDisabled = "skills/nggh_active_ghost_possess_sw.png";
 		this.m.Overlay = "active_ghost_possess";
 		this.m.SoundOnUse = [
 			"sounds/enemies/geist_idle_01.wav",
@@ -78,7 +78,7 @@ this.nggh_mod_ghost_possess <- ::inherit("scripts/skills/skill", {
 		local skills = [
 			"effects.charmed",
 			"effects.charmed_captive",
-			"effects.legend_intensely_charmed",
+			"effects.legend_infatuated",
 			"effects.ghost_possessed",
 			"trait.player"
 		];
@@ -151,7 +151,7 @@ this.nggh_mod_ghost_possess <- ::inherit("scripts/skills/skill", {
 
 		if (!_user.isHiddenToPlayer())
 		{
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " vanishes");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_ghost_possess.Log1, ::Const.UI.getColorizedEntityName(_user)));
 		}
 
 		this.spawnGhostEffect(myTile);
@@ -160,7 +160,7 @@ this.nggh_mod_ghost_possess <- ::inherit("scripts/skills/skill", {
 		{
 			target.getSkills().add(possessed);
 			target.setMoraleState(::Const.MoraleState.Wavering);
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + " has rallied");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_ghost_possess.Log2, ::Const.UI.getColorizedEntityName(target)));
 			_user.getSkills().setBusy(false);
 			_user.removeFromMap();
 		}.bindenv(this), this);

@@ -93,7 +93,7 @@ this.nggh_mod_player_goblin <- ::inherit("scripts/entity/tactical/nggh_mod_inhum
 		this.m.SoundVolume[::Const.Sound.ActorEvent.DamageReceived] = 0.5;
 		this.m.SoundVolume[::Const.Sound.ActorEvent.Idle] = 1.15;
 		this.m.SoundPitch = ::Math.rand(95, 110) * 0.01;
-		this.m.Mount = ::new("scripts/mods/mount_manager");
+		this.m.Mount = ::new("scripts/mods/nggh_mod_mount_manager");
 		this.m.Mount.setActor(this);
 		this.m.Mount.addExcludedMount("accessory.spider");
 		this.m.Mount.addExcludedMount("accessory.tempo_spider");
@@ -619,9 +619,7 @@ this.nggh_mod_player_goblin <- ::inherit("scripts/entity/tactical/nggh_mod_inhum
 			this.getBackground().addPerk(::Const.Perks.PerkDefs.NggHMiscChampion, 6);
 		}
 
-		this.getBackground().addPerk(::Const.Perks.PerkDefs.LegendBoondockBlade, 0);
-
-		if (!this.m.Skills.hasSkill("trait.legend_intensive_training_trait"))
+		if (!this.m.Skills.hasSkill("trait.legend_intensive_training"))
 			this.m.Skills.add(::new("scripts/skills/traits/legend_intensive_training_trait"));
 
 		this.getFlags().set("Type", _type);
@@ -838,7 +836,7 @@ this.nggh_mod_player_goblin <- ::inherit("scripts/entity/tactical/nggh_mod_inhum
 		if (this.m.Items.getItemAtSlot(::Const.ItemSlot.Offhand) == null) {
 			if (::Math.rand(1, 100) <= 50) {
 				// a bit bias for net thrower
-				::World.Assets.getOrigin().addScenarioPerk(this.getBackground(), ::Const.Perks.PerkDefs.LegendNetRepair, 1);
+				::Nggh_MagicConcept.addProfession(this.getBackground(), ::Legends.Profession.LegendNetRepair);
 				this.m.Items.equip(::new("scripts/items/tools/throwing_net"));
 			}
 			else {
@@ -864,9 +862,14 @@ this.nggh_mod_player_goblin <- ::inherit("scripts/entity/tactical/nggh_mod_inhum
 			this.m.Items.equip(::new("scripts/items/legend_helmets/greenskins/nggh_mod_goblin_heavy_helmet"));
 	}
 
+	function getGoblinType()
+	{
+		return ::Const.Goblin.getBaseType(this.getFlags().get("Type"));
+	}
+
 	function assignRandomEquipment()
 	{
-		switch(this.getFlags().get("Type"))
+		switch(this.getGoblinType())
 		{
 		case ::Const.EntityType.GoblinShaman:
 			this.assignGoblinShamanEquipment();
@@ -1010,7 +1013,7 @@ this.nggh_mod_player_goblin <- ::inherit("scripts/entity/tactical/nggh_mod_inhum
 	{
 		local b = this.m.BaseProperties;
 
-		switch(this.getFlags().get("Type"))
+		switch(this.getGoblinType())
 		{
 		case ::Const.EntityType.GoblinShaman:
 			b.IsAffectedByNight = false;

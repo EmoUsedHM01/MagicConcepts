@@ -7,7 +7,7 @@ this.perk_nggh_bdsm_whip_love <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.bdsm_whip_love";
 		this.m.Name = ::Const.Strings.PerkName.NggH_BDSM_WhipLove;
 		this.m.Description = ::Const.Strings.PerkDescription.NggH_BDSM_WhipLove;
-		this.m.Icon = "ui/perks/perk_bdsm_love_is_pain.png";
+		this.m.Icon = "ui/perks/nggh_perk_bdsm_love_is_pain.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;

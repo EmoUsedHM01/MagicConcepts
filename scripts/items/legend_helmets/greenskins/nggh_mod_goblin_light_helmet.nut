@@ -7,8 +7,8 @@ this.nggh_mod_goblin_light_helmet <- ::inherit("scripts/items/legend_helmets/leg
 		this.m.Variant = ::MSU.Array.rand(this.m.Variants);
 		this.updateVariant();
 		this.m.ID = "armor.head.goblin_light_helmet";
-		this.m.Name = "Goblin Leather Cap";
-		this.m.Description = "A sturdy leather cap that is only fitted for a child.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_light_helmet.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_light_helmet.Description;
 		this.m.ShowOnCharacter = true;
 		this.m.IsDroppedAsLoot = true;
 		this.m.ImpactSound = ::Const.Sound.ArmorLeatherImpact;
@@ -24,7 +24,7 @@ this.nggh_mod_goblin_light_helmet <- ::inherit("scripts/items/legend_helmets/leg
 		this.m.Sprite = "bust_goblin_01_helmet_0" + this.m.Variant;
 		this.m.SpriteDamaged = "bust_goblin_01_helmet_0" + this.m.Variant + "_damaged";
 		this.m.SpriteCorpse = "bust_goblin_01_helmet_0" + this.m.Variant + "_dead";
-		this.m.Icon = "helmets/inventory_goblin_01_helmet_0" + this.m.Variant + ".png";
+		this.m.Icon = "helmets/nggh_inventory_goblin_01_helmet_0" + this.m.Variant + ".png";
 	}
 
 	function getLootLayers()
@@ -34,7 +34,7 @@ this.nggh_mod_goblin_light_helmet <- ::inherit("scripts/items/legend_helmets/leg
 			return [this];
 		}
 
-		return [::Const.World.Common.pickHelmet([[1, "legend_goblin_light_helmet"]])]
+		return [::Legends.Items.pickHelmet([[1, "legend_goblin_light_helmet"]])]
 	}
 
 });

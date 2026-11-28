@@ -11,9 +11,9 @@ this.nggh_mod_day_effect <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "special.day";
-		this.m.Name = "Daytime";
-		this.m.Description = "You are a creature of the dark, bathing in sunlight won\'t be any good for you.";
-		this.m.Icon = "skills/status_effect_daytime.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_day_effect.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_day_effect.Description;
+		this.m.Icon = "skills/nggh_status_effect_daytime.png";
 		this.m.IconMini = "status_effect_daytime_mini";
 		this.m.Type = ::Const.SkillType.StatusEffect | ::Const.SkillType.Special;
 		this.m.IsActive = false;
@@ -63,31 +63,31 @@ this.nggh_mod_day_effect <- ::inherit("scripts/skills/skill", {
 				id = 11,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-" + bravery + "%[/color] Resolve"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_day_effect.Tooltip1, ::Const.UI.Color.NegativeValue, bravery)
 			},
 			{
 				id = 12,
 				type = "text",
 				icon = "ui/icons/melee_skill.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-" + meleeSkill + "%[/color] Melee Skill"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_day_effect.Tooltip2, ::Const.UI.Color.NegativeValue, meleeSkill)
 			},
 			{
 				id = 13,
 				type = "text",
 				icon = "ui/icons/melee_defense.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-" + rangedSkill + "%[/color] Melee Defense"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_day_effect.Tooltip3, ::Const.UI.Color.NegativeValue, rangedSkill)
 			}
 			{
 				id = 12,
 				type = "text",
 				icon = "ui/icons/ranged_skill.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-" + meleeDefense + "%[/color] Ranged Skill"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_day_effect.Tooltip4, ::Const.UI.Color.NegativeValue, meleeDefense)
 			},
 			{
 				id = 13,
 				type = "text",
 				icon = "ui/icons/ranged_defense.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-" + rangedDefense + "%[/color] Ranged Defense"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_day_effect.Tooltip5, ::Const.UI.Color.NegativeValue, rangedDefense)
 			}
 	    ]);
 

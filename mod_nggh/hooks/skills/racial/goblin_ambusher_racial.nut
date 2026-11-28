@@ -11,8 +11,8 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Name = "Poisonous Weapon";
-		m.Description = "Goblins love using poison to weaken their prey and enemy. Instead of killing its victim, this poison will instead slow them down, prevent them from getting away.";
+		m.Name = ::Nggh_MagicConcept.Strings.goblin_ambusher_racial.Name;
+		m.Description = ::Nggh_MagicConcept.Strings.goblin_ambusher_racial.Description;
 		m.Icon = "skills/status_effect_00.png";
 		m.IconMini = "status_effect_54_mini";
 		//m.Chance = !::Nggh_MagicConcept.Mod.ModSettings.getSetting("balance_mode").getValue() ? 100 : 35;
@@ -45,7 +45,7 @@
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Has a [color=" + ::Const.UI.Color.PositiveValue + "]" + getChance() + "%[/color] to inflicts [color=" + ::Const.UI.Color.DamageValue + "]Goblin Poisoned[/color] effect on each weapon attack"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.goblin_ambusher_racial.Tooltip, ::Const.UI.Color.PositiveValue, getChance(), ::Const.UI.Color.DamageValue)
 			}
 		];
 	}

@@ -5,11 +5,11 @@ this.nggh_mod_kraken_devour_skill <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.kraken_devour";
-		this.m.Name = "Devour";
-		this.m.Description = "Hmm fresh meal to my mouth";
-		this.m.KilledString = "Devoured";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_devour_skill.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_devour_skill.Description;
+		this.m.KilledString = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_devour_skill.KilledString;
 		this.m.Icon = "skills/active_150.png";
-		this.m.IconDisabled = "skills/active_150_sw.png";
+		this.m.IconDisabled = "skills/nggh_active_150_sw.png";
 		this.m.Overlay = "active_150";
 		this.m.SoundOnUse = [
 			"sounds/enemies/dlc2/krake_devour_01.wav",
@@ -48,7 +48,7 @@ this.nggh_mod_kraken_devour_skill <- ::inherit("scripts/skills/skill", {
 			id = 7,
 			type = "text",
 			icon = "ui/icons/chance_to_hit_head.png",
-			text = "[color=" + ::Const.UI.Color.PositiveValue + "]Instantly Kills[/color] any non-boss target"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_devour_skill.Tooltip1, ::Const.UI.Color.PositiveValue)
 		});
 
 		if (this.m.Cooldown != 0)
@@ -57,7 +57,7 @@ this.nggh_mod_kraken_devour_skill <- ::inherit("scripts/skills/skill", {
 				id = 7,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "Need [color=" + ::Const.UI.Color.NegativeValue + "]" + this.m.Cooldown + "[/color] turn(s) to fully digest this meal"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_devour_skill.Tooltip2, ::Const.UI.Color.NegativeValue, this.m.Cooldown)
 			});
 		}
 
@@ -196,7 +196,7 @@ this.nggh_mod_kraken_devour_skill <- ::inherit("scripts/skills/skill", {
 
 		if (_targetTile.getEntity().getFlags().has("boss"))
 		{
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_targetTile.getEntity()) + " can\'t be devoured");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_devour_skill.Log1, ::Const.UI.getColorizedEntityName(_targetTile.getEntity())));
 			return false;
 		}
 
@@ -227,7 +227,7 @@ this.nggh_mod_kraken_devour_skill <- ::inherit("scripts/skills/skill", {
 		
 		if (_user.isDiscovered() && (!_user.isHiddenToPlayer() || _targetTile.IsVisibleForPlayer))
 		{
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " devours " + ::Const.UI.getColorizedEntityName(_targetTile.getEntity()));
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_devour_skill.Log2, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(_targetTile.getEntity())));
 		}
 
 		::Tactical.getShaker().shake(_targetTile.getEntity(), myTile, 3, ::Const.Combat.ShakeEffectHitpointsHitColor, ::Const.Combat.ShakeEffectHitpointsHitHighlight, ::Const.Combat.ShakeEffectHitpointsHitFactor, ::Const.Combat.ShakeEffectHitpointsSaturation, ::Const.ShakeCharacterLayers[::Const.BodyPart.All], 2.0);

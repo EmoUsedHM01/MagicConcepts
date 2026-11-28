@@ -212,11 +212,11 @@ this.nggh_mod_ghoul_player <- ::inherit("scripts/entity/tactical/nggh_mod_player
 			return true;
 
 		if (this.onFeastingLeftoverCorpses()) {
-			this.improveMood(0.5, "Had a great meal");
+			this.improveMood(0.5, ::Nggh_MagicConcept.Strings.nggh_mod_ghoul_player.Text1);
 			return true;
 		}
 
-		this.worsenMood(1.5, "Starved");
+		this.worsenMood(1.5, ::Nggh_MagicConcept.Strings.nggh_mod_ghoul_player.Text2);
 		return false;
 	}
 

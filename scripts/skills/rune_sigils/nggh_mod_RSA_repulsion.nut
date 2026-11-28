@@ -5,7 +5,7 @@ nggh_mod_RSA_repulsion <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		::Legends.Effects.onCreate(this, ::Legends.Effect.NgGHRsaRepulsion);
-		m.Description = "Rune Sigil: Repulsion";
+		m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_RSA_repulsion.Description;
 		m.Icon = "ui/rune_sigils/legend_rune_sigil.png";
 		m.Type = ::Const.SkillType.Special | ::Const.SkillType.StatusEffect;
 		m.Order = ::Const.SkillOrder.VeryLast;
@@ -49,13 +49,13 @@ nggh_mod_RSA_repulsion <- ::inherit("scripts/skills/skill", {
 
 			if ((_attacker.getCurrentProperties().IsImmuneToKnockBackAndGrab && ::Math.rand(1, 100) <= 50) || _attacker.getCurrentProperties().IsRooted)
 			{
-				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_attacker) + " resists being knocked back");
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_RSA_repulsion.Log1, ::Const.UI.getColorizedEntityName(_attacker)));
 				return;
 			}
 
 			if (!actor.isHiddenToPlayer() && (_attacker.getTile().IsVisibleForPlayer || knockToTile.IsVisibleForPlayer))
 			{
-				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_attacker) + " has been knocked back");
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_RSA_repulsion.Log2, ::Const.UI.getColorizedEntityName(_attacker)));
 			}
 
 			local skills = _attacker.getSkills();

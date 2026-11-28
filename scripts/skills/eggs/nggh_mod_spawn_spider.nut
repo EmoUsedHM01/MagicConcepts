@@ -22,10 +22,10 @@ this.nggh_mod_spawn_spider <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.spawn_spider";
-		this.m.Name = "Hatch Egg";
-		this.m.Description = "Force a Webknecht hatch out of an egg.";
-		this.m.Icon = "skills/active_spawn_spider.png";
-		this.m.IconDisabled = "skills/active_spawn_spider_sw.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_spawn_spider.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_spawn_spider.Description;
+		this.m.Icon = "skills/nggh_active_spawn_spider.png";
+		this.m.IconDisabled = "skills/nggh_active_spawn_spider_sw.png";
 		this.m.Overlay = "active_spawn_spider";
 		this.m.SoundOnUse = [
 			"sounds/enemies/dlc2/giant_spider_idle_04.wav",
@@ -71,7 +71,7 @@ this.nggh_mod_spawn_spider <- ::inherit("scripts/skills/skill", {
 				id = 9,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Spiderling can act immediately"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_spawn_spider.Tooltip1
 			}
 		];
 
@@ -81,7 +81,7 @@ this.nggh_mod_spawn_spider <- ::inherit("scripts/skills/skill", {
 				id = 9,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Spiderling will inherit most of Hive\'s perks"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_spawn_spider.Tooltip2
 			});
 		}
 
@@ -97,7 +97,7 @@ this.nggh_mod_spawn_spider <- ::inherit("scripts/skills/skill", {
 					id = 9,
 					type = "text",
 					icon = "ui/icons/level.png",
-					text = "Spiderling will have [color=" + ::Const.UI.Color.PositiveValue + "]" + m + "%[/color] better stats that what it should normally be"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_spawn_spider.Tooltip3, ::Const.UI.Color.PositiveValue, m)
 				});
 			}
 		}
@@ -108,7 +108,7 @@ this.nggh_mod_spawn_spider <- ::inherit("scripts/skills/skill", {
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]You can\'t have more than 6 spiders at the same time[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_spawn_spider.Tooltip4, ::Const.UI.Color.NegativeValue)
 			});
 		}
 

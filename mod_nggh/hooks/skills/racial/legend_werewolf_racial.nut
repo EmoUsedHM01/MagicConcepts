@@ -5,8 +5,8 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "Gain additional damage based on your loss health.";
-		m.Icon = "skills/status_effect_wolf_rider.png";
+		m.Description = ::Nggh_MagicConcept.Strings.legend_werewolf_racial.Description;
+		m.Icon = "skills/nggh_status_effect_wolf_rider.png";
 		m.IconMini = "status_effect_wolf_rider_mini";
 		m.Type = ::Const.SkillType.Racial | ::Const.SkillType.StatusEffect;
 		m.Order = ::Const.SkillOrder.First + 1;
@@ -32,7 +32,7 @@
 				id = 10,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + getBonus(getContainer().getActor()) + "[/color] Attack Damage"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_werewolf_racial.Tooltip, ::Const.UI.Color.PositiveValue, getBonus(getContainer().getActor()))
 			}
 		];
 	}

@@ -3,11 +3,11 @@ this.nggh_mod_ghoul_claws_zoc <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.ghoul_claws_zoc";
-		this.m.Name = "Ghoul Claws";
-		this.m.Description = "Long and sharp claws that can tear flesh with ease.";
-		this.m.KilledString = "Ripped to shreds";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_ghoul_claws_zoc.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_ghoul_claws_zoc.Description;
+		this.m.KilledString = ::Nggh_MagicConcept.Strings.nggh_mod_ghoul_claws_zoc.KilledString;
 		this.m.Icon = "skills/active_21.png";
-		this.m.IconDisabled = "skills/active_21_sw.png";
+		this.m.IconDisabled = "skills/active_21_bw.png";
 		this.m.Overlay = "active_21";
 		this.m.SoundOnUse = [
 			"sounds/enemies/ghoul_claws_01.wav",

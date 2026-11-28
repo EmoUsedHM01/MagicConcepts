@@ -3,9 +3,9 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "Using brute force to knock a target to the side so you can advance forward. Can be used on allies.";
+		m.Description = ::Nggh_MagicConcept.Strings.line_breaker.Description;
 		m.Icon = "skills/active_53.png";
-		m.IconDisabled = "skills/active_53_sw.png";
+		m.IconDisabled = "skills/nggh_active_53_sw.png";
 		m.IsAttack = false;
 	}
 
@@ -24,7 +24,7 @@
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Knock a target to the side then move forward"
+			text = ::Nggh_MagicConcept.Strings.line_breaker.Tooltip
 		});
 
 		return ret;

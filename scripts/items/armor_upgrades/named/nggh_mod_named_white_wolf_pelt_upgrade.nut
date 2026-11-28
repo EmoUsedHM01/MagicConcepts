@@ -4,13 +4,13 @@ this.nggh_mod_named_white_wolf_pelt_upgrade <- ::inherit("scripts/items/armor_up
 	{
 		this.nggh_mod_named_armor_upgrade.create();
 		this.m.ID = "named_armor_upgrade.legend_white_wolf_pelt";
-		this.m.DefaultName = "Pelt Mantle";
-		this.m.Description = "A pelt taken from a white wolf, cured and sewn together to be worn as a beast hunter\'s trophy around the neck. Donning the skin of a beast like this can turn one into an imposing figure.";
-		this.m.ArmorDescription = "A mantle of the white wolf has been attached to this armor, which transforms the wearer into an imposing figure.";
-		this.m.Icon = "armor_upgrades/named_upgrade_white_wolf.png";
+		this.m.DefaultName = ::Nggh_MagicConcept.Strings.nggh_mod_named_white_wolf_pelt_upgrade.DefaultName;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_named_white_wolf_pelt_upgrade.Description;
+		this.m.ArmorDescription = ::Nggh_MagicConcept.Strings.nggh_mod_named_white_wolf_pelt_upgrade.ArmorDescription;
+		this.m.Icon = "armor_upgrades/nggh_named_upgrade_white_wolf.png";
 		this.m.IconLarge = this.m.Icon;
-		this.m.OverlayIcon = "armor_upgrades/icon_named_upgrade_white_wolf.png";
-		this.m.OverlayIconLarge = "armor_upgrades/inventory_named_upgrade_white_wolf.png";
+		this.m.OverlayIcon = "armor_upgrades/nggh_icon_named_upgrade_white_wolf.png";
+		this.m.OverlayIconLarge = "armor_upgrades/nggh_inventory_named_upgrade_white_wolf.png";
 		this.m.SpriteFront = "upgrade_white_wolf_front";
 		this.m.SpriteBack = "upgrade_white_wolf_back";
 		this.m.SpriteDamagedFront = "upgrade_white_wolf_front_damaged";
@@ -37,13 +37,13 @@ this.nggh_mod_named_white_wolf_pelt_upgrade <- ::inherit("scripts/items/armor_up
 			id = 13,
 			type = "text",
 			icon = "ui/icons/armor_body.png",
-			text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + ::Math.floor(this.m.ConditionModifier) + "[/color] Durability"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_white_wolf_pelt_upgrade.Tooltip1, ::Const.UI.Color.PositiveValue, ::Math.floor(this.m.ConditionModifier))
 		});
 		result.push({
 			id = 15,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Reduces the Resolve of any opponent engaged in melee by [color=" + ::Const.UI.Color.NegativeValue + "]-" + this.m.SpecialValue + "[/color]"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_white_wolf_pelt_upgrade.Tooltip2, ::Const.UI.Color.NegativeValue, this.m.SpecialValue)
 		});
 		return result;
 	}
@@ -54,7 +54,7 @@ this.nggh_mod_named_white_wolf_pelt_upgrade <- ::inherit("scripts/items/armor_up
 			id = 15,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Reduces the Resolve of any opponent engaged in melee by [color=" + ::Const.UI.Color.NegativeValue + "]-" + this.m.SpecialValue + "[/color]"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_white_wolf_pelt_upgrade.Tooltip2, ::Const.UI.Color.NegativeValue, this.m.SpecialValue)
 		});
 	}
 

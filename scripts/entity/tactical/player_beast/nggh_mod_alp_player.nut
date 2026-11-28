@@ -383,8 +383,8 @@ this.nggh_mod_alp_player <- ::inherit("scripts/entity/tactical/nggh_mod_player_b
 		{
 			b.setValues(::Const.Tactical.Actor.LegendDemonAlp);
 			body.setBrush("bust_demonalp_body_01");
-			head.setBrush("demon_alp_head");
-			injury.setBrush("demon_alp_wounds");
+			head.setBrush("bust_demonalp_head_0" + ::Math.rand(1, 3));
+			injury.setBrush("bust_demonalp_01_injured");
 		}
 		else
 		{
@@ -470,7 +470,9 @@ this.nggh_mod_alp_player <- ::inherit("scripts/entity/tactical/nggh_mod_player_b
 	        	"bust_alp_head_01",
 	        	"bust_alp_head_02",
 	        	"bust_alp_head_03",
-	        	"demon_alp_head",
+	        	"bust_demonalp_head_01",
+	        	"bust_demonalp_head_02",
+	        	"bust_demonalp_head_03",
 	        ];
 		}
 

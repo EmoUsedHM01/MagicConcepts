@@ -3,9 +3,9 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "Digging your way through the underground to reach you destination.";
+		m.Description = ::Nggh_MagicConcept.Strings.legend_stollwurm_move_skill.Description;
 		m.Icon = "skills/active_149.png";
-		m.IconDisabled = "skills/active_149_sw.png";
+		m.IconDisabled = "skills/nggh_active_149_sw.png";
 		m.Overlay = "active_149";
 	}
 

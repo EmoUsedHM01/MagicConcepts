@@ -5,7 +5,7 @@ this.perk_nggh_egg_attach <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.attach_egg";
 		this.m.Name = ::Const.Strings.PerkName.NggHEggAttachSpider;
 		this.m.Description = ::Const.Strings.PerkDescription.NggHEggAttachSpider;
-		this.m.Icon = "ui/perks/perk_attach_egg.png";
+		this.m.Icon = "ui/perks/nggh_perk_attach_egg.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;

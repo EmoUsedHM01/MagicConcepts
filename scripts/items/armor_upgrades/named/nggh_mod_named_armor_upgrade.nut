@@ -37,11 +37,11 @@ this.nggh_mod_named_armor_upgrade <- ::inherit("scripts/items/armor_upgrades/arm
 		}
 		else if (::Math.rand(1, 2) == 1)
 		{
-			return this.getRandomCharacterName(::Const.Strings.KnightNames) + "\'s " + ::MSU.Array.rand(this.m.NameList);
+			return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_armor_upgrade.Text, this.getRandomCharacterName(::Const.Strings.KnightNames), ::MSU.Array.rand(this.m.NameList));
 		}
 		else
 		{
-			return this.getRandomCharacterName(::Const.Strings.BanditLeaderNames) + "\'s " + ::MSU.Array.rand(this.m.NameList);
+			return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_armor_upgrade.Text, this.getRandomCharacterName(::Const.Strings.BanditLeaderNames), ::MSU.Array.rand(this.m.NameList));
 		}
 	}
 
@@ -63,7 +63,7 @@ this.nggh_mod_named_armor_upgrade <- ::inherit("scripts/items/armor_upgrades/arm
 
 		if (this.m.DefaultName.len() != 0)
 		{
-			this.m.Name = _name + "\'s " +  this.m.DefaultName;
+			this.m.Name = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_armor_upgrade.Name, _name, this.m.DefaultName);
 			return;
 		}
 

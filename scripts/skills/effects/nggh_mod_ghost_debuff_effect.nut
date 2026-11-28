@@ -5,7 +5,7 @@ this.nggh_mod_ghost_debuff_effect <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		m.ID = "effects.ghost_debuff";
-		m.Name = "Ooooh! You Have Been Spooked";
+		m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_ghost_debuff_effect.Name;
 		m.Overlay = "status_effect_70";
 		m.Type = ::Const.SkillType.Special;
 		m.IsRemovedAfterBattle = true;

@@ -6,9 +6,9 @@
 		//m.IsMagicSkill = true;
 		//m.MagicPointsCost = 6;
 		//m.IsRequireStaff = true;
-		m.Description = "Call a swarm of insects to swarm around a target. I hopp it\'s a cockroach swarm. Can\'t be used while engaging in melee.";
+		m.Description = ::Nggh_MagicConcept.Strings.insects_skill.Description;
 		m.Icon = "skills/active_69.png";
-		m.IconDisabled = "skills/active_69_sw.png";
+		m.IconDisabled = "skills/nggh_active_69_sw.png";
 	}
 
 	q.getTooltip = @(__original) function()
@@ -18,7 +18,7 @@
 			id = 7,
 			type = "text",
 			icon = "ui/icons/vision.png",
-			text = "Has a range of [color=" + ::Const.UI.Color.PositiveValue + "]" + getMaxRange() + "[/color] tiles"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.insects_skill.Tooltip1, ::Const.UI.Color.PositiveValue, getMaxRange())
 		});
 
 		if (::Tactical.isActive() && getContainer().getActor().isEngagedInMelee())
@@ -26,7 +26,7 @@
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can not be used because this character is engaged in melee[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.insects_skill.Tooltip2, ::Const.UI.Color.NegativeValue)
 			});
 		
 		return ret;

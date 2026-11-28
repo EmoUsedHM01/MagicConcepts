@@ -6,7 +6,7 @@ this.nggh_mod_goblin_armor_penalty <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "special.sluggish";
-		this.m.Name = "Weighed Down";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_armor_penalty.Name;
 		this.m.Icon = "skills/status_effect_53.png";
 		this.m.IconMini = "status_effect_53_mini";
 		this.m.Overlay = "status_effect_111";
@@ -17,7 +17,7 @@ this.nggh_mod_goblin_armor_penalty <- ::inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "Ahhh! This is too heavy, this character has a hard time with their heavy set of armor.";
+		return ::Nggh_MagicConcept.Strings.nggh_mod_goblin_armor_penalty.Text;
 	}
 	
 	function getTooltip()
@@ -46,13 +46,13 @@ this.nggh_mod_goblin_armor_penalty <- ::inherit("scripts/skills/skill", {
 					id = 6,
 					type = "text",
 					icon = "ui/icons/initiative.png",
-					text = "Has [color=" + ::Const.UI.Color.NegativeValue + "]+" + fm + "%[/color] effect of Fatigue To Initiative"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_goblin_armor_penalty.Tooltip1, ::Const.UI.Color.NegativeValue, fm)
 				},
 				{
 					id = 6,
 					type = "text",
 					icon = "ui/icons/fatigue.png",
-					text = "Builds up [color=" + ::Const.UI.Color.NegativeValue + "]" + fm + "%[/color] more fatigue for each tile travelled"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_goblin_armor_penalty.Tooltip2, ::Const.UI.Color.NegativeValue, fm)
 				},
 			]);
 			
@@ -63,7 +63,7 @@ this.nggh_mod_goblin_armor_penalty <- ::inherit("scripts/skills/skill", {
 						id = 6,
 						type = "text",
 						icon = "ui/icons/tracking_disabled.png",
-						text = "Costs [color=" + ::Const.UI.Color.NegativeValue + "]" + mm + "[/color] more Action Point for each tile travelled"
+						text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_goblin_armor_penalty.Tooltip3, ::Const.UI.Color.NegativeValue, mm)
 					},
 				]);
 			}
@@ -74,7 +74,7 @@ this.nggh_mod_goblin_armor_penalty <- ::inherit("scripts/skills/skill", {
 					id = 6,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = "Can not be targeted by [color=" + ::Const.UI.Color.NegativeValue + "]Rotation[/color] skill"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_goblin_armor_penalty.Tooltip4, ::Const.UI.Color.NegativeValue)
 				});
 			}
 			
@@ -84,7 +84,7 @@ this.nggh_mod_goblin_armor_penalty <- ::inherit("scripts/skills/skill", {
 					id = 6,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = "Costs [color=" + ::Const.UI.Color.NegativeValue + "]1[/color] more Action Point when using skill"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_goblin_armor_penalty.Tooltip5, ::Const.UI.Color.NegativeValue)
 				});
 			}
 		}

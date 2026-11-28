@@ -3,10 +3,10 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Name = "Grow Greenwood Shield";
-		m.Description = "Regrow your bark, producing a protective shield";
+		m.Name = ::Nggh_MagicConcept.Strings.legend_grow_greenwood_shield_skill.Name;
+		m.Description = ::Nggh_MagicConcept.Strings.legend_grow_greenwood_shield_skill.Description;
 		m.Icon = "skills/active_121.png";
-		m.IconDisabled = "skills/active_121_sw.png";
+		m.IconDisabled = "skills/nggh_active_121_sw.png";
 		m.Overlay = "active_121";
 		m.Order = ::Const.SkillOrder.NonTargeted + 1;
 	}
@@ -23,8 +23,8 @@
 		ret.push({
 			id = 4,
 			type = "text",
-			icon = "/ui/icons/melee_defense.png",
-			text = "Grants a [color=" + ::Const.UI.Color.PositiveValue + "]+40[/color] Melee and Ranged Defense shield, with [color=" + ::Const.UI.Color.PositiveValue + "]64[/color] durability"
+			icon = "ui/icons/melee_defense.png",
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_grow_greenwood_shield_skill.Tooltip1, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue)
 		});
 
 		if (getContainer().getActor().getCurrentProperties().IsSpecializedInHammers)
@@ -32,7 +32,7 @@
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Gains [color=" + ::Const.UI.Color.PositiveValue + "]Shieldwall[/color] effect for free when growing a new shield"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_grow_greenwood_shield_skill.Tooltip2, ::Const.UI.Color.PositiveValue)
 			});
 
 		return ret;

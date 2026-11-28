@@ -9,7 +9,7 @@ this.nggh_mod_named_staff <- ::inherit("scripts/items/weapons/named/named_weapon
 		this.m.Variant = ::MSU.Array.rand(this.m.Variants);
 		this.m.ID = "weapon.named_staff";
 		this.m.NameList = ["Staff"];
-		this.m.Description = "This Staff is especially well-crafted. You can feel a mythical aura around it, an unnatural power is within it.";
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_named_staff.Description;
 		this.m.WeaponType = ::Const.Items.WeaponType.Staff | ::Const.Items.WeaponType.MagicStaff;
 		this.m.SlotType = ::Const.ItemSlot.Mainhand;
 		this.m.BlockedSlotType = ::Const.ItemSlot.Offhand;
@@ -44,7 +44,7 @@ this.nggh_mod_named_staff <- ::inherit("scripts/items/weapons/named/named_weapon
 			id = 64,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Grants [color=#0b0084]" + ::Const.Nggh_NamedStaff_MagicSkills[this.m.MagicType].Name + "[/color] skill"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_staff.Tooltip, ::Const.Nggh_NamedStaff_MagicSkills[this.m.MagicType].Name)
 		});
 
 		return ret
@@ -66,8 +66,8 @@ this.nggh_mod_named_staff <- ::inherit("scripts/items/weapons/named/named_weapon
 
 	function updateVariant()
 	{
-		this.m.IconLarge = "weapons/melee/mod_staff_named_0" + this.m.Variant + "_70x140.png";
-		this.m.Icon = "weapons/melee/mod_staff_named_0" + this.m.Variant + "_70x70.png";
+		this.m.IconLarge = "weapons/melee/nggh_mod_staff_named_0" + this.m.Variant + "_70x140.png";
+		this.m.Icon = "weapons/melee/nggh_mod_staff_named_0" + this.m.Variant + "_70x70.png";
 		this.m.ArmamentIcon = "icon_mod_staff_named_0" + this.m.Variant;
 	}
 

@@ -37,12 +37,12 @@
 		if ((head == null && body == null) || ::Math.rand(1, 100) <= 33) {
 			m.Items.unequip(head);
 			m.Items.unequip(body);
-			m.Skills.add(::new("scripts/skills/perks/perk_legend_forceful_swing"));
+			m.Skills.add(::new("scripts/skills/effects/legend_forceful_swings_effect"));
 			m.Skills.add(::new("scripts/skills/perks/perk_legend_alert"));
 			m.Skills.add(::new("scripts/skills/perks/perk_fortified_mind"));
 			m.Skills.add(::new("scripts/skills/perks/perk_dodge"));
 
-			local nudist = ::new("scripts/skills/perks/perk_legend_ubernimble");
+			local nudist = ::new("scripts/skills/perks/perk_legend_unburdened");
 			nudist.m.IsForceEnabled = true;
 			m.Skills.add(nudist);
 		}

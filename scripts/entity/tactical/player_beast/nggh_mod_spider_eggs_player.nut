@@ -132,7 +132,7 @@ this.nggh_mod_spider_eggs_player <- ::inherit("scripts/entity/tactical/nggh_mod_
 		this.m.SoundPitch = ::Math.rand(95, 105) * 0.01;
 		this.m.AIAgent = ::new("scripts/ai/tactical/nggh_mod_spider_egg_player_agent");
 		this.m.AIAgent.setActor(this);
-		this.m.Mount = ::new("scripts/mods/mount_manager");
+		this.m.Mount = ::new("scripts/mods/nggh_mod_mount_manager");
 		this.m.Mount.setActor(this);
 		this.m.Flags.add("regen_armor");
 		this.m.Flags.add("can_mount");
@@ -415,6 +415,7 @@ this.nggh_mod_spider_eggs_player <- ::inherit("scripts/entity/tactical/nggh_mod_
 
 		local background = ::new("scripts/skills/backgrounds/nggh_mod_spider_eggs_background");
 		this.m.Skills.add(background);
+		::Nggh_MagicConcept.setupProfessions(background);
 		background.buildDescription();
 
 		this.setScenarioValues(::Const.EntityType.SpiderEggs, _isElite, false, true);
@@ -481,7 +482,7 @@ this.nggh_mod_spider_eggs_player <- ::inherit("scripts/entity/tactical/nggh_mod_
 		}
 
 		if (_tile == null) {
-			::Tactical.EventLog.log("Fails to spawn Webknecht due to insufficient space");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.Strings.nggh_mod_spider_eggs_player.Log1);
 			return null;
 		}
 
@@ -510,7 +511,7 @@ this.nggh_mod_spider_eggs_player <- ::inherit("scripts/entity/tactical/nggh_mod_
 
 		spawn.getSkills().update();
 		spawn.setHitpointsPct(1.0);
-		::Tactical.EventLog.log("A Webknecht hatches from an egg");
+		::Tactical.EventLog.log(::Nggh_MagicConcept.Strings.nggh_mod_spider_eggs_player.Log2);
 		++this.m.Count;
 		return spawn;
 	}

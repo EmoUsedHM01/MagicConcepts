@@ -11,7 +11,7 @@ this.nggh_mod_fake_charmed_effect <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "effects.simp";
-		this.m.Name = "Simp";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_fake_charmed_effect.Name;
 		this.m.Icon = "skills/status_effect_85.png";
 		this.m.IconMini = "status_effect_85_mini";
 		this.m.Overlay = "status_effect_85";
@@ -54,14 +54,14 @@ this.nggh_mod_fake_charmed_effect <- ::inherit("scripts/skills/skill", {
 	function getName()
 	{
 		if (this.isMutiny())
-			return "Simp No More";
+			return ::Nggh_MagicConcept.Strings.nggh_mod_fake_charmed_effect.Text1;
 
-		return this.m.Name + " (lv. " + this.m.SimpLevel + ")";
+		return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_fake_charmed_effect.Text2, this.m.Name, this.m.SimpLevel);
 	}
 
 	function getDescription()
 	{
-		return "This character has been charmed by you. He no longer has any control over his actions and is a puppet that has no choice but to obey his e-girl overlord, your everyday simp no more no less.";
+		return ::Nggh_MagicConcept.Strings.nggh_mod_fake_charmed_effect.Text3;
 	}
 
 	function getTooltip()
@@ -87,7 +87,7 @@ this.nggh_mod_fake_charmed_effect <- ::inherit("scripts/skills/skill", {
 				id = 3,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+20[/color] Resolve"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_fake_charmed_effect.Tooltip, ::Const.UI.Color.PositiveValue)
 			});
 			return ret;
 		}

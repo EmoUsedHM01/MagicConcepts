@@ -5,7 +5,7 @@ this.perk_nggh_misc_line_breaker <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.line_breaker";
 		this.m.Name = ::Const.Strings.PerkName.NggHMiscLineBreaker;
 		this.m.Description = ::Const.Strings.PerkDescription.NggHMiscLineBreaker;
-		this.m.Icon = "ui/perks/perk_line_breaker.png";
+		this.m.Icon = "ui/perks/nggh_perk_line_breaker.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;

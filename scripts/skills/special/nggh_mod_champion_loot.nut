@@ -25,6 +25,8 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 			::Const.EntityType.OrcBerserker,
 			::Const.EntityType.OrcWarlord,
 			::Const.EntityType.OrcWarrior,
+			::Const.EntityType.LegendOrcTyrant,
+			::Const.EntityType.LegendOrcMadBerserker,
 			::Const.EntityType.Hexe,
 			::Const.EntityType.LegendHexeLeader
 		];
@@ -248,7 +250,7 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 					if (item.isItemType(::Const.Items.ItemType.Named))
 					{
 						if (item.isItemType(::Const.Items.ItemType.Shield))
-							item.m.Name = actor.getName() + "\'s Scale";
+							item.m.Name = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_champion_loot.Name, actor.getName());
 						else
 							item.setName(actor.getName());
 					}

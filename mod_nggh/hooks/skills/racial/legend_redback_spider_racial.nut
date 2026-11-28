@@ -11,8 +11,8 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Name = "Redback Venom";
-		m.Description = "An even more dangerous giant spider to play with. Its venom is the deadliest and capable of causing paralysis.";
+		m.Name = ::Nggh_MagicConcept.Strings.legend_redback_spider_racial.Name;
+		m.Description = ::Nggh_MagicConcept.Strings.legend_redback_spider_racial.Description;
 		m.Icon = "skills/status_effect_54.png";
 		m.IconMini = "status_effect_54_mini";
 		//m.StunChance = !::Nggh_MagicConcept.Mod.ModSettings.getSetting("balance_mode").getValue() ? 100 : 50;
@@ -45,19 +45,19 @@
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Has an extremely potent venom"
+				text = ::Nggh_MagicConcept.Strings.legend_redback_spider_racial.Tooltip1
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Has a [color=" + ::Const.UI.Color.PositiveValue + "]" + getStunChance() + "%[/color] chance to stun on hit"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_redback_spider_racial.Tooltip2, ::Const.UI.Color.PositiveValue, getStunChance())
 			},
 			{
 				id = 9,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Inflicts [color=" + ::Const.UI.Color.DamageValue + "]100%[/color] more direct damage against targets that are [color=" + ::Const.UI.Color.NegativeValue + "]Trapped[/color] in Web, Net, Vines"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_redback_spider_racial.Tooltip3, ::Const.UI.Color.DamageValue, ::Const.UI.Color.NegativeValue)
 			}
 		];
 	}
@@ -77,7 +77,7 @@
 			if (m.SoundOnUse.len() != 0)
 				::Sound.play(::MSU.Array.rand(m.SoundOnUse), ::Const.Sound.Volume.RacialEffect * 1.5, _targetEntity.getPos());
 
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_targetEntity) + " is poisoned");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_redback_spider_racial.Log1, ::Const.UI.getColorizedEntityName(_targetEntity)));
 			spawnIcon("status_effect_54", _targetEntity.getTile());
 		}
 		
@@ -87,7 +87,7 @@
 			_targetEntity.getSkills().add(::new("scripts/skills/effects/stunned_effect"));
 
 			if (!_targetEntity.isHiddenToPlayer())
-				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_targetEntity) + " is stunned");
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_redback_spider_racial.Log2, ::Const.UI.getColorizedEntityName(_targetEntity)));
 		}
 
 		local poison = _targetEntity.getSkills().getSkillByID("effects.legend_redback_spider_poison");

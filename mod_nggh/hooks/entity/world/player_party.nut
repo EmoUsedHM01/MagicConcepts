@@ -24,24 +24,7 @@
 
 			++count;
 			mult -= 1.0;
-			switch(::World.Assets.getCombatDifficulty())
-			{
-			case ::Const.Difficulty.Easy:
-				m.Strength += (3 + ((brolevel / 4) + (brolevel - 1)) * 1.5) * mult;
-				break;
-
-			case ::Const.Difficulty.Normal:
-				m.Strength += (10 + ((brolevel / 2) + (brolevel - 1)) * 2) * mult;
-				break;
-
-			case ::Const.Difficulty.Hard:
-				m.Strength += (6 + (count / 2) + ((brolevel / 2) + (pow(brolevel,1.2))))* mult;
-				break;
-
-			case ::Const.Difficulty.Legendary:
-				m.Strength += (count + (brolevel + (pow(brolevel,1.2)))) * mult;
-				break;
-			}
+			m.Strength += ::Legends.Difficulty.BroStrengthScaling(brolevel, count - 1) * mult;
 
 			if (!enableCosmetic || !bro.getSkills().hasSkill("special.cosmetic"))
 				continue;

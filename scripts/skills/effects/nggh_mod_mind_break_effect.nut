@@ -6,7 +6,7 @@ this.nggh_mod_mind_break_effect <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "effects.mind_break";
-		this.m.Name = "Mind Broken";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_mind_break_effect.Name;
 		this.m.Icon = "skills/status_effect_52.png";
 		this.m.IconMini = "status_effect_52_mini";
 		this.m.Overlay = "status_effect_52";
@@ -24,13 +24,13 @@ this.nggh_mod_mind_break_effect <- ::inherit("scripts/skills/skill", {
 		}
 		else
 		{
-			return this.m.Name + " (x" + this.m.Count + ")";
+			return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_mind_break_effect.Text1, this.m.Name, this.m.Count);
 		}
 	}
 
 	function getDescription()
 	{
-		return "This character\'s mental health is at its worst, being deteriorated by horrified image flashing non-stop in his head. Becoming extremely vulnerable to other mental attacks. Will wear off after [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.TurnsLeft + "[/color] turn(s).";
+		return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_mind_break_effect.Text2, this.Const.UI.Color.NegativeValue, this.m.TurnsLeft);
 	}
 
 	function getTooltip()
@@ -50,7 +50,7 @@ this.nggh_mod_mind_break_effect <- ::inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-" + (5 * this.m.Count) + "[/color] Resolve"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_mind_break_effect.Tooltip, ::Const.UI.Color.NegativeValue, (5 * this.m.Count))
 			},
 		];
 	}

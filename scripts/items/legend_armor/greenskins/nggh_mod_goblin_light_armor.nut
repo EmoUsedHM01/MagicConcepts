@@ -7,9 +7,9 @@ this.nggh_mod_goblin_light_armor <- ::inherit("scripts/items/legend_armor/legend
 		this.m.Variant = 1;
 		this.updateVariant();
 		this.m.ID = "armor.body.goblin_light_armor";
-		this.m.Name = "Goblin Light Scales Armor";
-		this.m.Description = "A simple leather scale armor, quite sturdy and light.";
-		this.m.IconLarge = "armor/inventory_goblin_body_armor.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_light_armor.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_light_armor.Description;
+		this.m.IconLarge = "armor/nggh_inventory_goblin_body_armor.png";
 		this.m.SlotType = ::Const.ItemSlot.Body;
 		this.m.ShowOnCharacter = true;
 		this.m.ImpactSound = ::Const.Sound.ArmorLeatherImpact;
@@ -26,7 +26,7 @@ this.nggh_mod_goblin_light_armor <- ::inherit("scripts/items/legend_armor/legend
 		this.m.Sprite = "bust_goblin_01_armor_01";
 		this.m.SpriteDamaged = "bust_goblin_01_armor_01_damaged";
 		this.m.SpriteCorpse = "bust_goblin_01_armor_01_dead";
-		this.m.Icon = "armor/icon_goblin_01_armor_01.png";
+		this.m.Icon = "armor/nggh_icon_goblin_01_armor_01.png";
 	}
 
 	function onEquip()

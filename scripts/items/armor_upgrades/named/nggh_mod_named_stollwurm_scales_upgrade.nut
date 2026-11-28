@@ -4,13 +4,13 @@ this.nggh_mod_named_stollwurm_scales_upgrade <- ::inherit("scripts/items/armor_u
 	{
 		this.nggh_mod_named_armor_upgrade.create();
 		this.m.ID = "named_armor_upgrade.legend_stollwurm_scales";
-		this.m.DefaultName = "Scale Cloak";
-		this.m.Description = "A cloak made out of the scales of a Stollwurm. Not only is it a rare and impressive trophy, it also offers additional protection";
-		this.m.ArmorDescription = "A cloak made out of Stollwurm scales is worn over this armor for additional protection.";
-		this.m.Icon = "armor_upgrades/named_upgrade_stollwurm.png";
+		this.m.DefaultName = ::Nggh_MagicConcept.Strings.nggh_mod_named_stollwurm_scales_upgrade.DefaultName;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_named_stollwurm_scales_upgrade.Description;
+		this.m.ArmorDescription = ::Nggh_MagicConcept.Strings.nggh_mod_named_stollwurm_scales_upgrade.ArmorDescription;
+		this.m.Icon = "armor_upgrades/nggh_named_upgrade_stollwurm.png";
 		this.m.IconLarge = this.m.Icon;
-		this.m.OverlayIcon = "armor_upgrades/icon_named_upgrade_stollwurm.png";
-		this.m.OverlayIconLarge = "armor_upgrades/inventory_named_upgrade_stollwurm.png";
+		this.m.OverlayIcon = "armor_upgrades/nggh_icon_named_upgrade_stollwurm.png";
+		this.m.OverlayIconLarge = "armor_upgrades/nggh_inventory_named_upgrade_stollwurm.png";
 		this.m.SpriteFront = null;
 		this.m.SpriteBack = "upgrade_stollwurm_back";
 		this.m.SpriteDamagedFront = null;
@@ -30,7 +30,7 @@ this.nggh_mod_named_stollwurm_scales_upgrade <- ::inherit("scripts/items/armor_u
 			id = 13,
 			type = "text",
 			icon = "ui/icons/armor_body.png",
-			text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + ::Math.floor(this.m.ConditionModifier) + "[/color] Durability"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_stollwurm_scales_upgrade.Tooltip1, ::Const.UI.Color.PositiveValue, ::Math.floor(this.m.ConditionModifier))
 		});
 
 		if (this.m.StaminaModifier < 0)
@@ -39,7 +39,7 @@ this.nggh_mod_named_stollwurm_scales_upgrade <- ::inherit("scripts/items/armor_u
 				id = 14,
 				type = "text",
 				icon = "ui/icons/fatigue.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]" + this.m.StaminaModifier + "[/color] Maximum Fatigue"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_stollwurm_scales_upgrade.Tooltip2, ::Const.UI.Color.NegativeValue, this.m.StaminaModifier)
 			});
 		}
 		
@@ -47,7 +47,7 @@ this.nggh_mod_named_stollwurm_scales_upgrade <- ::inherit("scripts/items/armor_u
 			id = 15,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Immune to stun, knockback and grab, and acid"
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_named_stollwurm_scales_upgrade.Tooltip3
 		});
 		return result;
 	}
@@ -58,7 +58,7 @@ this.nggh_mod_named_stollwurm_scales_upgrade <- ::inherit("scripts/items/armor_u
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Immune to stun, knockback and grab, and acid"
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_named_stollwurm_scales_upgrade.Tooltip3
 		});
 	}
 

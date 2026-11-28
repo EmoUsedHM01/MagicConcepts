@@ -5,10 +5,10 @@ this.nggh_mod_unstoppable_charge <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.unstoppable_charge";
-		this.m.Name = "Ram";
-		this.m.Description = "Charge forward with unbeleivable speed and ram at enemy formation. Can knock back, stun and damage them in the process. Can not be used in melee.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_unstoppable_charge.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_unstoppable_charge.Description;
 		this.m.Icon = "skills/active_52.png";
-		this.m.IconDisabled = "skills/active_52_sw.png";
+		this.m.IconDisabled = "skills/nggh_active_52_sw.png";
 		this.m.Overlay = "active_52";
 		this.m.SoundOnUse = [
 			"sounds/enemies/unhold_unstopable_charge_01.wav",
@@ -55,13 +55,13 @@ this.nggh_mod_unstoppable_charge <- ::inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Has a range of [color=" + ::Const.UI.Color.PositiveValue + "]" + this.getMaxRange() + "[/color] tiles"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unstoppable_charge.Tooltip1, ::Const.UI.Color.PositiveValue, this.getMaxRange())
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Can cause [color=" + ::Const.UI.Color.PositiveValue + "]Stun[/color] and [color=" + ::Const.UI.Color.PositiveValue + "]Knock Back[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unstoppable_charge.Tooltip2, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue)
 			}
 		]);
 		
@@ -71,7 +71,7 @@ this.nggh_mod_unstoppable_charge <- ::inherit("scripts/skills/skill", {
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can not be used because this character is engaged in melee[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unstoppable_charge.Tooltip3, ::Const.UI.Color.NegativeValue)
 			});
 		}
 		
@@ -180,7 +180,7 @@ this.nggh_mod_unstoppable_charge <- ::inherit("scripts/skills/skill", {
 
 			if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer)
 			{
-				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has stunned " + ::Const.UI.getColorizedEntityName(_target) + " for one turn");
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unstoppable_charge.Log1, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(_target)));
 			}
 		}
 		else if (!_target.getCurrentProperties().IsImmuneToKnockBackAndGrab && !_target.getCurrentProperties().IsRooted)
@@ -189,7 +189,7 @@ this.nggh_mod_unstoppable_charge <- ::inherit("scripts/skills/skill", {
 
 			if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer)
 			{
-				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has staggered " + ::Const.UI.getColorizedEntityName(_target) + " for one turn");
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unstoppable_charge.Log2, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(_target)));
 			}
 
 			local knockToTile = this.findTileToKnockBackTo(_user.getTile(), _targetTile);
@@ -210,7 +210,7 @@ this.nggh_mod_unstoppable_charge <- ::inherit("scripts/skills/skill", {
 
 			if (!_user.isHiddenToPlayer() && (_targetTile.IsVisibleForPlayer || knockToTile.IsVisibleForPlayer))
 			{
-				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has knocked back " + ::Const.UI.getColorizedEntityName(_target));
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unstoppable_charge.Log3, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(_target)));
 			}
 
 			local skills = _target.getSkills();
@@ -246,7 +246,7 @@ this.nggh_mod_unstoppable_charge <- ::inherit("scripts/skills/skill", {
 
 			if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer)
 			{
-				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has staggered " + ::Const.UI.getColorizedEntityName(_target) + " for one turn");
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unstoppable_charge.Log2, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(_target)));
 			}
 		}
 	}
@@ -309,7 +309,7 @@ this.nggh_mod_unstoppable_charge <- ::inherit("scripts/skills/skill", {
 
 		if (_tag.OldTile.IsVisibleForPlayer || myTile.IsVisibleForPlayer)
 		{
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_entity) + " charges");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unstoppable_charge.Log4, ::Const.UI.getColorizedEntityName(_entity)));
 		}
 
 		for( local i = 0; i != 6; i = ++i )

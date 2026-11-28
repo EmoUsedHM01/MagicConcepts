@@ -14,12 +14,13 @@ this.nggh_mod_hexe_commander_background <- ::inherit("scripts/skills/backgrounds
 	function create() {
 		this.nggh_mod_hexe_background.create();
 		this.m.ID = "background.hexe_commander";
-		this.m.Name = "Elder Hexe";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_commander_background.Name;
 		this.m.Bodies = ["bust_hexen_fake_body_00"];
 		this.m.Faces = ::Const.HexeOrigin.FakeHead;
 		this.m.Hairs = ::Const.HexeOrigin.FakeHair;
 		this.m.IsHavingWhipTree = ::Nggh_MagicConcept.ForceWhipPerk || ::Math.rand(1, 100) <= 45;
 		this.m.Modifiers.Enchanting = 1.0;
+		::Nggh_MagicConcept.addProfession(this, ::Legends.Profession.LegendScholar);
 
 		this.setupCustomPerkTree();
 	}
@@ -47,10 +48,10 @@ this.nggh_mod_hexe_commander_background <- ::inherit("scripts/skills/backgrounds
 				"trait.superstitious",
 				"trait.fear_beasts",
 				"trait.craven",
-				"trait.legend_fear_dark",
+				"trait.legend_nyctophobia",
 				"trait.night_blind",
-				"trait.sureshot",
-				"trait.steady_hands",
+				"trait.legend_sureshot",
+				"trait.legend_steady_hands",
 				"trait.tiny"
 			];
 		} else {
@@ -80,8 +81,7 @@ this.nggh_mod_hexe_commander_background <- ::inherit("scripts/skills/backgrounds
 				::Const.Perks.PerkDefs.Dodge,
 				::Const.Perks.PerkDefs.Gifted,
 				::Const.Perks.PerkDefs.RallyTheTroops,
-				::Const.Perks.PerkDefs.LegendEntice,
-				::Const.Perks.PerkDefs.LegendFieldTreats,
+				::Const.Perks.PerkDefs.LegendManipulative,
 			],
 			[ // 2
 				::Const.Perks.PerkDefs.Relentless,
@@ -89,7 +89,6 @@ this.nggh_mod_hexe_commander_background <- ::inherit("scripts/skills/backgrounds
 				::Const.Perks.PerkDefs.Rotation,
 				::Const.Perks.PerkDefs.Footwork,
 				::Const.Perks.PerkDefs.LegendInspire,
-				::Const.Perks.PerkDefs.LegendGatherer,
 			],
 			[ // 3
 				::Const.Perks.PerkDefs.Nimble,
@@ -97,14 +96,11 @@ this.nggh_mod_hexe_commander_background <- ::inherit("scripts/skills/backgrounds
 				::Const.Perks.PerkDefs.LegendRebound,
 				::Const.Perks.PerkDefs.InspiringPresence,
 				//::Const.Perks.PerkDefs.LegendValaInscribeShield,
-				::Const.Perks.PerkDefs.LegendHerbcraft,
-				::Const.Perks.PerkDefs.LegendPotionBrewer,
 			],
 			[ // 4
 				::Const.Perks.PerkDefs.LegendClarity,
 				::Const.Perks.PerkDefs.Duelist,
 				//::Const.Perks.PerkDefs.LegendValaInscribeWeapon,
-				::Const.Perks.PerkDefs.LegendDistantVisions,
 				::Const.Perks.PerkDefs.LegendTerrifyingVisage,
 			],
 			[ // 5
@@ -127,10 +123,7 @@ this.nggh_mod_hexe_commander_background <- ::inherit("scripts/skills/backgrounds
 
 	function addSpecializePerks() {
 		this.addPerkTreesToCustomPerkTree(this.m.CustomPerkTree, [
-			::Const.Perks.MediumArmorTree,
-			::Const.Perks.PhilosophyMagicTree,
-			::Const.Perks.ChefProfessionTree,
-			::Const.Perks.HealerClassTree
+			::Const.Perks.MediumArmorTree
 		]);
 
 		if (::Math.rand(1, 100) >= 95) {
@@ -149,7 +142,7 @@ this.nggh_mod_hexe_commander_background <- ::inherit("scripts/skills/backgrounds
 		this.m.CustomPerkTree[2].push(::Const.Perks.PerkDefs.LegendBallistics);
 		this.m.CustomPerkTree[3].push(::Const.Perks.PerkDefs.LegendMagicMissileFocus);
 		this.m.CustomPerkTree[5].push(::Const.Perks.PerkDefs.LegendHeightenedReflexes);
-		this.m.CustomPerkTree[6].push(::Const.Perks.PerkDefs.LegendMagicMissileMastery);
+		this.m.CustomPerkTree[6].push(::Const.Perks.PerkDefs.LegendMasteryMagicMissile);
 		this.addPerkTreesToCustomPerkTree(this.m.CustomPerkTree, [::Const.Perks.PolearmTree, ::Const.Perks.SlingTree]);
 	}
 
@@ -233,7 +226,7 @@ this.nggh_mod_hexe_commander_background <- ::inherit("scripts/skills/backgrounds
 	}
 
 	function onBuildDescription() {
-		return "Every since %name% was a child, she wanted everything, a greedy girl she was. Her plate was always fill with wonderous goodness, dressed in the finest outfit. But she can't have a charming looks or a true authority above others, that is why she stepped in the realm of dark art. \nShe was banished out of her home town for her dreadful deeds but at least she still kept her life, hiding herself in deep forest. With vengeance and greed powered her to seek more power, %name% has become a fearsome crone after years and years worth of practicing black magic and brewing strange potions. She brought waste to the town had banished her, not a single soul was spared, children was brewed into potions to return her youth, the adult were left to feed crows. \nBut soon something expectingly happened, %name% met a fools came to ruin her grand ritual. She was cursed in the end! Beautiful as goddess but powerless to the contract she has been eternally bounded.";
+		return ::Nggh_MagicConcept.Strings.nggh_mod_hexe_commander_background.Text;
 	}
 
 	function randomizeStartingStats(_properties) {
@@ -270,11 +263,11 @@ this.nggh_mod_hexe_commander_background <- ::inherit("scripts/skills/backgrounds
 			items.equip(::new("scripts/items/weapons/greenskins/goblin_staff"));
 		}
 
-		items.equip(::Const.World.Common.pickArmor([
+		items.equip(::Legends.Items.pickArmor([
 			[1, "ragged_dark_surcoat"],
 			[1, "thick_dark_tunic"]
 		]));
-		items.equip(::Const.World.Common.pickHelmet([
+		items.equip(::Legends.Items.pickHelmet([
 			[1, "witchhunter_hat"],
 			[2, "dark_cowl"],
 			[1, "hood"],

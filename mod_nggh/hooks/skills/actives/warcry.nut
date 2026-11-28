@@ -3,9 +3,9 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "A deafening roar to that can easily scare the shit out of you and raise morale for your warriors.";
+		m.Description = ::Nggh_MagicConcept.Strings.warcry.Description;
 		m.Icon = "skills/active_49.png";
-		m.IconDisabled = "skills/active_49_sw.png";
+		m.IconDisabled = "skills/nggh_active_49_sw.png";
 		m.Order = ::Const.SkillOrder.UtilityTargeted + 1;
 		m.MaxRange = 5;
 	}
@@ -27,25 +27,25 @@
 				id = 6,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Affects every entity within [color=" + ::Const.UI.Color.PositiveValue + "]" + (!::Nggh_MagicConcept.Mod.ModSettings.getSetting("balance_mode").getValue() ? getMaxRange() + 5 : getMaxRange()) + "[/color] tiles distance"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.warcry.Tooltip1, ::Const.UI.Color.PositiveValue, (!::Nggh_MagicConcept.Mod.ModSettings.getSetting("balance_mode").getValue() ? getMaxRange() + 5 : getMaxRange()))
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Triggers a positive morale check or rally allies"
+				text = ::Nggh_MagicConcept.Strings.warcry.Tooltip2
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Triggers a negative morale check to enemies"
+				text = ::Nggh_MagicConcept.Strings.warcry.Tooltip3
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Removes \'Sleeping\' status effect of anyone within range"
+				text = ::Nggh_MagicConcept.Strings.warcry.Tooltip4
 			}
 		]);
 		
@@ -54,7 +54,7 @@
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can only be used once per turn[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.warcry.Tooltip5, ::Const.UI.Color.NegativeValue)
 			});
 
 		return ret;

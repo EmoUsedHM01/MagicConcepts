@@ -153,7 +153,7 @@ this.nggh_mod_inhuman_player <- ::inherit("scripts/entity/tactical/player", {
 			if (ht == 0)
 				tooltip.remove(find);
 			else
-				tooltip[find].text = "Light Wounds (" + ht + " day" + (ht > 1 ? "s" : "") + ")";
+				tooltip[find].text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_inhuman_player.Tooltip, ht, (ht > 1 ? "s" : ""));
 		}
 
 		return tooltip;
@@ -202,13 +202,13 @@ this.nggh_mod_inhuman_player <- ::inherit("scripts/entity/tactical/player", {
 			local killedBy;
 
 			if (_fatalityType == ::Const.FatalityType.Devoured)
-				killedBy = "Devoured by a Nachzehrer";
+				killedBy = ::Nggh_MagicConcept.Strings.nggh_mod_inhuman_player.KilledBy1;
 			else if (_fatalityType == ::Const.FatalityType.Suicide)
-				killedBy = "Committed Suicide";
+				killedBy = ::Nggh_MagicConcept.Strings.nggh_mod_inhuman_player.KilledBy2;
 			else if (_skill.isType(::Const.SkillType.StatusEffect))
 				killedBy = _skill.getKilledString();
 			else if (_killer.getID() == this.getID())
-				killedBy = "Killed in battle";
+				killedBy = ::Nggh_MagicConcept.Strings.nggh_mod_inhuman_player.KilledBy3;
 			else {
 				if (_fatalityType == ::Const.FatalityType.Decapitated) {
 					killedBy = "Beheaded";
@@ -223,7 +223,7 @@ this.nggh_mod_inhuman_player <- ::inherit("scripts/entity/tactical/player", {
 					killedBy = _skill.getKilledString();
 				}
 
-				killedBy += " by " + _killer.getKilledName();
+				killedBy += ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_inhuman_player.Text, _killer.getKilledName());
 			}
 
 			::World.Statistics.addFallen(finalizeFallen({

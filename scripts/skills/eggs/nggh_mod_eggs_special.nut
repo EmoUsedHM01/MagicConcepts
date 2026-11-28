@@ -31,9 +31,9 @@ this.nggh_mod_eggs_special <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "special.egg_special";
-		this.m.Name = "Webknecht Eggs";
-		this.m.Description = "Show you how many ready-to-hatch eggs are available.";
-		this.m.Icon = "skills/status_effect_eggs.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_eggs_special.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_eggs_special.Description;
+		this.m.Icon = "skills/nggh_status_effect_eggs.png";
 		this.m.IconMini = "status_effect_eggs_mini";
 		this.m.Order = ::Const.SkillOrder.Trait - 1;
 		this.m.Type = ::Const.SkillType.Special | ::Const.SkillType.StatusEffect;
@@ -69,7 +69,7 @@ this.nggh_mod_eggs_special <- ::inherit("scripts/skills/skill", {
 				id = 9,
 				type = "text",
 				icon = "ui/icons/relations.png",
-				text = "Currently has [color=" + ::Const.UI.Color.PositiveValue + "]" + this.countSpiderlingNum() + "[/color] spiderling(s)"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_eggs_special.Tooltip, ::Const.UI.Color.PositiveValue, this.countSpiderlingNum())
 			},
 		];
 		

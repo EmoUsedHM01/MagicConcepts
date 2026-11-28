@@ -5,10 +5,10 @@ this.nggh_mod_kraken_command_squeeze_skill <- ::inherit("scripts/skills/skill", 
 	function create()
 	{
 		this.m.ID = "actives.mod_kraken_command_squeeze";
-		this.m.Name = "Squeeze Prey";
-		this.m.Description = "Tighten your grip, squeeze out the life of your poor prey.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_command_squeeze_skill.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_command_squeeze_skill.Description;
 		this.m.Icon = "skills/active_147.png";
-		this.m.IconDisabled = "skills/active_147_sw.png";
+		this.m.IconDisabled = "skills/nggh_active_147_sw.png";
 		this.m.Overlay = "active_147";
 		this.m.SoundOnUse = [
 			"sounds/enemies/dlc2/krake_choke_01.wav",
@@ -50,19 +50,19 @@ this.nggh_mod_kraken_command_squeeze_skill <- ::inherit("scripts/skills/skill", 
 				id = 4,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = "Inflicts [color=" + ::Const.UI.Color.DamageValue + "]" + damage_regular_min + "[/color] - [color=" + ::Const.UI.Color.DamageValue + "]" + damage_regular_max + "[/color] damage to hitpoints, of which [color=" + ::Const.UI.Color.DamageValue + "]0[/color] - [color=" + ::Const.UI.Color.DamageValue + "]" + damage_direct_max + "[/color] can ignore armor"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_command_squeeze_skill.Tooltip1, ::Const.UI.Color.DamageValue, damage_regular_min, ::Const.UI.Color.DamageValue, damage_regular_max, ::Const.UI.Color.DamageValue, ::Const.UI.Color.DamageValue, damage_direct_max)
 			},
 			{
 				id = 5,
 				type = "text",
 				icon = "ui/icons/armor_damage.png",
-				text = "Inflicts [color=" + ::Const.UI.Color.DamageValue + "]" + damage_armor_min + "[/color] - [color=" + ::Const.UI.Color.DamageValue + "]" + damage_armor_max + "[/color] damage to armor"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_command_squeeze_skill.Tooltip2, ::Const.UI.Color.DamageValue, damage_armor_min, ::Const.UI.Color.DamageValue, damage_armor_max)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Affects all ensnared targets"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_command_squeeze_skill.Tooltip3
 			}
 		]);
 		return ret;

@@ -6,7 +6,7 @@ this.nggh_mod_afterimage_effect <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "effects.afterimage";
-		this.m.Name = "Afterimage";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_afterimage_effect.Name;
 		this.m.Icon = "skills/status_effect_102.png";
 		this.m.IconMini = "status_effect_102_mini";
 		this.m.Overlay = "status_effect_102";
@@ -24,13 +24,13 @@ this.nggh_mod_afterimage_effect <- ::inherit("scripts/skills/skill", {
 		}
 		else
 		{
-			return this.m.Name + " (x" + this.m.Count + ")";
+			return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_afterimage_effect.Text1, this.m.Name, this.m.Count);
 		}
 	}
 
 	function getDescription()
 	{
-		return "This character creates afterimage when teleporting, making it harder for the enemy to hit you. This effect will wear off at the start of your next turn.";
+		return ::Nggh_MagicConcept.Strings.nggh_mod_afterimage_effect.Text2;
 	}
 
 	function getTooltip()
@@ -50,13 +50,13 @@ this.nggh_mod_afterimage_effect <- ::inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/melee_defense.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + (15 + 5 * this.m.Count) + "[/color] Melee Defense"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_afterimage_effect.Tooltip1, ::Const.UI.Color.PositiveValue, (15 + 5 * this.m.Count))
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/ranged_defense.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + (15 + 5 * this.m.Count) + "[/color] Ranged Defense"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_afterimage_effect.Tooltip2, ::Const.UI.Color.PositiveValue, (15 + 5 * this.m.Count))
 			},
 		];
 	}

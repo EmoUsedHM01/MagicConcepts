@@ -6,6 +6,7 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 		IsOnDeserializing = false,
 		IsSavingModifier = false,
 		IsSavingBackgroundType = false,
+		Modifiers = null,
 
 		TempData = null,
 		CharmID = null,
@@ -63,7 +64,7 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 	{
 		this.character_background.create();
 		this.m.ID = "background.charmed";
-		this.m.BackgroundDescription = "A victim who has fallen for your wicked charm, now is no less than a slave for the mistress's desire.";
+		this.m.BackgroundDescription = ::Nggh_MagicConcept.Strings.nggh_mod_charmed_background.BackgroundDescription;
 		this.m.HiringCost = 0;
 		this.m.DailyCost = 0;
 		this.m.Order = -1;
@@ -102,6 +103,11 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 
 		this.character_background.onUpdate(_properties);
 
+		if (this.m.Modifiers == null && !this.m.IsSavingModifier && data != null && ("Custom" in data) && typeof data.Custom == "table" && ("BgModifiers" in data.Custom) && data.Custom.BgModifiers != null)
+			this.m.Modifiers = ::Nggh_MagicConcept.convertBgModifiers(data.Custom.BgModifiers);
+
+		if (this.m.Modifiers != null) ::Nggh_MagicConcept.applyBgModifiers(_properties, this.m.Modifiers);
+
 		if (data != null && ("onUpdate" in data) && typeof data.onUpdate == "function") data.onUpdate.call(this, _properties);
 	}
 
@@ -134,8 +140,6 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 		if (data != null) this.m.AttMods = ::nggh_deepCopy(data.StatMod);
 
 		if (!this.isHuman()) this.addBackgroundType(::Const.BackgroundType.Combat);
-
-		if (!this.m.IsSavingModifier && data != null && ("Custom" in data) && typeof data.Custom == "table" && ("BgModifiers" in data.Custom) && data.Custom.BgModifiers != null) this.m.Modifiers = ::nggh_deepCopy(data.Custom.BgModifiers);
 
 		if (data != null && ("onAdded" in data) && typeof data.onAdded == "function") data.onAdded.call(this);
 
@@ -221,9 +225,6 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 	function pickCurrentLevel()
 	{
 		local r = ::Math.rand(1, 3);
-
-		if (r == 1) 
-			r += this.calculateAdditionalRecruitmentLevels();
 
 		if (::World.getTime().Days >= 150) 
 			r += 1;
@@ -321,7 +322,7 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 
 		foreach (i, Const in perks )
 		{
-			::World.Assets.getOrigin().addScenarioPerk(this, ::Const.Perks.PerkDefs[Const], i);
+			if (Const in ::Const.Perks.PerkDefs) ::World.Assets.getOrigin().addScenarioPerk(this, ::Const.Perks.PerkDefs[Const], i);
 		}
 
 		if (data != null && ("onBuildPerkTree" in data) && typeof data.onBuildPerkTree == "function") data.onBuildPerkTree.call(this);
@@ -457,7 +458,7 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 					id = 9,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = "Reduce AP cost of all melee attack skills by [color=" + ::Const.UI.Color.PositiveValue + "]1[/color] "
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charmed_background.Tooltip1, ::Const.UI.Color.PositiveValue)
 				})
 			}
 
@@ -465,7 +466,7 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 				id = 10,
 				type = "text",
 				icon = "ui/icons/warning.png",
-				text = "Receive [color=" + ::Const.UI.Color.NegativeValue + "]penalties[/color] if the total penalty to Maximum Fatigue from body and head armor above " + ::Const.Goblin.ArmorFatigueThreshold
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charmed_background.Tooltip2, ::Const.UI.Color.NegativeValue, ::Const.Goblin.ArmorFatigueThreshold)
 			});
 		}
 		
@@ -491,32 +492,6 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 		_out.writeU8(this.m.Race);
 		_out.writeBool(this.m.IsSavingModifier);
 		_out.writeBool(this.m.IsSavingBackgroundType);
-
-		if (this.m.IsSavingModifier) {
-			_out.writeF32(this.m.Modifiers.Ammo);
-			_out.writeF32(this.m.Modifiers.ArmorParts);
-			_out.writeF32(this.m.Modifiers.Meds);
-			_out.writeF32(this.m.Modifiers.Stash);
-			_out.writeF32(this.m.Modifiers.Healing);
-			_out.writeF32(this.m.Modifiers.Injury);
-			_out.writeF32(this.m.Modifiers.Repair);
-			_out.writeF32(this.m.Modifiers.Salvage);
-			_out.writeF32(this.m.Modifiers.Crafting);
-			_out.writeF32(this.m.Modifiers.Barter);
-			_out.writeF32(this.m.Modifiers.ToolConsumption);
-			_out.writeF32(this.m.Modifiers.MedConsumption);
-			_out.writeF32(this.m.Modifiers.Hunting);
-			_out.writeF32(this.m.Modifiers.Fletching);
-			_out.writeF32(this.m.Modifiers.Scout);
-			_out.writeF32(this.m.Modifiers.Gathering);
-			_out.writeF32(this.m.Modifiers.Training);
-			_out.writeF32(this.m.Modifiers.Enchanting);
-
-			foreach ( _mod in this.m.Modifiers.Terrain )
-			{
-				_out.writeF32(_mod);
-			}
-		}
 
 		if (this.m.IsSavingBackgroundType) {
 			local backgroundTypes = [];
@@ -549,31 +524,6 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 		this.m.IsSavingModifier = _in.readBool();
 		this.m.IsSavingBackgroundType = _in.readBool();
 
-		if (this.m.IsSavingModifier) {
-			this.m.Modifiers.Ammo = _in.readF32();
-			this.m.Modifiers.ArmorParts = _in.readF32();
-			this.m.Modifiers.Meds = _in.readF32();
-			this.m.Modifiers.Stash = _in.readF32();
-			this.m.Modifiers.Healing = _in.readF32();
-			this.m.Modifiers.Injury = _in.readF32();
-			this.m.Modifiers.Repair = _in.readF32();
-			this.m.Modifiers.Salvage = _in.readF32();
-			this.m.Modifiers.Crafting = _in.readF32();
-			this.m.Modifiers.Barter = _in.readF32();
-			this.m.Modifiers.ToolConsumption = _in.readF32();
-			this.m.Modifiers.MedConsumption = _in.readF32();
-			this.m.Modifiers.Hunting = _in.readF32();
-			this.m.Modifiers.Fletching = _in.readF32();
-			this.m.Modifiers.Scout = _in.readF32();
-			this.m.Modifiers.Gathering = _in.readF32();
-			this.m.Modifiers.Training = _in.readF32();
-			this.m.Modifiers.Enchanting = _in.readF32();
-
-			for( local i = 0; i != this.m.Modifiers.Terrain.len(); ++i )
-			{
-				this.m.Modifiers.Terrain[i] = _in.readF32();
-			}
-		}
 		
 		if (this.m.IsSavingBackgroundType) {
 			local num = _in.readI8();

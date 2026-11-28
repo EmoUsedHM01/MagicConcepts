@@ -5,7 +5,7 @@ this.perk_nggh_serpent_venom <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.serpent_venom";
 		this.m.Name = ::Const.Strings.PerkName.NggHSerpentVenom;
 		this.m.Description = ::Const.Strings.PerkDescription.NggHSerpentVenom;
-		this.m.Icon = "ui/perks/perk_venomous.png";
+		this.m.Icon = "skills/status_effect_54.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;
@@ -32,7 +32,7 @@ this.perk_nggh_serpent_venom <- ::inherit("scripts/skills/skill", {
 			if (this.m.SoundOnUse.len() != 0)
 				::Sound.play(::MSU.Array.rand(this.m.SoundOnUse), ::Const.Sound.Volume.RacialEffect * 1.5, _targetEntity.getPos());
 
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_targetEntity) + " is poisoned");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_serpent_venom.Log, ::Const.UI.getColorizedEntityName(_targetEntity)));
 		}
 
 		local poison = _targetEntity.getSkills().getSkillByID("effects.spider_poison");

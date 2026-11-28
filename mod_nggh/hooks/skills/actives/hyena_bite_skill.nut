@@ -7,9 +7,9 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "Ripping off your enemy face with your powerful hyena jaw. Can easily cause bleeding.";
+		m.Description = ::Nggh_MagicConcept.Strings.hyena_bite_skill.Description;
 		m.Icon = "skills/active_197.png";
-		m.IconDisabled = "skills/active_197_sw.png";
+		m.IconDisabled = "skills/nggh_active_197_sw.png";
 	}
 
 	q.setRestrained <- function( _f )
@@ -46,7 +46,7 @@
 			id = 8,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Inflicts additional stacking [color=" + ::Const.UI.Color.DamageValue + "]" + damage + "[/color] bleeding damage per turn, for 2 turns"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.hyena_bite_skill.Tooltip, ::Const.UI.Color.DamageValue, damage)
 		});
 		return ret;
 	}

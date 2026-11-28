@@ -12,7 +12,7 @@ perk_nggh_serpent_giant <- ::inherit("scripts/skills/skill", {
 		m.ID = "perk.serpent_giant";
 		m.Name = ::Const.Strings.PerkName.NggHSerpentGiant;
 		m.Description = ::Const.Strings.PerkDescription.NggHSerpentGiant;
-		m.Icon = "ui/perks/perk_giant_serpent.png";
+		m.Icon = "ui/perks/nggh_perk_giant_serpent.png";
 		m.Type = ::Const.SkillType.Perk;
 		m.Order = ::Const.SkillOrder.Perk;
 		m.IsActive = false;

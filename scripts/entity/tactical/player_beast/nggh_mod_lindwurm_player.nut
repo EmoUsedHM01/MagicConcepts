@@ -320,7 +320,7 @@ this.nggh_mod_lindwurm_player <- ::inherit("scripts/entity/tactical/nggh_mod_pla
 		if (tail != null) {
 			this.m.Tail = ::WeakTableRef(tail);
 			//this.m.Tail.setBody(this);
-			this.m.Tail.setName(this.getName() + "\'s Tail");
+			this.m.Tail.setName(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_lindwurm_player.Text, this.getName()));
 			this.m.Tail.setFaction(this.getFaction());
 			this.m.Tail.setVariant(this.getFlags().get("Type"), this.getSprite("body").getBrush().Name);
 			this.addPerksAndTraits();
@@ -342,7 +342,7 @@ this.nggh_mod_lindwurm_player <- ::inherit("scripts/entity/tactical/nggh_mod_pla
 				"trait.legend_double_tongued",
 				"trait.legend_seductive",
 				"trait.determined",
-				"trait.legend_gift_of_people",
+				"trait.legend_charming",
 				"special.mood_check",
 				"special.stats_collector",
 				"terrain.hidden",

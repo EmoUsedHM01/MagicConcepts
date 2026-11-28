@@ -5,7 +5,7 @@ this.perk_nggh_charm_enemy_goblin <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.charm_enemy_goblin";
 		this.m.Name = ::Const.Strings.PerkName.NggHCharmEnemyGoblin;
 		this.m.Description = ::Const.Strings.PerkDescription.NggHCharmEnemyGoblin;
-		this.m.Icon = "ui/perks/charmed_goblin_01.png";
+		this.m.Icon = "ui/perks/nggh_charmed_goblin_01.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;

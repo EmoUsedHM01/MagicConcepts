@@ -14,7 +14,7 @@ this.perk_nggh_bdsm_mask_on <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.bdsm_mask_on";
 		this.m.Name = ::Const.Strings.PerkName.NggH_BDSM_MaskOn;
 		this.m.Description = ::Const.Strings.PerkDescription.NggH_BDSM_MaskOn;
-		this.m.Icon = "ui/perks/perk_bdsm_mask_on.png";
+		this.m.Icon = "ui/perks/nggh_perk_bdsm_mask_on.png";
 		this.m.IconMini = "perk_bdsm_mask_on_mini";
 		this.m.Type = ::Const.SkillType.Perk | ::Const.SkillType.StatusEffect;
 		this.m.Order = ::Const.SkillOrder.Perk;
@@ -25,7 +25,7 @@ this.perk_nggh_bdsm_mask_on <- ::inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "Mask on! whip ready! Honey, we will have some fun time soon.";
+		return ::Nggh_MagicConcept.Strings.perk_nggh_bdsm_mask_on.Text;
 	}
 
 	function getTooltip()
@@ -39,13 +39,13 @@ this.perk_nggh_bdsm_mask_on <- ::inherit("scripts/skills/skill", {
 					id = 6,
 					type = "text",
 					icon = "ui/icons/bravery.png",
-					text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + (this.m.Bonus * this.m.Mult) + "%[/color] Resolve"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_bdsm_mask_on.Tooltip1, ::Const.UI.Color.PositiveValue, (this.m.Bonus * this.m.Mult))
 				},
 				{
 					id = 6,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = "[color=" + ::Const.UI.Color.NegativeValue + "]Whip[/color] and [color=" + ::Const.UI.Color.NegativeValue + "]Disarm[/color] active skills build up [color=" + ::Const.UI.Color.PositiveValue + "]" + this.m.Bonus + "[/color] less Fatigue"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_bdsm_mask_on.Tooltip2, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.PositiveValue, this.m.Bonus)
 				},
 			]);
 		}
@@ -55,14 +55,14 @@ this.perk_nggh_bdsm_mask_on <- ::inherit("scripts/skills/skill", {
 				{
 					id = 6,
 					type = "text",
-					icon = "ui/tooltips/bravery.png",
-					text = "[color=" + ::Const.UI.Color.NegativeValue + "]-" + (this.m.Bonus * this.m.Mult) + "%[/color] Resolve"
+					icon = "ui/icons/bravery.png",
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_bdsm_mask_on.Tooltip3, ::Const.UI.Color.NegativeValue, (this.m.Bonus * this.m.Mult))
 				},
 				{
 					id = 6,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = "[color=" + ::Const.UI.Color.NegativeValue + "]Whip[/color] and [color=" + ::Const.UI.Color.NegativeValue + "]Disarm[/color] active skills build up [color=" + ::Const.UI.Color.NegativeValue + "]" + this.m.Bonus + "[/color] more Fatigue"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_bdsm_mask_on.Tooltip4, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue, this.m.Bonus)
 				},
 			]);
 		}

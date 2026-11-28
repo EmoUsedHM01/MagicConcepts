@@ -8,7 +8,7 @@ this.perk_nggh_simp_level_up <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.simp_level_up";
 		this.m.Name = ::Const.Strings.PerkName.NggH_Simp_LevelUp;
 		this.m.Description = ::Const.Strings.PerkDescription.NggH_Simp_LevelUp;
-		this.m.Icon = "ui/perks/perk_simp_level_up.png";
+		this.m.Icon = "ui/perks/nggh_perk_simp_level_up.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;

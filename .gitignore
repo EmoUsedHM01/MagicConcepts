@@ -7,3 +7,7 @@ gfx/mods/brushes/
 *.bbbuilder/
 .editorconfig
 .utils/
+build/
+.build_cache/
+.build_config.py
+__pycache__/

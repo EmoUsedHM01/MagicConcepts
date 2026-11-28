@@ -7,9 +7,9 @@ this.nggh_mod_goblin_leader_armor <- ::inherit("scripts/items/legend_armor/legen
 		this.m.Variant = 1;
 		this.updateVariant();
 		this.m.ID = "armor.body.goblin_leader_armor";
-		this.m.Name = "Overseer Battle Armor";
-		this.m.Description = "A sturdy metal armor with added padding, decorated to show off the authority of its owner.";
-		this.m.IconLarge = "armor/inventory_goblin_body_armor.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_leader_armor.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_leader_armor.Description;
+		this.m.IconLarge = "armor/nggh_inventory_goblin_body_armor.png";
 		this.m.SlotType = ::Const.ItemSlot.Body;
 		this.m.ShowOnCharacter = true;
 		this.m.ImpactSound = ::Const.Sound.ArmorChainmailImpact;
@@ -26,7 +26,7 @@ this.nggh_mod_goblin_leader_armor <- ::inherit("scripts/items/legend_armor/legen
 		this.m.Sprite = "bust_goblin_03_armor_01";
 		this.m.SpriteDamaged = "bust_goblin_03_armor_01_damaged";
 		this.m.SpriteCorpse = "bust_goblin_03_armor_01_dead";
-		this.m.Icon = "armor/icon_goblin_03_armor_01.png";
+		this.m.Icon = "armor/nggh_icon_goblin_03_armor_01.png";
 	}
 
 	function onEquip()

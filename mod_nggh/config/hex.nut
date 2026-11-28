@@ -26,8 +26,8 @@ if (!("Hex" in ::Const))
 	"effects.goblin_poison",
 	"effects.insect_swarm",
 	"effects.legend_baffled",
-	"effects.legend_dazed",
-	"effects.legend_grazed_effect",
+	"effects.legend_stupefied",
+	"effects.legend_grazed",
 	"effects.legend_redback_spider_poison",
 	"effects.mummy_curse"
 	"effects.shellshocked",

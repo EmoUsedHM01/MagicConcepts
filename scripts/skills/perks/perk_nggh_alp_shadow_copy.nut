@@ -5,7 +5,7 @@ this.perk_nggh_alp_shadow_copy <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.shadow_copy";
 		this.m.Name = ::Const.Strings.PerkName.NggHAlpShadowCopy;
 		this.m.Description = ::Const.Strings.PerkDescription.NggHAlpShadowCopy;
-		this.m.Icon = "ui/perks/perk_afterimage.png";
+		this.m.Icon = "ui/perks/nggh_perk_afterimage.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;

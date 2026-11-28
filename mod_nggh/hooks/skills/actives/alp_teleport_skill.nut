@@ -3,7 +3,7 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "Fading out your physical body then reappearing at another place.";
+		m.Description = ::Nggh_MagicConcept.Strings.alp_teleport_skill.Description;
 		m.Icon = "skills/active_160.png";
 		m.IconDisabled = "skills/active_160.png";
 		m.Overlay = "active_160";

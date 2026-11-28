@@ -5,7 +5,7 @@ nggh_mod_RSW_lucky <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		::Legends.Effects.onCreate(this, ::Legends.Effect.NgGHRswLucky);
-		m.Description = "Rune Sigil: Fortune";
+		m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_RSW_lucky.Description;
 		m.Icon = "ui/rune_sigils/legend_rune_sigil.png";
 		m.Type = ::Const.SkillType.Special | ::Const.SkillType.StatusEffect;
 		m.Order = ::Const.SkillOrder.VeryLast;
@@ -24,7 +24,7 @@ nggh_mod_RSW_lucky <- ::inherit("scripts/skills/skill", {
 		local rolled = ::Math.rand(1, 100);
 		
 		if (rolled > chance) {
-			::Tactical.EventLog.log("Hope you get lucky next time " + " (Chance: " + chance + ", Rolled: " + rolled + ")");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_RSW_lucky.Log1, chance, rolled));
 			return;
 		}
 		
@@ -42,7 +42,7 @@ nggh_mod_RSW_lucky <- ::inherit("scripts/skills/skill", {
 		tile.Items.push(item);
 		tile.IsContainingItems = true;
 		item.m.Tile = tile;
-		::Tactical.EventLog.logEx("[color=" + ::Const.UI.Color.NegativeValue + "]Wow!!![/color] you get [color=#0b0084]" + item.getName() + "[/color] as a drop from " + ::Const.UI.getColorizedEntityName(actor) + "\'s Fortune rune");
+		::Tactical.EventLog.logEx(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_RSW_lucky.Log2, ::Const.UI.Color.NegativeValue, item.getName(), ::Const.UI.getColorizedEntityName(actor)));
 	}
 
 });

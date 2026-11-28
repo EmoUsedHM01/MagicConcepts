@@ -7,8 +7,8 @@ this.nggh_mod_unhold_helmet_heavy <- ::inherit("scripts/items/legend_helmets/leg
 		this.m.Variant = 1;
 		this.updateVariant();
 		this.m.ID = "armor.head.unhold_helmet_heavy";
-		this.m.Name = "Unhold Metal Helmet";
-		this.m.Description = "Heavy metal helmet for a giant, offers great protection.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_helmet_heavy.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_helmet_heavy.Description;
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
 		this.m.HideHair = false;
@@ -32,7 +32,7 @@ this.nggh_mod_unhold_helmet_heavy <- ::inherit("scripts/items/legend_helmets/leg
 		this.m.Sprite = "bust_armored_unhold_head_" + variant;
 		this.m.SpriteDamaged = "bust_armored_unhold_head_" + variant + "_damaged";
 		this.m.SpriteCorpse = "bust_armored_unhold_head_" + variant + "_dead";
-		this.m.Icon = "helmets/inventory_armored_unhold_head_01.png";
+		this.m.Icon = "helmets/nggh_inventory_armored_unhold_head_01.png";
 	}
 
 	function getLootLayers()

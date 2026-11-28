@@ -1,6 +1,6 @@
 this.nggh_mod_named_unhold_fur_legend_upgrade <- ::inherit("scripts/items/legend_armor/legend_named_armor_upgrade", {
 	m = {
-		DefaultName = "Fur Cloak",
+		DefaultName = ::Nggh_MagicConcept.Strings.nggh_mod_named_unhold_fur_legend_upgrade.DefaultName,
 		SpecialValue = 20
 	},
 	function create()
@@ -8,13 +8,13 @@ this.nggh_mod_named_unhold_fur_legend_upgrade <- ::inherit("scripts/items/legend
 		this.legend_named_armor_upgrade.create();
 		this.m.ID = "legend_named_armor_upgrade.unhold_fur";
 		this.m.Type = ::Const.Items.ArmorUpgrades.Cloak;
-		this.m.Name = "Unhold Fur Cloak";
-		this.m.Description = "A thick cloak made out of a Frost Unhold\'s majestic white fur. Can be worn atop any armor to make the wearer more resilient against ranged weapons.";
-		this.m.ArmorDescription = "A cloak of thick white fur has been attached to this armor to make it more resilient against ranged weapons.";
-		this.m.Icon = "armor_upgrades/named_upgrade_02.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_named_unhold_fur_legend_upgrade.Name1;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_named_unhold_fur_legend_upgrade.Description;
+		this.m.ArmorDescription = ::Nggh_MagicConcept.Strings.nggh_mod_named_unhold_fur_legend_upgrade.ArmorDescription;
+		this.m.Icon = "armor_upgrades/nggh_named_upgrade_02.png";
 		this.m.IconLarge = this.m.Icon;
-		this.m.OverlayIcon = "armor_upgrades/icon_named_upgrade_02.png";
-		this.m.OverlayIconLarge = "armor_upgrades/inventory_named_upgrade_02.png";
+		this.m.OverlayIcon = "armor_upgrades/nggh_icon_named_upgrade_02.png";
+		this.m.OverlayIconLarge = "armor_upgrades/nggh_inventory_named_upgrade_02.png";
 		this.m.SpriteFront = "upgrade_02_front";
 		this.m.SpriteBack = "upgrade_02_back";
 		this.m.SpriteDamagedFront = "upgrade_02_front_damaged";
@@ -50,7 +50,7 @@ this.nggh_mod_named_unhold_fur_legend_upgrade <- ::inherit("scripts/items/legend
 			return;
 		}
 
-		this.m.Name = _prefix + "\'s " + this.m.DefaultName;
+		this.m.Name = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_unhold_fur_legend_upgrade.Name2, _prefix, this.m.DefaultName);
 	}
 
 	function getTooltip()
@@ -60,7 +60,7 @@ this.nggh_mod_named_unhold_fur_legend_upgrade <- ::inherit("scripts/items/legend
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Reduces any ranged damage to the body by [color=" + ::Const.UI.Color.NegativeValue + "]-" + this.m.SpecialValue + "%[/color]"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_unhold_fur_legend_upgrade.Tooltip, ::Const.UI.Color.NegativeValue, this.m.SpecialValue)
 		});
 		return result;
 	}
@@ -71,7 +71,7 @@ this.nggh_mod_named_unhold_fur_legend_upgrade <- ::inherit("scripts/items/legend
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Reduces any ranged damage to the body by [color=" + ::Const.UI.Color.NegativeValue + "]-" + this.m.SpecialValue + "%[/color]"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_unhold_fur_legend_upgrade.Tooltip, ::Const.UI.Color.NegativeValue, this.m.SpecialValue)
 		});
 	}
 

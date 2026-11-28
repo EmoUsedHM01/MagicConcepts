@@ -146,13 +146,13 @@
 		{
 			if (screen.ID == "SinisterDeal")
 			{
-				screen.Text = "[img]gfx/ui/events/event_106.png[/img]{%randombrother% whistles and tips his cap at the beautiful ladies which have arrived seemingly out of nowhere to swoon before the company. You hold the sellsword back and step forward, but before you can speak one of the women holds her hands up and strides to meet you.%SPEECH_ON%Let me show you my true self, sellsword.%SPEECH_OFF%Her arms go to her sides and there turn grey and shrivel like wet almond skin. Once bright and silken hair falls out in long wispy strands until her grotesque skull is bared, the last roots there holding clumped assemblage of gnats and lice like final congregates upon a dying world. She bows, her face up toward you with a yellow grin shorn across it.%SPEECH_ON%We\'ve great power, sellsword, of this you surely see. I offer you a deal.%SPEECH_OFF%She produces a tiny vial in each hand, one carrying a drop of green liquid, the other blue. She smiles and spins them in her fingers as she talks.%SPEECH_ON%A drink for the body, or for the spirit. Men would kill for either. I offer you one in exchange for the firstborn\'s life. Or you want to keep one of my slave as a pet. What worth is the offspring of a stranger? You\'ve slaughtered your fair share, have you not? Stand aside, sellsword, and let us have this one. Or confront us, risk your men\'s lives, and your own, all for some runt who won\'t remember your face in due time. It\'s your choice.%SPEECH_OFF%}";
+				screen.Text = ::Nggh_MagicConcept.Strings.legend_hunting_coven_leader_contract.Text10;
 				screen.start <- function()
 				{
 					if (::World.getPlayerRoster().getSize() < ::World.Assets.getBrothersMax())
 					{
 						this.Options.push({
-							Text = "I desire a loyal slave to do my bidding.",
+							Text = ::Nggh_MagicConcept.Strings.legend_hunting_coven_leader_contract.Text1,
 							function getResult()
 							{
 								return "SinisterDealCharmedSlave";
@@ -165,18 +165,18 @@
 
 		this.m.Screens.push({
 			ID = "SinisterDealCharmedSlave",
-			Title = "Near %townname%",
-			Text = "[img]gfx/ui/events/event_106.png[/img]{With a flip of her hand and a bump of her wrist the witch shunts the green and blue vial down her sleeve.%SPEECH_ON%A smart man you are, sellsword.%SPEECH_OFF%She snorts harshly, her fat nose shriveling into a maggot\'s girth before flopping back down.%SPEECH_ON%I do sense sharp minded men in your blood, sellsword. I\'d almost want to have the blood for myself.%SPEECH_OFF%Her eyes stare at you like a cat upon a delimbed cricket, a cricket which still dares to move. But then her smile returns, more gum than teeth, more black than pink.%SPEECH_ON%Ah, well, a deal is a deal. Here you are.%SPEECH_OFF% As she speaks a creature comes out of the shadow behind her, it lowers its head at you. Distracted by it when you look back the witches are gone. You hear the faint cry of horrific torture, its distance seemingly both near and far, and you\'ve little doubt that it is the demise of %employer%\'s firstborn.}",
+			Title = ::Nggh_MagicConcept.Strings.legend_hunting_coven_leader_contract.Title,
+			Text = ::Nggh_MagicConcept.Strings.legend_hunting_coven_leader_contract.Text11,
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Too good a trade to refuse.",
+					Text = ::Nggh_MagicConcept.Strings.legend_hunting_coven_leader_contract.Text2,
 					function getResult()
 					{
 						::World.Assets.addBusinessReputation(::Const.World.Assets.ReputationOnContractBetrayal);
-						::World.FactionManager.getFaction(this.Contract.getFaction()).addPlayerRelation(::Const.World.Assets.RelationCivilianContractFail * 2, "Betrayed " + this.Contract.getEmployer().getName() + " and struck a deal with witches");
+						::World.FactionManager.getFaction(this.Contract.getFaction()).addPlayerRelation(::Const.World.Assets.RelationCivilianContractFail * 2, ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_hunting_coven_leader_contract.Text3, this.Contract.getEmployer().getName()));
 						::World.Contracts.finishActiveContract(true);
 						return;
 					}
@@ -188,7 +188,7 @@
 				local roster = ::World.getPlayerRoster();
 				local r = ::MSU.Array.rand(::Const.CharmedListSpecialContract);
 				local entity = roster.create("scripts/entity/tactical/player_beast/" + r);
-				entity.worsenMood(1.0, "Being sold out by master");
+				entity.worsenMood(1.0, ::Nggh_MagicConcept.Strings.legend_hunting_coven_leader_contract.Text4);
 				entity.setStartValuesEx();
 				entity.onHired();
 
@@ -196,20 +196,20 @@
 				this.List.push({
 					id = 10,
 					icon = entity.getBackground().getIcon(),
-					text = entity.getName() + " has joined your company"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_hunting_coven_leader_contract.Tooltip, entity.getName())
 				});
 			}
 
 		});
 		this.m.Screens.push({
 			ID = "HiringHexe",
-			Title = "Near %townname%",
-			Text = "[img]gfx/ui/events/event_106.png[/img]{A lone woman crosses your path and approaches between a gap of trees.%SPEECH_ON% Let us not fight immediately, I have an offer to tell you. You surely know who am i, don\'t you?%SPEECH_OFF%You gesture  her to continue.%SPEECH_ON%You see, I\'ve great power, don\'t you think power like this would be needed at some time. Let me have the firstborn\'s life in exchange of my service. You won\'t regret for allowing me joining your company, i can guarantee that. Think about.%SPEECH_OFF%}",
+			Title = ::Nggh_MagicConcept.Strings.legend_hunting_coven_leader_contract.Title,
+			Text = ::Nggh_MagicConcept.Strings.legend_hunting_coven_leader_contract.Text12,
 			Image = "",
 			List = [],
 			Options = [
 				{
-					Text = "I will never yield that boy to you hags. To arms!",
+					Text = ::Nggh_MagicConcept.Strings.legend_hunting_coven_leader_contract.Text5,
 					function getResult()
 					{
 						local p = ::World.State.getLocalCombatProperties(::World.State.getPlayer().getPos());
@@ -225,7 +225,7 @@
 
 				},
 				{
-					Text = "Welcome to the company, sister!",
+					Text = ::Nggh_MagicConcept.Strings.legend_hunting_coven_leader_contract.Text6,
 					function getResult()
 					{
 						return "SinisterDealHireHexe";
@@ -235,18 +235,18 @@
 		});
 		this.m.Screens.push({
 			ID = "SinisterDealHireHexe",
-			Title = "Near %townname%",
-			Text = "[img]gfx/ui/events/event_106.png[/img]{The witch smiles.%SPEECH_ON%A man is nothing without an able body to maneuver him through the world. Thanks for letting me be a part of your company. Well then please allow me to fetch my pay.%SPEECH_OFF%. The witch walks quickly through you then puts on a sprint likes a cat pounds at its prey. A lone cry is all that\'s left, piping up in else where near here. No doubt it is the demise of %employer%\'s firstborn.}",
+			Title = ::Nggh_MagicConcept.Strings.legend_hunting_coven_leader_contract.Title,
+			Text = ::Nggh_MagicConcept.Strings.legend_hunting_coven_leader_contract.Text13,
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Be quick! We don\'t have time to play around",
+					Text = ::Nggh_MagicConcept.Strings.legend_hunting_coven_leader_contract.Text7,
 					function getResult()
 					{
 						::World.Assets.addBusinessReputation(::Const.World.Assets.ReputationOnContractBetrayal);
-						::World.FactionManager.getFaction(this.Contract.getFaction()).addPlayerRelation(::Const.World.Assets.RelationCivilianContractFail * 2, "Betrayed " + this.Contract.getEmployer().getName() + " and struck a deal with witches");
+						::World.FactionManager.getFaction(this.Contract.getFaction()).addPlayerRelation(::Const.World.Assets.RelationCivilianContractFail * 2, ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_hunting_coven_leader_contract.Text3, this.Contract.getEmployer().getName()));
 						::World.Contracts.finishActiveContract(true);
 						return;
 					}
@@ -265,7 +265,7 @@
 				this.List.push({
 					id = 10,
 					icon = hexe.getBackground().getIcon(),
-					text = hexe.getName() + " has joined your company"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_hunting_coven_leader_contract.Tooltip, hexe.getName())
 				});
 
 				foreach ( _bro in roster.getAll() )
@@ -280,8 +280,8 @@
 						continue;
 					}
 
-					_bro.worsenMood(2.0, "A witch has joined " + ::World.Assets.getName());
-					_bro.worsenMood(2.0, "Suspect you to be a heretic");
+					_bro.worsenMood(2.0, ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_hunting_coven_leader_contract.Text8, ::World.Assets.getName()));
+					_bro.worsenMood(2.0, ::Nggh_MagicConcept.Strings.legend_hunting_coven_leader_contract.Text9);
 
 					if (_bro.getMoodState() < ::Const.MoodState.Neutral)
 					{

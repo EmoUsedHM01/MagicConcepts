@@ -1,7 +1,7 @@
 ::Nggh_MagicConcept <- {
 	ID = "mod_nggh_magic_concept",
 	Name = "NgGH\'s Magic Concept",
-	Version = "3.0.0-beta.90",
+	Version = "3.1.0",
 	ForceWhipPerk = false,
 	Class = {},
 };
@@ -9,10 +9,10 @@
 ::Nggh_MagicConcept.HooksMod <- ::Hooks.register(::Nggh_MagicConcept.ID, ::Nggh_MagicConcept.Version, "NecrOwO\'s Forbidden Magic");
 
 // mods need to run this mod
-::Nggh_MagicConcept.HooksMod.require(["mod_msu >= 1.2.7", "mod_legends >= 19.3.0-alpha1"]);
+::Nggh_MagicConcept.HooksMod.require(["mod_msu >= 1.9.0", "mod_legends >= 19.5.0"]);
 
 // this queue is to load the mod
-::Nggh_MagicConcept.HooksMod.queue([">mod_msu", ">mod_legends"], function () {
+::Nggh_MagicConcept.HooksMod.queue([">mod_msu", ">mod_legends", "<mod_sellswords"], function () {
 	// define mod class of this mod
 	::Nggh_MagicConcept.Mod <- ::MSU.Class.Mod(::Nggh_MagicConcept.ID, ::Nggh_MagicConcept.Version, ::Nggh_MagicConcept.Name);
 
@@ -28,7 +28,10 @@
 	// important consts and objects
 	::Is_PTR_Exist <- ::Hooks.hasMod("mod_legends_PTR");
 	::Is_PlanYourPerks_Exist <- ::Hooks.hasMod("mod_plan_perks");
-	::Is_AccessoryCompanions_Exist <- ::Hooks.hasMod("mod_AC");
+	::Is_AccessoryCompanions_Exist <- ::Hooks.hasMod("mod_ACU");
+
+	// every text of the mod, load it before anything that shows text
+	::include("mod_nggh/strings.nut");
 
 	// set up mod settings
 	::Nggh_MagicConcept.mod_settings();

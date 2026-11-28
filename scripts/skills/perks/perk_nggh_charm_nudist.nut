@@ -6,7 +6,7 @@ this.perk_nggh_charm_nudist <- ::inherit("scripts/skills/skill", {
 	{
 		this.m.ID = "perk.charm_nudist";
 		this.m.Name = ::Const.Strings.PerkName.NggHCharmNudist;
-		this.m.Icon = "ui/perks/perk_charm_nudist.png";
+		this.m.Icon = "ui/perks/nggh_perk_charm_nudist.png";
 		this.m.Type = ::Const.SkillType.Perk | ::Const.SkillType.StatusEffect;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;
@@ -34,7 +34,7 @@ this.perk_nggh_charm_nudist <- ::inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "True slut!!! I mean a true beauty can easily catch other\'s heart with her sexy body. Gain nimble if you have no clothes or helm. Stacks with nimble.";
+		return ::Nggh_MagicConcept.Strings.perk_nggh_charm_nudist.Text;
 	}
 
 	function getTooltip()
@@ -51,13 +51,13 @@ this.perk_nggh_charm_nudist <- ::inherit("scripts/skills/skill", {
 					id = 6,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = "Only receive [color=" + ::Const.UI.Color.PositiveValue + "]" + fm + "%[/color] of any damage to hitpoints from attacks"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_charm_nudist.Tooltip1, ::Const.UI.Color.PositiveValue, fm)
 				},
 				{
 					id = 6,
 					type = "text",
 					icon = "ui/icons/health.png",
-					text = "Increases chance to charm a target by [color=" + ::Const.UI.Color.PositiveValue + "]+5%[/color]"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_charm_nudist.Tooltip2, ::Const.UI.Color.PositiveValue)
 				},
 			]);
 
@@ -68,7 +68,7 @@ this.perk_nggh_charm_nudist <- ::inherit("scripts/skills/skill", {
 			id = 6,
 			type = "text",
 			icon = "ui/tooltips/warning.png",
-			text = "[color=" + ::Const.UI.Color.NegativeValue + "]This character isn\'t nude[/color]"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_charm_nudist.Tooltip3, ::Const.UI.Color.NegativeValue)
 		});
 
 		return tooltip;

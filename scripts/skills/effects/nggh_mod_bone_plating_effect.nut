@@ -10,10 +10,10 @@ this.nggh_mod_bone_plating_effect <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "effects.bone_plating";
-		this.m.Name = "Bone Plating";
-		this.m.Icon = "skills/boneplating_effect.png";
-		this.m.IconMini = "mini_boneplating_effect";
-		this.m.Overlay = "boneplating_effect";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_bone_plating_effect.Name;
+		this.m.Icon = "skills/legend_bone_plating_effect.png";
+		this.m.IconMini = "legend_bone_plating_effect_mini";
+		this.m.Overlay = "legend_bone_plating_effect";
 		this.m.SoundOnHitArmor = [
 			"sounds/enemies/skeleton_hurt_01.wav",
 			"sounds/enemies/skeleton_hurt_02.wav",
@@ -29,7 +29,7 @@ this.nggh_mod_bone_plating_effect <- ::inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "Can Completely absorbs " + (this.m.Count == 1 ? "1 hit" : "up to " + this.m.Count + " hits") + " which doesn\'t ignore armor";
+		return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_bone_plating_effect.Text3, (this.m.Count == 1 ? ::Nggh_MagicConcept.Strings.nggh_mod_bone_plating_effect.Text1 : ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_bone_plating_effect.Text2, this.m.Count)));
 	}
 
 	function onBeforeDamageReceived(_attacker, _skill, _hitInfo, _properties)
@@ -38,7 +38,7 @@ this.nggh_mod_bone_plating_effect <- ::inherit("scripts/skills/skill", {
 			return;
 
 		_properties.DamageReceivedTotalMult = 0.0;
-		::Tactical.EventLog.logEx("Damage absorbed by Bone Plating");
+		::Tactical.EventLog.logEx(::Nggh_MagicConcept.Strings.nggh_mod_bone_plating_effect.Log);
 		::Sound.play(::MSU.Array.rand(this.m.SoundOnHitArmor), ::Const.Sound.Volume.Skill * this.m.SoundVolume, this.getContainer().getActor().getPos());
 		this.spawnIcon(this.m.Overlay, this.getContainer().getActor().getTile());
 		

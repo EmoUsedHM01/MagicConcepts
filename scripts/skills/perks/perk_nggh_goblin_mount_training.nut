@@ -5,7 +5,7 @@ this.perk_nggh_goblin_mount_training <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.mount_training";
 		this.m.Name = ::Const.Strings.PerkName.NggHGoblinMountTraining;
 		this.m.Description = ::Const.Strings.PerkDescription.NggHGoblinMountTraining;
-		this.m.Icon = "ui/perks/impulse_perk.png";
+		this.m.Icon = "ui/perks/legend_horse_impulsion.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;

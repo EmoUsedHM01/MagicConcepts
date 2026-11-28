@@ -14,8 +14,8 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Name = "Living Heartwood";
-		m.Description = "As guardians of the forest, a Heartwood Schrat has an incredibly resilient body that no other wood can match. Any part of its broken body part could grow into a living schrat too.";
+		m.Name = ::Nggh_MagicConcept.Strings.legend_greenwood_schrat_racial.Name;
+		m.Description = ::Nggh_MagicConcept.Strings.legend_greenwood_schrat_racial.Description;
 		m.Icon = "skills/status_effect_86.png";
 		m.IconMini = "status_effect_86_mini";
 		m.Type = ::Const.SkillType.Racial | ::Const.SkillType.StatusEffect;
@@ -54,19 +54,19 @@
 				id = 10,
 				type = "text",
 				icon = "ui/icons/sturdiness.png",
-				text = "Takes [color=" + ::Const.UI.Color.PositiveValue + "]" + ::Math.round((1.0 - getDamageRec()) * 100) + "%[/color] less damage if is equipped with a shield"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_greenwood_schrat_racial.Tooltip1, ::Const.UI.Color.PositiveValue, ::Math.round((1.0 - getDamageRec()) * 100))
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Has a [color=" + ::Const.UI.Color.PositiveValue + "]" + chance + "%[/color] to spawn a \'Greenwood Sapling\' after taking at least [color=" + ::Const.UI.Color.PositiveValue + "]" + ::Math.floor(actor.getHitpointsMax() * m.HPThresholdToProc) + "[/color] hitpoint damage"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_greenwood_schrat_racial.Tooltip2, ::Const.UI.Color.PositiveValue, chance, ::Const.UI.Color.PositiveValue, ::Math.floor(actor.getHitpointsMax() * m.HPThresholdToProc))
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Is [color=" + ::Const.UI.Color.PositiveValue + "]resistant[/color] against ranged or piercing Damage"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_greenwood_schrat_racial.Tooltip3, ::Const.UI.Color.PositiveValue)
 			},
 		];
 	}

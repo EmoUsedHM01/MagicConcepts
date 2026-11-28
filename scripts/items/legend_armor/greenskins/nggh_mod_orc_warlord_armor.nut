@@ -7,8 +7,8 @@ this.nggh_mod_orc_warlord_armor <- ::inherit("scripts/items/legend_armor/legend_
 		this.m.Variant = 1;
 		this.updateVariant();
 		this.m.ID = "armor.body.orc_warlord_armor";
-		this.m.Name = "Warlord Battle Gear";
-		this.m.Description = "A makeshift armor made from the armors of his greatest trophy.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_orc_warlord_armor.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_orc_warlord_armor.Description;
 		this.m.SlotType = ::Const.ItemSlot.Body;
 		this.m.ShowOnCharacter = true;
 		this.m.ImpactSound = ::Const.Sound.ArmorHalfplateImpact;
@@ -25,8 +25,8 @@ this.nggh_mod_orc_warlord_armor <- ::inherit("scripts/items/legend_armor/legend_
 		this.m.Sprite = "bust_orc_04_armor_01";
 		this.m.SpriteDamaged = "bust_orc_04_armor_01_damaged";
 		this.m.SpriteCorpse = "bust_orc_04_armor_01_dead";
-		this.m.Icon = "armor/icon_orc_04_armor_01.png";
-		this.m.IconLarge = "armor/inventory_goblin_body_armor.png";
+		this.m.Icon = "armor/nggh_icon_orc_04_armor_01.png";
+		this.m.IconLarge = "armor/nggh_inventory_goblin_body_armor.png";
 	}
 
 	function onEquip()
@@ -42,7 +42,7 @@ this.nggh_mod_orc_warlord_armor <- ::inherit("scripts/items/legend_armor/legend_
 			id = 10,
 			type = "text",
 			icon = "ui/icons/bravery.png",
-			text = "[color=" + ::Const.UI.Color.PositiveValue + "]+10%[/color] Resolve"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_orc_warlord_armor.Tooltip, ::Const.UI.Color.PositiveValue)
 		});
 		return result;
 	}

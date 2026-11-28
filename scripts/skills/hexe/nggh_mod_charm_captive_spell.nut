@@ -12,10 +12,10 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "spells.charm_captive";
-		this.m.Name = "Captive Charm";
-		this.m.Description = "A powerful charm that can permanently turn an enemy into a faithful slave. Affected target will be mesmerized by your charm and unable to do anything for the rest of the battle.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Description;
 		this.m.Icon = "skills/active_120.png";
-		this.m.IconDisabled = "skills/active_120_sw.png";
+		this.m.IconDisabled = "skills/nggh_active_120_sw.png";
 		this.m.Overlay = "active_120";
 		this.m.SoundOnUse = [
 			"sounds/enemies/dlc2/hexe_charm_kiss_01.wav",
@@ -68,19 +68,19 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Has a range of [color=" + ::Const.UI.Color.PositiveValue + "]" + this.getMaxRange() + "[/color] tiles"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip1, ::Const.UI.Color.PositiveValue, this.getMaxRange())
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/hitchance.png",
-				text = "Has [color=" + ::Const.UI.Color.PositiveValue + "]+10%[/color] chance to charm any target that is next to you"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip2, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Inflicts a permanent [color=" + ::Const.UI.Color.NegativeValue + "]Charmed[/color] effect on a target"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip3, ::Const.UI.Color.NegativeValue)
 			}
 		]);
 
@@ -90,7 +90,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 				id = 99,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]You are not allowed to use this in the arena[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip4, ::Const.UI.Color.NegativeValue)
 			});
 
 			return ret;
@@ -105,7 +105,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 				id = 10,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]You can not charm any more foe[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip5, ::Const.UI.Color.NegativeValue)
 			});
 		}
 		else
@@ -114,7 +114,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 				id = 10,
 				type = "text",
 				icon = "ui/icons/action_points.png",
-				text = "Can charm [color=" + ::Const.UI.Color.NegativeValue + "]" + count + "[/color] foe(s) in this battle"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip6, ::Const.UI.Color.NegativeValue, count)
 			});
 		}
 
@@ -200,7 +200,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 			if (roll > chance)
 			{
 				if (!_user.isHiddenToPlayer() && !target.isHiddenToPlayer())
-					::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + " resists being charmed thanks to his resolve (Chance: " + chance + ", Rolled: " + roll + ")");
+					::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Log1, ::Const.UI.getColorizedEntityName(target), chance, roll));
 				
 				if (chance == 0)
 					return;
@@ -219,7 +219,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 			}
 			*/
 
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + " has been captive by your charm (Chance: " + chance + ", Rolled: " + roll + ")");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Log2, ::Const.UI.getColorizedEntityName(target), chance, roll));
 			
 			if (this.charm(_user, target) != null)
 				::Tactical.Entities.getFlags().increment("CharmedCount");
@@ -275,7 +275,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 		}
 		
 		local victim = ::World.getTemporaryRoster().create("scripts/entity/tactical/" + data.Script);
-		victim.improveMood(2.0, "Found a new purpose of life. To serve " + _user.getNameOnly() + "! Of course!");
+		victim.improveMood(2.0, ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Text1, _user.getNameOnly()));
 
 		local background = ::new("scripts/skills/backgrounds/nggh_mod_charmed_background");
 		background.setTempData(data);
@@ -400,8 +400,8 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 			"perk.mastery_charm",
 			"perk.boobas_charm",
 			"perk.charm_nudist",
-			"trait.gift_of_people",
-			"trait.seductive",
+			"trait.legend_charming",
+			"trait.legend_seductive",
 		];
 	}
 	
@@ -465,7 +465,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/icons/cancel.png",
-				text = "Reach limit"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip7
 			});
 			
 			return ret;
@@ -475,7 +475,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/icons/cancel.png",
-				text = "Extremely high resistance"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip8
 			});
 			
 			return ret;
@@ -485,7 +485,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/icons/cancel.png",
-				text = "Immune to charm"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip9
 			});
 			
 			return ret;
@@ -495,7 +495,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/icons/cancel.png",
-				text = "Mindless"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip10
 			});
 			
 			return ret;
@@ -505,7 +505,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/icons/cancel.png",
-				text = "Possessed"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip11
 			});
 			
 			return ret;
@@ -515,7 +515,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/icons/cancel.png",
-				text = "Already charmed"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip12
 			});
 			
 			return ret;
@@ -525,7 +525,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/icons/cancel.png",
-				text = "Why?"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip13
 			});
 			
 			return ret;
@@ -535,11 +535,11 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 		{
 			foreach ( r in requirements )
 			{
-				if (r == "Can\'t be charmed")
+				if (r == ::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Text2)
 				{
 					ret.push({
 						icon = "ui/tooltips/warning.png",
-						text = red("Can\'t be charmed")
+						text = red(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Text2)
 					});
 
 					::logError("Fail to evaluating " + targetEntity.getName() + ". Reason is unknown")
@@ -548,7 +548,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 				
 				ret.push({
 					icon = "ui/tooltips/warning.png",
-					text = "Require " + red(r) + " perk"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip14, red(r))
 				});
 			}
 			
@@ -559,18 +559,18 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/icons/mood_02.png",
-				text = "Failed attempt(s): " + red(attempts) + "/" + red(this.m.MaxAttempt)
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip15, red(attempts), red(this.m.MaxAttempt))
 			});
 		}
 
 		ret.extend([
 			{
 				icon = "ui/icons/bravery.png",
-				text = "Your charm strength: [color=#0b0084]" + CasterPower + "[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip16, CasterPower)
 			},
 			{
 				icon = "ui/icons/bravery.png",
-				text = "Target\'s resistance: [color=#0b0084]" + resist + "[/color]" 
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip17, resist) 
 			}
 		]);
 
@@ -579,21 +579,21 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 	    case ::Const.EntityType.LegendStollwurm:
 	        ret.push({
 				icon = "ui/icons/chance_to_hit_head.png",
-				text = "A " + red("Fearsome Monster")
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip18, red(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Text3))
 			});
 			break;
 
 	    case ::Const.EntityType.TricksterGod:
 	       	ret.push({
 				icon = "ui/icons/chance_to_hit_head.png",
-				text = "A " + red("God")
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip18, red(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Text4))
 			});
 			break;
 
 	    case ::Const.EntityType.Kraken:
 	        ret.push({
 				icon = "ui/icons/chance_to_hit_head.png",
-				text = "A " + red("Eldritch Horror")
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip18, red(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Text5))
 			});
 	        break;
 		}
@@ -635,14 +635,14 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/tooltips/positive.png",
-				text = green(::Math.abs(difficultyPenalty) + "%") + " Difficulty"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip19, green(::Math.abs(difficultyPenalty) + "%"))
 			});
 		}
 		else 
 		{
 			ret.push({
 				icon = "ui/tooltips/negative.png",
-				text = red(::Math.abs(difficultyPenalty) + "%") + " Difficulty"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip19, red(::Math.abs(difficultyPenalty) + "%"))
 			});
 		}
 
@@ -650,7 +650,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/tooltips/positive.png",
-				text = green((attempts * 4) + "%") + " Failed attempt(s)"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip20, green((attempts * 4) + "%"))
 			});
 		}
 		
@@ -681,7 +681,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/tooltips/positive.png",
-				text = green(::Math.min(20, count * 4) + "%") + " Whipped (x" + count + ")"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip21, green(::Math.min(20, count * 4) + "%"), count)
 			});
 		}
 
@@ -689,7 +689,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/tooltips/positive.png",
-				text = green("15%") + " Temporarily charmed"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip22, green("15%"))
 			});
 		}
 
@@ -699,7 +699,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/tooltips/positive.png",
-				text = green((debuff * 2) + "%") + " Debuff"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip23, green((debuff * 2) + "%"))
 			});
 		}
 
@@ -707,7 +707,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/tooltips/negative.png",
-				text = red(::Math.floor(resist * 0.75) + "%") + " Unharmed"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip24, red(::Math.floor(resist * 0.75) + "%"))
 			});	
 		}
 		else
@@ -718,7 +718,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 			
 			ret.push({
 				icon = "ui/tooltips/positive.png",
-				text = green(hpMod + "%") + " " + (hpLeft <= 0.6 ? "Severe injury" : "Light injury") 
+				text = green(hpMod + "%") + " " + (hpLeft <= 0.6 ? ::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Text6 : ::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Text7) 
 			});
 		}
 
@@ -726,7 +726,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/tooltips/positive.png",
-				text = green(threatBonus + "%") + " Intimidated"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip25, green(threatBonus + "%"))
 			});
 		}
 			
@@ -736,7 +736,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/tooltips/positive.png",
-				text = green(modAllies + "%") + " Surrounded"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip26, green(modAllies + "%"))
 			});
 		}
 
@@ -746,7 +746,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/tooltips/negative.png",
-				text = red(modEnemies + "%") + " Allies nearby"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip27, red(modEnemies + "%"))
 			});
 		}
 
@@ -754,7 +754,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/tooltips/positive.png",
-				text = green("10%") + " Too close"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Tooltip28, green("10%"))
 			});
 		}
 		
@@ -767,7 +767,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 		local requirements = ::Const.CharmedUtilities.TypeToInfo(_targetEntity, true);
 		
 		if (requirements == null || typeof requirements != "array")
-			return _isForToolTips ? ["Can\'t be charmed"] : false;
+			return _isForToolTips ? [::Nggh_MagicConcept.Strings.nggh_mod_charm_captive_spell.Text2] : false;
 		
 		if (_targetEntity.getSkills().hasSkill("racial.champion") && requirements.find("NggHCharmSpec") == null)
 			requirements.push("NggHCharmSpec");

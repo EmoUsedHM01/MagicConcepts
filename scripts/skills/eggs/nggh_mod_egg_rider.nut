@@ -4,9 +4,9 @@ this.nggh_mod_egg_rider <- ::inherit("scripts/skills/nggh_mod_rider_skill", {
 	{
 		this.nggh_mod_rider_skill.create();
 		this.m.ID = "special.egg_rider";
-		this.m.Name = "On A Ride";
-		this.m.Description = "What are you looking at? Never seen people taking an Uber?";
-		this.m.Icon = "skills/status_effect_eggs.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_egg_rider.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_egg_rider.Description;
+		this.m.Icon = "skills/nggh_status_effect_eggs.png";
 		this.m.IconMini = "status_effect_eggs_mini";
 	}
 
@@ -17,7 +17,7 @@ this.nggh_mod_egg_rider <- ::inherit("scripts/skills/nggh_mod_rider_skill", {
 			return this.m.Description;
 		}
 		
-		return "You\'re riding on [color=#1e468f]" + this.getManager().getMount().getName() + "[/color]! There are advantages for doing it, mobility for example. But in the end, there is another life for you to worry for.";
+		return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_egg_rider.Text, this.getManager().getMount().getName());
 	}
 	
 	function onAfterUpdate( _properties )

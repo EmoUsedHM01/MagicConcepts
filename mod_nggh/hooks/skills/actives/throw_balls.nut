@@ -19,7 +19,7 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Has a [color=" + ::Const.UI.Color.PositiveValue + "]" + m.StaggerChance + "%[/color] chance to stagger on a hit"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.throw_balls.Tooltip, ::Const.UI.Color.PositiveValue, m.StaggerChance)
 			});
 
 		return ret;
@@ -29,7 +29,7 @@
 	{
 		if (_skill == this && _targetEntity.isAlive() && ::Math.rand(1, 100) <= m.StaggerChance) {
 			_targetEntity.getSkills().add(::new("scripts/skills/effects/staggered_effect"));
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(getContainer().getActor()) + " has staggered " + ::Const.UI.getColorizedEntityName(_targetEntity) + " for 2 turns");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.throw_balls.Log, ::Const.UI.getColorizedEntityName(getContainer().getActor()), ::Const.UI.getColorizedEntityName(_targetEntity)));
 		}
 	}
 

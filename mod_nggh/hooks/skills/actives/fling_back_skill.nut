@@ -3,9 +3,9 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "Grab a target and throw them behind you in order to advance forward. Can be used on allies.";
+		m.Description = ::Nggh_MagicConcept.Strings.fling_back_skill.Description;
 		m.Icon = "skills/active_111.png";
-		m.IconDisabled = "skills/active_111_sw.png";
+		m.IconDisabled = "skills/nggh_active_111_sw.png";
 		m.IsIgnoringRiposte = true;
 		m.IsSpearwallRelevant = false;
 	}
@@ -18,13 +18,13 @@
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]Throws[/color] an target away and [color=" + ::Const.UI.Color.PositiveValue + "]Steps Forward[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.fling_back_skill.Tooltip1, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Deals [color=" + ::Const.UI.Color.NegativeValue + "]Fall Damage[/color] depending on the [color=" + ::Const.UI.Color.NegativeValue + "]Height[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.fling_back_skill.Tooltip2, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue)
 			}
 		]);
 
@@ -33,7 +33,7 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Has a [color=" + ::Const.UI.Color.PositiveValue + "]100%[/color] chance to daze"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.fling_back_skill.Tooltip3, ::Const.UI.Color.PositiveValue)
 			});
 		
 		return ret;
@@ -52,12 +52,17 @@
 			m.ActionPointCost -= 1;
 	}
 
+	q.onTriggeredMovement = @(__original) function( _skill, _targetEntity, _hitInfo )
+	{
+		__original(_skill, _targetEntity, _hitInfo);
+
+		if (_skill == this && _hitInfo.DamageRegular > 0 && isUpgraded())
+			_hitInfo.DamageRegular *= 2.0;
+	}
+
 	q.onKnockedDown = @(__original) function( _entity, _tag )
 	{
 		local isSpecialized = _tag.Skill.isUpgraded();
-
-		if (_tag.HitInfo.DamageRegular > 0 && isSpecialized)
-			_tag.HitInfo.DamageRegular *= 2.0;
 
 		__original(_entity, _tag);
 
@@ -73,7 +78,7 @@
 			_entity.getSkills().add(::new("scripts/skills/effects/dazed_effect"));
 
 			if (!_entity.isHiddenToPlayer())
-				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_tag.Attacker) + " has dazed " + ::Const.UI.getColorizedEntityName(_entity) + " for one turn");
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.fling_back_skill.Log, ::Const.UI.getColorizedEntityName(_tag.Attacker), ::Const.UI.getColorizedEntityName(_entity)));
 		}
 	}
 

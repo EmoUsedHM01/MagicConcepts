@@ -1,6 +1,6 @@
 this.nggh_mod_named_hyena_fur_legend_upgrade <- ::inherit("scripts/items/legend_armor/legend_named_armor_upgrade", {
 	m = {
-		DefaultName = "Fur Mantle"
+		DefaultName = ::Nggh_MagicConcept.Strings.nggh_mod_named_hyena_fur_legend_upgrade.DefaultName
 		SpecialValue = 15
 	},
 	function create()
@@ -8,13 +8,13 @@ this.nggh_mod_named_hyena_fur_legend_upgrade <- ::inherit("scripts/items/legend_
 		this.legend_named_armor_upgrade.create();
 		this.m.ID = "legend_named_armor_upgrade.hyena_fur";
 		this.m.Type = ::Const.Items.ArmorUpgrades.Attachment;
-		this.m.Name = "Hyena Fur Mantle";
-		this.m.Description = "Furs taken from ferocious hyenas, cured and sewn together to be worn as a beast hunter\'s trophy around the neck. Donning the skin of a beast like this bolsters one\'s drive to action.";
-		this.m.ArmorDescription = "A mantle of hyena furs has been attached to this armor, which bolsters the wearer\'s drive to action.";
-		this.m.Icon = "armor_upgrades/named_upgrade_26.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_named_hyena_fur_legend_upgrade.Name1;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_named_hyena_fur_legend_upgrade.Description;
+		this.m.ArmorDescription = ::Nggh_MagicConcept.Strings.nggh_mod_named_hyena_fur_legend_upgrade.ArmorDescription;
+		this.m.Icon = "armor_upgrades/nggh_named_upgrade_26.png";
 		this.m.IconLarge = this.m.Icon;
-		this.m.OverlayIcon = "armor_upgrades/icon_named_upgrade_26.png";
-		this.m.OverlayIconLarge = "armor_upgrades/inventory_named_upgrade_26.png";
+		this.m.OverlayIcon = "armor_upgrades/nggh_icon_named_upgrade_26.png";
+		this.m.OverlayIconLarge = "armor_upgrades/nggh_inventory_named_upgrade_26.png";
 		this.m.SpriteFront = "upgrade_26_front";
 		this.m.SpriteBack = "upgrade_26_back";
 		this.m.SpriteDamagedFront = "upgrade_26_front_damaged";
@@ -51,7 +51,7 @@ this.nggh_mod_named_hyena_fur_legend_upgrade <- ::inherit("scripts/items/legend_
 			return;
 		}
 
-		this.m.Name = _prefix + "\'s " + this.m.DefaultName;
+		this.m.Name = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_hyena_fur_legend_upgrade.Name2, _prefix, this.m.DefaultName);
 	}
 
 	function getTooltip()
@@ -61,7 +61,7 @@ this.nggh_mod_named_hyena_fur_legend_upgrade <- ::inherit("scripts/items/legend_
 			id = 15,
 			type = "text",
 			icon = "ui/icons/initiative.png",
-			text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + this.m.SpecialValue + "[/color] Initiative"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_hyena_fur_legend_upgrade.Tooltip, ::Const.UI.Color.PositiveValue, this.m.SpecialValue)
 		});
 		return result;
 	}
@@ -72,7 +72,7 @@ this.nggh_mod_named_hyena_fur_legend_upgrade <- ::inherit("scripts/items/legend_
 			id = 15,
 			type = "text",
 			icon = "ui/icons/initiative.png",
-			text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + this.m.SpecialValue + "[/color] Initiative"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_hyena_fur_legend_upgrade.Tooltip, ::Const.UI.Color.PositiveValue, this.m.SpecialValue)
 		});
 	}
 

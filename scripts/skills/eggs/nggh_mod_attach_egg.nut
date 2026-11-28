@@ -3,10 +3,10 @@ this.nggh_mod_attach_egg <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.attach_egg";
-		this.m.Name = "Stick on Spider";
-		this.m.Description = "Get carried by a friendly spider. Ohh! my eight-leg Uber is here.";
-		this.m.Icon = "ui/perks/active_attach_egg.png";
-		this.m.IconDisabled = "ui/perks/active_attach_egg_sw.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_attach_egg.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_attach_egg.Description;
+		this.m.Icon = "ui/perks/nggh_active_attach_egg.png";
+		this.m.IconDisabled = "ui/perks/nggh_active_attach_egg_sw.png";
 		this.m.Overlay = "active_attach_egg";
 		this.m.SoundOnUse = [
 			"sounds/enemies/dlc2/giant_spider_egg_spawn_01.wav",
@@ -110,7 +110,7 @@ this.nggh_mod_attach_egg <- ::inherit("scripts/skills/skill", {
 		if (rider_skill != null) rider_skill.setTemporarySpiderMount(e, _item);
 		_item.setLink(rider_skill);
 		::Tactical.TurnSequenceBar.removeEntity(e);
-		::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " takes a ride on " + ::Const.UI.getColorizedEntityName(e));
+		::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_attach_egg.Log, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(e)));
 
 		// make all fodder spiderlings to become meat shield for the eggs to escape
 		if (::Tactical.State.m.IsAutoRetreat)
@@ -128,7 +128,7 @@ this.nggh_mod_attach_egg <- ::inherit("scripts/skills/skill", {
 					a.getAIAgent().setActor(a);
 					a.getAIAgent().removeBehavior(::Const.AI.Behavior.ID.Protect);
 
-			    	local protect = ::new("scripts/ai/tactical/behaviors/ai_protect_person");
+			    	local protect = ::new("scripts/ai/tactical/behaviors/nggh_mod_ai_protect_person");
 			    	protect.setVIP(_user);
 			    	a.getAIAgent().addBehavior(protect);
 			    }

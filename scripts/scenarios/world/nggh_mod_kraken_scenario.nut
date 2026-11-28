@@ -4,8 +4,8 @@ this.nggh_mod_kraken_scenario <- ::inherit("scripts/scenarios/world/starting_sce
 	function create()
 	{
 		this.m.ID = "scenario.kraken";
-		this.m.Name = "Beast of Beasts";
-		this.m.Description = "[p=c][img]gfx/ui/events/event_103.png[/img][/p][p]What if you can play as a kraken?.\n\n[color=#bcad8c]Only You:[/color] Start with only one starter and the campaign will end if said starter dies.\n[color=#bcad8c]Beast of Beasts:[/color] As you can see you are a fearsome Kraken.\n[color=#bcad8c]Stranger Thing:[/color] Your food spoils at much slower rate, also gains strange meat whenever you kill an enemy, don\'t ask why.\n[color=#c90000]Kaiju Fight:[/color] Have an epic battle with another Kraken at start, it\'s not optional thou.[/p]";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_scenario.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_scenario.Description;
 		this.m.Difficulty = 1;
 		this.m.Order = 110;
 		this.m.StartingBusinessReputation = 500;
@@ -27,7 +27,7 @@ this.nggh_mod_kraken_scenario <- ::inherit("scripts/scenarios/world/starting_sce
 		kraken.setStartValuesEx();
 		kraken.m.HireTime = ::Time.getVirtualTimeF();
 		kraken.getSprite("miniboss").setBrush("bust_miniboss_lone_wolf");
-		kraken.getBackground().m.RawDescription = "A true terror of the depth has decided to start its hunt on the land of human. Time to hunt and kill, let your hunger be satiated with fresh prey.";
+		kraken.getBackground().m.RawDescription = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_scenario.RawDescription;
 		kraken.getBackground().buildDescription(true);
 		kraken.getSkills().removeByID("trait.survivor");
 		kraken.getSkills().removeByID("trait.loyal");

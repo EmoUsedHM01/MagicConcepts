@@ -1,7 +1,7 @@
 ::Const.Perks.Hexe_BDSM_Tree <- {
 	ID = "Hexe_BDSM_Tree",
-	Name = "Dommy Mommy",
-	Descriptions = ["kinky stuffs"],
+	Name = ::Nggh_MagicConcept.Strings.perk_trees.Name1,
+	Descriptions = [::Nggh_MagicConcept.Strings.perk_trees.Text1],
 	Tree = [
 		[
 			::Const.Perks.PerkDefs.NggH_BDSM_WhipLash,
@@ -27,8 +27,8 @@
 
 ::Const.Perks.HexeBeastCharmAdvancedTree <- {
 	ID = "HexeBeastCharmAdvancedTree",
-	Name = "Advanced Charm Beast",
-	Descriptions = ["charm beast advance"],
+	Name = ::Nggh_MagicConcept.Strings.perk_trees.Name2,
+	Descriptions = [::Nggh_MagicConcept.Strings.perk_trees.Text2],
 	Tree = [
 		[],
 		[],
@@ -50,8 +50,8 @@
 
 ::Const.Perks.HexeBeastCharmTree <- {
 	ID = "HexeBeastCharmTree",
-	Name = "Basic Charm Beast",
-	Descriptions = ["charm beast basic"],
+	Name = ::Nggh_MagicConcept.Strings.perk_trees.Name3,
+	Descriptions = [::Nggh_MagicConcept.Strings.perk_trees.Text3],
 	Tree = [
 		[],
 		[
@@ -72,8 +72,8 @@
 
 ::Const.Perks.HexeBasicTree <- {
 	ID = "HexeBasicTree",
-	Name = "Basic Charm",
-	Descriptions = ["hexe basic"],
+	Name = ::Nggh_MagicConcept.Strings.perk_trees.Name4,
+	Descriptions = [::Nggh_MagicConcept.Strings.perk_trees.Text4],
 	Tree = [
 		[],
 		[
@@ -95,7 +95,7 @@
 
 ::Const.Perks.HexeHexTree <- {
 	ID = "HexeHexTree",
-	Name = "Hex",
+	Name = ::Nggh_MagicConcept.Strings.perk_trees.Name5,
 	Descriptions = ["hex"],
 	Tree = [
 		[],
@@ -116,8 +116,8 @@
 
 ::Const.Perks.HexeSpecializedHexTree <- {
 	ID = "HexeSpecializedHexTree",
-	Name = "Specialized Hex",
-	Descriptions = ["specialized hex"],
+	Name = ::Nggh_MagicConcept.Strings.perk_trees.Name6,
+	Descriptions = [::Nggh_MagicConcept.Strings.perk_trees.Text5],
 	Tree = [
 		[],
 		[],
@@ -136,7 +136,7 @@
 
 ::Const.Perks.LuftTree <- {
 	ID = "LuftTree",
-	Name = "Luft\'s Tricks",
+	Name = ::Nggh_MagicConcept.Strings.perk_trees.Name7,
 	Descriptions = ["Luft"],
 	Tree = [
 		[],
@@ -174,8 +174,8 @@
 
 ::Const.Perks.NggH_SimpTree <- {
 	ID = "NggH_SimpTree",
-	Name = "Simp",
-	Descriptions = ["Nuh uh! You\'re a simp."],
+	Name = ::Nggh_MagicConcept.Strings.perk_trees.Name8,
+	Descriptions = [::Nggh_MagicConcept.Strings.perk_trees.Text6],
 	Tree = [
 		[],
 		[
@@ -197,11 +197,10 @@
 
 ::Const.Perks.NggH_MiscTree <- {
 	ID = "NggH_MiscTree",
-	Name = "Misc",
+	Name = ::Nggh_MagicConcept.Strings.perk_trees.Name9,
 	Descriptions = ["Misc"],
 	Tree = [
 		[
-			::Const.Perks.PerkDefs.LegendBoondockBlade,
 			::Const.Perks.PerkDefs.NggHMiscDaytime
 		],
 		[],
@@ -220,8 +219,8 @@
 
 ::Const.Perks.NggH_GoblinMountTree <- {     
 	ID = "NggH_GoblinMountTree",
-	Name = "Mounting",
-	Descriptions = ["goblin mount"],
+	Name = ::Nggh_MagicConcept.Strings.perk_trees.Name10,
+	Descriptions = [::Nggh_MagicConcept.Strings.perk_trees.Text7],
 	WeightMultipliers = [
 		{Multiplier = 0.0, Tree = ::Const.Perks.DaggerTree},
 		{Multiplier = 0.0, Tree = ::Const.Perks.CrossbowTree},
@@ -248,7 +247,7 @@
 
 ::Const.Perks.NggH_AlpTree <- {
 	ID = "NggH_AlpTree",
-	Name = "Alp",
+	Name = ::Nggh_MagicConcept.Strings.perk_trees.Name11,
 	Descriptions = ["alp"],
 	Tree = [
 		[
@@ -276,8 +275,8 @@
 
 ::Const.Perks.NggH_DemonAlpTree <- {
 	ID = "NggH_DemonAlpTree",
-	Name = "Demonology",
-	Descriptions = ["demon alp"],
+	Name = ::Nggh_MagicConcept.Strings.perk_trees.Name12,
+	Descriptions = [::Nggh_MagicConcept.Strings.perk_trees.Text8],
 	Tree = [
 		[
 			::Const.Perks.PerkDefs.NggHAlpFieceFlame,
@@ -301,7 +300,7 @@
 
 ::Const.Perks.NggH_WolfTree <- {
 	ID = "NggH_WolfTree",
-	Name = "Canine",
+	Name = ::Nggh_MagicConcept.Strings.perk_trees.Name13,
 	Descriptions = ["wolf"],
 	Tree = [
 		[],
@@ -323,7 +322,7 @@
 
 ::Const.Perks.NggH_HyenaTree <- {
 	ID = "NggH_HyenaTree",
-	Name = "Canine",
+	Name = ::Nggh_MagicConcept.Strings.perk_trees.Name13,
 	Descriptions = ["hyena"],
 	Tree = [
 		[],
@@ -345,7 +344,7 @@
 
 ::Const.Perks.NggH_NachoTree <- {
 	ID = "NggH_NachoTree",
-	Name = "Ghoul",
+	Name = ::Nggh_MagicConcept.Strings.perk_trees.Name14,
 	Descriptions = ["nacho"],
 	Tree = [
 		[],
@@ -372,7 +371,7 @@
 
 ::Const.Perks.NggH_LindwurmTree <- {
 	ID = "NggH_LindwurmTree",
-	Name = "Lindwurm",
+	Name = ::Nggh_MagicConcept.Strings.perk_trees.Name15,
 	Descriptions = ["lindwurm"],
 	Tree = [
 		[],
@@ -395,7 +394,7 @@
 
 ::Const.Perks.NggH_SchratTree <- {
 	ID = "NggH_SchratTree",
-	Name = "Schrat",
+	Name = ::Nggh_MagicConcept.Strings.perk_trees.Name16,
 	Descriptions = ["schrat"],
 	Tree = [
 		[
@@ -421,8 +420,8 @@
 
 ::Const.Perks.NggH_SmallSchratTree <- {
 	ID = "NggH_SmallSchratTree",
-	Name = "Sapling",
-	Descriptions = ["small schrat"],
+	Name = ::Nggh_MagicConcept.Strings.perk_trees.Name17,
+	Descriptions = [::Nggh_MagicConcept.Strings.perk_trees.Text9],
 	Tree = [
 		[],
 		[],
@@ -438,12 +437,12 @@
 
 ::Const.Perks.NggH_SerpentTree <- {
 	ID = "NggH_SerpentTree",
-	Name = "Serpent",
+	Name = ::Nggh_MagicConcept.Strings.perk_trees.Name18,
 	Descriptions = ["serpent"],
 	Tree = [
 		[],
 		[
-			::Const.Perks.PerkDefs.LegendEntice,
+			::Const.Perks.PerkDefs.LegendManipulative,
 		],
 		[
 			::Const.Perks.PerkDefs.NggHSerpentVenom,
@@ -462,11 +461,10 @@
 
 ::Const.Perks.NggH_SpiderTree <- {
 	ID = "NggH_SpiderTree",
-	Name = "Arachnid",
+	Name = ::Nggh_MagicConcept.Strings.perk_trees.Name19,
 	Descriptions = ["spider"],
 	Tree = [
 		[
-			::Const.Perks.PerkDefs.LegendBoondockBlade,
 		],
 		[],
 		[],
@@ -487,7 +485,7 @@
 
 ::Const.Perks.NggH_UnholdTree <- {
 	ID = "NggH_UnholdTree",
-	Name = "Unhold",
+	Name = ::Nggh_MagicConcept.Strings.perk_trees.Name20,
 	Descriptions = ["unhold"],
 	Tree = [
 		[],
@@ -508,7 +506,7 @@
 ::Const.Perks.NggH_SpiderHiveTree <- {
 	ID = "NggH_SpiderHiveTree",
 	Name = "???",
-	Descriptions = ["spider hive"],
+	Descriptions = [::Nggh_MagicConcept.Strings.perk_trees.Text10],
 	Tree = [
 		[],
 		[],
@@ -529,8 +527,8 @@
 
 ::Const.Perks.NggH_KrakenTree <- {
 	ID = "NggH_KrakenTree",
-	Name = "Beast of Beasts",
-	Descriptions = ["beast of beasts"],
+	Name = ::Nggh_MagicConcept.Strings.perk_trees.Name21,
+	Descriptions = [::Nggh_MagicConcept.Strings.perk_trees.Text11],
 	Tree = [
 		[],
 		[
@@ -556,10 +554,10 @@
 
 //------------------------------
 // undead perk group
-::Const.Perks.GhostClassTree <- {
-	ID = "GhostClassTree",
-	Name = "Vengeful Spirit",
-	Descriptions = ["ghastly abilities"],
+::Const.Perks.NgghGhostClassTree <- {
+	ID = "NgghGhostClassTree",
+	Name = ::Nggh_MagicConcept.Strings.perk_trees.Name22,
+	Descriptions = [::Nggh_MagicConcept.Strings.perk_trees.Text12],
 	Tree = [
 		[],
 		[
@@ -599,7 +597,7 @@
 ];
 ////////////////////////////////////////////////////
 ::Const.Perks.NggH_UndeadTrees <- [
-	::Const.Perks.GhostClassTree,
+	::Const.Perks.NgghGhostClassTree,
 ];
 ////////////////////////////////////////////////////
 

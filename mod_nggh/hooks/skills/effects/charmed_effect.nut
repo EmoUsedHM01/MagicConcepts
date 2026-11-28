@@ -12,7 +12,7 @@
 	*/
 	q.getName <- function()
 	{
-		return m.TurnsLeft == 0 ? m.Name : format("%s (%i %s left)", m.Name, m.TurnsLeft, m.TurnsLeft > 1 ? "turns" : "turn");
+		return m.TurnsLeft == 0 ? m.Name : format(::Nggh_MagicConcept.Strings.charmed_effect.Text, m.Name, m.TurnsLeft, m.TurnsLeft > 1 ? "turns" : "turn");
 	}
 
 	/*

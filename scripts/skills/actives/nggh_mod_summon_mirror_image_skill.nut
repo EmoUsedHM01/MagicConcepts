@@ -5,10 +5,10 @@ this.nggh_mod_summon_mirror_image_skill <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.mirror_image";
-		this.m.Name = "Mirror Image";
-		this.m.Description = "Create mirror copies of yourself from all over the map to aid for your cause.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_summon_mirror_image_skill.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_summon_mirror_image_skill.Description;
 		this.m.Icon = "skills/active_218.png";
-		this.m.IconDisabled = "skills/active_218_sw.png";
+		this.m.IconDisabled = "skills/nggh_active_218_sw.png";
 		this.m.Overlay = "active_218";
 		this.m.SoundOnUse = [
 			"sounds/enemies/dlc6/mirror_image_01.wav",
@@ -55,7 +55,7 @@ this.nggh_mod_summon_mirror_image_skill <- ::inherit("scripts/skills/skill", {
 				id = 8,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can only be used once per battle[/color] "
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_summon_mirror_image_skill.Tooltip, ::Const.UI.Color.NegativeValue)
 			});
 		}
 
@@ -70,7 +70,7 @@ this.nggh_mod_summon_mirror_image_skill <- ::inherit("scripts/skills/skill", {
 	function onUse( _user, _targetTile )
 	{
 		this.m.IsSpent = true;
-		::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " transcends time and place!");
+		::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_summon_mirror_image_skill.Log, ::Const.UI.getColorizedEntityName(_user)));
 
 		local b = _user.getAIAgent().getBehavior(::Const.AI.Behavior.ID.MirrorImage);
 

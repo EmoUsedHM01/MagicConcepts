@@ -5,10 +5,10 @@ this.nggh_mod_ghost_possess_player <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.ghost_possess";
-		this.m.Name = "Possess";
-		this.m.Description = "Take control of a living creature by possessing its body. Stunning attack or lucky strike might banish you out of possessed victim. Also beware of holy flame and blessed water.";
-		this.m.Icon = "skills/active_ghost_possess.png";
-		this.m.IconDisabled = "skills/active_ghost_possess_sw.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_ghost_possess_player.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_ghost_possess_player.Description;
+		this.m.Icon = "skills/nggh_active_ghost_possess.png";
+		this.m.IconDisabled = "skills/nggh_active_ghost_possess_sw.png";
 		this.m.Overlay = "active_ghost_possess";
 		this.m.SoundOnUse = [
 			"sounds/enemies/geist_idle_01.wav",
@@ -51,13 +51,13 @@ this.nggh_mod_ghost_possess_player <- ::inherit("scripts/skills/skill", {
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Has a range of [color=" + ::Const.UI.Color.PositiveValue + "]" + this.getMaxRange() + "[/color] tiles"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_ghost_possess_player.Tooltip1, ::Const.UI.Color.PositiveValue, this.getMaxRange())
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Your target must have fleeing morale"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_ghost_possess_player.Tooltip2
 			}
 		]);
 
@@ -98,7 +98,7 @@ this.nggh_mod_ghost_possess_player <- ::inherit("scripts/skills/skill", {
 		local skills = [
 			"effects.charmed",
 			"effects.charmed_captive",
-			"effects.legend_intensely_charmed",
+			"effects.legend_infatuated",
 			"effects.ghost_possessed",
 			"trait.player"
 		];
@@ -185,7 +185,7 @@ this.nggh_mod_ghost_possess_player <- ::inherit("scripts/skills/skill", {
 
 		if (!_user.isHiddenToPlayer())
 		{
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " vanishes");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_ghost_possess_player.Log, ::Const.UI.getColorizedEntityName(_user)));
 		}
 
 		_user.spawnOnDeathEffect(myTile);

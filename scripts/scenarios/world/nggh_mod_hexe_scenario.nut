@@ -6,8 +6,8 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 	function create()
 	{
 		this.m.ID = "scenario.hexe";
-		this.m.Name = "Hexe";
-		this.m.Description = "[p=c][img]gfx/ui/events/event_106.png[/img][/p][p]A Hexe founds a mercenary company to secretly collect offerings for a ritual.\n\n[color=#bcad8c]Witch:[/color] Start with a hexe and some simps.\n[color=#bcad8c]Gotta catch 'em all:[/color] Charm the enemy and add them to your roster.\n[color=#bcad8c]Simps:[/color] Those fell for your charm don\'t need money, they only need love.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Description;
 		this.m.Difficulty = 1;
 		this.m.Order = 109;
 		this.m.IsFixedLook = true;
@@ -18,7 +18,7 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 
 	function getDescription()
 	{
-		return this.m.Description + "\n[color=#bcad8c]The Price For Beauty:[/color] Have to perform a ritual every 7 days or face the consequences.\n[color=#bcad8c]Avatar:[/color] If your Hexe dies, the campaign ends.[/p]";
+		return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text1, this.m.Description);
 	}
 
 	function onSpawnAssets()
@@ -166,7 +166,7 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 	function onHiredByScenario( _bro )
 	{
 		if (_bro.getBackground().getID() == "background.eunuch") {
-			_bro.worsenMood(5.0, "Horrified by knowing the true nature of this company");
+			_bro.worsenMood(5.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text2);
 			return;
 		}
 
@@ -280,7 +280,7 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 		local luft = roster.create("scripts/entity/tactical/player_beast/nggh_mod_luft_player");
 		luft.setStartValuesEx();
 		luft.getBackground().buildDescription(true);
-		luft.worsenMood(0.5, "I\'m hungry");
+		luft.worsenMood(0.5, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text3);
 		luft.setPlaceInFormation(12);
 		luft.m.HireTime = ::Time.getVirtualTimeF();
 		
@@ -299,21 +299,21 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 			for( local i = 0; i < 3; ++i )
 			{
 				local beast = roster.create("scripts/entity/tactical/player_beast/nggh_mod_spider_eggs_player");
-				beast.improveMood(1.0, "Eggs! Eggs! Eggs!");
+				beast.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text4);
 				beast.setStartValuesEx();
 				beast.setPlaceInFormation(i + 21);
 				beast.addLightInjury();
 				beast.onHired();
 			}
 			
-			_hexe.setTitle(::Math.rand(1, 2) == 1 ? "the Eggscellent" : "the Eggmaniac");
+			_hexe.setTitle(::Math.rand(1, 2) == 1 ? ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text5 : ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text6);
 			break;
 
 		case 1:
 			for( local i = 0; i < 2; ++i )
 			{
 				local beast = roster.create("scripts/entity/tactical/player_beast/nggh_mod_spider_player");
-				beast.improveMood(1.0, "Still alive to serve the queen");
+				beast.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text7);
 				beast.setStartValuesEx();
 				beast.setPlaceInFormation(i + 3);
 				beast.addHeavyInjury();
@@ -327,7 +327,7 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 			beast.addLightInjury();
 			beast.onHired();
 			
-			_hexe.setTitle("the Spider Queen");
+			_hexe.setTitle(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text8);
 			break;
 
 		case 2:
@@ -338,21 +338,21 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 			beast.setPlaceInFormation(12);
 			beast.onHired();
 			
-			_hexe.setTitle("the Black Widow");
+			_hexe.setTitle(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text9);
 			break;
 			
 		case 3:
 			for( local i = 0; i < 2; ++i )
 			{
 				local beast = roster.create("scripts/entity/tactical/player_beast/nggh_mod_direwolf_player");
-				beast.improveMood(1.0, "Loyal doggie");
+				beast.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text10);
 				beast.setStartValuesEx();
 				beast.setPlaceInFormation(i + 3);
 				beast.addHeavyInjury();
 				beast.onHired();
 			}
 			
-			_hexe.setTitle("the Mother Wolf");
+			_hexe.setTitle(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text11);
 			break;
 
 		case 4:
@@ -362,10 +362,10 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 			beast.setPlaceInFormation(12);
 			beast.addHeavyInjury();
 			beast.onHired();
-			beast.setName("Yama-inu");
+			beast.setName(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text12);
 
 			// dunno if you know this name
-			_hexe.setName("Mononoke Hime");
+			_hexe.setName(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text13);
 			_hexe.setTitle("");
 			break;
 			
@@ -373,94 +373,94 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 			for( local i = 0; i < 2; ++i )
 			{
 				local beast = roster.create("scripts/entity/tactical/player_beast/nggh_mod_hyena_player");
-				beast.improveMood(1.0, "Loyal doggie");
+				beast.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text10);
 				beast.setStartValuesEx();
 				beast.setPlaceInFormation(i + 3);
 				beast.addHeavyInjury();
 				beast.onHired();
 			}
 			
-			_hexe.setTitle("the Desert Lily");
+			_hexe.setTitle(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text14);
 			break;
 			
 		case 6:
 			for( local i = 0; i < 3; ++i )
 			{
 				local beast = roster.create("scripts/entity/tactical/player_beast/nggh_mod_serpent_player");
-				beast.improveMood(1.0, "Loyal snake pet");
+				beast.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text15);
 				beast.setStartValuesEx(i == 1 ? ::Math.rand(1, 100) <= 10 : false);
 				beast.setPlaceInFormation(i + 3);
 				beast.addHeavyInjury();
 				beast.onHired();
 			}
 			
-			_hexe.setTitle("the Gorgeous Viper");
+			_hexe.setTitle(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text16);
 			break;
 			
 		case 7:
 			local beast = roster.create("scripts/entity/tactical/player_beast/nggh_mod_unhold_player");
-			beast.improveMood(1.0, "Still alive to serve the queen");
+			beast.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text7);
 			beast.setStartValuesEx();
 			beast.setPlaceInFormation(4);
 			beast.setHitpointsPct(::Math.rand(40, 65) * 0.01);
 			beast.onHired();
-			_hexe.setTitle("the Little Mistress");
+			_hexe.setTitle(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text17);
 			break;
 			
 		case 8:
 			for( local i = 0; i < 2; ++i )
 			{
 				local beast = roster.create("scripts/entity/tactical/player_beast/nggh_mod_ghoul_player");
-				beast.improveMood(1.0, "Loyal pet monkey");
+				beast.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text18);
 				beast.setStartValuesEx(false, false, ::Math.rand(1, 100) <= 15 ? 2 : 1);
 				beast.setPlaceInFormation(i + 3);
 				beast.addHeavyInjury();
 				beast.onHired();
 			}
 			
-			_hexe.setTitle("the Empress");
+			_hexe.setTitle(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text19);
 			break;
 			
 		case 9:
 			for( local i = 0; i < 3; ++i )
 			{
 				local beast = roster.create("scripts/entity/tactical/player_beast/nggh_mod_alp_player");
-				beast.improveMood(1.0, "Enthralled");
+				beast.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text20);
 				beast.setStartValuesEx();
 				beast.setPlaceInFormation(i == 2 ? 12 : i + 3);
 				beast.addHeavyInjury();
 				beast.onHired();
 			}
 			
-			_hexe.setTitle("the Dreamy Goddess");
+			_hexe.setTitle(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text21);
 			break;
 			
 		case 10:
 			for( local i = 0; i < ::Math.rand(3, 4); ++i )
 			{
 				local goblin = roster.create("scripts/entity/tactical/nggh_mod_player_goblin");
-				goblin.improveMood(1.0, "Still alive to serve the queen");
+				goblin.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text7);
 				goblin.setStartValuesEx();
 				goblin.setPlaceInFormation(i + 3);
 				goblin.addLightInjury();
 				goblin.onHired();
 			}
 			
-			_hexe.setTitle("the Thorny Rose");
+			_hexe.setTitle(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text22);
 			break;
 			
 		case 11:
 			for( local i = 0; i < 2; ++i )
 			{
 				local orc = roster.create("scripts/entity/tactical/nggh_mod_player_orc");
-				orc.improveMood(1.0, "We are warriors of the mistress");
+				orc.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text23);
 				orc.setStartValuesEx();
 				orc.setPlaceInFormation(i + 3);
 				orc.addHeavyInjury();
 				orc.onHired();
 			}
 			
-			_hexe.setTitle("the Mighty Maiden");
+			_hexe.setTitle(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text24);
 			break;
 			
 		case 12:
@@ -468,33 +468,33 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 			{
 				local bro = roster.create("scripts/entity/tactical/player");
 				bro.setStartValuesEx(::Const.CharacterBackgrounds);
-				bro.improveMood(1.0, "Still alive to serve the mistress");
+				bro.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text25);
 				bro.setPlaceInFormation(i + 3);
 				bro.addHeavyInjury();
 				bro.onHired();
 			}
 			
-			_hexe.setTitle("the Beauty");
+			_hexe.setTitle(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text26);
 			break;
 			
 		case 13:
 			local god = roster.create("scripts/entity/tactical/player_beast/nggh_mod_trickster_god_player");
-			god.improveMood(1.0, "Bodyguarding for my fairy godmother");
+			god.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text27);
 			god.setStartValuesEx();
 			god.setPlaceInFormation(4);
 			god.onHired();
 			god.setHitpointsPct(::Math.rand(40, 65) * 0.01);
-			_hexe.setTitle("the Fairy");
+			_hexe.setTitle(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text28);
 			break;
 
 		case 14:
 			local beast = roster.create("scripts/entity/tactical/player_beast/nggh_mod_lindwurm_player");
-			beast.improveMood(1.0, "Pet lindwurm");
+			beast.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text29);
 			beast.setStartValuesEx(false, ::Math.rand(1, 100) <= 5);
 			beast.setPlaceInFormation(4);
 			beast.onHired();
 			beast.setHitpointsPct(::Math.rand(40, 65) * 0.01);
-			_hexe.setTitle("the Dragon Queen");
+			_hexe.setTitle(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text30);
 			break;
 
 		case 15:
@@ -519,43 +519,43 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 				beast.setHitpointsPct(::Math.rand(40, 65) * 0.01);
 			}
 
-			_hexe.setTitle("the Wicked");
+			_hexe.setTitle(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text31);
 			break;
 
 		case 16:
 			local beast = roster.create("scripts/entity/tactical/player_beast/nggh_mod_unhold_player");
-			beast.improveMood(1.0, "I\'m a bear");
+			beast.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text32);
 			beast.setStartValuesEx(false, true);
 			beast.setPlaceInFormation(4);
 			beast.setHitpointsPct(::Math.rand(40, 65) * 0.01);
-			beast.setName("Mor'du");
+			beast.setName(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text33);
 			beast.onHired();
 
-			_hexe.setTitle("the Enchantress");
+			_hexe.setTitle(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text34);
 			break;
 
 		case 17:
 			_hexe.setPlaceInFormation(22);
-			_hexe.setTitle("the Ringmistress");
+			_hexe.setTitle(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text35);
 			
 			local a = [];
 			local beast = roster.create("scripts/entity/tactical/player_beast/nggh_mod_unhold_player");
-			beast.improveMood(1.0, "I\'m Mor'du");
+			beast.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text36);
 			beast.setStartValuesEx(false, true);
 			beast.setPlaceInFormation(4);
 			beast.setHitpointsPct(::Math.rand(40, 65) * 0.01);
-			beast.setName("Mor'du");
+			beast.setName(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text33);
 			a.push(beast);
 
 			beast = roster.create("scripts/entity/tactical/player_beast/nggh_mod_hyena_player");
-			beast.improveMood(1.0, "Loyal doggie");
+			beast.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text10);
 			beast.setStartValuesEx();
 			beast.setPlaceInFormation(3);
 			beast.addHeavyInjury();
 			a.push(beast);
 
 			beast = roster.create("scripts/entity/tactical/player_beast/nggh_mod_serpent_player");
-			beast.improveMood(1.0, "Talented snake");
+			beast.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text37);
 			beast.setStartValuesEx();
 			beast.setPlaceInFormation(5);
 			beast.addHeavyInjury();
@@ -563,7 +563,7 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 
 			local bro = roster.create("scripts/entity/tactical/player");
 			bro.setStartValuesEx(["juggler_background"]);
-			bro.improveMood(1.0, "Simping to the ringmistress");
+			bro.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text38);
 			bro.setPlaceInFormation(12);
 			bro.addHeavyInjury();
 			a.push(bro);
@@ -574,7 +574,7 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 
 				local items = _b.getItems();
 				items.unequip(items.getItemAtSlot(::Const.ItemSlot.Head));
-				items.equip(::Const.World.Common.pickHelmet([[1, "jesters_hat"]]));
+				items.equip(::Legends.Items.pickHelmet([[1, "jesters_hat"]]));
 			}
 			break;
 
@@ -582,7 +582,7 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 			for( local i = 0; i < 2; ++i )
 			{
 				local orc = roster.create("scripts/entity/tactical/nggh_mod_player_orc");
-				orc.improveMood(1.0, "We are warriors of the mistress");
+				orc.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text23);
 				orc.setStartValuesEx();
 				orc.setPlaceInFormation(i + 2);
 				orc.addHeavyInjury();
@@ -592,7 +592,7 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 			for( local i = 0; i < 2; ++i )
 			{
 				local goblin = roster.create("scripts/entity/tactical/nggh_mod_player_goblin");
-				goblin.improveMood(1.0, "Still alive to serve the queen");
+				goblin.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text7);
 				goblin.setStartValuesEx();
 				goblin.setPlaceInFormation(i + 4);
 				goblin.addLightInjury();
@@ -600,13 +600,13 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 			}
 
 			local goblin = roster.create("scripts/entity/tactical/nggh_mod_player_goblin");
-			goblin.improveMood(1.0, "Still alive to serve the queen");
+			goblin.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text7);
 			goblin.setStartValuesEx(false, ::Const.Goblin.Variants.find(::Const.EntityType.GoblinAmbusher));
 			goblin.setPlaceInFormation(12);
 			goblin.addLightInjury();
 			goblin.onHired();
 
-			_hexe.setTitle("the Dominator");
+			_hexe.setTitle(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text39);
 			break;
 
 		case 19:
@@ -625,9 +625,9 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 				bro.addHeavyInjury();
 				bro.onHired();
 				local money = ::Math.rand(1, 8) * 10;
-				bro.improveMood(0.5, "Amouranth\'s loyal simp");
-				bro.improveMood(0.2, "Donated " + money + " crowns to Amouranth");
-				bro.improveMood(0.3, (money >= 70 ? "I'm broke, but feel good for supporting Amouranth" : "Feel good for supporting Amouranth"));
+				bro.improveMood(0.5, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text40);
+				bro.improveMood(0.2, ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text41, money));
+				bro.improveMood(0.3, (money >= 70 ? ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text42 : ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text43));
 				donation += money;
 
 				local goblin = roster.create("scripts/entity/tactical/nggh_mod_player_goblin");
@@ -637,54 +637,54 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 				goblin.addLightInjury();
 				goblin.onHired();
 				money = ::Math.rand(1, 8) * 10;
-				goblin.improveMood(0.5, "Amouranth\'s loyal simp");
-				goblin.improveMood(0.2, "Donated " + money + " crowns to Amouranth");
-				goblin.improveMood(0.3, (money >= 70 ? "I'm broke, but feel good for supporting Amouranth" : "Feel good for supporting Amouranth"));
+				goblin.improveMood(0.5, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text40);
+				goblin.improveMood(0.2, ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text41, money));
+				goblin.improveMood(0.3, (money >= 70 ? ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text42 : ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text43));
 				donation += money;
 			}
 			
-			_hexe.improveMood(0.5, "Finished a stream");
-			_hexe.improveMood(0.5, "Received " + donation + " crowns of donation from gullible simps");
-			_hexe.setName("@Amouranth");
-			_hexe.setTitle("ASMR streamer");
+			_hexe.improveMood(0.5, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text44);
+			_hexe.improveMood(0.5, ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text45, donation));
+			_hexe.setName(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text46);
+			_hexe.setTitle(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text47);
 			::World.Assets.addMoney(donation);
-			::World.Assets.m.Name = ::removeFromBeginningOfText("The ", ::removeFromBeginningOfText("the ", "@Amouranth Simps Corp"));
+			::World.Assets.m.Name = ::removeFromBeginningOfText(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text48, ::removeFromBeginningOfText(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text49, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text50));
 			break;
 
 		case 20:
 			// the witch
 			this.removeTraitsFrom(_hexe);
-			_hexe.setName("Schierke");
+			_hexe.setName(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text51);
 			_hexe.setTitle("");
 			_hexe.getSkills().add(::new("scripts/skills/traits/tiny_trait"));
 			_hexe.getSkills().add(::new("scripts/skills/traits/legend_light_trait"));
-			_hexe.getItems().equip(::new("scripts/items/weapons/legend_staff_gnarled"));
-			_hexe.getItems().equip(::Const.World.Common.pickHelmet([[1, "dark_cowl"]]));
+			_hexe.getItems().equip(::new("scripts/items/weapons/legend_mystic_staff"));
+			_hexe.getItems().equip(::Legends.Items.pickHelmet([[1, "dark_cowl"]]));
 			this.addScenarioPerk(_hexe.getBackground(), ::Const.Perks.PerkDefs.LegendMagicMissile);
 
 			// berserker
 			local guts = roster.create("scripts/entity/tactical/player");
 			guts.setStartValuesEx(["legend_berserker_background"], true, 0, false);
-			guts.setTitle("the Black Swordsman");
-			guts.setName("Guts");
+			guts.setTitle(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text52);
+			guts.setName(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text53);
 			guts.onHired();
 
 			this.removeTraitsFrom(guts);
 			this.addScenarioPerk(guts.getBackground(), ::Const.Perks.PerkDefs.SpecSword);
 			guts.getSkills().add(::new("scripts/skills/traits/huge_trait"));
-			guts.getSkills().add(::new("scripts/skills/traits/legend_heavy_trait"));
+			guts.getSkills().add(::new("scripts/skills/traits/legend_lumbering_trait"));
 			guts.getSkills().add(::new("scripts/skills/traits/tough_trait"));
 			guts.getSkills().add(::new("scripts/skills/traits/strong_trait"));
 			guts.getSkills().add(::new("scripts/skills/injury_permanent/missing_eye_injury"));
 			guts.getItems().equip(::new("scripts/items/weapons/greatsword"));
-			guts.getItems().equip(::Const.World.Common.pickHelmet([[1, "full_helm"]]));
-			guts.getItems().equip(::Const.World.Common.pickArmor([[1, "coat_of_plates"]]));
+			guts.getItems().equip(::Legends.Items.pickHelmet([[1, "full_helm"]]));
+			guts.getItems().equip(::Legends.Items.pickArmor([[1, "coat_of_plates"]]));
 
 			// branded peasant
 			local casca = roster.create("scripts/entity/tactical/player");
 			casca.setStartValuesEx(["belly_dancer_background"]);
-			casca.setTitle("the Branded Girl");
-			casca.setName("Casca");
+			casca.setTitle(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text54);
+			casca.setName(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text55);
 			casca.onHired();
 
 			this.removeTraitsFrom(casca);
@@ -694,7 +694,7 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 			// brat thief
 			local isidro = roster.create("scripts/entity/tactical/player");
 			isidro.setStartValuesEx(["thief_background"]);
-			isidro.setName("Isidro");
+			isidro.setName(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text56);
 			isidro.setTitle("");
 			isidro.onHired();
 
@@ -708,8 +708,8 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 			local farnese = roster.create("scripts/entity/tactical/player");
 			farnese.setStartValuesEx(["female_adventurous_noble_background"], true, 1, false);
 			farnese.getSprite("hair").setBrush("hair_blonde_21");
-			farnese.setTitle("de Vandimion");
-			farnese.setName("Farnese");
+			farnese.setTitle(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text57);
+			farnese.setName(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text58);
 			farnese.onHired();
 
 			this.removeTraitsFrom(farnese);
@@ -717,13 +717,13 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 			farnese.getSkills().add(::new("scripts/skills/traits/hesitant_trait"));
 			farnese.getSkills().add(::new("scripts/skills/traits/fainthearted_trait"));
 			farnese.getItems().equip(::new("scripts/items/weapons/noble_sword"));
-			farnese.getItems().equip(::Const.World.Common.pickArmor([[1, "mail_hauberk"]]));
+			farnese.getItems().equip(::Legends.Items.pickArmor([[1, "mail_hauberk"]]));
 
 			// knight woman's servant
 			local serpico = roster.create("scripts/entity/tactical/player");
 			serpico.setStartValuesEx(["servant_background"], true, -1, false);
 			serpico.getSprite("hair").setBrush("hair_blonde_03");
-			serpico.setName("Serpico");
+			serpico.setName(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text59);
 			serpico.setTitle("");
 			serpico.onHired();
 
@@ -733,7 +733,7 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 			serpico.getSkills().add(::new("scripts/skills/traits/loyal_trait"));
 			serpico.getSkills().add(::new("scripts/skills/traits/bright_trait"));
 			serpico.getItems().equip(::new("scripts/items/weapons/fencing_sword"));
-			serpico.getItems().equip(::Const.World.Common.pickArmor([
+			serpico.getItems().equip(::Legends.Items.pickArmor([
 				[1, "seedmaster_noble_armor"],
 				[1, "citreneking_noble_armor"],
 			]));
@@ -743,7 +743,7 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 			local credits = 5;
 			local num = ::Math.rand(1, 3);
 			_hexe.setPlaceInFormation(11);
-			_hexe.setTitle("the Coven Leader");
+			_hexe.setTitle(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text60);
 
 			for( local i = 0; i < num; ++i )
 			{
@@ -785,8 +785,8 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 			
 			_hexe.setTitle("the Daemon Countess");
 			_hexe.getItems().equip(::new("scripts/items/weapons/barbarians/claw_club"));
-			_hexe.getItems().equip(::Const.World.Common.pickArmor([[3, "oriental/vizier_gear"]]));
-			_hexe.getItems().equip(::Const.World.Common.pickHelmet([[1, "cultist_leather_hood"]]));
+			_hexe.getItems().equip(::Legends.Items.pickArmor([[3, "oriental/vizier_gear"]]));
+			_hexe.getItems().equip(::Legends.Items.pickHelmet([[1, "cultist_leather_hood"]]));
 			_hexe.getBaseProperties().Hitpoints += 15;
 			_hexe.getBaseProperties().Stamina += 20;
 			_hexe.getBaseProperties().MeleeSkill += 20;
@@ -801,7 +801,7 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 			// a knight in shinny armor
 			local knight = roster.create("scripts/entity/tactical/player");
 			knight.setStartValuesEx(["hedge_knight_background"], true, 1);
-			knight.improveMood(1.0, "Still alive to serve my princess");
+			knight.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text61);
 			knight.getBackground().addPerkGroup(::Const.Perks.NggH_SimpTree.Tree);
 			knight.getSkills().removeByID("trait.disloyal");
 			knight.getSkills().removeByID("trait.greedy");
@@ -840,26 +840,26 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 
 			_hexe.getItems().equip(::new("scripts/items/weapons/legend_mystic_staff"));
 			// a nice dress
-			local armor = ::Const.World.Common.pickArmor([[1, "beautiful_robe"]]);
-			armor.setUpgrade(::new("scripts/items/legend_armor/armor_upgrades/legend_unhold_fur_upgrade"));
+			local armor = ::Legends.Items.pickArmor([[1, "beautiful_robe"]]);
+			armor.setUpgrade(::new("scripts/items/legend_armor/cloak/legend_unhold_fur_cloak"));
 			_hexe.getItems().equip(armor);
 			// a nice headress
-			_hexe.getItems().equip(::Const.World.Common.pickHelmet([[1, "legend_southern_cloth_headress"]]));
-			_hexe.setTitle("the Runaway Princess");
+			_hexe.getItems().equip(::Legends.Items.pickHelmet([[1, "legend_southern_cloth_headress"]]));
+			_hexe.setTitle(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text62);
 			break;
 
 		default:
 			for( local i = 0; i < 3; ++i )
 			{
 				local beast = roster.create("scripts/entity/tactical/player_beast/nggh_mod_spider_player");
-				beast.improveMood(1.0, "Still alive to serve the queen");
+				beast.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text7);
 				beast.setStartValuesEx();
 				beast.setPlaceInFormation(i + 3);
 				beast.addHeavyInjury();
 				beast.onHired();
 			}
 
-			_hexe.setTitle("the Spider Queen");
+			_hexe.setTitle(::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text8);
 		}
 	}
 
@@ -916,12 +916,12 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 
 			if (script == "player") {
 				starter.setStartValuesEx(::Const.CharacterBackgrounds);
-				starter.improveMood(1.0, "Still alive to serve the mistress");
+				starter.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text25);
 				starter.getBackground().addPerkGroup(::Const.Perks.NggH_SimpTree.Tree);
 			}
 			else {
 				starter.setStartValuesEx();
-				starter.improveMood(1.0, "Loyal servant");
+				starter.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario.Text63);
 			}
 
 			starter.getSkills().removeByID("trait.disloyal");

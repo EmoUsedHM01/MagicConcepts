@@ -4,13 +4,13 @@ this.nggh_mod_named_bone_platings_upgrade <- ::inherit("scripts/items/armor_upgr
 	{
 		this.nggh_mod_named_armor_upgrade.create();
 		this.m.ID = "named_armor_upgrade.bone_platings";
-		this.m.DefaultName = "Bone Plating";
-		this.m.Description = "Crafted from strong but surprisingly light bones, these ornate platings make for an ablative armor to be worn ontop of regular armor.";
-		this.m.ArmorDescription = "A layer of ornate bone plates is attached to this armor.";
-		this.m.Icon = "armor_upgrades/named_upgrade_06.png";
+		this.m.DefaultName = ::Nggh_MagicConcept.Strings.nggh_mod_named_bone_platings_upgrade.DefaultName;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_named_bone_platings_upgrade.Description;
+		this.m.ArmorDescription = ::Nggh_MagicConcept.Strings.nggh_mod_named_bone_platings_upgrade.ArmorDescription;
+		this.m.Icon = "armor_upgrades/nggh_named_upgrade_06.png";
 		this.m.IconLarge = this.m.Icon;
-		this.m.OverlayIcon = "armor_upgrades/icon_named_upgrade_06.png";
-		this.m.OverlayIconLarge = "armor_upgrades/inventory_named_upgrade_06.png";
+		this.m.OverlayIcon = "armor_upgrades/nggh_icon_named_upgrade_06.png";
+		this.m.OverlayIconLarge = "armor_upgrades/nggh_inventory_named_upgrade_06.png";
 		this.m.SpriteFront = null;
 		this.m.SpriteBack = "upgrade_06_back";
 		this.m.SpriteDamagedFront = null;
@@ -39,19 +39,19 @@ this.nggh_mod_named_bone_platings_upgrade <- ::inherit("scripts/items/armor_upgr
 				id = 13,
 				type = "text",
 				icon = "ui/icons/armor_body.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + ::Math.floor(this.m.ConditionModifier) + "[/color] Durability"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_bone_platings_upgrade.Tooltip1, ::Const.UI.Color.PositiveValue, ::Math.floor(this.m.ConditionModifier))
 			},
 			{
 				id = 14,
 				type = "text",
 				icon = "ui/icons/fatigue.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]" + this.m.StaminaModifier + "[/color] Maximum Fatigue"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_bone_platings_upgrade.Tooltip2, ::Const.UI.Color.NegativeValue, this.m.StaminaModifier)
 			},
 			{
 				id = 15,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Can Completely absorbs " + (this.m.SpecialValue > 1 ? "up to [color=" + ::Const.UI.Color.NegativeValue + "]" + this.m.SpecialValue + "[/color] hits" : "[color=" + ::Const.UI.Color.NegativeValue + "]1[/color] hit") + " of every combat encounter which doesn\'t ignore armor"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_bone_platings_upgrade.Tooltip3, (this.m.SpecialValue > 1 ? ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_bone_platings_upgrade.Text1, ::Const.UI.Color.NegativeValue, this.m.SpecialValue) : ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_bone_platings_upgrade.Text2, ::Const.UI.Color.NegativeValue)))
 			}
 		]);
 		return result;
@@ -63,7 +63,7 @@ this.nggh_mod_named_bone_platings_upgrade <- ::inherit("scripts/items/armor_upgr
 			id = 15,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Can Completely absorbs " + (this.m.SpecialValue > 1 ? "up to [color=" + ::Const.UI.Color.NegativeValue + "]" + this.m.SpecialValue + "[/color] hits" : "[color=" + ::Const.UI.Color.NegativeValue + "]1[/color] hit") + " of every combat encounter which doesn\'t ignore armor"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_bone_platings_upgrade.Tooltip3, (this.m.SpecialValue > 1 ? ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_bone_platings_upgrade.Text1, ::Const.UI.Color.NegativeValue, this.m.SpecialValue) : ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_bone_platings_upgrade.Text2, ::Const.UI.Color.NegativeValue)))
 		});
 	}
 

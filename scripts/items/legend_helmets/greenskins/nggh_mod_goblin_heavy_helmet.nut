@@ -7,8 +7,8 @@ this.nggh_mod_goblin_heavy_helmet <- ::inherit("scripts/items/legend_helmets/leg
 		this.m.Variant = 2;
 		this.updateVariant();
 		this.m.ID = "armor.head.goblin_heavy_helmet";
-		this.m.Name = "Goblin Helm";
-		this.m.Description = "A helmet made for the elite troops";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_heavy_helmet.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_heavy_helmet.Description;
 		this.m.ShowOnCharacter = true;
 		this.m.IsDroppedAsLoot = true;
 		this.m.ImpactSound = ::Const.Sound.ArmorChainmailImpact;
@@ -26,7 +26,7 @@ this.nggh_mod_goblin_heavy_helmet <- ::inherit("scripts/items/legend_helmets/leg
 		this.m.Sprite = "bust_goblin_01_helmet_02";
 		this.m.SpriteDamaged = "bust_goblin_01_helmet_02_damaged";
 		this.m.SpriteCorpse = "bust_goblin_01_helmet_02_dead";
-		this.m.Icon = "helmets/inventory_goblin_01_helmet_02.png";
+		this.m.Icon = "helmets/nggh_inventory_goblin_01_helmet_02.png";
 	}
 
 	function getLootLayers()
@@ -36,7 +36,7 @@ this.nggh_mod_goblin_heavy_helmet <- ::inherit("scripts/items/legend_helmets/leg
 			return [this];
 		}
 		
-		return [::Const.World.Common.pickHelmet([[1, "legend_goblin_heavy_helmet"]])];
+		return [::Legends.Items.pickHelmet([[1, "legend_goblin_heavy_helmet"]])];
 	}
 
 });

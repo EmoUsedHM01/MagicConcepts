@@ -7,8 +7,8 @@ this.nggh_mod_orc_warrior_medium_armor <- ::inherit("scripts/items/legend_armor/
 		this.m.Variant = 2;
 		this.updateVariant();
 		this.m.ID = "armor.body.orc_warrior_medium_armor";
-		this.m.Name = "Looted Reinforced Mail";
-		this.m.Description = "A makeshift armor made from various armor remains from many battles, offers decent protection.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_orc_warrior_medium_armor.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_orc_warrior_medium_armor.Description;
 		this.m.SlotType = ::Const.ItemSlot.Body;
 		this.m.ShowOnCharacter = true;
 		this.m.ImpactSound = ::Const.Sound.ArmorHalfplateImpact;
@@ -25,8 +25,8 @@ this.nggh_mod_orc_warrior_medium_armor <- ::inherit("scripts/items/legend_armor/
 		this.m.Sprite = "bust_orc_03_armor_02";
 		this.m.SpriteDamaged = "bust_orc_03_armor_02_damaged";
 		this.m.SpriteCorpse = "bust_orc_03_armor_02_dead";
-		this.m.Icon = "armor/icon_orc_03_armor_02.png";
-		this.m.IconLarge = "armor/inventory_goblin_body_armor.png";
+		this.m.Icon = "armor/nggh_icon_orc_03_armor_02.png";
+		this.m.IconLarge = "armor/nggh_inventory_goblin_body_armor.png";
 	}
 
 	function onEquip()

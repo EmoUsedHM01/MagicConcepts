@@ -6,10 +6,10 @@ this.nggh_mod_named_ghoul_trophy_item <- ::inherit("scripts/items/accessory/name
 		this.m.DamageMult = 1.05;
 		this.nggh_mod_named_accessory.create();
 		this.m.ID = "accessory.named_ghoul_trophy";
-		this.m.Name = "Nachzehrer Trophy Necklace";
-		this.m.DefaultName = "Trophy Necklace";
-		this.m.Description = "This necklace fashioned from trophies taken of the strongest Nachzehrer declares the one wearing it a veteran of battle against feral beasts, and not easily daunted.";
-		this.m.Icon = "accessory/named_nachzehrer_trophy.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_named_ghoul_trophy_item.Name;
+		this.m.DefaultName = ::Nggh_MagicConcept.Strings.nggh_mod_named_ghoul_trophy_item.DefaultName;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_named_ghoul_trophy_item.Description;
+		this.m.Icon = "accessory/nggh_named_nachzehrer_trophy.png";
 		this.m.Sprite = "nachzehrer_trophy";
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
@@ -23,7 +23,7 @@ this.nggh_mod_named_ghoul_trophy_item <- ::inherit("scripts/items/accessory/name
 			id = 15,
 			type = "text",
 			icon = "ui/icons/bravery.png",
-			text = "Reduces the Resolve of any opponent engaged in melee by [color=" + ::Const.UI.Color.NegativeValue + "]-3[/color]"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_ghoul_trophy_item.Tooltip, ::Const.UI.Color.NegativeValue)
 		});
 		return result;
 	}

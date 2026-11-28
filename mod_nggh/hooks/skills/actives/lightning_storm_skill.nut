@@ -129,7 +129,7 @@
 
 	q.onImpact = @() function( _tag )
 	{
-		::Tactical.EventLog.log("Lightning strikes the battlefield");
+		::Tactical.EventLog.log(::Nggh_MagicConcept.Strings.lightning_storm_skill.Log);
 		::Tactical.getCamera().quake(::createVec(0, -1.0), 6.0, 0.16, 0.35);
 		local actor = getContainer().getActor();
 

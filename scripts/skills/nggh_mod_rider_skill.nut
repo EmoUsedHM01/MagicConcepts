@@ -92,7 +92,7 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 			ret.push({
 				id = 3,
 				type = "text",
-				text = "[u][size=14]Health State[/size][/u]"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip1
 			});
 			ret.extend(this.m.Manager.getMountTooltip());
 		}
@@ -119,7 +119,7 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 				{
 					id = 7,
 					type = "text",
-					text = "[u][size=14]Quirks Gained[/size][/u]"
+					text = ::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip2
 				},
 				{
 					id = 8,
@@ -139,13 +139,13 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 				{
 					id = 9,
 					type = "text",
-					text = "[u][size=14]Stats Modifiers[/size][/u]"
+					text = ::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip3
 				},
 				{
 					id = 10,
 					type = "text",
 					icon = "ui/icons/action_points.png",
-					text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + ::Const.GoblinRiderMounts[type].MountedBonus.ActionPoints + "[/color] Action Points"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip4, ::Const.UI.Color.PositiveValue, ::Const.GoblinRiderMounts[type].MountedBonus.ActionPoints)
 				}
 			]);
 
@@ -157,7 +157,7 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 					id = 11,
 					type = "text",
 					icon = "ui/icons/fatigue.png",
-					text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + a + "[/color] Max Fatigue"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip5, ::Const.UI.Color.PositiveValue, a)
 				});
 			}
 			else if (a < 0) 
@@ -166,7 +166,7 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 					id = 12,
 					type = "text",
 					icon = "ui/icons/fatigue.png",
-					text = "[color=" + ::Const.UI.Color.NegativeValue + "]-" + a + "[/color] Max Fatigue"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip6, ::Const.UI.Color.NegativeValue, a)
 				});
 			}
 				
@@ -178,7 +178,7 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 					id = 13,
 					type = "text",
 					icon = "ui/icons/initiative.png",
-					text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + a + "[/color] Initiative"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip7, ::Const.UI.Color.PositiveValue, a)
 				});
 			}
 			else if (a < 0) 
@@ -187,7 +187,7 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 					id = 14,
 					type = "text",
 					icon = "ui/icons/initiative.png",
-					text = "[color=" + ::Const.UI.Color.NegativeValue + "]-" + a + "[/color] Initiative"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip8, ::Const.UI.Color.NegativeValue, a)
 				});
 			}
 
@@ -197,7 +197,7 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 					id = 15,
 					type = "text",
 					icon = "ui/icons/ranged_skill.png",
-					text = "[color=" + ::Const.UI.Color.NegativeValue + "]-15%[/color] Ranged Skill"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip9, ::Const.UI.Color.NegativeValue)
 				});
 			}
 			else
@@ -207,13 +207,13 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 						id = 16,
 						type = "text",
 						icon = "ui/icons/ranged_skill.png",
-						text = "[color=" + ::Const.UI.Color.NegativeValue + "]-35%[/color] Ranged Skill"
+						text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip10, ::Const.UI.Color.NegativeValue)
 					},
 					{
 						id = 17,
 						type = "text",
 						icon = "ui/icons/direct_damage.png",
-						text = "[color=" + ::Const.UI.Color.NegativeValue + "]-10%[/color] Ranged Damage"
+						text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip11, ::Const.UI.Color.NegativeValue)
 					}
 				]);
 			}
@@ -226,7 +226,7 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 					id = 18,
 					type = "text",
 					icon = "ui/icons/melee_defense.png",
-					text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + a + "[/color] Melee Defense"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip12, ::Const.UI.Color.PositiveValue, a)
 				});
 			}
 			else if (a < 0) 
@@ -235,7 +235,7 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 					id = 19,
 					type = "text",
 					icon = "ui/icons/melee_defense.png",
-					text = "[color=" + ::Const.UI.Color.NegativeValue + "]-" + a + "[/color] Melee Defense"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip13, ::Const.UI.Color.NegativeValue, a)
 				});
 			}
 				
@@ -247,7 +247,7 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 					id = 20,
 					type = "text",
 					icon = "ui/icons/ranged_defense.png",
-					text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + a + "[/color] Ranged Defense"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip14, ::Const.UI.Color.PositiveValue, a)
 				});
 			}
 			else if (a < 0) 
@@ -256,7 +256,7 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 					id = 21,
 					type = "text",
 					icon = "ui/icons/ranged_defense.png",
-					text = "[color=" + ::Const.UI.Color.NegativeValue + "]-" + a + "[/color] Ranged Defense"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip15, ::Const.UI.Color.NegativeValue, a)
 				});
 			}
 
@@ -268,7 +268,7 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 					id = 22,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = "Reduces the Resolve of any opponent engaged in melee by [color=" + ::Const.UI.Color.NegativeValue + "]-" + a + "[/color]"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip16, ::Const.UI.Color.NegativeValue, a)
 				
 				});
 			}
@@ -278,7 +278,7 @@ this.nggh_mod_rider_skill <- ::inherit("scripts/skills/skill", {
 			id = 23,
 			type = "text",
 			icon = "ui/tooltips/warning.png",
-			text = "All active skills cost [color=" + ::Const.UI.Color.NegativeValue + "]1[/color] more AP"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rider_skill.Tooltip17, ::Const.UI.Color.NegativeValue)
 		});
 		
 		return ret;

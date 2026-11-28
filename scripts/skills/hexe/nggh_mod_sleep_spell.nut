@@ -13,10 +13,10 @@ this.nggh_mod_sleep_spell <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "spells.sleep";
-		this.m.Name = "Sleep";
-		this.m.Description = "Using magic to put a target into a deep sleep and lasts for 3 turns. Success chance is based on [color=" + ::Const.UI.Color.NegativeValue + "]Resolve[/color] points from both the caster and the target.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Name;
+		this.m.Description = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Description, ::Const.UI.Color.NegativeValue);
 		this.m.Icon = "skills/active_116.png";
-		this.m.IconDisabled = "skills/active_116_sw.png";
+		this.m.IconDisabled = "skills/active_116_bw.png";
 		this.m.Overlay = "active_116";
 		this.m.SoundOnUse = [
 			"sounds/enemies/dlc2/alp_sleep_01.wav",
@@ -63,19 +63,19 @@ this.nggh_mod_sleep_spell <- ::inherit("scripts/skills/skill", {
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Has a range of [color=" + ::Const.UI.Color.PositiveValue + "]" + this.getMaxRange() + "[/color] tiles"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Tooltip1, ::Const.UI.Color.PositiveValue, this.getMaxRange())
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/hitchance.png",
-				text = "Has [color=" + ::Const.UI.Color.PositiveValue + "]+" + this.m.BonusChance + "%[/color] chance to succeed"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Tooltip2, ::Const.UI.Color.PositiveValue, this.m.BonusChance)
 			},
 			{
 				id = 9,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Puts a target to [color=" + ::Const.UI.Color.PositiveValue + "]Sleep[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Tooltip3, ::Const.UI.Color.PositiveValue)
 			}
 		]);
 		return ret;
@@ -157,7 +157,7 @@ this.nggh_mod_sleep_spell <- ::inherit("scripts/skills/skill", {
 			{
 				if (!_user.isHiddenToPlayer() && !target.isHiddenToPlayer())
 				{
-					::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + " resists the urge to sleep thanks to his resolve (Chance: " + Chance + ", Rolled: " + roll + ")");
+					::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Log1, ::Const.UI.getColorizedEntityName(target), Chance, roll));
 				}
 
 				continue;
@@ -167,7 +167,7 @@ this.nggh_mod_sleep_spell <- ::inherit("scripts/skills/skill", {
 
 			if (!_user.isHiddenToPlayer() && !target.isHiddenToPlayer())
 			{
-				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + " falls to sleep (Chance: " + Chance + ", Rolled: " + roll + ")");
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Log2, ::Const.UI.getColorizedEntityName(target), Chance, roll));
 			}
 		}
 	}
@@ -309,7 +309,7 @@ this.nggh_mod_sleep_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/icons/cancel.png",
-				text = "Extremely high magic resistance"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Tooltip4
 			});
 			
 			return ret;
@@ -325,7 +325,7 @@ this.nggh_mod_sleep_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/icons/cancel.png",
-				text = "Immune to sleep"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Tooltip5
 			});
 		}
 
@@ -333,7 +333,7 @@ this.nggh_mod_sleep_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/icons/cancel.png",
-				text = "Stunned"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Tooltip6
 			});
 			
 			return ret;
@@ -343,7 +343,7 @@ this.nggh_mod_sleep_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/icons/cancel.png",
-				text = "Allied"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Tooltip7
 			});
 			
 			return ret;
@@ -353,7 +353,7 @@ this.nggh_mod_sleep_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/icons/cancel.png",
-				text = "Mindless"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Tooltip8
 			});
 			
 			return ret;
@@ -363,7 +363,7 @@ this.nggh_mod_sleep_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/icons/cancel.png",
-				text = "Why?"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Tooltip9
 			});
 			
 			return ret;
@@ -372,15 +372,15 @@ this.nggh_mod_sleep_spell <- ::inherit("scripts/skills/skill", {
 		ret.extend([
 			{
 				icon = "ui/icons/bravery.png",
-				text = "Your resolve: [color=#0b0084]" + CasterPower + "[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Tooltip10, CasterPower)
 			},
 			{
 				icon = "ui/icons/bravery.png",
-				text = "Target\'s resolve: [color=#0b0084]" + resist + "[/color]" 
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Tooltip11, resist) 
 			},
 			{
 				icon = "ui/tooltips/positive.png",
-				text = green(this.m.BonusChance + "%") + " Default bonus"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Tooltip12, green(this.m.BonusChance + "%"))
 			}
 		]);
 
@@ -388,14 +388,14 @@ this.nggh_mod_sleep_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/tooltips/negative.png",
-				text = red("5%") + " Distance of " + dis
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Tooltip13, red("5%"), dis)
 			});
 		}
 		else if (dis == 1)
 		{
 			ret.push({
 				icon = "ui/tooltips/positive.png",
-				text = green("5%") + " Too close"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Tooltip14, green("5%"))
 			});
 		}
 		
@@ -446,7 +446,7 @@ this.nggh_mod_sleep_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/tooltips/positive.png",
-				text = green((debuff * 2) + "%") + " Debuff"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Tooltip15, green((debuff * 2) + "%"))
 			});
 		}
 
@@ -454,7 +454,7 @@ this.nggh_mod_sleep_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/tooltips/positive.png",
-				text = green(threatBonus + "%") + " Intimidated"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Tooltip16, green(threatBonus + "%"))
 			});
 		}
 			
@@ -464,7 +464,7 @@ this.nggh_mod_sleep_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/tooltips/positive.png",
-				text = green(modAllies + "%") + " Surrounded"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Tooltip17, green(modAllies + "%"))
 			});
 		}
 
@@ -474,7 +474,7 @@ this.nggh_mod_sleep_spell <- ::inherit("scripts/skills/skill", {
 		{
 			ret.push({
 				icon = "ui/tooltips/negative.png",
-				text = red(modEnemies + "%") + " Allies nearby"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_sleep_spell.Tooltip18, red(modEnemies + "%"))
 			});
 		}
 

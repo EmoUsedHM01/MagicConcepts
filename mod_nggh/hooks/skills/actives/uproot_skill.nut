@@ -3,10 +3,10 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "Send out roots to hold and damage enemies in a straight line.";
-		m.KilledString = "Crushed";
+		m.Description = ::Nggh_MagicConcept.Strings.uproot_skill.Description;
+		m.KilledString = ::Nggh_MagicConcept.Strings.uproot_skill.KilledString;
 		m.Icon = "skills/active_122.png";
-		m.IconDisabled = "skills/active_122_sw.png";
+		m.IconDisabled = "skills/nggh_active_122_sw.png";
 		m.Overlay = "active_122";
 	}
 
@@ -17,7 +17,7 @@
 			id = 10,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Can target the ground and hits up to 3 tiles in a line"
+			text = ::Nggh_MagicConcept.Strings.uproot_skill.Tooltip
 		});
 		return ret;
 	}

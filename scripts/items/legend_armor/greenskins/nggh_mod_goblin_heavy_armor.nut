@@ -7,9 +7,9 @@ this.nggh_mod_goblin_heavy_armor <- ::inherit("scripts/items/legend_armor/legend
 		this.m.Variant = ::MSU.Array.rand(this.m.Variants);
 		this.updateVariant();
 		this.m.ID = "armor.body.goblin_heavy_armor";
-		this.m.Name = "Goblin Reinforced Leather Armor";
-		this.m.Description = "An armor made for the elite troops";
-		this.m.IconLarge = "armor/inventory_goblin_body_armor.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_heavy_armor.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_heavy_armor.Description;
+		this.m.IconLarge = "armor/nggh_inventory_goblin_body_armor.png";
 		this.m.SlotType = ::Const.ItemSlot.Body;
 		this.m.ShowOnCharacter = true;
 		this.m.ImpactSound = ::Const.Sound.ArmorChainmailImpact;
@@ -26,7 +26,7 @@ this.nggh_mod_goblin_heavy_armor <- ::inherit("scripts/items/legend_armor/legend
 		this.m.Sprite = "bust_goblin_01_armor_0" + this.m.Variant;
 		this.m.SpriteDamaged = "bust_goblin_01_armor_0" + this.m.Variant + "_damaged";
 		this.m.SpriteCorpse = "bust_goblin_01_armor_0" + this.m.Variant + "_dead";
-		this.m.Icon = "armor/icon_goblin_01_armor_0" + this.m.Variant + ".png";
+		this.m.Icon = "armor/nggh_icon_goblin_01_armor_0" + this.m.Variant + ".png";
 	}
 
 	function onEquip()

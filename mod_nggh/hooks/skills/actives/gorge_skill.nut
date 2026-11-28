@@ -3,9 +3,9 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "A powerful attack that can be used at a distance.";
+		m.Description = ::Nggh_MagicConcept.Strings.gorge_skill.Description;
 		m.Icon = "skills/active_107.png";
-		m.IconDisabled = "skills/active_107_sw.png";
+		m.IconDisabled = "skills/nggh_active_107_sw.png";
 	}
 
 	q.getTooltip <- function()
@@ -15,7 +15,7 @@
 			id = 7,
 			type = "text",
 			icon = "ui/icons/vision.png",
-			text = "Has a range of [color=" + ::Const.UI.Color.PositiveValue + "]" + getMaxRange() + "[/color] tiles"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gorge_skill.Tooltip, ::Const.UI.Color.PositiveValue, getMaxRange())
 		});
 		return ret;
 	}

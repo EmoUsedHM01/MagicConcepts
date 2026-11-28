@@ -7,7 +7,7 @@ this.perk_nggh_wolf_thick_hide <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.thick_hide";
 		this.m.Name = ::Const.Strings.PerkName.NggHWolfThickHide;
 		this.m.Description = ::Const.Strings.PerkDescription.NggHWolfThickHide;
-		this.m.Icon = "ui/perks/perk_thick_hide.png";
+		this.m.Icon = "ui/perks/nggh_perk_thick_hide.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;

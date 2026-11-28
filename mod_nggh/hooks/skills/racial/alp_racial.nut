@@ -3,8 +3,8 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Name = "Partly Exist In Dreams";
-		m.Description = "Has strong resistance against ranged or piercing attacks due to part of its real body only existing in a dream. It has the habbit to haunt and stalk its prey.";
+		m.Name = ::Nggh_MagicConcept.Strings.alp_racial.Name;
+		m.Description = ::Nggh_MagicConcept.Strings.alp_racial.Description;
 		m.Icon = "skills/status_effect_102.png";
 		m.IconMini = "status_effect_102_mini";
 		m.Type = ::Const.SkillType.Racial | ::Const.SkillType.StatusEffect;
@@ -35,13 +35,13 @@
 					id = 6,
 					type = "text",
 					icon = "ui/icons/melee_skill.png",
-					text = "[color=" + ::Const.UI.Color.NegativeValue + "]-15%[/color] Melee Damage"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.alp_racial.Tooltip1, ::Const.UI.Color.NegativeValue)
 				},
 				{
 					id = 7,
 					type = "text",
 					icon = "ui/icons/ranged_skill.png",
-					text = "[color=" + ::Const.UI.Color.NegativeValue + "]-15%[/color] Ranged Damage"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.alp_racial.Tooltip2, ::Const.UI.Color.NegativeValue)
 				}
 			]);
 		}
@@ -51,19 +51,19 @@
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Is [color=" + ::Const.UI.Color.PositiveValue + "]resistant[/color] against piercing or ranged damage"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.alp_racial.Tooltip3, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Is [color=" + ::Const.UI.Color.NegativeValue + "]vulnerable[/color] against fire damage"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.alp_racial.Tooltip4, ::Const.UI.Color.NegativeValue)
 			},
 			{
 				id = 9,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Causes allied \'Alps\' to teleport after taking damage"
+				text = ::Nggh_MagicConcept.Strings.alp_racial.Tooltip5
 			}
 		]);
 

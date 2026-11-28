@@ -5,8 +5,8 @@ this.nggh_mod_blessed_effect <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "effects.blessed_effect";
-		this.m.Name = "Blessed";
-		this.m.Description = "A reward for your completion, you feel better than ever.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_blessed_effect.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_blessed_effect.Description;
 		this.m.Icon = "skills/status_effect_73.png";
 		this.m.IconMini = "status_effect_73_mini";
 		this.m.Type = ::Const.SkillType.Trait;
@@ -21,7 +21,7 @@ this.nggh_mod_blessed_effect <- ::inherit("scripts/skills/skill", {
 	
 	function getDescription()
 	{
-		return this.m.Description + "The effect wears off within " + this.m.DayLefts + " days.";
+		return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blessed_effect.Text, this.m.Description, this.m.DayLefts);
 	}
 
 	function getTooltip()
@@ -41,13 +41,13 @@ this.nggh_mod_blessed_effect <- ::inherit("scripts/skills/skill", {
 				id = 13,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+5%[/color] Resolve"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blessed_effect.Tooltip1, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 12,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+5%[/color] Initiative"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blessed_effect.Tooltip2, ::Const.UI.Color.PositiveValue)
 			},
 		];
 		

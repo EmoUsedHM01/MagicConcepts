@@ -8,7 +8,7 @@ this.perk_nggh_hex_share_the_pain <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.hex_share_the_pain";
 		this.m.Name = ::Const.Strings.PerkName.NggHHexSharePain;
 		this.m.Description = ::Const.Strings.PerkDescription.NggHHexSharePain;
-		this.m.Icon = "ui/perks/perk_share_the_pain.png";
+		this.m.Icon = "ui/perks/nggh_perk_share_the_pain.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;

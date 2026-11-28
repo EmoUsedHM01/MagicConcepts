@@ -5,10 +5,10 @@ this.nggh_mod_spit_acid_skill <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.spit_acid";
-		this.m.Name = "Spit Acidic Blood";
-		this.m.Description = "Use your own acidic blood as a ranged attack by spitting it at your target. Be careful it can easily splash to others nearby.";
-		this.m.Icon = "ui/perks/active_lindwurm_acid.png";
-		this.m.IconDisabled = "ui/perks/active_lindwurm_acid_sw.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_spit_acid_skill.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_spit_acid_skill.Description;
+		this.m.Icon = "ui/perks/nggh_active_lindwurm_acid.png";
+		this.m.IconDisabled = "ui/perks/nggh_active_lindwurm_acid_sw.png";
 		this.m.Overlay = "active_lindwurm_acid";
 		this.m.SoundOnUse = [
 			"sounds/enemies/lindwurm_gorge_01.wav",
@@ -75,25 +75,25 @@ this.nggh_mod_spit_acid_skill <- ::inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/health.png",
-				text = "Costs [color=" + ::Const.UI.Color.NegativeValue + "]" + this.m.HpCost + "[/color] hitpoints to use"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_spit_acid_skill.Tooltip1, ::Const.UI.Color.NegativeValue, this.m.HpCost)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Has a range of [color=" + ::Const.UI.Color.PositiveValue + "]" + this.getMaxRange() + "[/color] tiles"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_spit_acid_skill.Tooltip2, ::Const.UI.Color.PositiveValue, this.getMaxRange())
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Reduces the target\'s armor by [color=" + ::Const.UI.Color.DamageValue + "]20%[/color] each turn for 3 turns."
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_spit_acid_skill.Tooltip3, ::Const.UI.Color.DamageValue)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Has a [color=" + ::Const.UI.Color.DamageValue + "]45%[/color] chance to hit bystanders at the same or lower height level as well."
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_spit_acid_skill.Tooltip4, ::Const.UI.Color.DamageValue)
 			}
 		]);
 
@@ -102,8 +102,8 @@ this.nggh_mod_spit_acid_skill <- ::inherit("scripts/skills/skill", {
 			ret.push({
 				id = 6,
 				type = "text",
-				icon = "ui/tooltips/wanring.png",
-				text = "[color=" + ::Const.UI.Color.DamageValue + "]Your health is low[/color]."
+				icon = "ui/tooltips/warning.png",
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_spit_acid_skill.Tooltip5, ::Const.UI.Color.DamageValue)
 			});
 		}
 
@@ -228,7 +228,7 @@ this.nggh_mod_spit_acid_skill <- ::inherit("scripts/skills/skill", {
 		if (_damageInflictedHitpoints == 0 || _bodyPart == ::Const.BodyPart.Head)
 			return;
 
-		::Tactical.EventLog.log("The acidic blood splashes to " + ::Const.UI.getColorizedEntityName(_targetEntity) + "\'s face");
+		::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_spit_acid_skill.Log, ::Const.UI.getColorizedEntityName(_targetEntity)));
 		_targetEntity.getSkills().add(::new("scripts/skills/effects/nggh_mod_blind_effect"));
 	}
 

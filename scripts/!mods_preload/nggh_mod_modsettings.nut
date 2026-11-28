@@ -77,38 +77,38 @@
 	local page = ::Nggh_MagicConcept.Mod.ModSettings.addPage("general_page", "General");
 
 // 1-title
-	page.addTitle("title_1", "Important").setDescription("This section contains settings for some of the most important mechanisms in this mod.");
+	page.addTitle("title_1", ::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text1).setDescription(::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text2);
 
 // 1-content
 
 	//- option
-	local OP_Mode = page.addBooleanSetting("balance_mode", true, "Nerfed Inhuman Players");
-	OP_Mode.setDescription("Determines whether the charmed units you get have original or nerfed stats, it also affects the effect and efficiency of certain skills when those skills are used by player.");
+	local OP_Mode = page.addBooleanSetting("balance_mode", true, ::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text3);
+	OP_Mode.setDescription(::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text4);
 	OP_Mode.setPersistence(true);
 
 	//- option
-	local cosmetic = page.addBooleanSetting("cosmetic_helmet", true, "Cosmetic Helmet");
-	cosmetic.setDescription("Determines whether a beast-type player can make use of helmets or not. If enable, helmets only have decorative purpose for beast-type players.")
+	local cosmetic = page.addBooleanSetting("cosmetic_helmet", true, ::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text5);
+	cosmetic.setDescription(::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text6)
 	cosmetic.setPersistence(true);
 
 	//- option
-	local arena = page.addBooleanSetting("arena_charm", false, "Charm In Arena");
-	arena.setDescription("Determines whether you can use [color=" + ::Const.UI.Color.NegativeValue + "]Captive Charm[/color] in the arena.");
+	local arena = page.addBooleanSetting("arena_charm", false, ::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text7);
+	arena.setDescription(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text8, ::Const.UI.Color.NegativeValue));
 	arena.setPersistence(true);
 
 	//- option
-	local canBetray = page.addBooleanSetting("can_betray", true, "Simp No More");
-	canBetray.setDescription("Determines whether simps will betray you if the right conditions are met.");
+	local canBetray = page.addBooleanSetting("can_betray", true, ::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text9);
+	canBetray.setDescription(::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text10);
 	canBetray.setPersistence(true);
 
 	//- option
-	local kraken = page.addBooleanSetting("kraken_vs_kraken", false, "Skip Kraken vs Kraken");
-	kraken.setDescription("If checked, allows you to skip the kraken vs kraken fight at the start of [color=" + ::Const.UI.Color.NegativeValue + "]Beast of Beasts[/color] origin.");
+	local kraken = page.addBooleanSetting("kraken_vs_kraken", false, ::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text11);
+	kraken.setDescription(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text12, ::Const.UI.Color.NegativeValue));
 	kraken.setPersistence(true);
 
 	//- option
-	local hiringHexeChance = page.addStringSetting("hiring_hexe_chance", ::Nggh_MagicConcept.ChanceToHireHexe.tostring(), "Recruit Hexe Event Chance (%)");
-	hiringHexeChance.setDescription("The chance to meet an event where you have the option to recruit the hexe to your party while doing the \'Protect Firstborn From Witches\' Contract. The chance is double for legendary contract, playing \'Hexe\' origin can triple the chance. [color=" + ::Const.UI.Color.NegativeValue + "]Only inputs an integer number. Words or symbols are not allowed.[/color]");
+	local hiringHexeChance = page.addStringSetting("hiring_hexe_chance", ::Nggh_MagicConcept.ChanceToHireHexe.tostring(), ::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text13);
+	hiringHexeChance.setDescription(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text14, ::Const.UI.Color.NegativeValue));
 	hiringHexeChance.setPersistence(true);
 	hiringHexeChance.addAfterChangeCallback(function (_oldValue)
 	{
@@ -123,31 +123,31 @@
 	});
 
 	//- option
-	local maxHexeNum = page.addRangeSetting("hired_hexe_num_max", 1, 0, 10, 1, "Max Number of Recruited Hexen per Campaign");
-	maxHexeNum.setDescription("The maximum number of recruited hexen in your current roster (excluding the \'Elder Hexe\' backgound). As long as you haven't reach the maximun number, you can meet the recruitment event. Playing \'Hexe\' origin allows you to have 3 times more than usual.");
+	local maxHexeNum = page.addRangeSetting("hired_hexe_num_max", 1, 0, 10, 1, ::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text15);
+	maxHexeNum.setDescription(::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text16);
 	maxHexeNum.setPersistence(true);
 
 // 1-divider
 	page.addDivider("divider_1");
 
 // 2-title
-	page.addTitle("title_2", "Hexe Origin Ritual").setDescription("This section contains settings for the Ritual event that is tied with the [color=" + ::Const.UI.Color.NegativeValue + "]Elder Hexe[/color] background from Hexe origin.");
+	page.addTitle("title_2", ::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text17).setDescription(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text18, ::Const.UI.Color.NegativeValue));
 
 // 2-content
 
 	//- option
-	local loseLevel = page.addBooleanSetting("ritual_lose_level", true, "Is Lose Simp Level When Failing");
-	loseLevel.setDescription("If checked, when you fail this ritual event, all your charmed characters also lose [color=" + ::Const.UI.Color.NegativeValue + "]1[/color] simp level. This level loss has [color=" + ::Const.UI.Color.PositiveValue + "]60%[/color] to be reversed if you successfully perform the next ritual.")
+	local loseLevel = page.addBooleanSetting("ritual_lose_level", true, ::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text19);
+	loseLevel.setDescription(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text20, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.PositiveValue))
 	loseLevel.setPersistence(true);
 
 	//- option
-	local ritual = page.addRangeSetting("ritual_cooldown", 7, 1, 30, 1, "Cooldown");
-	ritual.setDescription("Determines how many days till the next mandatory Hexe Origin Ritual comes up again.");
+	local ritual = page.addRangeSetting("ritual_cooldown", 7, 1, 30, 1, ::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text21);
+	ritual.setDescription(::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text22);
 	ritual.setPersistence(true);
 
 	//- option
-	local modFactor = page.addStringSetting("ritual_factor", "" + ::Nggh_MagicConcept.HexeOriginRitual.Mult + "", "Standard Modifier");
-	modFactor.setDescription("An important factor to determine the offerings value. The higher it is, the more you have to sacrifice for the event. [color=" + ::Const.UI.Color.NegativeValue + "]Only inputs a postive float or integer number. Words or symbols are not allowed.[/color].\n\nExamples: \n• \'1.1\' is valid.\n• \'-1.1\' is invalid.\n• \'1\' is valid");
+	local modFactor = page.addStringSetting("ritual_factor", "" + ::Nggh_MagicConcept.HexeOriginRitual.Mult + "", ::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text23);
+	modFactor.setDescription(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text24, ::Const.UI.Color.NegativeValue));
 	modFactor.setPersistence(true);
 	modFactor.addAfterChangeCallback(function (_oldValue)
 	{
@@ -162,8 +162,8 @@
 	});
 
 	//- option
-	local randomizeMin = page.addStringSetting("ritual_min", ::Nggh_MagicConcept.HexeOriginRitual.RandomizeMin.tostring(), "Randomized Factor Min (%)");
-	randomizeMin.setDescription("The minimum range of the randomized factor. [color=" + ::Const.UI.Color.NegativeValue + "]Only inputs an integer number. Words or symbols are not allowed.[/color]");
+	local randomizeMin = page.addStringSetting("ritual_min", ::Nggh_MagicConcept.HexeOriginRitual.RandomizeMin.tostring(), ::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text25);
+	randomizeMin.setDescription(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text26, ::Const.UI.Color.NegativeValue));
 	randomizeMin.setPersistence(true);
 	randomizeMin.addAfterChangeCallback(function (_oldValue)
 	{
@@ -178,8 +178,8 @@
 	});
 
 	//- option
-	local randomizeMax = page.addStringSetting("ritual_max", ::Nggh_MagicConcept.HexeOriginRitual.RandomizeMax.tostring(), "Randomized Factor Max (%)");
-	randomizeMax.setDescription("The maximum range of the randomized factor. [color=" + ::Const.UI.Color.NegativeValue + "]Only inputs an integer number and please do not exceed 500. Words or symbols are not allowed.[/color]");
+	local randomizeMax = page.addStringSetting("ritual_max", ::Nggh_MagicConcept.HexeOriginRitual.RandomizeMax.tostring(), ::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text27);
+	randomizeMax.setDescription(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text28, ::Const.UI.Color.NegativeValue));
 	randomizeMax.setPersistence(true);
 	randomizeMax.addAfterChangeCallback(function (_oldValue)
 	{
@@ -194,8 +194,8 @@
 	});
 
 	//- option
-	local unluckyChance = page.addStringSetting("ritual_unlucky_chance", ::Nggh_MagicConcept.HexeOriginRitual.UnluckyChance.tostring(), "Unlucky Chance (%)");
-	unluckyChance.setDescription("The chance for the Ritual event to ask for more sacrifice than usual. [color=" + ::Const.UI.Color.NegativeValue + "]Only inputs an integer number. Words or symbols are not allowed.[/color]");
+	local unluckyChance = page.addStringSetting("ritual_unlucky_chance", ::Nggh_MagicConcept.HexeOriginRitual.UnluckyChance.tostring(), ::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text29);
+	unluckyChance.setDescription(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text30, ::Const.UI.Color.NegativeValue));
 	unluckyChance.setPersistence(true);
 	unluckyChance.addAfterChangeCallback(function (_oldValue)
 	{
@@ -210,8 +210,8 @@
 	});
 
 	//- option
-	local unluckyMult = page.addStringSetting("ritual_unlucky_mult", ::Nggh_MagicConcept.HexeOriginRitual.UnluckyMult.tostring(), "Unlucky Sacrifice Multiplier");
-	unluckyMult.setDescription("A multiplier factor for how much sacrifice are needed when you get the unlucky roll. [color=" + ::Const.UI.Color.NegativeValue + "]Only inputs a postive float or integer number. Words or symbols are not allowed.[/color].\n\nExamples: \n• \'1.1\' is valid.\n• \'-1.1\' is invalid.\n• \'1\' is valid");
+	local unluckyMult = page.addStringSetting("ritual_unlucky_mult", ::Nggh_MagicConcept.HexeOriginRitual.UnluckyMult.tostring(), ::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text31);
+	unluckyMult.setDescription(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text32, ::Const.UI.Color.NegativeValue));
 	unluckyMult.setPersistence(true);
 	unluckyMult.addAfterChangeCallback(function (_oldValue)
 	{
@@ -229,18 +229,18 @@
 	page.addDivider("divider_2");
 
 // 3-title
-	page.addTitle("title_3", "Randomized Stats").setDescription("This section contains settings for the randomized enemy stats system which will make any enemy to have chance to reroll its stats within a lower/upper (min/max) limit.\n\n[color=#4f1800][u]Affected Stats:[/u][/color]\n• [color=" + ::Const.UI.Color.NegativeValue + "]Hitpoints[/color]\n• [color=" + ::Const.UI.Color.NegativeValue + "]Resolve[/color]\n• [color=" + ::Const.UI.Color.NegativeValue + "]Fatigue[/color]\n• [color=" + ::Const.UI.Color.NegativeValue + "]Initiative[/color]\n• [color=" + ::Const.UI.Color.NegativeValue + "]Melee Skill[/color]\n• [color=" + ::Const.UI.Color.NegativeValue + "]Melee Defense[/color]\n• [color=" + ::Const.UI.Color.NegativeValue + "]Ranged Skill[/color]\n• [color=" + ::Const.UI.Color.NegativeValue + "]Ranged Defense[/color]");
+	page.addTitle("title_3", ::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text33).setDescription(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text34, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue));
 
 // 3-content
 
 	//- option
-	local enable = page.addBooleanSetting("randomize_stats_is_enabled", true, "Is Enabled");
-	enable.setDescription("Turns [color=" + ::Const.UI.Color.PositiveValue + "]ON[/color]/[color=" + ::Const.UI.Color.NegativeValue + "]OFF[/color] this Randomized Stats system.");
+	local enable = page.addBooleanSetting("randomize_stats_is_enabled", true, ::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text35);
+	enable.setDescription(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text36, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.NegativeValue));
 	enable.setPersistence(true);
 
 	//- option
-	local chance = page.addStringSetting("randomize_stats_chance", ::Nggh_MagicConcept.RandomizedStatsMode.Chance.tostring() , "Chance (%)");
-	chance.setDescription("The chance for an enemy to get its stats randomized. [color=" + ::Const.UI.Color.NegativeValue + "]Only inputs an integer number. Words or symbols are not allowed.[/color]");
+	local chance = page.addStringSetting("randomize_stats_chance", ::Nggh_MagicConcept.RandomizedStatsMode.Chance.tostring() , ::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text37);
+	chance.setDescription(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text38, ::Const.UI.Color.NegativeValue));
 	chance.setPersistence(true);
 	chance.addAfterChangeCallback(function (_oldValue)
 	{
@@ -255,8 +255,8 @@
 	});
 
 	//- option
-	local min = page.addStringSetting("randomize_stats_min", ::Nggh_MagicConcept.RandomizedStatsMode.Min.tostring(), "Default Lower Limit (%)");
-	min.setDescription("The percentage of the original stats to be used as the lower limit when randomizing stats. [color=" + ::Const.UI.Color.NegativeValue + "]Only inputs an integer number. Words or symbols are not allowed.[/color]");
+	local min = page.addStringSetting("randomize_stats_min", ::Nggh_MagicConcept.RandomizedStatsMode.Min.tostring(), ::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text39);
+	min.setDescription(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text40, ::Const.UI.Color.NegativeValue));
 	min.setPersistence(true);
 	min.addAfterChangeCallback(function (_oldValue)
 	{
@@ -271,8 +271,8 @@
 	});
 
 	//- option
-	local max = page.addStringSetting("randomize_stats_max", ::Nggh_MagicConcept.RandomizedStatsMode.Max.tostring(), "Default Upper Limit (%)");
-	max.setDescription("The percentage of the original stats to be used as the upper limit when randomizing stats. [color=" + ::Const.UI.Color.NegativeValue + "]Only inputs an integer number. Words or symbols are not allowed.[/color]");
+	local max = page.addStringSetting("randomize_stats_max", ::Nggh_MagicConcept.RandomizedStatsMode.Max.tostring(), ::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text41);
+	max.setDescription(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text42, ::Const.UI.Color.NegativeValue));
 	max.setPersistence(true);
 	max.addAfterChangeCallback(function (_oldValue)
 	{

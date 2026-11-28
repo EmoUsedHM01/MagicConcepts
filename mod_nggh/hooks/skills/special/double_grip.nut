@@ -3,7 +3,7 @@
 {
     q.onAdded <- function()
     {
-        getContainer().add(this.new("scripts/skills/actives/manning_siege_weapon_skill"));
+        getContainer().add(this.new("scripts/skills/actives/nggh_mod_manning_siege_weapon_skill"));
     }
 });
 */

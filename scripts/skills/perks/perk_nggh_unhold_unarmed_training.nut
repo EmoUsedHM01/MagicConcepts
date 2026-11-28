@@ -13,7 +13,7 @@ this.perk_nggh_unhold_unarmed_training <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.unhold_unarmed_training";
 		this.m.Name = ::Const.Strings.PerkName.NggH_Unhold_UnarmedTraining;
 		this.m.Description = ::Const.Strings.PerkDescription.NggH_Unhold_UnarmedTraining;
-		this.m.Icon = "ui/perks/unarmed_training.png";
+		this.m.Icon = "ui/perks/legend_pummel_into_submission.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.First + 2;
 		this.m.IsActive = false;

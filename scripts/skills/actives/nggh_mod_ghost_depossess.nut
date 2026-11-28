@@ -3,11 +3,11 @@ this.nggh_mod_ghost_depossess <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.ghost_depossess";
-		this.m.Name = "Depossess";
-		this.m.Description = "Get out of your victim body.";
-		this.m.Icon = "skills/scry_skill.png";
-		this.m.IconDisabled = "skills/scry_skill_bw.png";
-		this.m.Overlay = "scry";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_ghost_depossess.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_ghost_depossess.Description;
+		this.m.Icon = "skills/legend_scry.png";
+		this.m.IconDisabled = "skills/legend_scry_bw.png";
+		this.m.Overlay = "legend_scry";
 		this.m.SoundOnUse = [
 			"sounds/enemies/ghost_death_01.wav",
 			"sounds/enemies/ghost_death_02.wav"

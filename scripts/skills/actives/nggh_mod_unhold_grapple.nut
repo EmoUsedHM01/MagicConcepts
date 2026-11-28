@@ -7,10 +7,10 @@ this.nggh_mod_unhold_grapple <- this.inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.unhold_grapple";
-		this.m.Name = "Grapple";
-		this.m.Description = "Grab hold and restrain a target or perform a 3-hit flailing attack to said target around like a toy. main hand must be free to use.";
-		this.m.Icon = "skills/grapple_square.png";
-		this.m.IconDisabled = "skills/grapple_square_bw.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Description;
+		this.m.Icon = "skills/legend_grapple.png";
+		this.m.IconDisabled = "skills/legend_grapple_bw.png";
 		this.m.Overlay = "active_grapple";
 		this.m.SoundOnUse = [
 			"sounds/combat/hand_01.wav",
@@ -58,13 +58,13 @@ this.nggh_mod_unhold_grapple <- this.inherit("scripts/skills/skill", {
 					id = 6,
 					type = "text",
 					icon = "ui/icons/hitchance.png",
-					text = "Has [color=" + ::Const.UI.Color.PositiveValue + "]+10%[/color] chance to hit due to unarmed mastery"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Tooltip1, ::Const.UI.Color.PositiveValue)
 				},
 				{
 					id = 7,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = "Has a [color=" + ::Const.UI.Color.PositiveValue + "]100%[/color] chance to disarm on a hit due to unarmed mastery"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Tooltip2, ::Const.UI.Color.PositiveValue)
 				},
 			]);
 		}
@@ -74,7 +74,7 @@ this.nggh_mod_unhold_grapple <- this.inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Has a [color=" + ::Const.UI.Color.PositiveValue + "]50%[/color] chance to disarm"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Tooltip3, ::Const.UI.Color.PositiveValue)
 			});
 		}
 
@@ -83,13 +83,13 @@ this.nggh_mod_unhold_grapple <- this.inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Deals damage to target doesn\'t have [color=" + ::Const.UI.Color.NegativeValue + "]Immunity To Knock Back and Grab[/color] instead of Grapple"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Tooltip4, ::Const.UI.Color.NegativeValue)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Can uproot trees or lift rocks"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Tooltip5
 			},
 		]);
 
@@ -98,7 +98,7 @@ this.nggh_mod_unhold_grapple <- this.inherit("scripts/skills/skill", {
 
 	function equipTree( _user )
 	{
-		::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " tears down a tree and uses it as a makeshift weapon");
+		::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Log1, ::Const.UI.getColorizedEntityName(_user)));
 
 		local main = _user.getMainhandItem();
 
@@ -125,7 +125,7 @@ this.nggh_mod_unhold_grapple <- this.inherit("scripts/skills/skill", {
 
 	function equipRock( _user )
 	{
-		::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " lift a rock up");
+		::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Log2, ::Const.UI.getColorizedEntityName(_user)));
 
 		local main = _user.getMainhandItem();
 
@@ -226,7 +226,7 @@ this.nggh_mod_unhold_grapple <- this.inherit("scripts/skills/skill", {
 		if (rolled > toHit)
 		{
 			target.onMissed(this.getContainer().getActor(), this);
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " uses " + this.getName() + " and misses " + ::Const.UI.getColorizedEntityName(target) + " (Chance: " + toHit + ", Rolled: " + rolled + ")");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Log3, ::Const.UI.getColorizedEntityName(_user), this.getName(), ::Const.UI.getColorizedEntityName(target), toHit, rolled));
 			return false;
 		}
 
@@ -237,7 +237,7 @@ this.nggh_mod_unhold_grapple <- this.inherit("scripts/skills/skill", {
 			target.getSkills().add(::new("scripts/skills/effects/legend_grappled_effect"));
 
 			if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer)
-				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has grappled " + ::Const.UI.getColorizedEntityName(target) + " for two turns (Chance: " + toHit + ", Rolled: " + rolled + ")");
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Log4, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(target), toHit, rolled));
 
 			if (!target.getCurrentProperties().IsImmuneToDisarm && (::Math.rand(1, 100) <= this.m.DisarmChance || _user.getCurrentProperties().IsSpecializedInFists))
 				target.getSkills().add(::new("scripts/skills/effects/disarmed_effect"));
@@ -255,7 +255,7 @@ this.nggh_mod_unhold_grapple <- this.inherit("scripts/skills/skill", {
 				Count = this.m.SmackCount
 			};
 
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " grabs " + ::Const.UI.getColorizedEntityName(target) + " and starts thrashing wildly around (Chance: " + toHit + ", Rolled: " + rolled + ")");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Log5, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(target), toHit, rolled));
 
 			if (!_user.isHiddenToPlayer() || _targetTile.IsVisibleForPlayer)
 				::Time.scheduleEvent(::TimeUnit.Virtual, this.m.Delay, this.onPerformAttack.bindenv(this), tag);
@@ -422,7 +422,7 @@ this.nggh_mod_unhold_grapple <- this.inherit("scripts/skills/skill", {
 		if (_targetTile.getEntity().getCurrentProperties().IsImmuneToKnockBackAndGrab) {
 			_tooltip.push({
 				icon = "ui/tooltips/negative.png",
-				text = "Immune to being knocked back or grab"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Tooltip6
 			});
 			return;
 		}
@@ -430,7 +430,7 @@ this.nggh_mod_unhold_grapple <- this.inherit("scripts/skills/skill", {
 		if (_targetTile.getEntity().getCurrentProperties().IsRooted) {
 			_tooltip.push({
 				icon = "ui/tooltips/negative.png",
-				text = "Is rooted"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Tooltip7
 			});
 			return;
 		}
@@ -440,7 +440,7 @@ this.nggh_mod_unhold_grapple <- this.inherit("scripts/skills/skill", {
 		if (!canKnock) {
 			_tooltip.push({
 				icon = "ui/tooltips/negative.png",
-				text = "Insufficient space"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Tooltip8
 			});
 			return;
 		}
@@ -449,17 +449,17 @@ this.nggh_mod_unhold_grapple <- this.inherit("scripts/skills/skill", {
 
 		_tooltip.insert(0, {
 			icon = "ui/icons/regular_damage.png",
-			text = "[color=" + ::Const.UI.Color.DamageValue + "]10[/color] - [color=" + ::Const.UI.Color.DamageValue + "]" + data.HitpointDamage + "[/color] damage"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Tooltip9, ::Const.UI.Color.DamageValue, ::Const.UI.Color.DamageValue, data.HitpointDamage)
 		});
 
 		_tooltip.insert(1, {
 			icon = "ui/icons/direct_damage.png",
-			text = "[color=" + ::Const.UI.Color.DamageValue + "]0[/color] - [color=" + ::Const.UI.Color.DamageValue + "]" + data.DirectDamage + "[/color] damage that ignores armor"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Tooltip10, ::Const.UI.Color.DamageValue, ::Const.UI.Color.DamageValue, data.DirectDamage)
 		});
 
 		_tooltip.insert(2, {
 			icon = "ui/icons/armor_damage.png",
-			text = "[color=" + ::Const.UI.Color.DamageValue + "]10[/color] - [color=" + ::Const.UI.Color.DamageValue + "]" + data.ArmorDamage + "[/color] damage to armor"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_grapple.Tooltip11, ::Const.UI.Color.DamageValue, ::Const.UI.Color.DamageValue, data.ArmorDamage)
 		});
 	}
 

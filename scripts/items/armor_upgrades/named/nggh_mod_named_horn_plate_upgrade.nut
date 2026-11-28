@@ -4,13 +4,13 @@ this.nggh_mod_named_horn_plate_upgrade <- ::inherit("scripts/items/armor_upgrade
 	{
 		this.nggh_mod_named_armor_upgrade.create();
 		this.m.ID = "named_armor_upgrade.horn_plate";
-		this.m.DefaultName = "Horn Plate";
-		this.m.Description = "These segments of horn plate are made from one of the hardest yet flexible materials nature has to offer. Worn over common armor, they can help to deflect incoming blows.";
-		this.m.ArmorDescription = "Segments of horn plate provide additional protection.";
-		this.m.Icon = "armor_upgrades/named_upgrade_22.png";
+		this.m.DefaultName = ::Nggh_MagicConcept.Strings.nggh_mod_named_horn_plate_upgrade.DefaultName;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_named_horn_plate_upgrade.Description;
+		this.m.ArmorDescription = ::Nggh_MagicConcept.Strings.nggh_mod_named_horn_plate_upgrade.ArmorDescription;
+		this.m.Icon = "armor_upgrades/nggh_named_upgrade_22.png";
 		this.m.IconLarge = this.m.Icon;
-		this.m.OverlayIcon = "armor_upgrades/icon_named_upgrade_22.png";
-		this.m.OverlayIconLarge = "armor_upgrades/inventory_named_upgrade_22.png";
+		this.m.OverlayIcon = "armor_upgrades/nggh_icon_named_upgrade_22.png";
+		this.m.OverlayIconLarge = "armor_upgrades/nggh_inventory_named_upgrade_22.png";
 		this.m.SpriteFront = null;
 		this.m.SpriteBack = "upgrade_22_back";
 		this.m.SpriteDamagedFront = null;
@@ -36,13 +36,13 @@ this.nggh_mod_named_horn_plate_upgrade <- ::inherit("scripts/items/armor_upgrade
 			id = 13,
 			type = "text",
 			icon = "ui/icons/armor_body.png",
-			text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + ::Math.floor(this.m.ConditionModifier) + "[/color] Durability"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_horn_plate_upgrade.Tooltip1, ::Const.UI.Color.PositiveValue, ::Math.floor(this.m.ConditionModifier))
 		});
 		result.push({
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Reduces any melee damage to the body by [color=" + ::Const.UI.Color.NegativeValue + "]-" + this.m.SpecialValue + "%[/color]"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_horn_plate_upgrade.Tooltip2, ::Const.UI.Color.NegativeValue, this.m.SpecialValue)
 		});
 		return result;
 	}
@@ -53,7 +53,7 @@ this.nggh_mod_named_horn_plate_upgrade <- ::inherit("scripts/items/armor_upgrade
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Reduces any melee damage to the body by [color=" + ::Const.UI.Color.NegativeValue + "]-" + this.m.SpecialValue + "%[/color]"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_horn_plate_upgrade.Tooltip2, ::Const.UI.Color.NegativeValue, this.m.SpecialValue)
 		});
 	}
 

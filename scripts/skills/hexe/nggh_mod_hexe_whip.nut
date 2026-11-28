@@ -3,9 +3,9 @@ this.nggh_mod_hexe_whip <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.hexe_whip";
-		this.m.Name = "Crack the Whip";
-		this.m.Description = "Remind your simp of who their mommy is by giving them a good whipping, so that they give their all to you. \'Always listen to your mommy.\'";
-		this.m.KilledString = "Whipped to death";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_whip.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_whip.Description;
+		this.m.KilledString = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_whip.KilledString;
 		this.m.Icon = "skills/active_214.png";
 		this.m.IconDisabled = "skills/active_214_sw.png";
 		this.m.Overlay = "active_214";
@@ -50,31 +50,31 @@ this.nggh_mod_hexe_whip <- ::inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = "Inflicts [color=" + ::Const.UI.Color.DamageValue + "]2[/color] - [color=" + ::Const.UI.Color.DamageValue + "]5[/color] damage that ignores armor to the target"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_whip.Tooltip1, ::Const.UI.Color.DamageValue, ::Const.UI.Color.DamageValue)
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Has a range of [color=" + ::Const.UI.Color.PositiveValue + "]" + this.getMaxRange() + "[/color] tiles"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_whip.Tooltip2, ::Const.UI.Color.PositiveValue, this.getMaxRange())
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Gives the targeted simp the \'Whipped\' status effect, increasing many of their stats for 2 rounds. The higher the simp level of the targeted simp, the higher the increase."
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_whip.Tooltip3
 			},
 			{
 				id = 9,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Removes [color=" + ::Const.UI.Color.NegativeValue + "]Charmed[/color] effect from the targeted simp"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_whip.Tooltip4, ::Const.UI.Color.NegativeValue)
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Resets the morale of the targeted simp to \'Steady\' if currently below"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_whip.Tooltip5
 			},
 		];
 
@@ -84,7 +84,7 @@ this.nggh_mod_hexe_whip <- ::inherit("scripts/skills/skill", {
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Has been upgraded by [color=" + ::Const.UI.Color.PositiveValue + "]" + ::Const.Strings.PerkName.NggH_BDSM_DommyMommy + "[/color] perk"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_whip.Tooltip6, ::Const.UI.Color.PositiveValue, ::Const.Strings.PerkName.NggH_BDSM_DommyMommy)
 			})
 		}
 
@@ -158,7 +158,7 @@ this.nggh_mod_hexe_whip <- ::inherit("scripts/skills/skill", {
 				n += 3;
 
 			t.getSkills().removeByID("effects.charmed");
-			t.getSkills().removeByID("effects.legend_intensely_charmed");
+			t.getSkills().removeByID("effects.legend_infatuated");
 
 			if (t.getSkills().hasSkill("effects.whipped"))
 			{
@@ -172,7 +172,7 @@ this.nggh_mod_hexe_whip <- ::inherit("scripts/skills/skill", {
 				local s = ::new("scripts/skills/effects/whipped_effect");
 				s.getDescription = function()
 				{
-					return "This character just received a warming reminder of what they need to do for their mommy. It will last for another " + this.m.TurnsLeft + " round(s).";
+					return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_whip.Text, this.m.TurnsLeft);
 				};
 				s.setLevel(n);
 				t.getSkills().add(s);

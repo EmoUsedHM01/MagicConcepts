@@ -6,9 +6,9 @@ this.nggh_mod_unhold_throw_rock <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.throw_balls";
-		this.m.Name = "Throw Rock";
-		this.m.Description = "Hurl a huge rock at a target. Goodluck blocking it with a shield! Can not be used while engaged in melee.";
-		this.m.KilledString = "Smashed";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_throw_rock.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_throw_rock.Description;
+		this.m.KilledString = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_throw_rock.KilledString;
 		this.m.Icon = "skills/active_12.png";
 		this.m.IconDisabled = "skills/active_12_sw.png";
 		this.m.Overlay = "active_12";
@@ -81,7 +81,7 @@ this.nggh_mod_unhold_throw_rock <- ::inherit("scripts/skills/skill", {
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Ignores the bonus to Melee Defense granted by shields"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_throw_rock.Tooltip1
 			}
 		]);
 
@@ -91,7 +91,7 @@ this.nggh_mod_unhold_throw_rock <- ::inherit("scripts/skills/skill", {
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Stop user from using any other weapon skill[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_throw_rock.Tooltip2, ::Const.UI.Color.NegativeValue)
 			});
 		}
 
@@ -101,7 +101,7 @@ this.nggh_mod_unhold_throw_rock <- ::inherit("scripts/skills/skill", {
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can not be used because this character is engaged in melee[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_throw_rock.Tooltip3, ::Const.UI.Color.NegativeValue)
 			});
 		}
 

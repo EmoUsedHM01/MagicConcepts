@@ -22,10 +22,10 @@ this.nggh_mod_spawn_more_spiders <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.spawn_more_spider";
-		this.m.Name = "Hatch All Eggs";
-		this.m.Description = "Forces all Webknecht eggs in the hive to hatch at once.";
-		this.m.Icon = "skills/active_spawn_more_spider.png";
-		this.m.IconDisabled = "skills/active_spawn_more_spider_sw.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_spawn_more_spiders.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_spawn_more_spiders.Description;
+		this.m.Icon = "skills/nggh_active_spawn_more_spider.png";
+		this.m.IconDisabled = "skills/nggh_active_spawn_more_spider_sw.png";
 		this.m.Overlay = "active_spawn_more_spider";
 		this.m.SoundOnUse = [
 			"sounds/enemies/dlc2/giant_spider_idle_04.wav",
@@ -71,7 +71,7 @@ this.nggh_mod_spawn_more_spiders <- ::inherit("scripts/skills/skill", {
 				id = 9,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Uses all available eggs to spawn spiderlings around you"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_spawn_more_spiders.Tooltip1
 			},
 		];
 
@@ -81,7 +81,7 @@ this.nggh_mod_spawn_more_spiders <- ::inherit("scripts/skills/skill", {
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]You can\'t have more than " + ::Const.MaximumSpiderling + " spiders at the same time[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_spawn_more_spiders.Tooltip2, ::Const.UI.Color.NegativeValue, ::Const.MaximumSpiderling)
 			});
 		}
 

@@ -8,8 +8,8 @@ this.nggh_mod_goblin_leader_helmet <- ::inherit("scripts/items/legend_helmets/le
 		this.updateVariant();
 		this.m.IsDroppedAsLoot = true;
 		this.m.ID = "armor.head.goblin_leader_helmet";
-		this.m.Name = "Overseer Helm";
-		this.m.Description = "A helmet befits for an overseer";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_leader_helmet.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_leader_helmet.Description;
 		this.m.ShowOnCharacter = true;
 		this.m.ImpactSound = ::Const.Sound.ArmorChainmailImpact;
 		this.m.InventorySound = this.m.ImpactSound;
@@ -27,7 +27,7 @@ this.nggh_mod_goblin_leader_helmet <- ::inherit("scripts/items/legend_helmets/le
 		this.m.Sprite = "bust_goblin_03_helmet_01";
 		this.m.SpriteDamaged = "bust_goblin_03_helmet_01_damaged";
 		this.m.SpriteCorpse = "bust_goblin_03_helmet_01_dead";
-		this.m.Icon = "helmets/inventory_goblin_03_helmet_01.png";
+		this.m.Icon = "helmets/nggh_inventory_goblin_03_helmet_01.png";
 	}
 
 	function getLootLayers()

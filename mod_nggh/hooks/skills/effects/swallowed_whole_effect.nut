@@ -16,7 +16,7 @@
 
 	q.getDescription <- function()
 	{
-		return "This character has devoured [color=" + ::Const.UI.Color.NegativeValue + "]" + m.Name + "[/color], holding said victim like a hostage in their belly.";
+		return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.swallowed_whole_effect.Text, ::Const.UI.Color.NegativeValue, m.Name);
 	}
 
 	q.getTooltip <- function()
@@ -40,13 +40,13 @@
 					id = 4,
 					type = "text",
 					icon = "ui/icons/bravery.png",
-					text = "[color=" + ::Const.UI.Color.PositiveValue + "]+25%[/color] Resolve"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.swallowed_whole_effect.Tooltip1, ::Const.UI.Color.PositiveValue)
 				},
 				{
 					id = 4,
 					type = "text",
 					icon = "ui/icons/sturdiness.png",
-					text = "[color=" + ::Const.UI.Color.PositiveValue + "]-15%[/color] Damage Taken"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.swallowed_whole_effect.Tooltip2, ::Const.UI.Color.PositiveValue)
 				}
 			]);
 
@@ -57,7 +57,7 @@
 				id = 4,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Sapping hitpoints and armor from devoured victim every round"
+				text = ::Nggh_MagicConcept.Strings.swallowed_whole_effect.Tooltip3
 			},
 			{
 				id = 3,

@@ -99,7 +99,7 @@
 ::Const.World.Spawn.Troops.BarbarianUnholdFrost.Variant = 5;
 
 ::Const.World.Spawn.Troops.LegendRockUnhold.NameList <- ::Const.Strings.UnholdNames;
-::Const.World.Spawn.Troops.LegendRockUnhold.TitleList <- ["the Mountain"];
+::Const.World.Spawn.Troops.LegendRockUnhold.TitleList <- [::Nggh_MagicConcept.Strings.champions.Text1];
 //::Const.World.Spawn.Troops.LegendRockUnhold.Variant = 5;
 
 // spider
@@ -130,7 +130,7 @@
 
 // trickster god
 ::Const.World.Spawn.Troops.TricksterGod.Variant = 1;
-::Const.World.Spawn.Troops.TricksterGod.TitleList <- ["the Trickster"];
+::Const.World.Spawn.Troops.TricksterGod.TitleList <- [::Nggh_MagicConcept.Strings.champions.Text2];
 
 // hyena
 ::Const.World.Spawn.Troops.Hyena.NameList <- ::Const.Strings.WolfNames;

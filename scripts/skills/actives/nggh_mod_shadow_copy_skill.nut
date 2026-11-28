@@ -81,8 +81,8 @@ this.nggh_mod_shadow_copy_skill <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.shadow_copy";
-		this.m.Name = "Shadow Copy";
-		this.m.Description = "Invoke a replicate copy makes out of shadow to aid you in battle while also expanding your realm of darkness. Your shadow copy can only exist within the reign of darkness and will respawned as long as darkness persists. Can\'t create more than one shadow copy.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_shadow_copy_skill.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_shadow_copy_skill.Description;
 		this.m.Icon = "skills/active_160.png";
 		this.m.IconDisabled = "skills/active_160.png";
 		this.m.Overlay = "active_160";
@@ -133,7 +133,7 @@ this.nggh_mod_shadow_copy_skill <- ::inherit("scripts/skills/skill", {
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]You haven\'t created your realm of darkness[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_shadow_copy_skill.Tooltip1, ::Const.UI.Color.NegativeValue)
 			});
 
 			return ret;
@@ -145,7 +145,7 @@ this.nggh_mod_shadow_copy_skill <- ::inherit("scripts/skills/skill", {
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "A shadow copy is under your control"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_shadow_copy_skill.Tooltip2
 			});
 		}
 		else
@@ -154,7 +154,7 @@ this.nggh_mod_shadow_copy_skill <- ::inherit("scripts/skills/skill", {
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Instantly respawned your shadow copy at targeted area"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_shadow_copy_skill.Tooltip3
 			});
 		}
 
@@ -193,7 +193,7 @@ this.nggh_mod_shadow_copy_skill <- ::inherit("scripts/skills/skill", {
 		local _user = this.getContainer().getActor();
 		local p = {
 			Type = "shadows",
-			Tooltip = "Darkness reigns this place, be fear and be cautious. Created by " + ::Const.UI.getColorizedEntityName(_user),
+			Tooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_shadow_copy_skill.Tooltip4, ::Const.UI.getColorizedEntityName(_user)),
 			IsAppliedAtRoundStart = false,
 			IsAppliedAtTurnEnd = false,
 			IsAppliedOnMovement = true,
@@ -285,7 +285,7 @@ this.nggh_mod_shadow_copy_skill <- ::inherit("scripts/skills/skill", {
 		}
 
 		this.m.LastRoundSummoned = ::Time.getRound();
-		::Tactical.EventLog.log("A nightmarish entity emerges from the darkness");
+		::Tactical.EventLog.log(::Nggh_MagicConcept.Strings.nggh_mod_shadow_copy_skill.Log);
 		local actor = this.getContainer().getActor();
 		::Time.scheduleEvent(::TimeUnit.Virtual, 500, function( _skill )
 		{

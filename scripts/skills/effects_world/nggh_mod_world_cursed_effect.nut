@@ -7,8 +7,8 @@ this.nggh_mod_world_cursed_effect <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "effects.cursed";
-		this.m.Name = "Cursed";
-		this.m.Description = "You have failed to do what you must do. This is the punishment for your failure.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_world_cursed_effect.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_world_cursed_effect.Description;
 		this.m.Icon = "skills/status_effect_70.png";
 		this.m.IconMini = "status_effect_70_mini";
 		this.m.Type = ::Const.SkillType.Trait;
@@ -23,7 +23,7 @@ this.nggh_mod_world_cursed_effect <- ::inherit("scripts/skills/skill", {
 	
 	function getDescription()
 	{
-		return this.m.Description + "You need to stop making the same failure next time or there will be a dire fate awaits you.";
+		return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_world_cursed_effect.Text, this.m.Description);
 	}
 
 	function getTooltip()
@@ -44,7 +44,7 @@ this.nggh_mod_world_cursed_effect <- ::inherit("scripts/skills/skill", {
 				id = 13,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-25%[/color] Resolve"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_world_cursed_effect.Tooltip, ::Const.UI.Color.NegativeValue)
 			},
 		];
 	}

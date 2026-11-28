@@ -5,7 +5,7 @@ this.nggh_mod_blind_effect <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "effects.blind";
-		this.m.Name = "Blinded by Acid";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_blind_effect.Name;
 		this.m.Icon = "skills/status_effect_117.png";
 		this.m.IconMini = "status_effect_117_mini";
 		this.m.Overlay = "status_effect_117";
@@ -28,7 +28,7 @@ this.nggh_mod_blind_effect <- ::inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "This character face has been splashed by the acidic blood of Lindwurm, thus, become temporarily blinded and fall into a complete panic mode. Pain and darkness, the perfect recipe for a disaster. Will wear off in [color=" + ::Const.UI.Color.NegativeValue + "]" + this.m.TurnsLeft + "[/color] turn(s).";
+		return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blind_effect.Text, ::Const.UI.Color.NegativeValue, this.m.TurnsLeft);
 	}
 
 	function getTooltip()
@@ -48,43 +48,43 @@ this.nggh_mod_blind_effect <- ::inherit("scripts/skills/skill", {
 				id = 10,
 				type = "text",
 				icon = "ui/icons/melee_skill.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-" + (this.m.TurnsLeft * 25) + "%[/color] Melee Skill"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blind_effect.Tooltip1, ::Const.UI.Color.NegativeValue, (this.m.TurnsLeft * 25))
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/ranged_skill.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-" + (this.m.TurnsLeft * 45) + "%[/color] Ranged Skill"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blind_effect.Tooltip2, ::Const.UI.Color.NegativeValue, (this.m.TurnsLeft * 45))
 			},
 			{
 				id = 12,
 				type = "text",
 				icon = "ui/icons/melee_defense.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-" + (this.m.TurnsLeft * 25) + "%[/color] Melee Defense"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blind_effect.Tooltip3, ::Const.UI.Color.NegativeValue, (this.m.TurnsLeft * 25))
 			},
 			{
 				id = 12,
 				type = "text",
 				icon = "ui/icons/ranged_defense.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-" + (this.m.TurnsLeft * 45) + "%[/color] Ranged Defense"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blind_effect.Tooltip4, ::Const.UI.Color.NegativeValue, (this.m.TurnsLeft * 45))
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-" + (this.m.TurnsLeft * 15) + "%[/color] Initiative"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blind_effect.Tooltip5, ::Const.UI.Color.NegativeValue, (this.m.TurnsLeft * 15))
 			}
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-" + (this.m.TurnsLeft * 25) + "%[/color] Resolve"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blind_effect.Tooltip6, ::Const.UI.Color.NegativeValue, (this.m.TurnsLeft * 25))
 			}
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-" + (this.m.TurnsLeft * 45) + "%[/color] Vision"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_blind_effect.Tooltip7, ::Const.UI.Color.NegativeValue, (this.m.TurnsLeft * 45))
 			}
 		];
 	}

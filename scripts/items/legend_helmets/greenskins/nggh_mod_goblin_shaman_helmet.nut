@@ -7,8 +7,8 @@ this.nggh_mod_goblin_shaman_helmet <- ::inherit("scripts/items/legend_helmets/le
 		this.m.Variant = 1;
 		this.updateVariant();
 		this.m.ID = "armor.head.goblin_shaman_helmet";
-		this.m.Name = "Ritual Headpiece";
-		this.m.Description = "A ceremonial piece for the shaman";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_shaman_helmet.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_shaman_helmet.Description;
 		this.m.ShowOnCharacter = true;
 		this.m.IsDroppedAsLoot = true;
 		this.m.ImpactSound = ::Const.Sound.ArmorLeatherImpact;
@@ -27,7 +27,7 @@ this.nggh_mod_goblin_shaman_helmet <- ::inherit("scripts/items/legend_helmets/le
 		this.m.Sprite = "bust_goblin_02_helmet_01";
 		this.m.SpriteDamaged = "bust_goblin_02_helmet_01_damaged";
 		this.m.SpriteCorpse = "bust_goblin_02_helmet_01_dead";
-		this.m.Icon = "helmets/inventory_goblin_02_helmet_01.png";
+		this.m.Icon = "helmets/nggh_inventory_goblin_02_helmet_01.png";
 	}
 
 	function getLootLayers()
@@ -77,7 +77,7 @@ this.nggh_mod_goblin_shaman_helmet <- ::inherit("scripts/items/legend_helmets/le
 			id = 6,
 			type = "text",
 			icon = "ui/icons/bravery.png",
-			text = "[color=" + ::Const.UI.Color.PositiveValue + "]+25[/color] Resolve at morale checks against fear, panic or mind control effects."
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_goblin_shaman_helmet.Tooltip1, ::Const.UI.Color.PositiveValue)
 		});
 		
 		local c = this.getContainer();
@@ -90,13 +90,13 @@ this.nggh_mod_goblin_shaman_helmet <- ::inherit("scripts/items/legend_helmets/le
 				{
 					id = 11,
 					type = "text",
-					text = "[u][size=14]Set effect[/size][/u]"
+					text = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_shaman_helmet.Tooltip2
 				},
 				{
 					id = 12,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = "Grants [color=" + ::Const.UI.Color.PositiveValue + "]" + ::Const.Strings.PerkName.LegendMindOverBody + "[/color] perk"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_goblin_shaman_helmet.Tooltip3, ::Const.UI.Color.PositiveValue, ::Const.Strings.PerkName.LegendMindOverBody)
 				}
 			]);
 

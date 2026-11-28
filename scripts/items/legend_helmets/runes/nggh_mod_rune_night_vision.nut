@@ -5,9 +5,9 @@ this.nggh_mod_rune_night_vision <- ::inherit("scripts/items/legend_helmets/legen
 		this.legend_helmet_upgrade.create();
 		this.m.ID = "legend_helmet_upgrade.legend_rune_night_vision";
 		this.m.Type = ::Const.Items.HelmetUpgrades.Rune;
-		this.m.Name = "Helmet Rune Sigil: Night Vision";
-		this.m.Description = "An inscribed rock that can be attached to a character\'s helmet.";
-		this.m.ArmorDescription = "You character is no longer affected by nighttime effect.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_rune_night_vision.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_rune_night_vision.Description;
+		this.m.ArmorDescription = ::Nggh_MagicConcept.Strings.nggh_mod_rune_night_vision.ArmorDescription;
 		this.m.Icon = "rune_sigils/rune_stone_2.png";
 		this.m.IconLarge = this.m.Icon;
 		this.m.OverlayIcon = "layers/glow_runed_icon.png";
@@ -29,7 +29,7 @@ this.nggh_mod_rune_night_vision <- ::inherit("scripts/items/legend_helmets/legen
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "This item has the power of the rune sigil of Night Vision:\nNot affected by [color=" + ::Const.UI.Color.PositiveValue + "]Nighttime[/color] effect."
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rune_night_vision.Tooltip, ::Const.UI.Color.PositiveValue)
 		});
 		return result;
 	}
@@ -40,7 +40,7 @@ this.nggh_mod_rune_night_vision <- ::inherit("scripts/items/legend_helmets/legen
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "This item has the power of the rune sigil of Night Vision:\nNot affected by [color=" + ::Const.UI.Color.PositiveValue + "]Nighttime[/color] effect."
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rune_night_vision.Tooltip, ::Const.UI.Color.PositiveValue)
 		});
 	}
 

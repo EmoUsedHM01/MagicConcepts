@@ -52,6 +52,7 @@ if (!("Passive" in ::Const.UI.Color)) {
 	::Const.EntityType.BarbarianUnholdFrost,
 	::Const.EntityType.GoblinWolfrider,
 	::Const.EntityType.OrcWarlord,
+	::Const.EntityType.LegendOrcTyrant,
 	::Const.EntityType.ZombieBetrayer,
 	::Const.EntityType.SkeletonPhylactery,
 	::Const.EntityType.Schrat,
@@ -121,6 +122,15 @@ if (!("Orc" in ::Const)) {
 	[1, ::Const.EntityType.LegendOrcBehemoth], // 2%
 ];
 
+// orcs that are not in the variants use the body, equipment and settings of the one they are based on
+::Const.Orc.BaseTypes <- {};
+::Const.Orc.BaseTypes[::Const.EntityType.LegendOrcTyrant] <- ::Const.EntityType.OrcWarlord;
+::Const.Orc.BaseTypes[::Const.EntityType.LegendOrcMadBerserker] <- ::Const.EntityType.OrcBerserker;
+::Const.Orc.getBaseType <- function( _type )
+{
+	return _type in ::Const.Orc.BaseTypes ? ::Const.Orc.BaseTypes[_type] : _type;
+};
+
 ::Const.Orc.HelmetSpriteOffset <- [
 	[4, 0],
 	[8, 2],
@@ -162,6 +172,18 @@ if (!("Goblin" in ::Const)) {
 	[5, ::Const.EntityType.GoblinLeader], // 8.5%
 	[1, ::Const.EntityType.GoblinShaman], // 1.5%
 ];
+
+::Const.Goblin.BaseTypes <- {};
+::Const.Goblin.BaseTypes[::Const.EntityType.LegendGoblinFiend] <- ::Const.EntityType.GoblinFighter;
+::Const.Goblin.BaseTypes[::Const.EntityType.LegendGoblinHarrier] <- ::Const.EntityType.GoblinFighter;
+::Const.Goblin.BaseTypes[::Const.EntityType.LegendGoblinTribeDefender] <- ::Const.EntityType.GoblinAmbusher;
+::Const.Goblin.BaseTypes[::Const.EntityType.LegendGoblinWitchDoctor] <- ::Const.EntityType.GoblinShaman;
+::Const.Goblin.BaseTypes[::Const.EntityType.LegendGoblinDirewolfRider] <- ::Const.EntityType.GoblinWolfrider;
+::Const.Goblin.BaseTypes[::Const.EntityType.LegendGoblinWhiteDirewolfRider] <- ::Const.EntityType.GoblinWolfrider;
+::Const.Goblin.getBaseType <- function( _type )
+{
+	return _type in ::Const.Goblin.BaseTypes ? ::Const.Goblin.BaseTypes[_type] : _type;
+};
 
 ::Const.Goblin.SkirmisherArmorSpawnHiding <- function (_tile) {
 	if (_tile.IsHidingEntity) {
@@ -297,91 +319,91 @@ foreach (def in ::Const.Perks.PerkDefObjects) {
 
 ::Const.Nggh_NamedStaff_MagicSkills <- [
 	{
-		Name = "Chain Lightning",
+		Name = ::Nggh_MagicConcept.Strings.config.Name1,
 		Script = "actives/legend_chain_lightning_skill",
 		AdditionalFatigue = 0,
 		AdditionalAP = 0,
 		Count = 0
 	},
 	{
-		Name = "Call Lightning",
-		Script = "actives/legend_call_lightning_skill",
+		Name = ::Nggh_MagicConcept.Strings.config.Name2,
+		Script = "actives/nggh_mod_call_lightning_skill",
 		AdditionalFatigue = 0,
 		AdditionalAP = 0,
 		Count = 0
 	},
 	{
-		Name = "Summon Wolf",
+		Name = ::Nggh_MagicConcept.Strings.config.Name3,
 		Script = "actives/legend_unleash_wolf_skill",
 		AdditionalFatigue = 3,
 		AdditionalAP = -2,
 		Count = 0
 	},
 	{
-		Name = "Magic Missile",
+		Name = ::Nggh_MagicConcept.Strings.config.Name4,
 		Script = "actives/legend_magic_missile_skill",
 		AdditionalFatigue = 2,
 		AdditionalAP = 0,
 		Count = 0
 	},
 	{
-		Name = "Holy Flame",
-		Script = "actives/legend_holyflame_skill",
+		Name = ::Nggh_MagicConcept.Strings.config.Name5,
+		Script = "actives/legend_holy_flame_skill",
 		AdditionalFatigue = 2,
 		AdditionalAP = 0,
 		Count = 0
 	},
 	{
-		Name = "Web Bolt",
-		Script = "actives/legend_magic_web_bolt_skill",
+		Name = ::Nggh_MagicConcept.Strings.config.Name6,
+		Script = "actives/legend_paralyze_skill",
 		AdditionalFatigue = 5,
 		AdditionalAP = 0,
 		Count = 0
 	},
 	{
-		Name = "Darkflight",
-		Script = "actives/legend_darkflight_skill",
+		Name = ::Nggh_MagicConcept.Strings.config.Name7,
+		Script = "actives/darkflight",
 		AdditionalFatigue = 5,
 		AdditionalAP = 0,
 		Count = 0
 	},
 	{
-		Name = "Miasma",
+		Name = ::Nggh_MagicConcept.Strings.config.Name8,
 		Script = "actives/miasma_skill",
 		AdditionalFatigue = 0,
 		AdditionalAP = 1,
 		Count = 0
 	},
 	{
-		Name = "Conduct Seance",
-		Script = "actives/legend_raise_undead_skill",
+		Name = ::Nggh_MagicConcept.Strings.config.Name9,
+		Script = "actives/raise_undead",
 		AdditionalFatigue = 5,
 		AdditionalAP = 0,
 		Count = 0
 	},
 	{
-		Name = "Levitate Person",
+		Name = ::Nggh_MagicConcept.Strings.config.Name10,
 		Script = "actives/legend_levitate_person_skill",
 		AdditionalFatigue = 0,
 		AdditionalAP = 0,
 		Count = 0
 	},
 	{
-		Name = "Night Vision",
+		Name = ::Nggh_MagicConcept.Strings.config.Name11,
 		Script = "actives/grant_night_vision_skill",
 		AdditionalFatigue = 0,
 		AdditionalAP = 4,
 		Count = 0
 	},
 	{
-		Name = "Life Siphon",
-		Script = "actives/legend_siphon_skill",
+		Name = ::Nggh_MagicConcept.Strings.config.Name12,
+		Script = "actives/legend_draining_touch_skill",
 		AdditionalFatigue = 3,
 		AdditionalAP = 0,
 		Count = 0
 	},
 	{
-		Name = "Resistant to Ranged Attacks",
+		Name = ::Nggh_MagicConcept.Strings.config.Name13,
 		Script = "racial/skeleton_racial",
 		AdditionalFatigue = 0,
 		AdditionalAP = 0,
@@ -958,33 +980,12 @@ foreach (def in ::Const.Perks.PerkDefObjects) {
 ::Const.AvailableFavourdPerks <- [
 	//low-tier
 	[
-		::Legends.Perk.LegendFavouredEnemyGhoul,
-		::Legends.Perk.LegendFavouredEnemyDirewolf,
-		::Legends.Perk.LegendFavouredEnemySpider,
-		::Legends.Perk.LegendFavouredEnemySkeleton,
-		::Legends.Perk.LegendFavouredEnemyZombie,
-		::Legends.Perk.LegendFavouredEnemyGoblin,
-		::Legends.Perk.LegendFavouredEnemyCaravan,
-		::Legends.Perk.LegendFavouredEnemyBandit,
-		::Legends.Perk.LegendFavouredEnemyNomad,
-		::Legends.Perk.LegendFavouredEnemyBarbarian,
 	],
 	//mid-tier
 	[
-		::Legends.Perk.LegendFavouredEnemyAlps,
-		::Legends.Perk.LegendFavouredEnemyOrk,
-		::Legends.Perk.LegendFavouredEnemyMercenary,
-		::Legends.Perk.LegendFavouredEnemyNoble,
-		::Legends.Perk.LegendFavouredEnemySoutherner,
-		::Legends.Perk.LegendFavouredEnemyArcher,
 	],
 	//high-tier
 	[
-		::Legends.Perk.LegendFavouredEnemySchrat,
-		::Legends.Perk.LegendFavouredEnemyHexen,
-		::Legends.Perk.LegendFavouredEnemyVampire,
-		::Legends.Perk.LegendFavouredEnemyUnhold,
-		::Legends.Perk.LegendFavouredEnemySwordmaster
 	],
 ];
 
@@ -1006,7 +1007,6 @@ foreach (def in ::Const.Perks.PerkDefObjects) {
 		::Const.Perks.PerkDefs.Backstabber,
 		::Const.Perks.PerkDefs.SteelBrow,
 		::Const.Perks.PerkDefs.Dodge,
-		::Const.Perks.PerkDefs.LegendComposure,
 		::Const.Perks.PerkDefs.LegendTrueBeliever,
 		::Const.Perks.PerkDefs.LegendEvasion,
 		::Const.Perks.PerkDefs.FortifiedMind,
@@ -1016,20 +1016,16 @@ foreach (def in ::Const.Perks.PerkDefObjects) {
 		::Const.Perks.PerkDefs.LegendFeint,
 		::Const.Perks.PerkDefs.CoupDeGrace,
 		::Const.Perks.PerkDefs.HoldOut,
-		::Const.Perks.PerkDefs.LegendSprint,
 		::Const.Perks.PerkDefs.Footwork,
 		::Const.Perks.PerkDefs.LegendLacerate,
 		::Const.Perks.PerkDefs.Relentless,
 		::Const.Perks.PerkDefs.Taunt,
 		::Const.Perks.PerkDefs.Rotation,
 		::Const.Perks.PerkDefs.LegendSmackdown,
-		::Const.Perks.PerkDefs.LegendDebilitate,
-		::Const.Perks.PerkDefs.LegendHidden,
 		::Const.Perks.PerkDefs.Gifted,
 	],
 	//mid-tier
 	[
-		::Const.Perks.PerkDefs.LegendComposure,
 		::Const.Perks.PerkDefs.LegendTrueBeliever,
 		::Const.Perks.PerkDefs.LegendHairSplitter,
 		::Const.Perks.PerkDefs.Underdog,
@@ -1041,13 +1037,12 @@ foreach (def in ::Const.Perks.PerkDefObjects) {
 		::Const.Perks.PerkDefs.LegendClarity,
 		::Const.Perks.PerkDefs.LegendEscapeArtist,
 		::Const.Perks.PerkDefs.LegendPushTheAdvantage,
-		::Const.Perks.PerkDefs.LegendGatherer,
 		::Const.Perks.PerkDefs.Nimble,
 		::Const.Perks.PerkDefs.LegendTerrifyingVisage,
 		::Const.Perks.PerkDefs.LegendAssuredConquest,
 		::Const.Perks.PerkDefs.LegendSecondWind,
 		::Const.Perks.PerkDefs.HeadHunter,
-		::Const.Perks.PerkDefs.LegendDoubleStrike,
+		::Const.Perks.PerkDefs.LegendFlux,
 		::Const.Perks.PerkDefs.DevastatingStrikes,
 	],
 	//high-tier
@@ -1063,7 +1058,6 @@ foreach (def in ::Const.Perks.PerkDefObjects) {
 		::Const.Perks.PerkDefs.LegendReturnFavor,
 		::Const.Perks.PerkDefs.KillingFrenzy,
 		::Const.Perks.PerkDefs.Fearsome,
-		::Const.Perks.PerkDefs.LegendForcefulSwing,
 		::Const.Perks.PerkDefs.LegendPerfectFocus,
 		::Const.Perks.PerkDefs.Indomitable,
 		::Const.Perks.PerkDefs.LegendSlaughterer,
@@ -1127,7 +1121,6 @@ foreach (def in ::Const.Perks.PerkDefObjects) {
 ::Const.WitchHaters <- [
 	"background.crusader",
 	"background.flagellant",
-	"background.legend_crusader",
 	"background.legend_commander_crusader",
 	"background.legend_diviner",
 	"background.legend_nun",
@@ -1330,11 +1323,11 @@ foreach (directory in ancient_weapons)
 */
 
 ::Const.LuftTips <- [
-	"They say [color=#bcad8c]Ijirok[/color] can be charmed or just put IJIROK to the seed.",
-	"I heard there is an ultimate [color=#bcad8c]Simp[/color] level earned by love and rejection.",
-	"Necro told me, Spiders may guide you to their [color=#bcad8c]Nest[/color] while traveling through forest.",
-	"Gosh! I wish i would be jumped scared by a burrowed Stollwurm in a middle of combat. It would be fun to see, I\'m telling you.",
-	"I had a dream about a necromancer origin where you can collect body parts to make your own undead. It likes something coming out of frankenstein movie. I\'m not hating it, switching body parts seems fun to me.",
-	"It\' best to keep a spare named item in your stash. You never know you will meet someone willing to make a deal for it."
+	::Nggh_MagicConcept.Strings.config.Text1,
+	::Nggh_MagicConcept.Strings.config.Text2,
+	::Nggh_MagicConcept.Strings.config.Text3,
+	::Nggh_MagicConcept.Strings.config.Text4,
+	::Nggh_MagicConcept.Strings.config.Text5,
+	::Nggh_MagicConcept.Strings.config.Text6
  //A wise man once told me, [color=#bcad8c]Credits[/color] can lead you to a secret.
 ]

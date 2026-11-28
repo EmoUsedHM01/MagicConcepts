@@ -5,7 +5,7 @@ this.perk_nggh_alp_living_nightmare <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.alp_living_nightmare";
 		this.m.Name = ::Const.Strings.PerkName.NggHAlpLivingNightmare;
 		this.m.Description = ::Const.Strings.PerkDescription.NggHAlpLivingNightmare;
-		this.m.Icon = "ui/perks/perk_alp_living_nightmare.png";
+		this.m.Icon = "ui/perks/nggh_perk_alp_living_nightmare.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;
@@ -53,7 +53,7 @@ this.perk_nggh_alp_living_nightmare <- ::inherit("scripts/skills/skill", {
 		{
 			if (tile.IsEmpty)
 			{
-				::Tactical.EventLog.log("The nightmare manifests itself from " + ::Const.UI.getColorizedEntityName(_targetEntity) + "\'s dream");
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_alp_living_nightmare.Log, ::Const.UI.getColorizedEntityName(_targetEntity)));
 				this.spawnShadow(tile);
 				break;
 			}
@@ -84,7 +84,7 @@ this.perk_nggh_alp_living_nightmare <- ::inherit("scripts/skills/skill", {
 		local _user = this.getContainer().getActor();
 		local p = {
 			Type = "shadows",
-			Tooltip = "Darkness reigns this place, be fear and be cautious. Created by " + ::Const.UI.getColorizedEntityName(_user),
+			Tooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_alp_living_nightmare.Tooltip, ::Const.UI.getColorizedEntityName(_user)),
 			IsAppliedAtRoundStart = false,
 			IsAppliedAtTurnEnd = false,
 			IsAppliedOnMovement = true,

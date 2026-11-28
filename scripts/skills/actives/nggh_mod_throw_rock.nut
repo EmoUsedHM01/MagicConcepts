@@ -6,10 +6,10 @@ this.nggh_mod_throw_rock <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.throw_rock";
-		this.m.Name = "Boulder Toss";
-		this.m.Description = "Who needs a catapult when you have a giant golem as siege weapon? Good luck on trying to block this \'little\' rock with a shield. Can not be used in melee.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_throw_rock.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_throw_rock.Description;
 		this.m.Icon = "skills/active_193.png";
-		this.m.IconDisabled = "skills/active_193_sw.png";
+		this.m.IconDisabled = "skills/nggh_active_193_sw.png";
 		this.m.Overlay = "active_193";
 		this.m.SoundOnUse = [
 			"sounds/enemies/dlc6/sand_golem_throw_01.wav",
@@ -66,14 +66,14 @@ this.nggh_mod_throw_rock <- ::inherit("scripts/skills/skill", {
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Has a [color=" + ::Const.UI.Color.NegativeValue + "]100%[/color] chance to daze a target on hit"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_throw_rock.Tooltip1, ::Const.UI.Color.NegativeValue)
 		});
 		
 		ret.push({
 			id = 8,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Throws a freaking huge [color=" + ::Const.UI.Color.NegativeValue + "]Boulder[/color] at the enemy"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_throw_rock.Tooltip2, ::Const.UI.Color.NegativeValue)
 		});
 
 		if (::Tactical.isActive() && this.getContainer().getActor().getTile().hasZoneOfControlOtherThan(this.getContainer().getActor().getAlliedFactions()))
@@ -82,7 +82,7 @@ this.nggh_mod_throw_rock <- ::inherit("scripts/skills/skill", {
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can not be used because this character is engaged in melee[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_throw_rock.Tooltip3, ::Const.UI.Color.NegativeValue)
 			});
 		}
 
@@ -145,7 +145,7 @@ this.nggh_mod_throw_rock <- ::inherit("scripts/skills/skill", {
 
 			if (!user.isHiddenToPlayer() && targetTile.IsVisibleForPlayer)
 			{
-				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(user) + " struck a hit that leaves " + ::Const.UI.getColorizedEntityName(_targetEntity) + " dazed");
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_throw_rock.Log, ::Const.UI.getColorizedEntityName(user), ::Const.UI.getColorizedEntityName(_targetEntity)));
 			}
 		}
 	}

@@ -8,7 +8,7 @@ this.perk_nggh_hex_misfortune <- ::inherit("scripts/skills/perk_nggh_hex", {
 		this.m.Name = ::Const.Strings.PerkName.NggHHexMisfortune;
 		this.m.Description = ::Const.Strings.PerkDescription.NggHHexMisfortune;
 		this.m.PerkGroup = ::Const.Perks.HexeSpecializedHexTree;
-		this.m.Icon = "ui/perks/perk_hex_green.png";
+		this.m.Icon = "ui/perks/nggh_perk_hex_green.png";
 		this.m.Color =::createColor("#06fd0c");
 		this.m.ColorName = "green";
 	}
@@ -20,13 +20,13 @@ this.perk_nggh_hex_misfortune <- ::inherit("scripts/skills/perk_nggh_hex", {
 				id = 11,
 				type = "text",
 				icon = "ui/icons/hitchance.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-15%[/color] of total Hit Chance"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_hex_misfortune.Tooltip1, ::Const.UI.Color.NegativeValue)
 			},
 			{
 				id = 12,
 				type = "text",
 				icon = "ui/icons/melee_defense.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-10%[/color] of total Dodge Chance"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_hex_misfortune.Tooltip2, ::Const.UI.Color.NegativeValue)
 			}
 		];
 	}

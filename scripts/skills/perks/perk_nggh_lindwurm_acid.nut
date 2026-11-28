@@ -5,7 +5,7 @@ this.perk_nggh_lindwurm_acid <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.lindwurm_acid";
 		this.m.Name = ::Const.Strings.PerkName.NggHLindwurmAcid;
 		this.m.Description = ::Const.Strings.PerkDescription.NggHLindwurmAcid;
-		this.m.Icon = "ui/perks/perk_lindwurm_acid.png";
+		this.m.Icon = "ui/perks/nggh_perk_lindwurm_acid.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;

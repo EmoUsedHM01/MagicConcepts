@@ -4,10 +4,10 @@
 	{
 		__original();
 		m.ID = "actives.move_tail";
-		m.Name = "Burrow Tail";
-		m.Description = "Digging your way through the underground to reach you destination.";
+		m.Name = ::Nggh_MagicConcept.Strings.legend_stollwurm_move_tail_skill.Name;
+		m.Description = ::Nggh_MagicConcept.Strings.legend_stollwurm_move_tail_skill.Description;
 		m.Icon = "skills/active_149.png";
-		m.IconDisabled = "skills/active_149_sw.png";
+		m.IconDisabled = "skills/nggh_active_149_sw.png";
 		m.Overlay = "active_149";
 	}
 

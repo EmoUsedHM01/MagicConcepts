@@ -7,7 +7,7 @@ this.nggh_mod_hexe_background <- ::inherit("scripts/skills/backgrounds/character
 	function create()
 	{
 		this.character_background.create();
-		this.m.Icon = "ui/backgrounds/background_hexe.png";
+		this.m.Icon = "ui/backgrounds/nggh_background_hexe.png";
 		this.m.HiringCost = 30000;
 		this.m.DailyCost = 0;
 		this.m.Excluded = [
@@ -18,9 +18,9 @@ this.nggh_mod_hexe_background <- ::inherit("scripts/skills/backgrounds/character
 			"trait.brute",
 			"trait.fear_beasts",
 			"trait.huge",
-			"trait.heavy",
-			"trait.aggressive",
-			"trait.legend_fear_dark"
+			"trait.legend_lumbering",
+			"trait.legend_aggressive",
+			"trait.legend_nyctophobia"
 		];
 		
 		this.m.ExcludedTalents = [
@@ -39,10 +39,10 @@ this.nggh_mod_hexe_background <- ::inherit("scripts/skills/backgrounds/character
 
 		this.m.AlignmentMin = ::Const.LegendMod.Alignment.Dreaded;
 		this.m.AlignmentMax = ::Const.LegendMod.Alignment.Merciless;
-		this.m.Modifiers.Meds = ::Const.LegendMod.ResourceModifiers.Meds[2];
-		this.m.Modifiers.Stash = ::Const.LegendMod.ResourceModifiers.Stash[0];
+		this.m.Modifiers <- ::Nggh_MagicConcept.newBgModifiers();
+		this.m.Modifiers.Meds = ::Const.LegendMod.ResourceModifiers.Meds[2] - ::Const.LegendMod.ResourceModifiers.Meds[0];
 		this.m.Modifiers.Healing = ::Const.LegendMod.ResourceModifiers.Healing[3];
-		this.m.Modifiers.Barter = ::Const.LegendMod.ResourceModifiers.Barter[1];
+		this.m.Modifiers.Haggle = ::Const.LegendMod.ResourceModifiers.Haggle[1];
 	}
 
 	function addPerkTreesToCustomPerkTree(_customPerkTree, _treesToAdd)
@@ -134,10 +134,10 @@ this.nggh_mod_hexe_background <- ::inherit("scripts/skills/backgrounds/character
 		actor.getSprite("status_rooted").Scale = 0.55;
 		actor.setSpriteOffset("status_rooted", ::createVec(0, 5));
 
-		local old_getBarterModifier = actor.getBarterModifier;
-		actor.getBarterModifier = function()
+		local old_getHaggleModifier = actor.getHaggleModifier;
+		actor.getHaggleModifier = function()
 		{
-			local mod = old_getBarterModifier();
+			local mod = old_getHaggleModifier();
 
 			local skill = this.getSkills().getSkillByID("perk.boobas_charm");
 
@@ -276,6 +276,8 @@ this.nggh_mod_hexe_background <- ::inherit("scripts/skills/backgrounds/character
 
 	function onUpdate( _properties )
 	{
+		::Nggh_MagicConcept.applyBgModifiers(_properties, this.m.Modifiers);
+
 		// being too beautiful/ugly has its disadvantage
 		_properties.TargetAttractionMult *= 1.25;
 
@@ -312,7 +314,7 @@ this.nggh_mod_hexe_background <- ::inherit("scripts/skills/backgrounds/character
 				id = 3,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Immune to [color=" + ::Const.UI.Color.NegativeValue + "]Charm[/color] and [color=" + ::Const.UI.Color.NegativeValue + "]Hex[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_background.Tooltip, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue)
 			},
 		];
 

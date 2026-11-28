@@ -5,7 +5,7 @@ this.perk_nggh_unhold_fling <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.unhold_fling";
 		this.m.Name = ::Const.Strings.PerkName.NggH_Unhold_Fling;
 		this.m.Description = ::Const.Strings.PerkDescription.NggH_Unhold_Fling;
-		this.m.Icon = "ui/perks/perk_unhold_fling.png";
+		this.m.Icon = "ui/perks/nggh_perk_unhold_fling.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;

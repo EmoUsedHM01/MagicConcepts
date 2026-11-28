@@ -5,7 +5,7 @@ this.nggh_mod_charm_resistance_effect <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "effects.charm_resistance";
-		this.m.Name = "Charm Resistance";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_charm_resistance_effect.Name;
 		this.m.Icon = "skills/status_effect_85.png";
 		this.m.IconMini = "status_effect_85_mini";
 		this.m.Overlay = "status_effect_85";

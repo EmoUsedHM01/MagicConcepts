@@ -38,7 +38,7 @@ this.perk_nggh_hex <- ::inherit("scripts/skills/perk_nggh_unique", {
 	function onUpgradeHex( _hex )
 	{
 		_hex.m.Name = this.m.Name;
-		_hex.m.Icon = "skills/active_hex_" + this.m.ColorName + ".png";
+		_hex.m.Icon = "skills/nggh_active_hex_" + this.m.ColorName + ".png";
 		_hex.m.Overlay = "active_hex_" + this.m.ColorName;
 		_hex.m.HasFixedColor = true;
 		_hex.m.Color = this.m.Color;
@@ -64,7 +64,7 @@ this.perk_nggh_hex <- ::inherit("scripts/skills/perk_nggh_unique", {
 		}
 
 		_masterHex.m.HexType = this.m.HexType;
-		_masterHex.m.Icon = "skills/status_effect_hex_" + this.m.ColorName + ".png";
+		_masterHex.m.Icon = "skills/nggh_status_effect_hex_" + this.m.ColorName + ".png";
 		_masterHex.m.IconMini = "status_effect_hex_" + this.m.ColorName + "_mini";
 	}
 
@@ -76,7 +76,7 @@ this.perk_nggh_hex <- ::inherit("scripts/skills/perk_nggh_unique", {
 	{
 		_slaveHex.m.Name = this.m.Name;
 		_slaveHex.m.HexType = this.m.HexType;
-		_slaveHex.m.Icon = "skills/status_effect_hex_" + this.m.ColorName + ".png";
+		_slaveHex.m.Icon = "skills/nggh_status_effect_hex_" + this.m.ColorName + ".png";
 		_slaveHex.m.IconMini = "status_effect_hex_" + this.m.ColorName + "_mini";
 
 		this.addAdditionalTooltips(_slaveHex);

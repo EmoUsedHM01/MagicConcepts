@@ -10,7 +10,7 @@ this.perk_nggh_hex_suffering <- ::inherit("scripts/skills/perk_nggh_hex", {
 		this.m.Name = ::Const.Strings.PerkName.NggHHexSuffering;
 		this.m.Description = ::Const.Strings.PerkDescription.NggHHexSuffering;
 		this.m.PerkGroup = ::Const.Perks.HexeSpecializedHexTree;
-		this.m.Icon = "ui/perks/perk_hex_cyan.png";
+		this.m.Icon = "ui/perks/nggh_perk_hex_cyan.png";
 		this.m.Color =::createColor("#06ffd9");
 		this.m.ColorName = "cyan";
 	}
@@ -81,7 +81,7 @@ this.perk_nggh_hex_suffering <- ::inherit("scripts/skills/perk_nggh_hex", {
 			id = 8,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Forces your hexed victim(s) to suffer certain types of [color=" + ::Const.UI.Color.NegativeValue + "]Negative[/color] status effect in place of you"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_hex_suffering.Tooltip1, ::Const.UI.Color.NegativeValue)
 		});
 
 		foreach (id in ::Const.Hex.Suffering_AffectedEffects)
@@ -111,7 +111,7 @@ this.perk_nggh_hex_suffering <- ::inherit("scripts/skills/perk_nggh_hex", {
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Has to suffer certain types of [color=" + ::Const.UI.Color.NegativeValue + "]Negative[/color] status effect in place of the hexer"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_hex_suffering.Tooltip2, ::Const.UI.Color.NegativeValue)
 			}
 		];
 	}

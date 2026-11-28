@@ -5,9 +5,9 @@ this.nggh_mod_gore_skill_zoc <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.gore_zoc";
-		this.m.Name = "Gore";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_gore_skill_zoc.Name;
 		this.m.Icon = "skills/active_166.png";
-		this.m.IconDisabled = "skills/active_166_sw.png";
+		this.m.IconDisabled = "skills/nggh_active_166_sw.png";
 		this.m.Overlay = "active_166";
 		this.m.SoundOnUse = [
 			"sounds/enemies/dlc4/thing_charge_01.wav",
@@ -128,7 +128,7 @@ this.nggh_mod_gore_skill_zoc <- ::inherit("scripts/skills/skill", {
 
 		if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer)
 		{
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has staggered " + ::Const.UI.getColorizedEntityName(_target) + " for one turn");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_gore_skill_zoc.Log1, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(_target)));
 		}
 
 		local knockToTile = this.findTileToKnockBackTo(_user.getTile(), _targetTile);
@@ -142,7 +142,7 @@ this.nggh_mod_gore_skill_zoc <- ::inherit("scripts/skills/skill", {
 
 		if (!_user.isHiddenToPlayer() && (_targetTile.IsVisibleForPlayer || knockToTile.IsVisibleForPlayer))
 		{
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has knocked back " + ::Const.UI.getColorizedEntityName(_target));
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_gore_skill_zoc.Log2, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(_target)));
 		}
 
 		local skills = _target.getSkills();

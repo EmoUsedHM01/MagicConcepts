@@ -72,7 +72,6 @@ if (!("PerksCharmedUnit" in ::Const)) {
 	],
 	[
 		::Const.Perks.PerkDefs.LegendLevitate,
-		::Const.Perks.PerkDefs.LegendDistantVisions,
 	],
 	[],
 	[],
@@ -309,7 +308,6 @@ if (!("PerksCharmedUnit" in ::Const)) {
 	],
 	[
 		::Const.Perks.PerkDefs.LegendGruesomeFeast,
-		::Const.Perks.PerkDefs.LegendComposure,
 		::Const.Perks.PerkDefs.DevastatingStrikes,
 		::Const.Perks.PerkDefs.NggHMiscLineBreaker,
 	],
@@ -345,8 +343,7 @@ if (!("PerksCharmedUnit" in ::Const)) {
 		::Const.Perks.PerkDefs.NggHMiscLineBreaker,
 	],
 	[
-		::Const.Perks.PerkDefs.LegendSpecialistShieldSkill,
-		::Const.Perks.PerkDefs.LegendSpecialistShieldPush,
+		::Const.Perks.PerkDefs.LegendMasteryShields,
 		::Const.Perks.PerkDefs.NggHSchratUproot,
 	],
 	[
@@ -380,8 +377,7 @@ if (!("PerksCharmedUnit" in ::Const)) {
 		::Const.Perks.PerkDefs.ShieldExpert,
 	],
 	[
-		::Const.Perks.PerkDefs.LegendSpecialistShieldSkill,
-		::Const.Perks.PerkDefs.LegendSpecialistShieldPush,
+		::Const.Perks.PerkDefs.LegendMasteryShields,
 	],
 	[
 		::Const.Perks.PerkDefs.DevastatingStrikes
@@ -400,17 +396,15 @@ if (!("PerksCharmedUnit" in ::Const)) {
 	[
 		::Const.Perks.PerkDefs.LegendAlert,
 		::Const.Perks.PerkDefs.Pathfinder,
-		::Const.Perks.PerkDefs.LegendBoondockBlade,
 		::Const.Perks.PerkDefs.SunderingStrikes,
 	],
 	[
 		::Const.Perks.PerkDefs.Backstabber,
 		::Const.Perks.PerkDefs.Dodge,
-		::Const.Perks.PerkDefs.LegendEntice,
+		::Const.Perks.PerkDefs.LegendManipulative,
 	],
 	[
 		::Const.Perks.PerkDefs.NggHSerpentVenom,
-		::Const.Perks.PerkDefs.LegendPoisonImmunity,
 		::Const.Perks.PerkDefs.Anticipation,
 		::Const.Perks.PerkDefs.Relentless,
 	],
@@ -440,7 +434,6 @@ if (!("PerksCharmedUnit" in ::Const)) {
 		::Const.Perks.PerkDefs.FastAdaption,
 		::Const.Perks.PerkDefs.Pathfinder,
 		::Const.Perks.PerkDefs.Recover,
-		::Const.Perks.PerkDefs.LegendBoondockBlade,
 		::Const.Perks.PerkDefs.SunderingStrikes,
 	],
 	[
@@ -455,7 +448,6 @@ if (!("PerksCharmedUnit" in ::Const)) {
 	],
 	[
 		::Const.Perks.PerkDefs.NggH_Spider_Venom,
-		::Const.Perks.PerkDefs.LegendPoisonImmunity,
 		::Const.Perks.PerkDefs.InspiringPresence,
 		::Const.Perks.PerkDefs.Nimble,
 	],
@@ -469,6 +461,132 @@ if (!("PerksCharmedUnit" in ::Const)) {
 		::Const.Perks.PerkDefs.NggH_Spider_ToughCarapace,
 		::Const.Perks.PerkDefs.BattleForged,
 		::Const.Perks.PerkDefs.LegendGruesomeFeast,
+		::Const.Perks.PerkDefs.KillingFrenzy,
+	],
+	[
+		::Const.Perks.PerkDefs.NggH_Spider_Bite,
+		::Const.Perks.PerkDefs.LegendFreedomOfMovement,
+	],
+	[],
+	[],
+	[],
+	[]
+];
+
+::Const.PerksCharmedUnit.BasiliskTree <- [
+	[
+		::Const.Perks.PerkDefs.FastAdaption,
+		::Const.Perks.PerkDefs.Pathfinder,
+		::Const.Perks.PerkDefs.Recover,
+	],
+	[
+		::Const.Perks.PerkDefs.CoupDeGrace,
+		::Const.Perks.PerkDefs.Backstabber,
+		::Const.Perks.PerkDefs.SteelBrow,
+	],
+	[
+		::Const.Perks.PerkDefs.Overwhelm,
+		::Const.Perks.PerkDefs.Footwork,
+		::Const.Perks.PerkDefs.Rotation,
+		::Const.Perks.PerkDefs.Relentless,
+	],
+	[
+		::Const.Perks.PerkDefs.Berserk,
+		::Const.Perks.PerkDefs.HeadHunter,
+		::Const.Perks.PerkDefs.LegendSmackdown,
+	],
+	[
+		::Const.Perks.PerkDefs.LegendOnslaught,
+		::Const.Perks.PerkDefs.DevastatingStrikes,
+		::Const.Perks.PerkDefs.Fearsome,
+	],
+	[
+		::Const.Perks.PerkDefs.LegendSecondWind,
+		::Const.Perks.PerkDefs.LegendEscapeArtist,
+		::Const.Perks.PerkDefs.LegendTerrifyingVisage,
+	],
+	[
+		::Const.Perks.PerkDefs.KillingFrenzy,
+		::Const.Perks.PerkDefs.BattleFlow,
+		::Const.Perks.PerkDefs.LegendSlaughterer,
+	],
+	[],
+	[],
+	[],
+	[]
+];
+
+::Const.PerksCharmedUnit.BasiliskSentryTree <- [
+	[
+		::Const.Perks.PerkDefs.FastAdaption,
+		::Const.Perks.PerkDefs.Pathfinder,
+		::Const.Perks.PerkDefs.Recover,
+	],
+	[
+		::Const.Perks.PerkDefs.Backstabber,
+		::Const.Perks.PerkDefs.SteelBrow,
+		::Const.Perks.PerkDefs.ReachAdvantage,
+	],
+	[
+		::Const.Perks.PerkDefs.Dodge,
+		::Const.Perks.PerkDefs.Footwork,
+		::Const.Perks.PerkDefs.Rotation,
+		::Const.Perks.PerkDefs.Anticipation,
+	],
+	[
+		::Const.Perks.PerkDefs.CoupDeGrace,
+		::Const.Perks.PerkDefs.LegendFeint,
+		::Const.Perks.PerkDefs.HeadHunter,
+	],
+	[
+		::Const.Perks.PerkDefs.LegendPushTheAdvantage,
+		::Const.Perks.PerkDefs.Nimble,
+		::Const.Perks.PerkDefs.DevastatingStrikes,
+	],
+	[
+		::Const.Perks.PerkDefs.LegendEscapeArtist,
+		::Const.Perks.PerkDefs.LegendSecondWind,
+		::Const.Perks.PerkDefs.LegendTerrifyingVisage,
+	],
+	[
+		::Const.Perks.PerkDefs.KillingFrenzy,
+		::Const.Perks.PerkDefs.BattleFlow,
+	],
+	[],
+	[],
+	[],
+	[]
+];
+
+::Const.PerksCharmedUnit.SpiderClusterTree <- [
+	[
+		::Const.Perks.PerkDefs.FastAdaption,
+		::Const.Perks.PerkDefs.Pathfinder,
+		::Const.Perks.PerkDefs.Recover,
+	],
+	[
+		::Const.Perks.PerkDefs.Backstabber,
+		::Const.Perks.PerkDefs.Underdog,
+		::Const.Perks.PerkDefs.NggHMiscNighttime,
+	],
+	[
+		::Const.Perks.PerkDefs.Dodge,
+		::Const.Perks.PerkDefs.Footwork,
+		::Const.Perks.PerkDefs.Rotation,
+	],
+	[
+		::Const.Perks.PerkDefs.NggH_Spider_Venom,
+		::Const.Perks.PerkDefs.Overwhelm,
+		::Const.Perks.PerkDefs.Nimble,
+	],
+	[
+		::Const.Perks.PerkDefs.LegendPushTheAdvantage,
+		::Const.Perks.PerkDefs.CripplingStrikes,
+		::Const.Perks.PerkDefs.Anticipation,
+	],
+	[
+		::Const.Perks.PerkDefs.NggH_Spider_ToughCarapace,
+		::Const.Perks.PerkDefs.LegendMuscularity,
 		::Const.Perks.PerkDefs.KillingFrenzy,
 	],
 	[
@@ -690,7 +808,6 @@ if (!("PerksCharmedUnit" in ::Const)) {
 	],
 	Enemy = [],
 	Class = [
-		::Const.Perks.HealerClassTree,
 	],
 	Magic = [
 		::Const.Perks.EvocationMagicTree,
@@ -742,7 +859,6 @@ if (!("PerksCharmedUnit" in ::Const)) {
 		::Const.Perks.TrainedTree
 	],
 	Enemy = [
-		::Const.Perks.UndeadTree,
 	],
 	Class = [],
 	Magic = []
@@ -766,7 +882,6 @@ if (!("PerksCharmedUnit" in ::Const)) {
 		::Const.Perks.SturdyTree,
 	],
 	Enemy = [
-		::Const.Perks.UndeadTree,
 	],
 	Class = [],
 	Magic = []
@@ -790,7 +905,6 @@ if (!("PerksCharmedUnit" in ::Const)) {
 		::Const.Perks.SturdyTree,
 	],
 	Enemy = [
-		::Const.Perks.UndeadTree,
 	],
 	Class = [],
 	Magic = []
@@ -815,9 +929,6 @@ if (!("PerksCharmedUnit" in ::Const)) {
 		::Const.Perks.SturdyTree,
 	],
 	Enemy = [
-		::Const.Perks.GreenskinTree,
-		::Const.Perks.UndeadTree,
-		::Const.Perks.BeastTree,
 	],
 	Class = [],
 	Magic = []
@@ -841,9 +952,6 @@ if (!("PerksCharmedUnit" in ::Const)) {
 		::Const.Perks.SturdyTree,
 	],
 	Enemy = [
-		::Const.Perks.GreenskinTree,
-		::Const.Perks.UndeadTree,
-		::Const.Perks.BeastTree,
 	],
 	Class = [],
 	Magic = []
@@ -866,8 +974,6 @@ if (!("PerksCharmedUnit" in ::Const)) {
 		::Const.Perks.SturdyTree,
 	],
 	Enemy = [
-		::Const.Perks.GreenskinTree,
-		::Const.Perks.UndeadTree,
 	],
 	Class = [],
 	Magic = []

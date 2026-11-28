@@ -5,10 +5,10 @@ this.nggh_mod_summon_flying_skulls_skill <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.flying_skulls";
-		this.m.Name = "Raise Screaming Skulls";
-		this.m.Description = "Summon a group of fying skulls on a kamikaze mission. Up to 10 skulls can be spawned per attempt.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_summon_flying_skulls_skill.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_summon_flying_skulls_skill.Description;
 		this.m.Icon = "skills/active_219.png";
-		this.m.IconDisabled = "skills/active_219_sw.png";
+		this.m.IconDisabled = "skills/nggh_active_219_sw.png";
 		this.m.Overlay = "active_219";
 		this.m.SoundOnUse = [
 			"sounds/enemies/dlc6/mirror_image_01.wav",
@@ -86,7 +86,7 @@ this.nggh_mod_summon_flying_skulls_skill <- ::inherit("scripts/skills/skill", {
 					id = 8,
 					type = "text",
 					icon = "ui/icons/kills.png",
-					text = "There is [color=" + ::Const.UI.Color.PositiveValue + "]" + count + "[/color] 'Screaming Skull(s)' on the map"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_summon_flying_skulls_skill.Tooltip1, ::Const.UI.Color.PositiveValue, count)
 				});
 			}
 			else
@@ -95,7 +95,7 @@ this.nggh_mod_summon_flying_skulls_skill <- ::inherit("scripts/skills/skill", {
 					id = 8,
 					type = "text",
 					icon = "ui/icons/kills.png",
-					text = "There is no 'Screaming Skull' on the map"
+					text = ::Nggh_MagicConcept.Strings.nggh_mod_summon_flying_skulls_skill.Tooltip2
 				});
 			}
 
@@ -105,7 +105,7 @@ this.nggh_mod_summon_flying_skulls_skill <- ::inherit("scripts/skills/skill", {
 					id = 8,
 					type = "text",
 					icon = "ui/tooltips/warning.png",
-					text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can only spawn more when there is less than 7 'Screaming Skulls'[/color]"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_summon_flying_skulls_skill.Tooltip3, ::Const.UI.Color.NegativeValue)
 				});
 			}
 		}
@@ -116,7 +116,7 @@ this.nggh_mod_summon_flying_skulls_skill <- ::inherit("scripts/skills/skill", {
 				id = 8,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can be used again after " + this.m.Cooldown + " turn(s)[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_summon_flying_skulls_skill.Tooltip4, ::Const.UI.Color.NegativeValue, this.m.Cooldown)
 			});
 
 			return ret;
@@ -161,7 +161,7 @@ this.nggh_mod_summon_flying_skulls_skill <- ::inherit("scripts/skills/skill", {
 	function onUse( _user, _targetTile )
 	{
 		this.m.Cooldown = 1;
-		::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has mastered death!");
+		::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_summon_flying_skulls_skill.Log, ::Const.UI.getColorizedEntityName(_user)));
 
 		local b = _user.getAIAgent().getBehavior(::Const.AI.Behavior.ID.FlyingSkulls);
 

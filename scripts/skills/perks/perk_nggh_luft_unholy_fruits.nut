@@ -8,7 +8,7 @@ this.perk_nggh_luft_unholy_fruits <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.boobas_charm";
 		this.m.Name = ::Const.Strings.PerkName.NggHLuftUnholyFruits;
 		this.m.Description = ::Const.Strings.PerkDescription.NggHLuftUnholyFruits;
-		this.m.Icon = "ui/perks/perk_unholy_fruits.png";
+		this.m.Icon = "ui/perks/nggh_perk_unholy_fruits.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;
@@ -33,7 +33,7 @@ this.perk_nggh_luft_unholy_fruits <- ::inherit("scripts/skills/skill", {
 			return;
 		}
 
-		::World.State.getPlayer().calculateBarterMult();
+		::World.State.getPlayer().calculateHaggleMult();
 	}
 
 	function onRemoved()
@@ -43,7 +43,7 @@ this.perk_nggh_luft_unholy_fruits <- ::inherit("scripts/skills/skill", {
 			return;
 		}
 
-		::World.State.getPlayer().calculateBarterMult();
+		::World.State.getPlayer().calculateHaggleMult();
 	}
 
 });

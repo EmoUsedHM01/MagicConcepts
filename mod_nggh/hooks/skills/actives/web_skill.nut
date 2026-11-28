@@ -3,7 +3,7 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "Send a web of silk out to ensnare an opponent, rooting them in place halving their damage, defenses and initiative. Does no damage.";
+		m.Description = ::Nggh_MagicConcept.Strings.web_skill.Description;
 		m.Icon = "skills/active_114.png";
 		m.IconDisabled = "skills/active_114_sw.png";
 	}
@@ -17,7 +17,7 @@
 				id = 6,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can not be used in " + m.Cooldown + " turn(s)[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.web_skill.Tooltip, ::Const.UI.Color.NegativeValue, m.Cooldown)
 			});
 		
 		return ret;

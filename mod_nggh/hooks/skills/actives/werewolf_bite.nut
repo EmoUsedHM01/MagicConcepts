@@ -7,7 +7,7 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "Tear an enemy assunder with your teeth";
+		m.Description = ::Nggh_MagicConcept.Strings.werewolf_bite.Description;
 		m.Icon = "skills/active_71.png";
 		m.IconDisabled = "skills/active_71_bw.png";
 	}

@@ -3,11 +3,11 @@ this.nggh_mod_horrific_scream <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.horrific_scream";
-		this.m.Name = "Horrific Scream";
-		this.m.Description = "Blare out a piercing, unworldly sound that is more than likely to distress anyone unfortunate enough to hear it.";
-		this.m.KilledString = "Frightened to death";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_horrific_scream.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_horrific_scream.Description;
+		this.m.KilledString = ::Nggh_MagicConcept.Strings.nggh_mod_horrific_scream.KilledString;
 		this.m.Icon = "skills/active_41.png";
-		this.m.IconDisabled = "skills/active_41_sw.png";
+		this.m.IconDisabled = "ui/perks/legend_vala_trance_malevolent_active_bw.png";
 		this.m.Overlay = "active_41";
 		this.m.SoundOnUse = [
 			"sounds/enemies/horrific_scream_01.wav"
@@ -35,7 +35,7 @@ this.nggh_mod_horrific_scream <- ::inherit("scripts/skills/skill", {
 			id = 7,
 			type = "text",
 			icon = "ui/icons/vision.png",
-			text = "Has a range of [color=" + ::Const.UI.Color.PositiveValue + "]" + this.getMaxRange() + "[/color] tiles"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_horrific_scream.Tooltip, ::Const.UI.Color.PositiveValue, this.getMaxRange())
 		});
 		return ret;
 	}
@@ -44,7 +44,7 @@ this.nggh_mod_horrific_scream <- ::inherit("scripts/skills/skill", {
 	{
 		if (!_user.isHiddenToPlayer() || _targetTile.IsVisibleForPlayer)
 		{
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " uses Horrific Scream");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_horrific_scream.Log, ::Const.UI.getColorizedEntityName(_user)));
 		}
 
 		_targetTile.getEntity().checkMorale(-1, 0, ::Const.MoraleCheckType.MentalAttack);

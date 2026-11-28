@@ -3,7 +3,7 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "Play nice would not grant you victory everytime, a little dirty trick can easily boost your win chance. Wild Nomad uses sand-attack!!!";
+		m.Description = ::Nggh_MagicConcept.Strings.throw_dirt_skill.Description;
 		m.Icon = "skills/active_215.png";
 		m.IconDisabled = "skills/active_215_sw.png";
 		m.IsUsingHitchance = false;
@@ -16,7 +16,7 @@
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Throws dirt or sand at the enemy face"
+			text = ::Nggh_MagicConcept.Strings.throw_dirt_skill.Tooltip
 		});
 		return ret;
 	}

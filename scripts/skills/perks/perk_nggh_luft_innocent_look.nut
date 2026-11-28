@@ -5,7 +5,7 @@ this.perk_nggh_luft_innocent_look <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.words_charm";
 		this.m.Name = ::Const.Strings.PerkName.NggHLuftInnocentLook;
 		this.m.Description = ::Const.Strings.PerkDescription.NggHLuftInnocentLook;
-		this.m.Icon = "ui/perks/perk_innocent_look.png";
+		this.m.Icon = "ui/perks/nggh_perk_innocent_look.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;

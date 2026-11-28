@@ -6,9 +6,9 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "\"Deepthroat\" your foe into your belly. Yum! tasty right?";
+		m.Description = ::Nggh_MagicConcept.Strings.swallow_whole_skill.Description;
 		m.Icon = "skills/active_103.png";
-		m.IconDisabled = "skills/active_103_sw.png";
+		m.IconDisabled = "skills/nggh_active_103_sw.png";
 		m.IsUsingHitchance = false;
 	}
 
@@ -31,7 +31,7 @@
 				id = 4,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Can be used to [color=" + ::Const.UI.Color.PositiveValue + "]Swallow[/color] a target"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.swallow_whole_skill.Tooltip1, ::Const.UI.Color.PositiveValue)
 			}
 		]);
 
@@ -40,7 +40,7 @@
 				id = 6,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can not be used in " + m.Cooldown + " turn(s)[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.swallow_whole_skill.Tooltip2, ::Const.UI.Color.NegativeValue, m.Cooldown)
 			});
 
 		return ret;

@@ -6,13 +6,13 @@ this.nggh_mod_named_light_padding_replacement_upgrade <- ::inherit("scripts/item
 	{
 		this.nggh_mod_named_armor_upgrade.create();
 		this.m.ID = "named_armor_upgrade.light_padding_replacement";
-		this.m.DefaultName = "Silk Padding";
-		this.m.Description = "Crafted from exotic materials, this replacement padding can provide the same amount of protection as regular padding at less weight.";
-		this.m.ArmorDescription = "This armor has its padding replaced by a lighter but no less durable one.";
-		this.m.Icon = "armor_upgrades/named_upgrade_05.png";
+		this.m.DefaultName = ::Nggh_MagicConcept.Strings.nggh_mod_named_light_padding_replacement_upgrade.DefaultName;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_named_light_padding_replacement_upgrade.Description;
+		this.m.ArmorDescription = ::Nggh_MagicConcept.Strings.nggh_mod_named_light_padding_replacement_upgrade.ArmorDescription;
+		this.m.Icon = "armor_upgrades/nggh_named_upgrade_05.png";
 		this.m.IconLarge = this.m.Icon;
-		this.m.OverlayIcon = "armor_upgrades/icon_named_upgrade_05.png";
-		this.m.OverlayIconLarge = "armor_upgrades/inventory_named_upgrade_05.png";
+		this.m.OverlayIcon = "armor_upgrades/nggh_icon_named_upgrade_05.png";
+		this.m.OverlayIconLarge = "armor_upgrades/nggh_inventory_named_upgrade_05.png";
 		this.m.SpriteFront = null;
 		this.m.SpriteBack = "upgrade_05_back";
 		this.m.SpriteDamagedFront = null;
@@ -40,13 +40,13 @@ this.nggh_mod_named_light_padding_replacement_upgrade <- ::inherit("scripts/item
 				id = 13,
 				type = "text",
 				icon = "ui/icons/armor_body.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + ::Math.floor(this.m.ConditionModifier) + "[/color] Durability"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_light_padding_replacement_upgrade.Tooltip1, ::Const.UI.Color.PositiveValue, ::Math.floor(this.m.ConditionModifier))
 			},
 			{
 				id = 14,
 				type = "text",
 				icon = "ui/icons/fatigue.png",
-				text = "Reduces an armor\'s penalty to Maximum Fatigue by [color=" + ::Const.UI.Color.NegativeValue + "]" + this.m.SpecialValue + "%[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_light_padding_replacement_upgrade.Tooltip2, ::Const.UI.Color.NegativeValue, this.m.SpecialValue)
 			}
 		]);
 		return result;
@@ -58,7 +58,7 @@ this.nggh_mod_named_light_padding_replacement_upgrade <- ::inherit("scripts/item
 			id = 14,
 			type = "text",
 			icon = "ui/icons/fatigue.png",
-			text = "Reduces an armor\'s penalty to Maximum Fatigue by [color=" + ::Const.UI.Color.NegativeValue + "]" + this.m.SpecialValue + "%[/color]"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_light_padding_replacement_upgrade.Tooltip2, ::Const.UI.Color.NegativeValue, this.m.SpecialValue)
 		});
 	}
 

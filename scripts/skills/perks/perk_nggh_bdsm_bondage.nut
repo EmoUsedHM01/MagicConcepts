@@ -5,7 +5,7 @@ this.perk_nggh_bdsm_bondage <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.bdsm_bondage";
 		this.m.Name = ::Const.Strings.PerkName.NggH_BDSM_Bondage;
 		this.m.Description = ::Const.Strings.PerkDescription.NggH_BDSM_Bondage;
-		this.m.Icon = "ui/perks/perk_bdsm_bondage.png";
+		this.m.Icon = "ui/perks/nggh_perk_bdsm_bondage.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;

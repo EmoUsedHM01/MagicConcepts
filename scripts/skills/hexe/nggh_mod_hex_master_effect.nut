@@ -117,7 +117,7 @@ this.nggh_mod_hex_master_effect <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "effects.hex_master";
-		this.m.Name = "Protected by a Hex";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_hex_master_effect.Name;
 		this.m.Icon = "skills/status_effect_84.png";
 		this.m.IconMini = "status_effect_84_mini";
 		this.m.SoundOnUse = [
@@ -138,7 +138,7 @@ this.nggh_mod_hex_master_effect <- ::inherit("scripts/skills/skill", {
 	
 	function getDescription()
 	{
-		return "This character is under the protection of a hex. All attacks will be redirected to the cursed victim, regardless of distance. This hex will wear off next turn.";
+		return ::Nggh_MagicConcept.Strings.nggh_mod_hex_master_effect.Text;
 	}
 	
 	function getTooltip()
@@ -158,7 +158,7 @@ this.nggh_mod_hex_master_effect <- ::inherit("scripts/skills/skill", {
 				id = 3,
 				type = "text",
 				icon = "ui/icons/sturdiness.png",
-				text = "Can redirect [color=" + ::Const.UI.Color.PositiveValue + "]" + this.m.Count + "[/color] attack(s)"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hex_master_effect.Tooltip, ::Const.UI.Color.PositiveValue, this.m.Count)
 			}
 		];
 

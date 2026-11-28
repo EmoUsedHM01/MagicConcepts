@@ -3,7 +3,7 @@ this.nggh_mod_fake_champion_racial <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "racial.champion";
-		this.m.Name = "Champion";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_fake_champion_racial.Name;
 		this.m.Description = "";
 		this.m.Icon = "skills/status_effect_108.png";
 		this.m.IconMini = "status_effect_108_mini";

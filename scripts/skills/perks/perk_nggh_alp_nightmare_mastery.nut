@@ -14,7 +14,7 @@ perk_nggh_alp_nightmare_mastery <- ::inherit("scripts/skills/skill", {
 		m.ID = "perk.mastery_nightmare";
 		m.Name = ::Const.Strings.PerkName.NggHAlpNightmareSpec;
 		m.Description = ::Const.Strings.PerkDescription.NggHAlpNightmareSpec;
-		m.Icon = "ui/perks/perk_mastery_nightmare.png";
+		m.Icon = "ui/perks/nggh_perk_mastery_nightmare.png";
 		m.Type = ::Const.SkillType.Perk;
 		m.Order = ::Const.SkillOrder.Perk;
 		m.IsActive = false;
@@ -51,7 +51,7 @@ perk_nggh_alp_nightmare_mastery <- ::inherit("scripts/skills/skill", {
 
 		if (!actor.isHiddenToPlayer()) {
 			spawnIcon("status_effect_81", actor.getTile());
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + " heals for " + ::Math.min(actor.getHitpointsMax() - actor.getHitpoints(), heal) + " points");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_alp_nightmare_mastery.Log, ::Const.UI.getColorizedEntityName(actor), ::Math.min(actor.getHitpointsMax() - actor.getHitpoints(), heal)));
 		}
 
 		actor.setHitpoints(::Math.min(actor.getHitpointsMax(), actor.getHitpoints() + heal));

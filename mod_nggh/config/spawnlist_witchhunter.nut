@@ -21,7 +21,7 @@ inquisitor_titles.extend(::Const.Strings.PilgrimTitles);
 	MovementSpeedMult = 1.15,
 	VisibilityMult = 0.9,
 	VisionMult = 99.0,
-	Body = "figure_player_inquisition",
+	Body = "figure_player_legends_inquisition",
 	MinR = 69, // funny number :3
 	MaxR = 969,
 	Fixed = [
@@ -102,7 +102,7 @@ inquisitor_titles.extend(::Const.Strings.PilgrimTitles);
 	MovementSpeedMult = 1.15,
 	VisibilityMult = 0.9,
 	VisionMult = 99.0,
-	Body = "figure_player_inquisition",
+	Body = "figure_player_legends_inquisition",
 	MinR = 69, // funny number :3
 	MaxR = 969,
 	Fixed = [

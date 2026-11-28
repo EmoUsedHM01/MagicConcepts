@@ -3,10 +3,10 @@ this.nggh_mod_unleash_temp_spider <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.unleash_temp_spider";
-		this.m.Name = "Dismount";
-		this.m.Description = "Get down from your mount.";
-		this.m.Icon = "skills/active_place_egg.png";
-		this.m.IconDisabled = "skills/active_place_egg_sw.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_unleash_temp_spider.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_unleash_temp_spider.Description;
+		this.m.Icon = "skills/nggh_active_place_egg.png";
+		this.m.IconDisabled = "skills/nggh_active_place_egg_sw.png";
 		this.m.Overlay = "active_place_egg";
 		this.m.SoundOnUse = [
 			"sounds/enemies/dlc2/giant_spider_egg_spawn_01.wav",
@@ -69,7 +69,7 @@ this.nggh_mod_unleash_temp_spider <- ::inherit("scripts/skills/skill", {
 			return false;
 		}
 
-		::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " dismounts from " + ::Const.UI.getColorizedEntityName(spider.getEntity()));
+		::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unleash_temp_spider.Log, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(spider.getEntity())));
 		spider.onPlace(_targetTile);
 		spider.onDone();
 		return true;

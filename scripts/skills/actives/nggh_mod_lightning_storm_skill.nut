@@ -7,11 +7,11 @@ this.nggh_mod_lightning_storm_skill <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.lightning_storm";
-		this.m.Name = "Lightning Strike";
-		this.m.Description = "Call down the wrath of \'The Black Book\', turning your enemy into burnt meat while leaving your allies unharmed.";
-		this.m.KilledString = "Electrocuted";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_lightning_storm_skill.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_lightning_storm_skill.Description;
+		this.m.KilledString = ::Nggh_MagicConcept.Strings.nggh_mod_lightning_storm_skill.KilledString;
 		this.m.Icon = "skills/active_216.png";
-		this.m.IconDisabled = "skills/active_216_sw.png";
+		this.m.IconDisabled = "skills/nggh_active_216_sw.png";
 		this.m.Overlay = "active_216";
 		this.m.SoundOnUse = [
 			"sounds/enemies/dlc6/cast_lightning_01.wav",
@@ -61,13 +61,13 @@ this.nggh_mod_lightning_storm_skill <- ::inherit("scripts/skills/skill", {
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Call down lightning strikes in a straight line across the map"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_lightning_storm_skill.Tooltip1
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "The line general direction is changed each time"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_lightning_storm_skill.Tooltip2
 			},
 		]);
 
@@ -77,7 +77,7 @@ this.nggh_mod_lightning_storm_skill <- ::inherit("scripts/skills/skill", {
 				id = 8,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can be used again after " + this.m.Cooldown + " turn(s)[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_lightning_storm_skill.Tooltip3, ::Const.UI.Color.NegativeValue, this.m.Cooldown)
 			});
 		}
 
@@ -167,7 +167,7 @@ this.nggh_mod_lightning_storm_skill <- ::inherit("scripts/skills/skill", {
 
 		if (!_user.isHiddenToPlayer())
 		{
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " summons lightning");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_lightning_storm_skill.Log1, ::Const.UI.getColorizedEntityName(_user)));
 		}
 
 		return true;
@@ -187,7 +187,7 @@ this.nggh_mod_lightning_storm_skill <- ::inherit("scripts/skills/skill", {
 
 	function onImpact( _tag )
 	{
-		::Tactical.EventLog.log("Lightning strikes the battlefield");
+		::Tactical.EventLog.log(::Nggh_MagicConcept.Strings.nggh_mod_lightning_storm_skill.Log2);
 		::Tactical.getCamera().quake(::createVec(0, -1.0), 6.0, 0.16, 0.35);
 		local actor = _tag.getContainer().getActor();
 

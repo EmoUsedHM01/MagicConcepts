@@ -3,7 +3,7 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "Switch places with another character directly adjacent, provided neither the target is stunned or rooted, nor the character using the skill is. Rotate the battle line to keep fresh troops in front!";
+		m.Description = ::Nggh_MagicConcept.Strings.barbarian_fury_skill.Description;
 		m.Icon = "skills/active_175.png";
 		m.IconDisabled = "skills/active_175_sw.png";
 	}
@@ -23,7 +23,7 @@
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can not be used while rooted[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.barbarian_fury_skill.Tooltip1, ::Const.UI.Color.NegativeValue)
 			});
 		
 		if (m.IsSpent)
@@ -31,7 +31,7 @@
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can only be used once per turn[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.barbarian_fury_skill.Tooltip2, ::Const.UI.Color.NegativeValue)
 			});
 
 		return ret;

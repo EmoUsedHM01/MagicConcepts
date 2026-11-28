@@ -185,7 +185,7 @@ this.nggh_mod_schrat_player <- ::inherit("scripts/entity/tactical/nggh_mod_playe
 				}
 			}
 
-			::new("scripts/items/misc/ancient_amber_item").drop(_tile);
+			::new("scripts/items/trade/amber_shards_item").drop(_tile);
 
 			if (::Math.rand(1, 100) <= 5)
 				::new("scripts/items/misc/" + (this.isGreenWood() ? "legend_ancient_green_wood_item" : "ancient_wood_item")).drop(_tile);

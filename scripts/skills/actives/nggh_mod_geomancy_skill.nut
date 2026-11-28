@@ -6,10 +6,10 @@ this.nggh_mod_geomancy_skill <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.geomancy";
-		this.m.Name = "Geomancy";
-		this.m.Description = "Change the terrain height of a tile of your choice for 2 turns, all thanks to the power of \'The Black Book\'.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_geomancy_skill.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_geomancy_skill.Description;
 		this.m.Icon = "skills/active_220.png";
-		this.m.IconDisabled = "skills/active_220_sw.png";
+		this.m.IconDisabled = "skills/nggh_active_220_sw.png";
 		this.m.Overlay = "active_220";
 		this.m.SoundOnUse = [
 			"sounds/enemies/dlc6/sand_golem_death_01.wav",
@@ -41,7 +41,7 @@ this.nggh_mod_geomancy_skill <- ::inherit("scripts/skills/skill", {
 			id = 8,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Raise a low level tile to the highest level and vice versa"
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_geomancy_skill.Tooltip1
 		});
 
 		if (this.m.Cooldown > 0)
@@ -50,7 +50,7 @@ this.nggh_mod_geomancy_skill <- ::inherit("scripts/skills/skill", {
 				id = 8,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can only be used after " + this.m.Cooldown + " turn(s)[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_geomancy_skill.Tooltip2, ::Const.UI.Color.NegativeValue, this.m.Cooldown)
 			});
 		}
 
@@ -137,7 +137,7 @@ this.nggh_mod_geomancy_skill <- ::inherit("scripts/skills/skill", {
 	function onSwapTiles( _user , _targetTile )
 	{
 		::Sound.play(::MSU.Array.rand(this.m.SoundOnHit), 1.0, _user.getPos());
-		::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " commands the earth!");
+		::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_geomancy_skill.Log1, ::Const.UI.getColorizedEntityName(_user)));
 		this.addAffectedTile(_targetTile);
 
 		for( local i = 0; i < 6; i = ++i )
@@ -205,7 +205,7 @@ this.nggh_mod_geomancy_skill <- ::inherit("scripts/skills/skill", {
 	function onReturnAllTilesToNormal()
 	{
 		::Sound.play(::MSU.Array.rand(this.m.SoundOnHit), 1.0, this.getContainer().getActor().Pos);
-		::Tactical.EventLog.log("The earth moves again");
+		::Tactical.EventLog.log(::Nggh_MagicConcept.Strings.nggh_mod_geomancy_skill.Log2);
 
 		foreach ( a in this.m.AffectedTiles )
 		{
@@ -223,7 +223,7 @@ this.nggh_mod_geomancy_skill <- ::inherit("scripts/skills/skill", {
 		if (_isMakingSound)
 		{
 			::Sound.play(::MSU.Array.rand(this.m.SoundOnHit), 1.0, _tile.Pos);
-			::Tactical.EventLog.log("The earth moves again");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.Strings.nggh_mod_geomancy_skill.Log2);
 		}
 		
 		for( local i = 0; i < 6; i = ++i )

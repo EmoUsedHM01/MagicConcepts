@@ -7,7 +7,7 @@ nggh_mod_RSA_thorns <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		::Legends.Effects.onCreate(this, ::Legends.Effect.NgGHRsaThorns);
-		m.Description = "Rune Sigil: Thorns";
+		m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_RSA_thorns.Description;
 		m.Icon = "ui/rune_sigils/legend_rune_sigil.png";
 		m.Type = ::Const.SkillType.Special | ::Const.SkillType.StatusEffect;
 		m.Order = ::Const.SkillOrder.VeryLast;
@@ -58,7 +58,7 @@ nggh_mod_RSA_thorns <- ::inherit("scripts/skills/skill", {
 		hitInfo.BodyPart = ::Const.BodyPart.Body;
 		hitInfo.BodyDamageMult = 1.0;
 		hitInfo.FatalityChanceMult = 0.0;
-		::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(this.getContainer().getActor()) + "\'s [b]rune sigil of Thorns[/b] returns its favor back to " + ::Const.UI.getColorizedEntityName(_attacker));
+		::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_RSA_thorns.Log, ::Const.UI.getColorizedEntityName(this.getContainer().getActor()), ::Const.UI.getColorizedEntityName(_attacker)));
 		_attacker.onDamageReceived(this.getContainer().getActor(), this, hitInfo);
 	}
 

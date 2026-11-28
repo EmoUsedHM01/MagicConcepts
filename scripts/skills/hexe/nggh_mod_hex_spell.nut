@@ -10,8 +10,8 @@ this.nggh_mod_hex_spell <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "spells.hex";
-		this.m.Name = "Hex";
-		this.m.Description = "Curse a target with a hex that can redirect any bodily harm to the caster to that target.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_hex_spell.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_hex_spell.Description;
 		this.m.Icon = "skills/active_119.png";
 		this.m.IconDisabled = "skills/active_119_sw.png";
 		this.m.Overlay = "active_119";
@@ -63,7 +63,7 @@ this.nggh_mod_hex_spell <- ::inherit("scripts/skills/skill", {
 
 	function onResetHex()
 	{
-		this.m.Name = "Hex";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_hex_spell.Name;
 		this.m.Icon = "skills/active_119.png";
 		this.m.Overlay = "active_119";
 		this.m.AdditionalTooltips = [];
@@ -86,19 +86,19 @@ this.nggh_mod_hex_spell <- ::inherit("scripts/skills/skill", {
 				id = 3,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Has a range of [color=" + ::Const.UI.Color.PositiveValue + "]" + this.getMaxRange() + "[/color] tiles"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hex_spell.Tooltip1, ::Const.UI.Color.PositiveValue, this.getMaxRange())
 			},
 			{
 				id = 4,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]Redirects attacks[/color] to [color=" + ::Const.UI.Color.PositiveValue + "]Hexed Target[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hex_spell.Tooltip2, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 5,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Can be used to remove [color=" + ::Const.UI.Color.NegativeValue + "]Hex[/color] effect from an ally"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hex_spell.Tooltip3, ::Const.UI.Color.NegativeValue)
 			}
 		]);
 
@@ -114,7 +114,7 @@ this.nggh_mod_hex_spell <- ::inherit("scripts/skills/skill", {
 				id = 12,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can be used again after " + this.m.Cooldown + " turn(s)[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hex_spell.Tooltip4, ::Const.UI.Color.NegativeValue, this.m.Cooldown)
 			});
 		}
 
@@ -165,7 +165,7 @@ this.nggh_mod_hex_spell <- ::inherit("scripts/skills/skill", {
 	{
 		if (!this.isViableTarget(_user, _targetTile.getEntity()))
 		{
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " fails to hex " + ::Const.UI.getColorizedEntityName(_targetTile.getEntity()));
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hex_spell.Log1, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(_targetTile.getEntity())));
 			return false;
 		}
 		
@@ -191,7 +191,7 @@ this.nggh_mod_hex_spell <- ::inherit("scripts/skills/skill", {
 
 		if (!_user.isHiddenToPlayer() || _targetTile.IsVisibleForPlayer)
 		{
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " hex " + ::Const.UI.getColorizedEntityName(target));
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hex_spell.Log2, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(target)));
 
 			if (this.m.SoundOnHit.len() != 0)
 			{

@@ -7,8 +7,8 @@ this.nggh_mod_orc_young_medium_armor <- ::inherit("scripts/items/legend_armor/le
 		this.m.Variant = 3;
 		this.updateVariant();
 		this.m.ID = "armor.body.orc_young_medium_armor";
-		this.m.Name = "Tough Hide Armor";
-		this.m.Description = "A makeshift hide armor. But with hide at better quality.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_orc_young_medium_armor.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_orc_young_medium_armor.Description;
 		this.m.SlotType = ::Const.ItemSlot.Body;
 		this.m.ShowOnCharacter = true;
 		this.m.ImpactSound = ::Const.Sound.ArmorLeatherImpact;
@@ -23,8 +23,8 @@ this.nggh_mod_orc_young_medium_armor <- ::inherit("scripts/items/legend_armor/le
 		this.m.Sprite = "bust_orc_01_armor_03";
 		this.m.SpriteDamaged = "bust_orc_01_armor_03_damaged";
 		this.m.SpriteCorpse = "bust_orc_01_armor_03_dead";
-		this.m.Icon = "armor/icon_orc_01_armor_03.png";
-		this.m.IconLarge = "armor/inventory_goblin_body_armor.png";
+		this.m.Icon = "armor/nggh_icon_orc_01_armor_03.png";
+		this.m.IconLarge = "armor/nggh_inventory_goblin_body_armor.png";
 	}
 
 	function onEquip()

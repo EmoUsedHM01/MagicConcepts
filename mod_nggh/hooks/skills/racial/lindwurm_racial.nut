@@ -3,8 +3,8 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Name = "Acidic Blood";
-		m.Description = "This beast has one of the most dangerous blood, it can easily dissolve most kinds of armor.";
+		m.Name = ::Nggh_MagicConcept.Strings.lindwurm_racial.Name;
+		m.Description = ::Nggh_MagicConcept.Strings.lindwurm_racial.Description;
 		m.Icon = "skills/status_effect_78.png";
 		m.IconMini = "status_effect_78_mini";
 		m.Type = ::Const.SkillType.Racial | ::Const.SkillType.StatusEffect;
@@ -31,7 +31,7 @@
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Splashes acidic blood on melee attacker"
+				text = ::Nggh_MagicConcept.Strings.lindwurm_racial.Tooltip
 			}
 		];
 	}

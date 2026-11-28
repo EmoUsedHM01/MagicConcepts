@@ -20,7 +20,7 @@
 
 	q.getDescription <- function()
 	{
-		return "This character ate a fine meal of a live prey.";
+		return ::Nggh_MagicConcept.Strings.gruesome_feast_effect.Text;
 	}
 
 	q.getTooltip <- function()
@@ -59,43 +59,43 @@
 				id = 10,
 				type = "text",
 				icon = "ui/icons/health.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+120[/color] Hitpoints"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gruesome_feast_effect.Tooltip1, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+30[/color] Resolve"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gruesome_feast_effect.Tooltip2, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+25[/color] Attack Damage"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gruesome_feast_effect.Tooltip3, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/melee_skill.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+10[/color] Melee Skill"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gruesome_feast_effect.Tooltip4, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/melee_defense.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+6[/color] Melee Defense"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gruesome_feast_effect.Tooltip5, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/ranged_defense.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-6[/color] Ranged Defense"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gruesome_feast_effect.Tooltip6, ::Const.UI.Color.NegativeValue)
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-15[/color] Initiative"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gruesome_feast_effect.Tooltip7, ::Const.UI.Color.NegativeValue)
 			},
 		];
 	}
@@ -107,43 +107,43 @@
 				id = 10,
 				type = "text",
 				icon = "ui/icons/health.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+300[/color] Hitpoints"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gruesome_feast_effect.Tooltip8, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+60[/color] Resolve"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gruesome_feast_effect.Tooltip9, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+50[/color] Attack Damage"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gruesome_feast_effect.Tooltip10, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/melee_skill.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+20[/color] Melee Skill"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gruesome_feast_effect.Tooltip11, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/melee_defense.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+12[/color] Melee Defense"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gruesome_feast_effect.Tooltip12, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/ranged_defense.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-12[/color] Ranged Defense"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gruesome_feast_effect.Tooltip13, ::Const.UI.Color.NegativeValue)
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-25[/color] Initiative"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gruesome_feast_effect.Tooltip14, ::Const.UI.Color.NegativeValue)
 			},
 		];
 	}

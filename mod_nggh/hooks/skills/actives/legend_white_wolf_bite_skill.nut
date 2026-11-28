@@ -6,9 +6,9 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "Ripping off your enemy face with your powerful white wolf jaw.";
+		m.Description = ::Nggh_MagicConcept.Strings.legend_white_wolf_bite_skill.Description;
 		m.Icon = "skills/active_71.png";
-		m.IconDisabled = "skills/active_71_sw.png";
+		m.IconDisabled = "skills/active_71_bw.png";
 	}
 
 	q.setRestrained = @() function( _f )

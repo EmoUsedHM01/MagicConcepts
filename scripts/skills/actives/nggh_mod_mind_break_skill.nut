@@ -3,11 +3,11 @@ nggh_mod_mind_break_skill <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		m.ID = "actives.mind_break";
-		m.Name = "Mind Break";
-		m.Description = "Slowly breaking the mental health of your prey with an unseen sinister force. No perverted stuffs here!";
-		m.KilledString = "Mind Broken";
-		m.Icon = "skills/active_mind_break.png";
-		m.IconDisabled = "skills/active_mind_break_sw.png";
+		m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_mind_break_skill.Name;
+		m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_mind_break_skill.Description;
+		m.KilledString = ::Nggh_MagicConcept.Strings.nggh_mod_mind_break_skill.KilledString;
+		m.Icon = "skills/nggh_active_mind_break.png";
+		m.IconDisabled = "skills/nggh_active_mind_break_sw.png";
 		m.Overlay = "active_mind_break";
 		m.SoundOnUse = [
 			"sounds/enemies/horror_spell_02.wav",
@@ -50,13 +50,13 @@ nggh_mod_mind_break_skill <- ::inherit("scripts/skills/skill", {
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Has a range of [color=" + ::Const.UI.Color.PositiveValue + "]" + getMaxRange() + "[/color] tiles"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_mind_break_skill.Tooltip1, ::Const.UI.Color.PositiveValue, getMaxRange())
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Inflicts [color=" + ::Const.UI.Color.PositiveValue + "]Mind Broken[/color] effect which lowers the target Resolve"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_mind_break_skill.Tooltip2, ::Const.UI.Color.PositiveValue)
 			}
 		]);
 		
@@ -86,7 +86,7 @@ nggh_mod_mind_break_skill <- ::inherit("scripts/skills/skill", {
 		local _targetEntity = _tag.TargetTile.getEntity();
 
 		if (_targetEntity.getCurrentProperties().MoraleCheckBraveryMult[::Const.MoraleCheckType.MentalAttack] >= 1000.0) {
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_targetEntity) + " doesn\'t feel anything");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_mind_break_skill.Log, ::Const.UI.getColorizedEntityName(_targetEntity)));
 			return;
 		}
 

@@ -29,31 +29,31 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/mood_01.png",
-				text = "Has [color=" + ::Const.UI.Color.NegativeValue + "]" + m.RageStacks + "[/color] stack(s) of rage"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.berserker_rage_effect.Tooltip1, ::Const.UI.Color.NegativeValue, m.RageStacks)
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/damage_dealt.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + m.RageStacks + "[/color] Attack Damage"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.berserker_rage_effect.Tooltip2, ::Const.UI.Color.PositiveValue, m.RageStacks)
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + m.RageStacks + "[/color] Resolve"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.berserker_rage_effect.Tooltip3, ::Const.UI.Color.PositiveValue, m.RageStacks)
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + m.RageStacks + "[/color] Initiative"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.berserker_rage_effect.Tooltip4, ::Const.UI.Color.PositiveValue, m.RageStacks)
 			},
 			{
 				id = 9,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Takes [color=" + ::Const.UI.Color.PositiveValue + "]" + ::Math.round(100 - i) + "%[/color] less damage to Hitpoints"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.berserker_rage_effect.Tooltip5, ::Const.UI.Color.PositiveValue, ::Math.round(100 - i))
 			}
 		];
 	}

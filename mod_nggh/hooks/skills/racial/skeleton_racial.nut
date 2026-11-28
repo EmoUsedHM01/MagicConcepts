@@ -3,8 +3,8 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Name = "Resistant against Ranged Attacks";
-		m.Description = "Piercing or Ranged attacks are not very effective against this character.";
+		m.Name = ::Nggh_MagicConcept.Strings.skeleton_racial.Name;
+		m.Description = ::Nggh_MagicConcept.Strings.skeleton_racial.Description;
 		m.Icon = "ui/perks/perk_32.png";
 		m.IconMini = "perk_32_mini";
 		m.Type = ::Const.SkillType.Racial | ::Const.SkillType.StatusEffect;
@@ -31,7 +31,7 @@
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Is [color=" + ::Const.UI.Color.PositiveValue + "]resistant[/color] against piercing, burning or ranged Damage"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.skeleton_racial.Tooltip1, ::Const.UI.Color.PositiveValue)
 			}
 		];
 
@@ -40,7 +40,7 @@
 				id = 9,
 				type = "text",
 				icon = "ui/icons/sturdiness.png",
-				text = "Takes [color=" + ::Const.UI.Color.PositiveValue + "]25%[/color] less damage to Hitpoints"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.skeleton_racial.Tooltip2, ::Const.UI.Color.PositiveValue)
 			});
 
 		return ret;

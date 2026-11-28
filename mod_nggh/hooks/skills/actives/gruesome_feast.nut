@@ -8,9 +8,9 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "Time to eat, you can\'t grow up if you can\'t get enough nutrition from corpses.";
+		m.Description = ::Nggh_MagicConcept.Strings.gruesome_feast.Description;
 		m.Icon = "skills/active_40.png";
-		m.IconDisabled = "skills/active_40_sw.png";
+		m.IconDisabled = "skills/nggh_active_40_sw.png";
 	}
 
 	q.getTooltip = @(__original) function()
@@ -21,13 +21,13 @@
 				id = 4,
 				type = "text",
 				icon = "ui/icons/days_wounded.png",
-				text = "Restores [color=" + ::Const.UI.Color.PositiveValue + "]" + getHPGain() + "[/color] health points"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gruesome_feast.Tooltip1, ::Const.UI.Color.PositiveValue, getHPGain())
 			},
 			{
 				id = 5,
 				type = "text",
 				icon = "ui/icons/days_wounded.png",
-				text = "Instantly heals " + (!::Nggh_MagicConcept.Mod.ModSettings.getSetting("balance_mode").getValue() ? "every" : "a random") + " [color=" + ::Const.UI.Color.PositiveValue + "]Injury[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gruesome_feast.Tooltip2, (!::Nggh_MagicConcept.Mod.ModSettings.getSetting("balance_mode").getValue() ? "every" : ::Nggh_MagicConcept.Strings.gruesome_feast.Text), ::Const.UI.Color.PositiveValue)
 			}
 		]);
 
@@ -38,7 +38,7 @@
 				id = 4,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "You have [color=" + ::Const.UI.Color.PositiveValue + "]" + corpses.len() + "[/color] corpse(s) in your bag"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gruesome_feast.Tooltip3, ::Const.UI.Color.PositiveValue, corpses.len())
 			});
 		
 		if (::Nggh_MagicConcept.Mod.ModSettings.getSetting("balance_mode").getValue() && getContainer().hasSkill("effects.swallowed_whole"))
@@ -46,7 +46,7 @@
 				id = 4,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]So full right now, can not eat any more corpse[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gruesome_feast.Tooltip4, ::Const.UI.Color.NegativeValue)
 			});
 		
 		return ret;

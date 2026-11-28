@@ -5,11 +5,11 @@ this.nggh_mod_sweep <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.sweep";
-		this.m.Name = "Sweeping Strike";
-		this.m.Description = "Swing your mighty hand to the side, dealing damage to mutiple targets who unlucky enough to get hit. May cause knock back.";
-		this.m.KilledString = "Smashed";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_sweep.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_sweep.Description;
+		this.m.KilledString = ::Nggh_MagicConcept.Strings.nggh_mod_sweep.KilledString;
 		this.m.Icon = "skills/active_195.png";
-		this.m.IconDisabled = "skills/active_195_sw.png";
+		this.m.IconDisabled = "skills/nggh_active_195_sw.png";
 		this.m.Overlay = "active_195";
 		this.m.SoundOnUse = [
 			"sounds/enemies/unhold_swipe_01.wav",
@@ -52,13 +52,13 @@ this.nggh_mod_sweep <- ::inherit("scripts/skills/skill", {
 			id = 6,
 			type = "text",
 			icon = "ui/icons/hitchance.png",
-			text = "Has [color=" + ::Const.UI.Color.NegativeValue + "]-15%[/color] chance to hit"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_sweep.Tooltip1, ::Const.UI.Color.NegativeValue)
 		});
 		ret.push({
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Can hit up to 3 targets"
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_sweep.Tooltip2
 		});
 
 		return ret;
@@ -123,7 +123,7 @@ this.nggh_mod_sweep <- ::inherit("scripts/skills/skill", {
 			
 			if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer)
 			{
-				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_target) + " has lost balance and stumble");
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_sweep.Log1, ::Const.UI.getColorizedEntityName(_target)));
 			}
 		}
 		else
@@ -132,7 +132,7 @@ this.nggh_mod_sweep <- ::inherit("scripts/skills/skill", {
 
 			if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer)
 			{
-				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has staggered " + ::Const.UI.getColorizedEntityName(_target) + " for one turn");
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_sweep.Log2, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(_target)));
 			}
 		}
 	}

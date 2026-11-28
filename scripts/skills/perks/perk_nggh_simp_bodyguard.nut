@@ -8,7 +8,7 @@ this.perk_nggh_simp_bodyguard <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.simp_bodyguard";
 		this.m.Name = ::Const.Strings.PerkName.NggH_Simp_Bodyguard;
 		this.m.Description = ::Const.Strings.PerkDescription.NggH_Simp_Bodyguard;
-		this.m.Icon = "ui/perks/perk_simp_bodyguard.png";
+		this.m.Icon = "ui/perks/nggh_perk_simp_bodyguard.png";
 		this.m.IconMini = "perk_simp_bodyguard_mini";
 		this.m.Type = ::Const.SkillType.Perk | ::Const.SkillType.StatusEffect;
 		this.m.Order = ::Const.SkillOrder.Perk;
@@ -19,7 +19,7 @@ this.perk_nggh_simp_bodyguard <- ::inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "At your service, My Queen!";
+		return ::Nggh_MagicConcept.Strings.perk_nggh_simp_bodyguard.Text;
 	}
 
 	function getBonus()
@@ -45,31 +45,31 @@ this.perk_nggh_simp_bodyguard <- ::inherit("scripts/skills/skill", {
 				id = 10,
 				type = "text",
 				icon = "ui/icons/melee_skill.png",
-				text = "[color=" + this.Const.UI.Color.PositiveValue + "]+" + bonus + "%[/color] Melee Skill"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_simp_bodyguard.Tooltip1, this.Const.UI.Color.PositiveValue, bonus)
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/ranged_skill.png",
-				text = "[color=" + this.Const.UI.Color.PositiveValue + "]+" + bonus + "%[/color] Ranged Skill"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_simp_bodyguard.Tooltip2, this.Const.UI.Color.PositiveValue, bonus)
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/melee_defense.png",
-				text = "[color=" + this.Const.UI.Color.PositiveValue + "]+" + bonus + "%[/color] Melee Defense"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_simp_bodyguard.Tooltip3, this.Const.UI.Color.PositiveValue, bonus)
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/ranged_defense.png",
-				text = "[color=" + this.Const.UI.Color.PositiveValue + "]+" + bonus + "%[/color] Ranged Defense"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_simp_bodyguard.Tooltip4, this.Const.UI.Color.PositiveValue, bonus)
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = "[color=" + this.Const.UI.Color.PositiveValue + "]+" + bonus + "%[/color] Resolve"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_simp_bodyguard.Tooltip5, this.Const.UI.Color.PositiveValue, bonus)
 			}
 		]);
 

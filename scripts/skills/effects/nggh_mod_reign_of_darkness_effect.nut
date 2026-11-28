@@ -5,7 +5,7 @@ this.nggh_mod_reign_of_darkness_effect <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "effects.reign_of_darkness";
-		this.m.Name = "Engulfed By Darkness";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_reign_of_darkness_effect.Name;
 		this.m.Icon = "skills/status_effect_81.png";
 		this.m.IconMini = "status_effect_81_mini";
 		this.m.Overlay = "status_effect_81";
@@ -27,7 +27,7 @@ this.nggh_mod_reign_of_darkness_effect <- ::inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "This character is consumed by unnatural darkness and is showing signs of fear. As the horrors eat away at his sanity, he would soon be broken.";
+		return ::Nggh_MagicConcept.Strings.nggh_mod_reign_of_darkness_effect.Text;
 	}
 
 	function getTooltip()
@@ -47,19 +47,19 @@ this.nggh_mod_reign_of_darkness_effect <- ::inherit("scripts/skills/skill", {
 				id = 9,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-5%[/color] Resolve"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_reign_of_darkness_effect.Tooltip1, ::Const.UI.Color.NegativeValue)
 			},
 			{
 				id = 9,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-10%[/color] Initiative"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_reign_of_darkness_effect.Tooltip2, ::Const.UI.Color.NegativeValue)
 			},
 			{
 				id = 9,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "More vulnerable against [color=" + ::Const.UI.Color.NegativeValue + "]Nightmare[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_reign_of_darkness_effect.Tooltip3, ::Const.UI.Color.NegativeValue)
 			}
 		];
 	}

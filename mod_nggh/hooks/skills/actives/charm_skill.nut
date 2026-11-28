@@ -31,7 +31,7 @@
 
 		foreach (id in [
 			"effects.charmed_captive",
-			"effects.legend_intensely_charmed",
+			"effects.legend_infatuated",
 		]) 
 		{
 		    if (_target.getSkills().hasSkill(id))
@@ -48,7 +48,7 @@
 
 		::Time.scheduleEvent(::TimeUnit.Virtual, ::Tactical.spawnProjectileEffect("effect_heart_01", _tag.User.getTile(), _tag.TargetTile, 0.33, 2.0, false, false), function ( _t ) {
 			if (_t.TargetTile.IsVisibleForPlayer && !_t.User.isHiddenToPlayer())
-				::Tactical.EventLog.log(format("%s doesn\'t seem to be unaffected by the charm", ::Const.UI.getColorizedEntityName(_t.TargetTile.getEntity())));
+				::Tactical.EventLog.log(format(::Nggh_MagicConcept.Strings.charm_skill.Text, ::Const.UI.getColorizedEntityName(_t.TargetTile.getEntity())));
 		}, _tag);
 	}
 

@@ -6,8 +6,8 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Name = "Warhound Bite";
-		m.Description = "Ripping off your enemy face with your powerful hound jaw. Do poorly against armor.";
+		m.Name = ::Nggh_MagicConcept.Strings.warhound_bite.Name;
+		m.Description = ::Nggh_MagicConcept.Strings.warhound_bite.Description;
 		m.Icon = "skills/active_164.png";
 		m.IconDisabled = "skills/active_164_sw.png";
 		m.Order = ::Const.SkillOrder.OffensiveTargeted + 5;

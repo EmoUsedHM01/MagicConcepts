@@ -4,8 +4,8 @@ this.nggh_mod_unhold_armor_light <- ::inherit("scripts/items/legend_armor/legend
 	{
 		this.legend_armor.create();
 		this.m.ID = "armor.body.unhold_armor_light";
-		this.m.Name = "Unhold Restrainting Chain";
-		this.m.Description = "Barbarians of the north often use this to restraint their unholds like hounds.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_armor_light.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_armor_light.Description;
 		this.m.SlotType = ::Const.ItemSlot.Body;
 		this.m.ShowOnCharacter = true;
 		this.m.Variants = [2];
@@ -26,8 +26,8 @@ this.nggh_mod_unhold_armor_light <- ::inherit("scripts/items/legend_armor/legend
 		this.m.Sprite = "bust_armored_unhold_body_02";
 		this.m.SpriteDamaged = "bust_armored_unhold_body_02";
 		this.m.SpriteCorpse = "bust_armored_unhold_body_02_dead";
-		this.m.Icon = "armor/icon_armored_unhold_body_02.png";
-		this.m.IconLarge = "armor/inventory_goblin_body_armor.png";
+		this.m.Icon = "armor/nggh_icon_armored_unhold_body_02.png";
+		this.m.IconLarge = "armor/nggh_inventory_goblin_body_armor.png";
 	}
 
 	function onEquip()

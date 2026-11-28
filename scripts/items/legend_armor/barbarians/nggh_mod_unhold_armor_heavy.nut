@@ -4,8 +4,8 @@ this.nggh_mod_unhold_armor_heavy <- ::inherit("scripts/items/legend_armor/legend
 	{
 		this.legend_armor.create();
 		this.m.ID = "armor.body.unhold_armor_heavy";
-		this.m.Name = "Unhold Plated Battle Gear";
-		this.m.Description = "Crude armor made from metal plate for a giant creature, very durable.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_armor_heavy.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_armor_heavy.Description;
 		this.m.SlotType = ::Const.ItemSlot.Body;
 		this.m.ShowOnCharacter = true;
 		this.m.Variants = [1];
@@ -26,8 +26,8 @@ this.nggh_mod_unhold_armor_heavy <- ::inherit("scripts/items/legend_armor/legend
 		this.m.Sprite = "bust_armored_unhold_body_01";
 		this.m.SpriteDamaged = "bust_armored_unhold_body_01";
 		this.m.SpriteCorpse = "bust_armored_unhold_body_01_dead";
-		this.m.Icon = "armor/icon_armored_unhold_body_01.png";
-		this.m.IconLarge = "armor/inventory_goblin_body_armor.png";
+		this.m.Icon = "armor/nggh_icon_armored_unhold_body_01.png";
+		this.m.IconLarge = "armor/nggh_inventory_goblin_body_armor.png";
 	}
 
 	function onEquip()

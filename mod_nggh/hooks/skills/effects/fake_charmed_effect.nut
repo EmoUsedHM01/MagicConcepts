@@ -7,7 +7,7 @@
 
 	q.getDescription <- function()
 	{
-		return "This character has been charmed by you. He no longer has any control over his actions and is a puppet that has no choice but to obey his e-girl overlord, your everyday simp no more no less.";
+		return ::Nggh_MagicConcept.Strings.fake_charmed_effect.Text;
 	}
 
 	q.getTooltip <- function()
@@ -27,7 +27,7 @@
 				id = 10,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+20[/color] Resolve"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.fake_charmed_effect.Tooltip, ::Const.UI.Color.PositiveValue)
 			}
 		];
 	}

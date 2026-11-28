@@ -4,13 +4,13 @@ this.nggh_mod_named_hyena_fur_upgrade <- ::inherit("scripts/items/armor_upgrades
 	{
 		this.nggh_mod_named_armor_upgrade.create();
 		this.m.ID = "named_armor_upgrade.hyena_fur";
-		this.m.DefaultName = "Fur Mantle";
-		this.m.Description = "Furs taken from ferocious hyenas, cured and sewn together to be worn as a beast hunter\'s trophy around the neck. Donning the skin of a beast like this bolsters one\'s drive to action.";
-		this.m.ArmorDescription = "A mantle of hyena furs has been attached to this armor, which bolsters the wearer\'s drive to action.";
-		this.m.Icon = "armor_upgrades/named_upgrade_26.png";
+		this.m.DefaultName = ::Nggh_MagicConcept.Strings.nggh_mod_named_hyena_fur_upgrade.DefaultName;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_named_hyena_fur_upgrade.Description;
+		this.m.ArmorDescription = ::Nggh_MagicConcept.Strings.nggh_mod_named_hyena_fur_upgrade.ArmorDescription;
+		this.m.Icon = "armor_upgrades/nggh_named_upgrade_26.png";
 		this.m.IconLarge = this.m.Icon;
-		this.m.OverlayIcon = "armor_upgrades/icon_named_upgrade_26.png";
-		this.m.OverlayIconLarge = "armor_upgrades/inventory_named_upgrade_26.png";
+		this.m.OverlayIcon = "armor_upgrades/nggh_icon_named_upgrade_26.png";
+		this.m.OverlayIconLarge = "armor_upgrades/nggh_inventory_named_upgrade_26.png";
 		this.m.SpriteFront = "upgrade_26_front";
 		this.m.SpriteBack = "upgrade_26_back";
 		this.m.SpriteDamagedFront = "upgrade_26_front_damaged";
@@ -37,13 +37,13 @@ this.nggh_mod_named_hyena_fur_upgrade <- ::inherit("scripts/items/armor_upgrades
 			id = 13,
 			type = "text",
 			icon = "ui/icons/armor_body.png",
-			text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + ::Math.floor(this.m.ConditionModifier) + "[/color] Durability"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_hyena_fur_upgrade.Tooltip1, ::Const.UI.Color.PositiveValue, ::Math.floor(this.m.ConditionModifier))
 		});
 		result.push({
 			id = 15,
 			type = "text",
 			icon = "ui/icons/initiative.png",
-			text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + this.m.SpecialValue + "[/color] Initiative"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_hyena_fur_upgrade.Tooltip2, ::Const.UI.Color.PositiveValue, this.m.SpecialValue)
 		});
 		return result;
 	}
@@ -54,7 +54,7 @@ this.nggh_mod_named_hyena_fur_upgrade <- ::inherit("scripts/items/armor_upgrades
 			id = 15,
 			type = "text",
 			icon = "ui/icons/initiative.png",
-			text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + this.m.SpecialValue + "[/color] Initiative"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_hyena_fur_upgrade.Tooltip2, ::Const.UI.Color.PositiveValue, this.m.SpecialValue)
 		});
 	}
 

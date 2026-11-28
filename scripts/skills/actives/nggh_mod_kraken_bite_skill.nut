@@ -9,11 +9,11 @@ this.nggh_mod_kraken_bite_skill <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.kraken_bite";
-		this.m.Name = "Bite";
-		this.m.Description = "A bite that can cover the distance of 2 tiles and can be used from behind the frontline, outside the range of most melee weapons, and can tear bleeding wounds if not stopped by armor.";
-		this.m.KilledString = "Mangled";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_bite_skill.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_bite_skill.Description;
+		this.m.KilledString = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_bite_skill.KilledString;
 		this.m.Icon = "skills/active_146.png";
-		this.m.IconDisabled = "skills/active_146_sw.png";
+		this.m.IconDisabled = "skills/nggh_active_146_sw.png";
 		this.m.Overlay = "active_146";
 		this.m.SoundOnUse = [
 			"sounds/enemies/dlc2/tentacle_bite_01.wav",
@@ -60,13 +60,13 @@ this.nggh_mod_kraken_bite_skill <- ::inherit("scripts/skills/skill", {
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Has a range of [color=" + ::Const.UI.Color.PositiveValue + "]" + this.getMaxRange() + "[/color] tiles"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_bite_skill.Tooltip1, ::Const.UI.Color.PositiveValue, this.getMaxRange())
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Inflicts additional [color=" + ::Const.UI.Color.DamageValue + "]" + (specialized ? 10 : 5) + "[/color] bleeding damage over time if not stopped by armor"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_bite_skill.Tooltip2, ::Const.UI.Color.DamageValue, (specialized ? 10 : 5))
 			}
 		]);
 

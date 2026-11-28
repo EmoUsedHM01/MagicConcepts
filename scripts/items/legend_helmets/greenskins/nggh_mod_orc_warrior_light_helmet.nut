@@ -7,8 +7,8 @@ this.nggh_mod_orc_warrior_light_helmet <- ::inherit("scripts/items/legend_helmet
 		this.m.Variant = ::MSU.Array.rand(this.m.Variants);
 		this.updateVariant();
 		this.m.ID = "armor.head.orc_warrior_light_helmet";
-		this.m.Name = "Looted Nasal Helmet";
-		this.m.Description = "A makeshift helmet crafted from looted nasal helmet of his opponents, quite light.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_orc_warrior_light_helmet.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_orc_warrior_light_helmet.Description;
 		this.m.ShowOnCharacter = true;
 		this.m.ImpactSound = ::Const.Sound.ArmorHalfplateImpact;
 		this.m.InventorySound = this.m.ImpactSound;
@@ -34,7 +34,7 @@ this.nggh_mod_orc_warrior_light_helmet <- ::inherit("scripts/items/legend_helmet
 			this.m.SpriteCorpse = "";
 		}
 		
-		this.m.Icon = "helmets/inventory_orc_03_helmet_0" + this.m.Variant + ".png";
+		this.m.Icon = "helmets/nggh_inventory_orc_03_helmet_0" + this.m.Variant + ".png";
 	}
 
 	function onEquip()

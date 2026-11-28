@@ -5,7 +5,7 @@ this.perk_nggh_nacho_frenzy <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.frenzy";
 		this.m.Name = ::Const.Strings.PerkName.NggHNachoFrenzy;
 		this.m.Description = ::Const.Strings.PerkDescription.NggHNachoFrenzy;
-		this.m.Icon = "ui/perks/perk_madden.png";
+		this.m.Icon = "ui/perks/nggh_perk_madden.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;

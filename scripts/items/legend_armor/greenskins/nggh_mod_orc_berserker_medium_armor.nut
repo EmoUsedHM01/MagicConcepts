@@ -7,8 +7,8 @@ this.nggh_mod_orc_berserker_medium_armor <- ::inherit("scripts/items/legend_armo
 		this.m.Variant = 2;
 		this.updateVariant();
 		this.m.ID = "armor.body.orc_berserker_medium_armor";
-		this.m.Name = "Bone Armor";
-		this.m.Description = "An armor made out of the bone of whatever thing it is. A valuable item to show its owner standing in the horde.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_orc_berserker_medium_armor.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_orc_berserker_medium_armor.Description;
 		this.m.SlotType = ::Const.ItemSlot.Body;
 		this.m.ShowOnCharacter = true;
 		this.m.ImpactSound = ["sounds/enemies/skeleton_hurt_03.wav"];
@@ -26,8 +26,8 @@ this.nggh_mod_orc_berserker_medium_armor <- ::inherit("scripts/items/legend_armo
 		this.m.Sprite = "bust_orc_02_armor_02";
 		this.m.SpriteDamaged = "bust_orc_02_armor_02_damaged";
 		this.m.SpriteCorpse = "bust_orc_02_armor_02_dead";
-		this.m.Icon = "armor/icon_orc_02_armor_02.png";
-		this.m.IconLarge = "armor/inventory_goblin_body_armor.png";
+		this.m.Icon = "armor/nggh_icon_orc_02_armor_02.png";
+		this.m.IconLarge = "armor/nggh_inventory_goblin_body_armor.png";
 	}
 
 	function onEquip()
@@ -58,7 +58,7 @@ this.nggh_mod_orc_berserker_medium_armor <- ::inherit("scripts/items/legend_armo
 			id = 10,
 			type = "text",
 			icon = "ui/icons/bravery.png",
-			text = "[color=" + ::Const.UI.Color.PositiveValue + "]+50[/color] Resolve"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_orc_berserker_medium_armor.Tooltip1, ::Const.UI.Color.PositiveValue)
 		});
 
 		local c = this.getContainer();
@@ -71,13 +71,13 @@ this.nggh_mod_orc_berserker_medium_armor <- ::inherit("scripts/items/legend_armo
 				{
 					id = 11,
 					type = "text",
-					text = "[u][size=14]Set effect[/size][/u]"
+					text = ::Nggh_MagicConcept.Strings.nggh_mod_orc_berserker_medium_armor.Tooltip2
 				},
 				{
 					id = 12,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = "Cannot be reduced to [color=" + ::Const.UI.Color.NegativeValue + "]" + ::Const.MoraleStateName[::Const.Orc.BerserkerArmorMoraleThreshold - 1] + "[/color] morale, only [color=" + ::Const.UI.Color.PositiveValue + "]" + ::Const.MoraleStateName[::Const.Orc.BerserkerArmorMoraleThreshold] + "[/color]"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_orc_berserker_medium_armor.Tooltip3, ::Const.UI.Color.NegativeValue, ::Const.MoraleStateName[::Const.Orc.BerserkerArmorMoraleThreshold - 1], ::Const.UI.Color.PositiveValue, ::Const.MoraleStateName[::Const.Orc.BerserkerArmorMoraleThreshold])
 				}
 			]);
 

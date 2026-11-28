@@ -3,10 +3,10 @@ this.nggh_mod_command_explode_skull_skill <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.command_explode_skull";
-		this.m.Name = "Explode";
-		this.m.Description = "Force a selected \'Screaming Skull\' to explode immediately.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_command_explode_skull_skill.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_command_explode_skull_skill.Description;
 		this.m.Icon = "skills/active_221.png";
-		this.m.IconDisabled = "skills/active_221_sw.png";
+		this.m.IconDisabled = "skills/nggh_active_221_sw.png";
 		this.m.Overlay = "active_221";
 		this.m.SoundOnUse = [];
 		this.m.SoundVolume = 0.75;
@@ -67,7 +67,7 @@ this.nggh_mod_command_explode_skull_skill <- ::inherit("scripts/skills/skill", {
 
 		if (!target.isHiddenToPlayer())
 		{
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + " explodes into shrapnel of bone!");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_command_explode_skull_skill.Log, ::Const.UI.getColorizedEntityName(target)));
 		}
 
 		::Time.scheduleEvent(::TimeUnit.Real, 300, function ( _e )

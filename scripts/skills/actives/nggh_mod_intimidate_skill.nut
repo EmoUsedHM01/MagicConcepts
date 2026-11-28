@@ -3,10 +3,10 @@ this.nggh_mod_intimidate_skill <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.intimidate";
-		this.m.Name = "Intimidate";
-		this.m.Description = "Frighten foes with your fierce appearance, make they hesitate to act and more likely to miss their attacks or being scared. ";
-		this.m.Icon = "ui/perks/active_intimidate.png";
-		this.m.IconDisabled = "ui/perks/active_intimidate_sw.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_intimidate_skill.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_intimidate_skill.Description;
+		this.m.Icon = "ui/perks/nggh_active_intimidate.png";
+		this.m.IconDisabled = "ui/perks/nggh_active_intimidate_sw.png";
 		this.m.Overlay = "active_intimidate";
 		this.m.SoundOnUse = [
 			"sounds/enemies/lindwurm_flee_01.wav",
@@ -60,13 +60,13 @@ this.nggh_mod_intimidate_skill <- ::inherit("scripts/skills/skill", {
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Applies [color=" + ::Const.UI.Color.NegativeValue + "]Intimidated[/color] effect to any enemy within [color=" + ::Const.UI.Color.PositiveValue + "]" + this.getMaxRange() + "[/color] tiles radius"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_intimidate_skill.Tooltip1, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.PositiveValue, this.getMaxRange())
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Causes a [color=" + ::Const.UI.Color.NegativeValue + "]Morale Check[/color] to any enemy within [color=" + ::Const.UI.Color.PositiveValue + "]" + this.getMaxRange() + "[/color] tiles radius"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_intimidate_skill.Tooltip2, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.PositiveValue, this.getMaxRange())
 			}
 		];
 
@@ -77,7 +77,7 @@ this.nggh_mod_intimidate_skill <- ::inherit("scripts/skills/skill", {
 	{
 		if (!_user.isHiddenToPlayer() || _targetTile.IsVisibleForPlayer)
 		{
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " uses " + this.getName());
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_intimidate_skill.Log, ::Const.UI.getColorizedEntityName(_user), this.getName()));
 		}
 
 		::Time.scheduleEvent(::TimeUnit.Virtual, 1000, this.onDelayedEffect.bindenv(this), _user);

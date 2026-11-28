@@ -6,7 +6,7 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "Infuses a terrible nightmare that can damage the mind of your target.";
+		m.Description = ::Nggh_MagicConcept.Strings.nightmare_skill.Description;
 		m.Icon = "skills/active_117.png";
 		m.IconDisabled = "skills/active_117_sw.png";
 		m.Overlay = "active_117";
@@ -22,19 +22,19 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Has a range of [color=" + ::Const.UI.Color.PositiveValue + "]" + getMaxRange() + "[/color] tiles"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip1, ::Const.UI.Color.PositiveValue, getMaxRange())
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = "Damage is increased equal to [color=" + ::Const.UI.Color.PositiveValue + "]" + (m.ConvertRate * 100) + "%[/color] of current Resolve"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip2, ::Const.UI.Color.PositiveValue, (m.ConvertRate * 100))
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Damage is reduced by target\'s [color=" + ::Const.UI.Color.NegativeValue + "]Resolve[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip3, ::Const.UI.Color.NegativeValue)
 			}
 		]);
 		
@@ -144,25 +144,25 @@
 		ret.extend([
 			{
 				icon = "ui/icons/bravery.png",
-				text = "Target\'s resolve: [color=#0b0084]" + defenderProperties.getBravery() + "[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip4, defenderProperties.getBravery())
 			},
 			{
 				icon = "ui/icons/regular_damage.png",
-				text = "Estimated damage: [color=" + ::Const.UI.Color.DamageValue + "]" + totaldamage + "[/color] - [color=" + ::Const.UI.Color.DamageValue + "]" + totaldamageMax + "[/color]" 
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip5, ::Const.UI.Color.DamageValue, totaldamage, ::Const.UI.Color.DamageValue, totaldamageMax) 
 			},
 		]);
 
 		if (bonusDamage != 0) {
 			ret.insert(0, {
 				icon = "ui/icons/bravery.png",
-				text = "Your resolve: [color=#0b0084]" + properties.getBravery() + "[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip6, properties.getBravery())
 			});
 
 			local perk = getContainer().getSkillByID("perk.mastery_nightmare");
 			if (perk != null) {
 				ret.push({
 					icon = "ui/icons/days_wounded.png",
-					text = "HP heals: [color=" + ::Const.UI.Color.PositiveValue + "]" + ::Math.max(1, totaldamage * perk.m.HPDrainMin * 0.01) + "[/color] - [color=" + ::Const.UI.Color.PositiveValue + "]" + ::Math.max(1, totaldamageMax * perk.m.HPDrainMax * 0.01) + "[/color]"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip7, ::Const.UI.Color.PositiveValue, ::Math.max(1, totaldamage * perk.m.HPDrainMin * 0.01), ::Const.UI.Color.PositiveValue, ::Math.max(1, totaldamageMax * perk.m.HPDrainMax * 0.01))
 				});
 			}
 		}
@@ -172,21 +172,21 @@
 		// cringe stuffs, but i haven't decided to completele remove yet
 		ret.push({
 			icon = "ui/icons/special.png",
-			text = "[color=#0b0084]Damage modidiers[/color]:"
+			text = ::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip8
 		});
 
 		if (damMod > 1.0)
 		{
 			ret.push({
 				icon = "ui/tooltips/positive.png",
-				text = "From yourself: [color=" + ::Const.UI.Color.PositiveValue + "]" + ::Math.floor(damMod * 100) + "%[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip9, ::Const.UI.Color.PositiveValue, ::Math.floor(damMod * 100))
 			});
 		}
 		else if (damMod > 0 && ::Math.floor(damMod * 100) != 100)
 		{
 		    ret.push({
 				icon = "ui/tooltips/negative.png",
-				text = "From yourself: [color=" + ::Const.UI.Color.PositiveValue + "]" + ::Math.floor(damMod * 100) + "%[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip9, ::Const.UI.Color.PositiveValue, ::Math.floor(damMod * 100))
 			});
 		}
 
@@ -194,14 +194,14 @@
 		{
 			ret.push({
 				icon = "ui/tooltips/positive.png",
-				text = "From target: [color=" + ::Const.UI.Color.PositiveValue + "]" + ::Math.floor(defMod * 100) + "%[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip10, ::Const.UI.Color.PositiveValue, ::Math.floor(defMod * 100))
 			});
 		}
 		else if (defMod < 1.0)
 		{
 			ret.push({
 				icon = "ui/tooltips/negative.png",
-				text = "From target: [color=" + ::Const.UI.Color.NegativeValue + "]" + ::Math.floor(defMod * 100) + "%[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip10, ::Const.UI.Color.NegativeValue, ::Math.floor(defMod * 100))
 			});
 		}
 
@@ -211,21 +211,21 @@
 		{
 			ret.push({
 				icon = "ui/icons/mood_06.png",
-				text = "Sum up: [color=" + ::Const.UI.Color.PositiveValue + "]" + a + "%[/color] more damage"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip11, ::Const.UI.Color.PositiveValue, a)
 			});
 		}
 		else if (a == 0)
 		{
 			ret.push({
 				icon = "ui/icons/mood_04.png",
-				text = "Sum up: Unchanged"
+				text = ::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip12
 			});
 		}
 		else 
 		{
 		    ret.push({
 				icon = "ui/icons/mood_02.png",
-				text = "Sum up: [color=" + ::Const.UI.Color.NegativeValue + "]" + ::Math.abs(a) + "%[/color] less damage"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nightmare_skill.Tooltip13, ::Const.UI.Color.NegativeValue, ::Math.abs(a))
 			});
 		}
 	}

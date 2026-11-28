@@ -8,16 +8,16 @@ this.nggh_mod_ancient_lich_attire <- ::inherit("scripts/items/legend_armor/legen
 		this.m.Type = ::Const.Items.ArmorUpgrades.Cloak;
 		this.m.ItemType = this.m.ItemType | ::Const.Items.ItemType.Legendary;
 		this.m.ID = "legend_armor.cloak.nggh_ancient_lich_attire";
-		this.m.Name = "Ancient High Priest Cloak";
-		this.m.Description = "A well-crafted cloak with intricate decoration though time has brought a toll on it. Part of the high priest ceremonial attire in ancient time.";
-		this.m.ArmorDescription = "A ancient cloak offers extra protection";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_ancient_lich_attire.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_ancient_lich_attire.Description;
+		this.m.ArmorDescription = ::Nggh_MagicConcept.Strings.nggh_mod_ancient_lich_attire.ArmorDescription;
 		this.m.SpriteBack = "bust_body_skeleton_80";
 		this.m.SpriteDamagedBack = this.m.SpriteBack + "_damaged";
 		this.m.SpriteCorpseBack = this.m.SpriteBack + "_dead";
-		this.m.Icon = "legend_armor/icon_ancient_lich_attire.png";
+		this.m.Icon = "legend_armor/nggh_icon_ancient_lich_attire.png";
 		this.m.IconLarge = this.m.Icon;
 		this.m.OverlayIcon = this.m.Icon;
-		this.m.OverlayIconLarge = "legend_armor/inventory_ancient_lich_attire.png";
+		this.m.OverlayIconLarge = "legend_armor/nggh_inventory_ancient_lich_attire.png";
 		this.m.Value = 12000;
 		this.m.Condition = 25;
 		this.m.ConditionMax = 25;
@@ -38,19 +38,19 @@ this.nggh_mod_ancient_lich_attire <- ::inherit("scripts/items/legend_armor/legen
 				id = 7,
 				type = "text",
 				icon = "ui/icons/chance_to_hit_head.png",
-				text = "Makes enemies more likely to attack you"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_ancient_lich_attire.Tooltip1
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Grants immunity to being stunned"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_ancient_lich_attire.Tooltip2
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Doubles your Resolve if defending against fear and mind control abilities"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_ancient_lich_attire.Tooltip3
 			}
 		]);
 		return _result;

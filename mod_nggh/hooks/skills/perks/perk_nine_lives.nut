@@ -29,9 +29,9 @@
 		local ret = skill.getName();
 
 		if (m.NineLivesCount == 1)
-			return format("%s (%i life left)", ret, m.NineLivesCount);
+			return format(::Nggh_MagicConcept.Strings.perk_nine_lives.Text1, ret, m.NineLivesCount);
 		else if (m.NineLivesCount > 1)
-			return format("%s (%i lives left)", ret, m.NineLivesCount);
+			return format(::Nggh_MagicConcept.Strings.perk_nine_lives.Text2, ret, m.NineLivesCount);
 
 		return ret;
 	}
@@ -58,7 +58,7 @@
 				id = 6,
 				type = "text",
 				icon = "ui/icons/health.png",
-				text = "Extra life left: [color=" + ::Const.UI.Color.PositiveValue + "]" + m.NineLivesCount + "[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nine_lives.Tooltip, ::Const.UI.Color.PositiveValue, m.NineLivesCount)
 			}
 		];
 	}
@@ -73,16 +73,14 @@
 
 	q.setSpent = @(__original) function(_f)
 	{
+		local isProc = _f && !m.IsSpent;
 		__original(_f);
+
+		if (isProc) --m.NineLivesCount;
+
 		m.IsSpent = isSpent();
 
 		if (!m.IsSpent)
 			m.LastFrameUsed = 0;
-	}
-	
-	q.onProc = @(__original) function()
-	{
-		__original();
-		return --m.NineLivesCount;
 	}
 });

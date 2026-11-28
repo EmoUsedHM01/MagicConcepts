@@ -11,8 +11,8 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Name = "Bog Unhold Regeneration";
-		m.Description = "Unholds have unbelievable regeneration that no other creature can match. It can easily regrow a missing limb within hours. This unhold has the stink of the swamp.";
+		m.Name = ::Nggh_MagicConcept.Strings.legend_bog_unhold_racial.Name;
+		m.Description = ::Nggh_MagicConcept.Strings.legend_bog_unhold_racial.Description;
 		m.Icon = "skills/status_effect_79.png";
 		m.IconMini = "status_effect_79_mini";
 		//m.RecoverMult = !::Nggh_MagicConcept.Mod.ModSettings.getSetting("balance_mode").getValue() ? 15 : 10;
@@ -45,13 +45,13 @@
 				id = 10,
 				type = "text",
 				icon = "ui/icons/days_wounded.png",
-				text = "Regenerates [color=" + ::Const.UI.Color.PositiveValue + "]" + getRecoverMult() + "%[/color] of max health each turn"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_bog_unhold_racial.Tooltip1, ::Const.UI.Color.PositiveValue, getRecoverMult())
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Being inflicted by [color=" + ::Const.UI.Color.NegativeValue + "]Poisoned[/color] effect can no longer stop health regeneration"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_bog_unhold_racial.Tooltip2, ::Const.UI.Color.NegativeValue)
 			}
 		];
 	}
@@ -73,7 +73,7 @@
 			if (m.SoundOnUse.len() != 0)
 				::Sound.play(::MSU.Array.rand(m.SoundOnUse), ::Const.Sound.Volume.RacialEffect * 1.25, actor.getPos());
 
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + " heals for " + healthAdded + " points");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_bog_unhold_racial.Log, ::Const.UI.getColorizedEntityName(actor), healthAdded));
 		}
 	}
 

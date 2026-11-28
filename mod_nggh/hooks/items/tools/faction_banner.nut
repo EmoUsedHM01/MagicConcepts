@@ -4,7 +4,7 @@
 	{
 		__original();
 		m.ID = "weapon.player_banner";
-		m.Description = "A noble house standard to take into battle. Held high, allies will rally around it with renewed resolve, and enemies will know well who is about to crush them.";
+		m.Description = ::Nggh_MagicConcept.Strings.faction_banner.Description;
 		m.IsIndestructible = true;
 		m.Condition = 1.0;
 		m.ConditionMax = 1.0;
@@ -39,8 +39,8 @@
 	q.updateVariant <- function()
 	{
 		local variant = m.Variant < 10 ? "0" + m.Variant : m.Variant;
-		m.IconLarge = "weapons/faction_banner/faction_banner_" + variant + ".png";
-		m.Icon = "weapons/faction_banner/faction_banner_" + variant + "_70x70.png";
+		m.IconLarge = "weapons/faction_banner/nggh_faction_banner_" + variant + ".png";
+		m.Icon = "weapons/faction_banner/nggh_faction_banner_" + variant + "_70x70.png";
 	}
 
 	q.setVariant <- function( _v )
@@ -57,10 +57,10 @@
 		}
 		
 		if (houseName.len() == 0)
-			houseName = "House Whatever";
+			houseName = ::Nggh_MagicConcept.Strings.faction_banner.HouseName;
 		
 		m.Variant = _v;
-		setName(format("Battle Standard of %s", houseName));
+		setName(format(::Nggh_MagicConcept.Strings.faction_banner.Text, houseName));
 		updateVariant();
 	}
 
@@ -76,7 +76,7 @@
 			id = 10,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Allies at a range of 4 tiles or less receive [color=" + ::Const.UI.Color.PositiveValue + "]10%[/color] of the Resolve of the character holding this standard as a bonus, up to a maximum of the standard bearer\'s Resolve."
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.faction_banner.Tooltip, ::Const.UI.Color.PositiveValue)
 		});
 		return result;
 	}

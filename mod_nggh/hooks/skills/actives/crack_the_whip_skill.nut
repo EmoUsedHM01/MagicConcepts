@@ -3,9 +3,9 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "Whip the air, making an astonishing sound that reminding your beasts who is the boss here.";
+		m.Description = ::Nggh_MagicConcept.Strings.crack_the_whip_skill.Description;
 		m.Icon = "skills/active_162.png";
-		m.IconDisabled = "skills/active_162_sw.png";
+		m.IconDisabled = "skills/nggh_active_162_sw.png";
 	}
 
 	q.onAdded <- function()
@@ -23,13 +23,13 @@
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Resets the morale of the all beasts to \'Steady\' if currently below"
+				text = ::Nggh_MagicConcept.Strings.crack_the_whip_skill.Tooltip1
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Removes the Sleeping status effect of all allies"
+				text = ::Nggh_MagicConcept.Strings.crack_the_whip_skill.Tooltip2
 			}
 		]);
 		
@@ -38,7 +38,7 @@
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can only be used once per turn[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.crack_the_whip_skill.Tooltip3, ::Const.UI.Color.NegativeValue)
 			});
 
 		return ret;

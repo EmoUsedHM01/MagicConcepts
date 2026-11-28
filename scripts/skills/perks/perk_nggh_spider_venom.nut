@@ -7,7 +7,7 @@ perk_nggh_spider_venom <- ::inherit("scripts/skills/skill", {
 		m.ID = "perk.spider_venom";
 		m.Name = ::Const.Strings.PerkName.NggH_Spider_Venom;
 		m.Description =::Const.Strings.PerkDescription.NggH_Spider_Venom;
-		m.Icon = "ui/perks/perk_venomous.png";
+		m.Icon = "skills/status_effect_54.png";
 		m.Type = ::Const.SkillType.Perk;
 		m.Order = ::Const.SkillOrder.Perk;
 		m.IsActive = false;

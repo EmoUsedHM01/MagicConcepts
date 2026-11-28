@@ -3,7 +3,7 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "Wither a target for three turns, reducing their damage, fatigue and initiative by [color=" + ::Const.UI.Color.NegativeValue + "]-30%[/color]. The effect is weaken by 10% each turn";
+		m.Description = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.wither_skill.Description, ::Const.UI.Color.NegativeValue);
 		m.IconDisabled = "skills/active_217_sw.png";
 	}
 
@@ -15,13 +15,13 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Has a range of [color=" +  ::Const.UI.Color.PositiveValue + "]" + getMaxRange() + "[/color] tiles"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.wither_skill.Tooltip1, ::Const.UI.Color.PositiveValue, getMaxRange())
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Only affects living beings"
+				text = ::Nggh_MagicConcept.Strings.wither_skill.Tooltip2
 			},
 		]);
 		return ret;

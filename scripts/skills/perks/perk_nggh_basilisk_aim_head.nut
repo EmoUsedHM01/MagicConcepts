@@ -18,12 +18,12 @@ this.perk_nggh_basilisk_aim_head <- ::inherit("scripts/skills/skill", {
 
 	function getName()
 	{
-		return m.Stacks > 1 ? format("%s (x%i)", m.Name, m.Stacks) : m.Name;
+		return m.Stacks > 1 ? format(::Nggh_MagicConcept.Strings.perk_nggh_basilisk_aim_head.Text1, m.Name, m.Stacks) : m.Name;
 	}
 
 	function getDescription()
 	{
-		return "This character is aiming at the weakest spot of their opponent and gains an additional [color=" + ::Const.UI.Color.PositiveValue + "]+" + getBonusDamageToHead() * 100.0 + "%[/color] damage on hit to head.";
+		return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_basilisk_aim_head.Text2, ::Const.UI.Color.PositiveValue, getBonusDamageToHead() * 100.0);
 	}
 
 	function getBonusDamageToHead()

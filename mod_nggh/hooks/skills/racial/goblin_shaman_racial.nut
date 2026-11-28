@@ -3,8 +3,8 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Name = "Take the Initiative";
-		m.Description = "Has a higher chance to act first at the start of each battle.";
+		m.Name = ::Nggh_MagicConcept.Strings.goblin_shaman_racial.Name;
+		m.Description = ::Nggh_MagicConcept.Strings.goblin_shaman_racial.Description;
 		m.Icon = "skills/status_effect_34.png";
 		m.IconMini = "status_effect_34_mini";
 		m.Overlay = "status_effect_34";
@@ -32,7 +32,7 @@
 				id = 10,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = "During the first round, [color=" + ::Const.UI.Color.NegativeValue + "]+100[/color] Initiative to Turn Order"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.goblin_shaman_racial.Tooltip, ::Const.UI.Color.NegativeValue)
 			}
 		];
 	}

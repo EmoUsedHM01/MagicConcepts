@@ -4,11 +4,11 @@ this.nggh_mod_auto_mode_spawned_spider <- ::inherit("scripts/skills/nggh_mod_tog
 	{
 		this.nggh_mod_toggle_mode_skill.create();
 		this.m.ID = "actives.auto_mode_spawned_spider";
-		this.m.Name = "Autopilot";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_auto_mode_spawned_spider.Name;
 		this.m.FlagName = "autopilot_spiderling";
-		this.m.Description = "the autopilot mode of your spawned spiders.";
-		this.m.Icon = "skills/active_auto_mode_on.png";
-		this.m.IconDisabled = "skills/active_auto_mode_off.png";
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_auto_mode_spawned_spider.Description;
+		this.m.Icon = "skills/nggh_active_auto_mode_on.png";
+		this.m.IconDisabled = "skills/nggh_active_auto_mode_off.png";
 	}
 
 	function onAfterSwitchMode()
@@ -38,7 +38,7 @@ this.nggh_mod_auto_mode_spawned_spider <- ::inherit("scripts/skills/nggh_mod_tog
 	    	
 	    	if (_actor.m.Master != null && !_actor.m.Master.isNull() && _actor.m.Master.isAlive() && !_actor.m.Master.isDying())
 			{
-				local protect = ::new("scripts/ai/tactical/behaviors/ai_protect_person");
+				local protect = ::new("scripts/ai/tactical/behaviors/nggh_mod_ai_protect_person");
 	    		protect.setVIP(_actor.m.Master.get());
 	    		_actor.getAIAgent().addBehavior(protect);
 	    	}

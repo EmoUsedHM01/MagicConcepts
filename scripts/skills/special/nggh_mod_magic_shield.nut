@@ -40,9 +40,9 @@ this.nggh_mod_magic_shield <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "special.magic_shield";
-		this.m.Name = "Magic Barrier";
-		this.m.Description = "An invisible magical barrier that can protect you from most physical attacks.";
-		this.m.Icon = "skills/effect_mc_02.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_magic_shield.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_magic_shield.Description;
+		this.m.Icon = "skills/nggh_effect_mc_02.png";
 		this.m.IconMini = "effect_mc_02_mini";
 		this.m.Overlay = "effect_mc_02";
 		this.m.Type = ::Const.SkillType.StatusEffect;
@@ -80,7 +80,7 @@ this.nggh_mod_magic_shield <- ::inherit("scripts/skills/skill", {
 				id = 5,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "The Barrier needs [color=" + ::Const.UI.Color.PositiveValue + "]" + this.m.Cooldown + "[/color] turn(s) to start repairing itself."
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_magic_shield.Tooltip, ::Const.UI.Color.PositiveValue, this.m.Cooldown)
 			});
 		}
 		
@@ -148,7 +148,7 @@ this.nggh_mod_magic_shield <- ::inherit("scripts/skills/skill", {
 			_hitInfo.DamageFatigue = 0;
 			_hitInfo.DamageDirect = 0.0;
 			this.setHitpoints(-overflow);
-			::Tactical.EventLog.log(this.getName() + " absorbs " + damage + " damage");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_magic_shield.Log1, this.getName(), damage));
 		}
 		else
 		{
@@ -157,7 +157,7 @@ this.nggh_mod_magic_shield <- ::inherit("scripts/skills/skill", {
 
 			if (this.getHitpoints() > 0)
 			{
-				::Tactical.EventLog.log(this.getName() + " absorbs " + this.getHitpoints() + " damage");
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_magic_shield.Log1, this.getName(), this.getHitpoints()));
 			}
 
 			shieldBreak = true;
@@ -174,7 +174,7 @@ this.nggh_mod_magic_shield <- ::inherit("scripts/skills/skill", {
 		this.setHitpoints(0);
 		this.m.IsRegenerate = true;
 		this.m.Cooldown = 3;
-		::Tactical.EventLog.log(this.getName() + " is broken");
+		::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_magic_shield.Log2, this.getName()));
 	}
 	
 	function onTurnEnd()
@@ -201,7 +201,7 @@ this.nggh_mod_magic_shield <- ::inherit("scripts/skills/skill", {
 			if (!actor.isHiddenToPlayer() && HitPointsAdded != 0)
 			{
 				this.spawnIcon("status_effect_322a", this.getContainer().getActor().getTile());
-				::Tactical.EventLog.log(this.getName() + " restores " + HitPointsAdded + " hitpoints");
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_magic_shield.Log3, this.getName(), HitPointsAdded));
 			}
 		}
 	}

@@ -171,7 +171,7 @@ this.nggh_mod_lindwurm_tail_player <- ::inherit("scripts/entity/tactical/nggh_mo
 	function create()
 	{
 		this.nggh_mod_player_beast.create();
-		this.m.Name = "Lindwurm Tail";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_lindwurm_tail_player.Name;
 		this.m.BloodType = ::Const.BloodType.Green;
 		this.m.BloodSplatterOffset = ::createVec(0, 0);
 		this.m.DecapitateSplatterOffset = ::createVec(-10, -25);
@@ -222,7 +222,7 @@ this.nggh_mod_lindwurm_tail_player <- ::inherit("scripts/entity/tactical/nggh_mo
 		this.m.Flags.add("tail");
 
 		// add an additional behavior 
-		this.m.AIAgent.addBehavior(::new("scripts/ai/tactical/behaviors/ai_move_tail_player"));
+		this.m.AIAgent.addBehavior(::new("scripts/ai/tactical/behaviors/nggh_mod_ai_move_tail_player"));
 	}
 
 	function playAttackSound()
@@ -322,7 +322,7 @@ this.nggh_mod_lindwurm_tail_player <- ::inherit("scripts/entity/tactical/nggh_mo
 				this.getSkills().removeByType(::Const.SkillType.DamageOverTime);
 				this.setHitpoints(this.getHitpointsMax());
 				lorekeeperPotionEffect.setSpent(true);
-				::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(self) + " is reborn by the power of the Lorekeeper!");
+				::Tactical.EventLog.logEx(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_lindwurm_tail_player.Log1, ::Const.UI.getColorizedEntityName(self)));
 			}
 			else
 			{
@@ -334,7 +334,7 @@ this.nggh_mod_lindwurm_tail_player <- ::inherit("scripts/entity/tactical/nggh_mo
 					this.getSkills().removeByType(::Const.SkillType.DamageOverTime);
 					this.setHitpoints(::Math.rand(11, 15));
 					nineLivesSkill.setSpent(true);
-					::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(self) + " has nine lives!");
+					::Tactical.EventLog.logEx(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_lindwurm_tail_player.Log2, ::Const.UI.getColorizedEntityName(self)));
 				}
 			}
 		}
@@ -370,7 +370,7 @@ this.nggh_mod_lindwurm_tail_player <- ::inherit("scripts/entity/tactical/nggh_mo
 			{
 				overflowDamage = overflowDamage - this.getBaseProperties().Armor[_hitInfo.BodyPart] * this.getBaseProperties().ArmorMult[_hitInfo.BodyPart];
 				this.getBaseProperties().Armor[_hitInfo.BodyPart] = ::Math.max(0, this.getBaseProperties().Armor[_hitInfo.BodyPart] * this.getBaseProperties().ArmorMult[_hitInfo.BodyPart] - _hitInfo.DamageArmor);
-				::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(self) + "\'s armor is hit for [b]" + ::Math.floor(_hitInfo.DamageArmor) + "[/b] damage");
+				::Tactical.EventLog.logEx(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_lindwurm_tail_player.Log3, ::Const.UI.getColorizedEntityName(self), ::Math.floor(_hitInfo.DamageArmor)));
 			}
 
 			if (overflowDamage > 0)
@@ -461,7 +461,7 @@ this.nggh_mod_lindwurm_tail_player <- ::inherit("scripts/entity/tactical/nggh_mo
 
 						if (this.isPlayerControlled() && ::isKindOf(this, "player"))
 						{
-							self.worsenMood(::Const.MoodChange.Injury, "Suffered an injury");
+							self.worsenMood(::Const.MoodChange.Injury, ::Nggh_MagicConcept.Strings.nggh_mod_lindwurm_tail_player.Text);
 
 							if (("State" in ::World) && ::World.State != null && ::World.Ambitions.hasActiveAmbition() && ::World.Ambitions.getActiveAmbition().getID() == "ambition.oath_of_sacrifice")
 							{
@@ -471,7 +471,7 @@ this.nggh_mod_lindwurm_tail_player <- ::inherit("scripts/entity/tactical/nggh_mo
 
 						if (this.isPlayerControlled() || !this.isHiddenToPlayer())
 						{
-							::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(self) + "\'s " + ::Const.Strings.BodyPartName[_hitInfo.BodyPart] + " is hit for [b]" + ::Math.floor(damage) + "[/b] damage and suffers " + injury.getNameOnly() + "!");
+							::Tactical.EventLog.logEx(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_lindwurm_tail_player.Log4, ::Const.UI.getColorizedEntityName(self), ::Const.Strings.BodyPartName[_hitInfo.BodyPart], ::Math.floor(damage), injury.getNameOnly()));
 						}
 
 						appliedInjury = true;
@@ -487,13 +487,13 @@ this.nggh_mod_lindwurm_tail_player <- ::inherit("scripts/entity/tactical/nggh_mo
 				{
 					if (damage > 0 && !this.isHiddenToPlayer())
 					{
-						::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(self) + "\'s " + ::Const.Strings.BodyPartName[_hitInfo.BodyPart] + " is hit for [b]" + ::Math.floor(damage) + "[/b] damage");
+						::Tactical.EventLog.logEx(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_lindwurm_tail_player.Log5, ::Const.UI.getColorizedEntityName(self), ::Const.Strings.BodyPartName[_hitInfo.BodyPart], ::Math.floor(damage)));
 					}
 				}
 			}
 			else if (damage > 0 && !this.isHiddenToPlayer())
 			{
-				::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(self) + "\'s " + ::Const.Strings.BodyPartName[_hitInfo.BodyPart] + " is hit for [b]" + ::Math.floor(damage) + "[/b] damage");
+				::Tactical.EventLog.logEx(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_lindwurm_tail_player.Log5, ::Const.UI.getColorizedEntityName(self), ::Const.Strings.BodyPartName[_hitInfo.BodyPart], ::Math.floor(damage)));
 			}
 
 			if (this.getMoraleState() != ::Const.MoraleState.Ignore && damage > ::Const.Morale.OnHitMinDamage && this.getCurrentProperties().IsAffectedByLosingHitpoints)

@@ -15,7 +15,7 @@
 			id = 4,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "[color=" + ::Const.UI.Color.PositiveValue + "]Ignores[/color] the ranged penalties of mounting"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.goblin_spiked_balls.Tooltip, ::Const.UI.Color.PositiveValue)
 		});
 
 		return result;

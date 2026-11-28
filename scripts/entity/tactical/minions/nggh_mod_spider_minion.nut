@@ -19,7 +19,7 @@ this.nggh_mod_spider_minion <- ::inherit("scripts/entity/tactical/nggh_mod_minio
 	{
 		this.nggh_mod_minion.create();
 		this.m.Type = ::Const.EntityType.Spider;
-		this.m.Name = "Webknecht Spiderling"
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_spider_minion.Name
 		this.m.BloodType = ::Const.BloodType.Green;
 		this.m.XP = ::Const.Tactical.Actor.Spider.XP;
 		this.m.BloodSplatterOffset = ::createVec(0, 0);
@@ -217,7 +217,7 @@ this.nggh_mod_spider_minion <- ::inherit("scripts/entity/tactical/nggh_mod_minio
 			this.spawnTerrainDropdownEffect(_tile);
 			this.spawnFlies(_tile);
 			local corpse = clone ::Const.Corpse;
-			corpse.CorpseName = "A Small Webknecht";
+			corpse.CorpseName = ::Nggh_MagicConcept.Strings.nggh_mod_spider_minion.CorpseName;
 			corpse.IsHeadAttached = _fatalityType != ::Const.FatalityType.Decapitated;
 			corpse.IsConsumable = false;
 			_tile.Properties.set("Corpse", corpse);

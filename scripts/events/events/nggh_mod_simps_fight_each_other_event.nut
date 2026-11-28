@@ -7,11 +7,11 @@ this.nggh_mod_simps_fight_each_other_event <- ::inherit("scripts/events/event", 
 	function create()
 	{
 		this.m.ID = "event.simps_fight_each_other";
-		this.m.Title = "During camp...";
+		this.m.Title = ::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Title;
 		this.m.Cooldown = 25.0 * ::World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_06.png[/img]A series of shouting followed by a loud noise likes some drunkard fighting in a tarven. At first you , %hexe%, pay no heed for such thing but as a few minutes past, you doubt this ruckus will end anytime soon or atleast there will be no death. You leave your tent to see that what is going on. %randomsimp1% and %randomsimp2% are fighting. A scene looks nothing but ferocious animals figthing for domination or so as you think. Some people try to intervene and fail, some are watching with great interest.%SPEECH_ON%What is the meaning of this? Stop this maddness right away, you morons!%SPEECH_OFF%Everyone quitely look at your direction, %randomsimp1% and %randomsimp2% stop fighting then stare at you with a look of children going to be scolded. The two start to explain the reason the fight, you keep on a stern look while listening to what they have to say. You silent think:%SPEECH_ON%These fools fight just because of that. Who is more adored by me? Such simple mind, no wonder why they fall for my charm so easily. What should i do now? Name one of them to end this?%SPEECH_OFF%%hexe% smiles.",
+			Text = ::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Text10,
 			Image = "",
 			List = [],
 			Characters = [],
@@ -27,7 +27,7 @@ this.nggh_mod_simps_fight_each_other_event <- ::inherit("scripts/events/event", 
 				},
 				*/
 				{
-					Text = "You\'re both wrong, i dislike both of you.",
+					Text = ::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Text1,
 					function getResult( _event )
 					{
 						return "RejectAll";
@@ -35,7 +35,7 @@ this.nggh_mod_simps_fight_each_other_event <- ::inherit("scripts/events/event", 
 
 				},
 				{
-					Text = "%randomsimp1% is my favourite, everyone know that.",
+					Text = ::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Text2,
 					function getResult( _event )
 					{
 						return "ChooseSimp1";
@@ -43,7 +43,7 @@ this.nggh_mod_simps_fight_each_other_event <- ::inherit("scripts/events/event", 
 
 				},
 				{
-					Text = "Come here %randomsimp2%, my love!",
+					Text = ::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Text3,
 					function getResult( _event )
 					{
 						return "ChooseSimp2";
@@ -92,27 +92,27 @@ this.nggh_mod_simps_fight_each_other_event <- ::inherit("scripts/events/event", 
 				this.List.push({
 					id = 10,
 					icon = injury.getIcon(),
-					text = _event.m.Simp1.getName() + " suffers " + injury.getNameOnly()
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Tooltip1, _event.m.Simp1.getName(), injury.getNameOnly())
 				});
 
 				injury = _event.m.Simp2.addInjury(injuries);
 				this.List.push({
 					id = 10,
 					icon = injury.getIcon(),
-					text = _event.m.Simp2.getName() + " suffers " + injury.getNameOnly()
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Tooltip1, _event.m.Simp2.getName(), injury.getNameOnly())
 				});
 			}
 
 		});
 		this.m.Screens.push({
 			ID = "ChooseSimp1",
-			Text = "[img]gfx/ui/events/event_85.png[/img]%randomsimp1% has a smirk on his face, then goes as hard as he can to make fun of %randomsimp2%. Everyone quickly follow suit to have a part of this new game. Satisfied with the scene upon your eyes, you return to your tent with %randomsimp1% follow close by.",
+			Text = ::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Text11,
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "This\'s fun",
+					Text = ::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Text4,
 					function getResult( _event )
 					{
 						return 0;
@@ -131,11 +131,11 @@ this.nggh_mod_simps_fight_each_other_event <- ::inherit("scripts/events/event", 
 					this.List.push({
 						id = 10,
 						icon = up.getIcon(),
-						text = _event.m.Simp1.getName() + "\'s simp level has increased"
+						text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Tooltip2, _event.m.Simp1.getName())
 					});
 				}
 
-				_event.m.Simp1.improveMood(1.0, _event.m.Hexe.getName() + " loves me");
+				_event.m.Simp1.improveMood(1.0, ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Text5, _event.m.Hexe.getName()));
 				
 				this.List.push({
 					id = 10,
@@ -148,11 +148,11 @@ this.nggh_mod_simps_fight_each_other_event <- ::inherit("scripts/events/event", 
 					this.List.push({
 						id = 10,
 						icon = down.getIcon(),
-						text = _event.m.Simp2.getName() + " is heart broken"
+						text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Tooltip3, _event.m.Simp2.getName())
 					});
 				}
 
-				_event.m.Simp2.worsenMood(2.5, "Heart broken by " + _event.m.Hexe.getName() + " words");
+				_event.m.Simp2.worsenMood(2.5, ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Text6, _event.m.Hexe.getName()));
 
 				this.List.push({
 					id = 10,
@@ -160,7 +160,7 @@ this.nggh_mod_simps_fight_each_other_event <- ::inherit("scripts/events/event", 
 					text = _event.m.Simp2.getName() + ::Const.MoodStateEvent[_event.m.Simp2.getMoodState()]
 				});
 
-				_event.m.Hexe.improveMood(1.0, "Have fun with the feelings of some fools");
+				_event.m.Hexe.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Text7);
 
 				this.List.push({
 					id = 10,
@@ -172,13 +172,13 @@ this.nggh_mod_simps_fight_each_other_event <- ::inherit("scripts/events/event", 
 		});
 		this.m.Screens.push({
 			ID = "ChooseSimp2",
-			Text = "[img]gfx/ui/events/event_85.png[/img]%randomsimp2% has a smirk on his face, then goes as hard as he can to make fun of %randomsimp1%. Everyone quickly follow suit to have a part of this new game. Satisfied with the scene upon your eyes, you return to your tent with %randomsimp2% follow close by.",
+			Text = ::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Text12,
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "This\'s fun",
+					Text = ::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Text4,
 					function getResult( _event )
 					{
 						return 0;
@@ -197,11 +197,11 @@ this.nggh_mod_simps_fight_each_other_event <- ::inherit("scripts/events/event", 
 					this.List.push({
 						id = 10,
 						icon = up.getIcon(),
-						text = _event.m.Simp2.getName() + "\'s simp level has increased"
+						text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Tooltip2, _event.m.Simp2.getName())
 					});
 				}
 
-				_event.m.Simp2.improveMood(1.0, _event.m.Hexe.getName() + " loves me");
+				_event.m.Simp2.improveMood(1.0, ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Text5, _event.m.Hexe.getName()));
 				
 				this.List.push({
 					id = 10,
@@ -214,11 +214,11 @@ this.nggh_mod_simps_fight_each_other_event <- ::inherit("scripts/events/event", 
 					this.List.push({
 						id = 10,
 						icon = down.getIcon(),
-						text = _event.m.Simp1.getName() + " is heart broken"
+						text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Tooltip3, _event.m.Simp1.getName())
 					});
 				}
 
-				_event.m.Simp1.worsenMood(2.5, "Heart broken by " + _event.m.Hexe.getName() + " words");
+				_event.m.Simp1.worsenMood(2.5, ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Text6, _event.m.Hexe.getName()));
 
 				this.List.push({
 					id = 10,
@@ -226,7 +226,7 @@ this.nggh_mod_simps_fight_each_other_event <- ::inherit("scripts/events/event", 
 					text = _event.m.Simp1.getName() + ::Const.MoodStateEvent[_event.m.Simp1.getMoodState()]
 				});
 
-				_event.m.Hexe.improveMood(1.0, "Have fun with the feelings of some fools");
+				_event.m.Hexe.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Text7);
 
 				this.List.push({
 					id = 10,
@@ -238,13 +238,13 @@ this.nggh_mod_simps_fight_each_other_event <- ::inherit("scripts/events/event", 
 		});
 		this.m.Screens.push({
 			ID = "RejectAll",
-			Text = "[img]gfx/ui/events/event_120.png[/img]%hexe% words like cold water splash at both %randomsimp1% and %randomsimp2% face. They look around and see only pity glares, humiliating themselves with such a fight.",
+			Text = ::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Text13,
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Will they fight again?",
+					Text = ::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Text8,
 					function getResult( _event )
 					{
 						return 0;
@@ -266,15 +266,15 @@ this.nggh_mod_simps_fight_each_other_event <- ::inherit("scripts/events/event", 
 						this.List.push({
 							id = 10,
 							icon = down.getIcon(),
-							text = _event.m.Simp1.getName() + " is heart broken"
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Tooltip3, _event.m.Simp1.getName())
 						});
 					}
 
-					_event.m.Simp1.worsenMood(2.5, "Heart broken by " + _event.m.Hexe.getName() + " words");
+					_event.m.Simp1.worsenMood(2.5, ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Text6, _event.m.Hexe.getName()));
 				}
 				else 
 				{
-				    _event.m.Simp1.worsenMood(0.5, _event.m.Hexe.getName() + " dislikes me");
+				    _event.m.Simp1.worsenMood(0.5, ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Text9, _event.m.Hexe.getName()));
 				}
 
 				this.List.push({
@@ -292,15 +292,15 @@ this.nggh_mod_simps_fight_each_other_event <- ::inherit("scripts/events/event", 
 						this.List.push({
 							id = 10,
 							icon = down.getIcon(),
-							text = _event.m.Simp2.getName() + " is heart broken"
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Tooltip3, _event.m.Simp2.getName())
 						});
 					}
 
-					_event.m.Simp2.worsenMood(2.5, "Heart broken by " + _event.m.Hexe.getName() + " words");
+					_event.m.Simp2.worsenMood(2.5, ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Text6, _event.m.Hexe.getName()));
 				}
 				else 
 				{
-				    _event.m.Simp2.worsenMood(0.5, _event.m.Hexe.getName() + " dislikes me");
+				    _event.m.Simp2.worsenMood(0.5, ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Text9, _event.m.Hexe.getName()));
 				}
 
 				this.List.push({
@@ -309,7 +309,7 @@ this.nggh_mod_simps_fight_each_other_event <- ::inherit("scripts/events/event", 
 					text = _event.m.Simp2.getName() + ::Const.MoodStateEvent[_event.m.Simp2.getMoodState()]
 				});
 
-				_event.m.Hexe.improveMood(1.0, "Have fun with the feelings of some fools");
+				_event.m.Hexe.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event.Text7);
 
 				this.List.push({
 					id = 10,

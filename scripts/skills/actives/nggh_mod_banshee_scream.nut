@@ -3,11 +3,11 @@ this.nggh_mod_banshee_scream <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.legend_banshee_scream";
-		this.m.Name = "Banshee Scream";
-		this.m.Description = "Blare out a piercing, unworldly sound that is more than likely to distress or even damage the mind of anyone unfortunate enough to hear it.";
-		this.m.KilledString = "Frightened to death";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_banshee_scream.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_banshee_scream.Description;
+		this.m.KilledString = ::Nggh_MagicConcept.Strings.nggh_mod_banshee_scream.KilledString;
 		this.m.Icon = "skills/active_41.png";
-		this.m.IconDisabled = "skills/active_41_sw.png";
+		this.m.IconDisabled = "ui/perks/legend_vala_trance_malevolent_active_bw.png";
 		this.m.Overlay = "active_41";
 		this.m.SoundOnUse = [
 			"sounds/enemies/banshee_attack_01.wav",
@@ -42,25 +42,25 @@ this.nggh_mod_banshee_scream <- ::inherit("scripts/skills/skill", {
 				id = 4,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = "Inflicts [color=" + ::Const.UI.Color.DamageValue + "]" + damage_regular_min + "[/color] - [color=" + ::Const.UI.Color.DamageValue + "]" + damage_regular_max + "[/color] damage that ignores armor"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_banshee_scream.Tooltip1, ::Const.UI.Color.DamageValue, damage_regular_min, ::Const.UI.Color.DamageValue, damage_regular_max)
 			},
 			{
 				id = 5,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Has a range of [color=" + ::Const.UI.Color.PositiveValue + "]" + this.getMaxRange() + "[/color] tiles"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_banshee_scream.Tooltip2, ::Const.UI.Color.PositiveValue, this.getMaxRange())
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Damage is reduced by target\'s [color=" + ::Const.UI.Color.NegativeValue + "]Resolve[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_banshee_scream.Tooltip3, ::Const.UI.Color.NegativeValue)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Has a chance to inflict [color=" + ::Const.UI.Color.NegativeValue + "]Horrified[/color] effect"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_banshee_scream.Tooltip4, ::Const.UI.Color.NegativeValue)
 			}
 		]);
 
@@ -71,7 +71,7 @@ this.nggh_mod_banshee_scream <- ::inherit("scripts/skills/skill", {
 	{
 		if (!_user.isHiddenToPlayer() || _targetTile.IsVisibleForPlayer)
 		{
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " uses Banshee Scream");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_banshee_scream.Log1, ::Const.UI.getColorizedEntityName(_user)));
 		}
 
 		local target = _targetTile.getEntity()
@@ -106,7 +106,7 @@ this.nggh_mod_banshee_scream <- ::inherit("scripts/skills/skill", {
 
 			if (!_user.isHiddenToPlayer() && !target.isHiddenToPlayer())
 			{
-				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + " is horrified");
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_banshee_scream.Log2, ::Const.UI.getColorizedEntityName(target)));
 			}
 		}
 

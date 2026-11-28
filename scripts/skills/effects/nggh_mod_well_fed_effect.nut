@@ -5,8 +5,8 @@ this.nggh_mod_well_fed_effect <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "effects.well_fed";
-		this.m.Name = "Well Fed";
-		this.m.Icon = "skills/status_effect_well_fed.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_well_fed_effect.Name;
+		this.m.Icon = "skills/nggh_status_effect_well_fed.png";
 		this.m.IconMini = "status_effect_well_fed_mini";
 		this.m.Overlay = "status_effect_well_fed";
 		this.m.Type = ::Const.SkillType.StatusEffect;
@@ -22,7 +22,7 @@ this.nggh_mod_well_fed_effect <- ::inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "Having eaten so many flesh corpses, this character is content with his life but still ready for any battle and also eat less of those \"regular food\". Last for a battle.";
+		return ::Nggh_MagicConcept.Strings.nggh_mod_well_fed_effect.Text1;
 	}
 
 	function getTooltip()
@@ -44,7 +44,7 @@ this.nggh_mod_well_fed_effect <- ::inherit("scripts/skills/skill", {
 				id = 3,
 				type = "text",
 				icon = "ui/icons/asset_daily_food.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]-25%[/color] Daily Food Consumption"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_well_fed_effect.Tooltip, ::Const.UI.Color.PositiveValue)
 			}
 		];
 
@@ -73,15 +73,15 @@ this.nggh_mod_well_fed_effect <- ::inherit("scripts/skills/skill", {
 	function getAvailableBonus()
 	{
 		return [
-			["ActionPointsMult",          "Max Action Point", "action_points", 1.25],
-			["StaminaMult",               "Max Fatigue",      "fatigue"      , 1.25],
+			["ActionPointsMult",          ::Nggh_MagicConcept.Strings.nggh_mod_well_fed_effect.Text2, "action_points", 1.25],
+			["StaminaMult",               ::Nggh_MagicConcept.Strings.nggh_mod_well_fed_effect.Text3,      "fatigue"      , 1.25],
 			["BraveryMult",               "Resolve",          "bravery"      , 1.25],
 			["InitiativeMult",            "Initiative",       "initiative"   , 1.25],
-			["MeleeSkillMult",            "Melee Skill",      "melee_skill"  , 1.25],
-			["MeleeDefenseMult",          "Melee Defense",    "melee_defense", 1.25],
-			["MeleeDamageMult",           "Melee Damage",     "damage_dealt" , 1.25],
-			["DamageReceivedRegularMult", "Damage Taken",     "sturdiness"   , 0.75],
-			["XPGainMult",                "Experience Gain",  "xp_received"  , 1.25],
+			["MeleeSkillMult",            ::Nggh_MagicConcept.Strings.nggh_mod_well_fed_effect.Text4,      "melee_skill"  , 1.25],
+			["MeleeDefenseMult",          ::Nggh_MagicConcept.Strings.nggh_mod_well_fed_effect.Text5,    "melee_defense", 1.25],
+			["MeleeDamageMult",           ::Nggh_MagicConcept.Strings.nggh_mod_well_fed_effect.Text6,     "damage_dealt" , 1.25],
+			["DamageReceivedRegularMult", ::Nggh_MagicConcept.Strings.nggh_mod_well_fed_effect.Text7,     "sturdiness"   , 0.75],
+			["XPGainMult",                ::Nggh_MagicConcept.Strings.nggh_mod_well_fed_effect.Text8,  "xp_received"  , 1.25],
 		];
 	}
 

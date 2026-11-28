@@ -23,10 +23,10 @@ this.nggh_mod_add_egg <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.add_egg";
-		this.m.Name = "More Egg";
-		this.m.Description = "Spawns more eggs.";
-		this.m.Icon = "skills/active_more_egg.png";
-		this.m.IconDisabled = "skills/active_more_egg_sw.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_add_egg.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_add_egg.Description;
+		this.m.Icon = "skills/nggh_active_more_egg.png";
+		this.m.IconDisabled = "skills/nggh_active_more_egg_sw.png";
 		this.m.Overlay = "active_more_egg";
 		this.m.SoundOnUse = [
 			"sounds/enemies/dlc2/giant_spider_egg_spawn_01.wav",
@@ -73,7 +73,7 @@ this.nggh_mod_add_egg <- ::inherit("scripts/skills/skill", {
 				id = 12,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can be used again after " + this.m.Cooldown + " turn(s)[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_add_egg.Tooltip, ::Const.UI.Color.NegativeValue, this.m.Cooldown)
 			});
 		}
 

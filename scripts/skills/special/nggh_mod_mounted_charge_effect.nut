@@ -9,8 +9,8 @@ this.nggh_mod_mounted_charge_effect <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "special.nggh_mounted_charge";
-		this.m.Name = "Mounted Charge";
-		this.m.Icon = "ui/perks/charge_perk.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_mounted_charge_effect.Name;
+		this.m.Icon = "ui/perks/legend_horse_charge.png";
 		this.m.IconMini = "charge_perk_mini";
 		this.m.Type = ::Const.SkillType.StatusEffect;
 		this.m.IsActive = false;
@@ -20,7 +20,7 @@ this.nggh_mod_mounted_charge_effect <- ::inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "This character is gaining great speed to prepare for a desvastating mounting charge. Bad terrain, uneven terrain, wait or end turn will reset this effect.";
+		return ::Nggh_MagicConcept.Strings.nggh_mod_mounted_charge_effect.Text;
 	}
 
 	function getTooltip()
@@ -50,19 +50,19 @@ this.nggh_mod_mounted_charge_effect <- ::inherit("scripts/skills/skill", {
 					id = 6,
 					type = "text",
 					icon = "ui/icons/melee_skill.png",
-					text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + meleeSkill + "[/color] Melee Skill"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_mounted_charge_effect.Tooltip1, ::Const.UI.Color.PositiveValue, meleeSkill)
 				},
 				{
 					id = 6,
 					type = "text",
 					icon = "ui/icons/regular_damage.png",
-					text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + meleeDamage + "%[/color] Melee Damage"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_mounted_charge_effect.Tooltip2, ::Const.UI.Color.PositiveValue, meleeDamage)
 				},
 				{
 					id = 6,
 					type = "text",
 					icon = "ui/icons/direct_damage.png",
-					text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + damgeDirect + "%[/color] Melee Direct Damage"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_mounted_charge_effect.Tooltip3, ::Const.UI.Color.PositiveValue, damgeDirect)
 				},
 			]);
 		}
@@ -74,13 +74,13 @@ this.nggh_mod_mounted_charge_effect <- ::inherit("scripts/skills/skill", {
 					id = 6,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = "All active skills cost [color=" + ::Const.UI.Color.PositiveValue + "]1[/color] less AP"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_mounted_charge_effect.Tooltip4, ::Const.UI.Color.PositiveValue)
 				},
 				{
 					id = 6,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = "All active skills build up [color=" + ::Const.UI.Color.PositiveValue + "]25%[/color] less fatigue"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_mounted_charge_effect.Tooltip5, ::Const.UI.Color.PositiveValue)
 				},
 			]);
 		}
@@ -191,12 +191,12 @@ this.nggh_mod_mounted_charge_effect <- ::inherit("scripts/skills/skill", {
 		if (_targetEntity.getCurrentProperties().IsImmuneToDaze)
 		{
 			_targetEntity.getSkills().add(::new("scripts/skills/effects/staggered_effect"));
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_targetEntity) + " is staggered for one turn");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_mounted_charge_effect.Log1, ::Const.UI.getColorizedEntityName(_targetEntity)));
 		}
 		else
 		{
 			_targetEntity.getSkills().add(::new("scripts/skills/effects/dazed_effect"));
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_targetEntity) + " is dazed for one turn");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_mounted_charge_effect.Log2, ::Const.UI.getColorizedEntityName(_targetEntity)));
 		}
 	}
 

@@ -21,7 +21,7 @@ this.perk_nggh_locked <- ::inherit("scripts/skills/skill", {
 
 	function create()
 	{
-		this.m.Icon = "ui/perks/perk_locked.png";
+		this.m.Icon = "ui/perks/nggh_perk_locked.png";
 		this.m.IconDisabled = this.m.Icon;
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
@@ -53,7 +53,7 @@ this.perk_nggh_locked <- ::inherit("scripts/skills/skill", {
 					this.m.OldTooltip = perk.Tooltip;
 
 					perk.Icon = this.m.Icon;
-					perk.Tooltip = "[color=" + ::Const.UI.Color.NegativeValue + "][b](This perk is locked)[/b][/color]\n\n" + this.m.Description;
+					perk.Tooltip = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_locked.Tooltip, ::Const.UI.Color.NegativeValue, this.m.Description);
 					perk.IsRefundable = false;
 				}
 			}

@@ -3,10 +3,10 @@ this.nggh_mod_fling_back <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.fling_back";
-		this.m.Name = "Fling Back";
-		this.m.Description = "Grab a target and throw to a side in order to move forward, deal fall damage to said target.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_fling_back.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_fling_back.Description;
 		this.m.Icon = "skills/active_111.png";
-		this.m.IconDisabled = "skills/active_111_sw.png";
+		this.m.IconDisabled = "skills/nggh_active_111_sw.png";
 		this.m.Overlay = "active_111";
 		this.m.SoundOnUse = [
 			"sounds/enemies/unhold_fling_01.wav",
@@ -43,13 +43,13 @@ this.nggh_mod_fling_back <- ::inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]Throws[/color] away an enemy and [color=" + ::Const.UI.Color.PositiveValue + "]Steps Forward[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_fling_back.Tooltip1, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Deal [color=" + ::Const.UI.Color.NegativeValue + "]Fall Damage[/color] depending on the [color=" + ::Const.UI.Color.NegativeValue + "]Height[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_fling_back.Tooltip2, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue)
 			}
 		]);
 		
@@ -154,7 +154,7 @@ this.nggh_mod_fling_back <- ::inherit("scripts/skills/skill", {
 
 		if (!_user.isHiddenToPlayer() && (_targetTile.IsVisibleForPlayer || flingToTile.IsVisibleForPlayer))
 		{
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " flings back " + ::Const.UI.getColorizedEntityName(target));
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_fling_back.Log, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(target)));
 		}
 
 		local skills = target.getSkills();

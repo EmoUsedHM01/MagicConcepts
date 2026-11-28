@@ -37,7 +37,7 @@ this.nggh_mod_ghost_possessed_effect <- ::inherit("scripts/skills/skill", {
 	function getName()
 	{
 		if (this.m.Possessor != null)
-			return this.m.Name + " by " + ::Const.UI.getColorizedEntityName(this.m.Possessor);
+			return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_ghost_possessed_effect.Text1, this.m.Name, ::Const.UI.getColorizedEntityName(this.m.Possessor));
 
 		return this.skill.getName();
 	}
@@ -45,7 +45,7 @@ this.nggh_mod_ghost_possessed_effect <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "effects.ghost_possessed";
-		this.m.Name = "Possessed";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_ghost_possessed_effect.Name;
 		this.m.Icon = "skills/status_effect_69.png";
 		this.m.IconMini = "status_effect_69_mini";
 		this.m.Overlay = "";
@@ -61,7 +61,7 @@ this.nggh_mod_ghost_possessed_effect <- ::inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "This character has been possessed, and no longer has any control over their actions and is a puppet that has no choice but to obey a master. Wears off in [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.TurnsLeft + "[/color] turn(s).";
+		return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_ghost_possessed_effect.Text2, this.Const.UI.Color.NegativeValue, this.m.TurnsLeft);
 	}
 
 	function addTurns( _t )
@@ -210,13 +210,13 @@ this.nggh_mod_ghost_possessed_effect <- ::inherit("scripts/skills/skill", {
 		}
 
 		local AI = actor.getAIAgent();
-		AI.addBehavior(::new("scripts/ai/tactical/behaviors/ai_ghost_possess"));
+		AI.addBehavior(::new("scripts/ai/tactical/behaviors/nggh_mod_ai_ghost_possess"));
 		AI.addBehavior(::new("scripts/ai/tactical/behaviors/ai_attack_terror"));
 		local touch = ::new("scripts/skills/actives/ghastly_touch");
 		touch.m.IsRemovedAfterBattle = true;
 		this.getContainer().add(touch);
 		this.m.GhostSkills.push(touch);
-		local scream = this.m.Possessor.getType() == ::Const.EntityType.LegendBanshee ? ::new("scripts/skills/actives/legend_banshee_scream") : ::new("scripts/skills/actives/horrific_scream");
+		local scream = this.m.Possessor.getType() == ::Const.EntityType.LegendBanshee ? ::new("scripts/skills/actives/legend_banshee_scream_skill") : ::new("scripts/skills/actives/horrific_scream");
 		scream.m.IsRemovedAfterBattle = true;
 		this.getContainer().add(scream);
 		this.m.GhostSkills.push(scream);
@@ -249,13 +249,13 @@ this.nggh_mod_ghost_possessed_effect <- ::inherit("scripts/skills/skill", {
 		{
 			this.setExorcised(true);
 			this.removeSelf();
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(this.m.Possessor) + " has been banished out of " + ::Const.UI.getColorizedEntityName(actor) + "\'s body");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_ghost_possessed_effect.Log, ::Const.UI.getColorizedEntityName(this.m.Possessor), ::Const.UI.getColorizedEntityName(actor)));
 			return;
 		}
 		else if (this.m.IsActivated && actor.getCurrentProperties().IsStunned)
 		{
 			this.removeSelf();
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(this.m.Possessor) + " has been banished out of " + ::Const.UI.getColorizedEntityName(actor) + "\'s body");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_ghost_possessed_effect.Log, ::Const.UI.getColorizedEntityName(this.m.Possessor), ::Const.UI.getColorizedEntityName(actor)));
 			return;
 		}
 
@@ -308,7 +308,7 @@ this.nggh_mod_ghost_possessed_effect <- ::inherit("scripts/skills/skill", {
 		{
 			this.setExorcised(true);
 			this.removeSelf();
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(this.m.Possessor) + " has been banished out of " + ::Const.UI.getColorizedEntityName(actor) + "\'s body");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_ghost_possessed_effect.Log, ::Const.UI.getColorizedEntityName(this.m.Possessor), ::Const.UI.getColorizedEntityName(actor)));
 		}
 	}
 
@@ -317,7 +317,7 @@ this.nggh_mod_ghost_possessed_effect <- ::inherit("scripts/skills/skill", {
 		if (this.m.IsActivated && _damageHitpoints >= ::Const.Combat.InjuryMinDamage && ::Math.rand(1, 100) <= 15)
 		{
 			this.removeSelf();
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(this.m.Possessor) + " has been banished out of " + ::Const.UI.getColorizedEntityName(this.getContainer().getActor()) + "\'s body");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_ghost_possessed_effect.Log, ::Const.UI.getColorizedEntityName(this.m.Possessor), ::Const.UI.getColorizedEntityName(this.getContainer().getActor())));
 		}
 	}
 

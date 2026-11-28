@@ -63,7 +63,7 @@ this.nggh_mod_named_accessory <- ::inherit("scripts/items/accessory/accessory", 
 				id = 10,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + (::Math.floor(this.m.DamageMult * 100) - 100) + "%[/color] Damage to Hitpoints"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_accessory.Tooltip1, ::Const.UI.Color.PositiveValue, (::Math.floor(this.m.DamageMult * 100) - 100))
 			});
 		}
 
@@ -73,7 +73,7 @@ this.nggh_mod_named_accessory <- ::inherit("scripts/items/accessory/accessory", 
 				id = 10,
 				type = "text",
 				icon = "ui/icons/armor_damage.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + (::Math.floor(this.m.ArmorDamageMult * 100) - 100) + "%[/color] Damage to Armor"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_accessory.Tooltip2, ::Const.UI.Color.PositiveValue, (::Math.floor(this.m.ArmorDamageMult * 100) - 100))
 			});
 		}
 
@@ -83,7 +83,7 @@ this.nggh_mod_named_accessory <- ::inherit("scripts/items/accessory/accessory", 
 				id = 10,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + this.m.Initiative + "[/color] Initiative"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_accessory.Tooltip3, ::Const.UI.Color.PositiveValue, this.m.Initiative)
 			});
 		}
 
@@ -93,7 +93,7 @@ this.nggh_mod_named_accessory <- ::inherit("scripts/items/accessory/accessory", 
 				id = 10,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + this.m.Bravery + "[/color] Resolve"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_accessory.Tooltip4, ::Const.UI.Color.PositiveValue, this.m.Bravery)
 			});
 		}
 
@@ -134,11 +134,11 @@ this.nggh_mod_named_accessory <- ::inherit("scripts/items/accessory/accessory", 
 		}
 		else if (::Math.rand(1, 2) == 1)
 		{
-			return this.getRandomCharacterName(::Const.Strings.KnightNames) + "\'s " + ::MSU.Array.rand(this.m.NameList);
+			return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_accessory.Text, this.getRandomCharacterName(::Const.Strings.KnightNames), ::MSU.Array.rand(this.m.NameList));
 		}
 		else
 		{
-			return this.getRandomCharacterName(::Const.Strings.BanditLeaderNames) + "\'s " + ::MSU.Array.rand(this.m.NameList);
+			return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_accessory.Text, this.getRandomCharacterName(::Const.Strings.BanditLeaderNames), ::MSU.Array.rand(this.m.NameList));
 		}
 	}
 
@@ -173,7 +173,7 @@ this.nggh_mod_named_accessory <- ::inherit("scripts/items/accessory/accessory", 
 	{
 		if (this.m.DefaultName.len() != 0)
 		{
-			this.m.Name = _name + "\'s " +  this.m.DefaultName;
+			this.m.Name = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_accessory.Name, _name, this.m.DefaultName);
 			return;
 		}
 

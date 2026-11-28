@@ -3,7 +3,7 @@
 	q.onAddBehaviors = @(__original) function()
 	{
 		__original();
-		addBehavior(::new("scripts/ai/tactical/behaviors/ai_ghost_possess"));
+		addBehavior(::new("scripts/ai/tactical/behaviors/nggh_mod_ai_ghost_possess"));
 		addBehavior(::new("scripts/ai/tactical/behaviors/ai_defend_rotation"));
 	}
 });

@@ -5,7 +5,7 @@ this.perk_nggh_luft_patting_mastery <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.patting";
 		this.m.Name = ::Const.Strings.PerkName.NggHLuftPattingSpec;
 		this.m.Description = ::Const.Strings.PerkDescription.NggHLuftPattingSpec;
-		this.m.Icon = "ui/perks/perk_patting.png";
+		this.m.Icon = "ui/perks/nggh_perk_patting.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;

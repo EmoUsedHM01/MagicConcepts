@@ -10,18 +10,18 @@ if (!("Simp" in ::Const))
 ::Const.Simp.Bonuses <- [
 	[/* Property */"",   /* Property Name */"",  /* Icon */"" ],
 	["BraveryMult",          "Resolve",         "bravery"     ],
-	["XPGainMult",           "Experience Gain", "xp_received" ],
+	["XPGainMult",           ::Nggh_MagicConcept.Strings.simp_levels.Text1, "xp_received" ],
 	["InitiativeMult",       "Initiative",      "initiative"  ],
-	["StaminaMult",          "Max Fatigue",     "fatigue"     ],
+	["StaminaMult",          ::Nggh_MagicConcept.Strings.simp_levels.Text2,     "fatigue"     ],
 	["BraveryMult",          "Resolve",         "bravery"     ],
 	["HitpointsMult",        "Hitpoints",       "health"      ],
-	["TotalAttackToHitMult", "Hit Chance",      "hitchance"   ],
-	["DamageTotalMult",      "Attack Damage",   "damage_dealt"],
+	["TotalAttackToHitMult", ::Nggh_MagicConcept.Strings.simp_levels.Text3,      "hitchance"   ],
+	["DamageTotalMult",      ::Nggh_MagicConcept.Strings.simp_levels.Text4,   "damage_dealt"],
 	["BraveryMult",          "Resolve",         "bravery"     ],
 	["InitiativeMult",       "Initiative",      "initiative"  ],
 ];
 
 ::Const.Simp.SpecialBonuses <- [
-	["DamageTotalMult",      "Attack Damage",   "damage_dealt",  5],
+	["DamageTotalMult",      ::Nggh_MagicConcept.Strings.simp_levels.Text4,   "damage_dealt",  5],
 	[  "HitpointsMult",          "Hitpoints",         "health", 10]
 ]

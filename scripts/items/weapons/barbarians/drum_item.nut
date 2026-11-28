@@ -4,10 +4,10 @@ this.drum_item <- this.inherit("scripts/items/weapons/weapon", {
 	{
 		this.weapon.create();
 		this.m.ID = "weapon.legend_drum";
-		this.m.Name = "War Drum";
-		this.m.Description = "Instrument in battle of those from the north, only those who has honor can use this.";
-		this.m.IconLarge = "accessory/wildmen_10.png";
-		this.m.Icon = "accessory/wildmen_10_70x70.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.drum_item.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.drum_item.Description;
+		this.m.IconLarge = "accessory/nggh_wildmen_10.png";
+		this.m.Icon = "accessory/nggh_wildmen_10_70x70.png";
 		this.m.BreakingSound = "sounds/combat/lute_break_01.wav";
 		this.m.WeaponType = this.Const.Items.WeaponType.Musical | this.Const.Items.WeaponType.Mace;
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;

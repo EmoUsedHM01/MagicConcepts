@@ -38,7 +38,7 @@ this.nggh_mod_charmed_captive_effect <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "effects.charmed_captive";
-		this.m.Name = "Bewitched";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_charmed_captive_effect.Name;
 		this.m.Icon = "skills/status_effect_85.png";
 		this.m.IconMini = "status_effect_85_mini";
 		this.m.Overlay = "status_effect_85";
@@ -54,7 +54,7 @@ this.nggh_mod_charmed_captive_effect <- ::inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "This character has been charmed. He no longer has any control over his actions and is a puppet that has no choice but to obey his master. Wears off in [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.TurnsLeft + "[/color] turn(s).\n\nThe higher a character\'s resolve, the higher the chance to resist being charmed.";
+		return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_charmed_captive_effect.Text, this.Const.UI.Color.NegativeValue, this.m.TurnsLeft);
 	}
 
 	function addTurns( _t )

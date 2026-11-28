@@ -13,6 +13,9 @@ if (!("CharmedUnits" in ::Const))
 	// Database of all background icon directories, used to confirm if a background icon exists or not
 	BackgroundIcons = [],
 
+	// Names of all orientation icons, the portraits of the charmed background icons
+	OrientationIcons = [],
+
 	function getIndex( _index )
 	{
 		if (_index < 0 || _index > this.Data.len() - 1)
@@ -39,12 +42,11 @@ if (!("CharmedUnits" in ::Const))
 		if (find != null && this.CustomEntries[find].rawin("Icon"))
 			return this.CustomEntries[find].Icon;
 
-		find = this.getIndex(_type);
+		// the UI puts the orientation icon behind the ring, see ui/mods/nggh_hooks/charmed_background_icon.js
+		if (_type >= 0 && _type < ::Const.EntityIcon.len() && this.OrientationIcons.find(::Const.EntityIcon[_type]) != null)
+			return "nggh_background_charmed.png#" + ::Const.EntityIcon[_type];
 
-		if (find != null && ::isThisBackgroundIconExist("background_charmed_" + _type + ".png"))
-			return "background_charmed_" + _type + ".png";
-
-		return "background_charmed_unknown.png";
+		return "nggh_background_charmed.png";
 	}
 
 	function addBasicData( _data , _entity = null )
@@ -194,7 +196,7 @@ if (!("CharmedUnits" in ::Const))
 	function getAppearance( _entity )
 	{
 		local ret = [];
-		::logInfo(format("Identifying charmed target: %s - %s - %s", _entity.ClassName, this.getEntityType(_entity.getType()), ::Const.Strings.EntityName[_entity.getType()]));
+		::logInfo(format(::Nggh_MagicConcept.Strings.charmed_units.Text1, _entity.ClassName, this.getEntityType(_entity.getType()), ::Const.Strings.EntityName[_entity.getType()]));
 		::logInfo("Processing sprites need to be copied...");
 		foreach (id in ::Const.CharmedUtilities.SpritesToClone)
 		{
@@ -225,6 +227,11 @@ local prefix = "gfx/ui/backgrounds/";
 foreach (directory in ::IO.enumerateFiles(prefix))
 {
 	::Const.CharmedUnits.BackgroundIcons.push(directory.slice(prefix.len()) + ".png");
+}
+
+foreach (file in ::IO.enumerateFiles("gfx/ui/orientation/"))
+{
+	::Const.CharmedUnits.OrientationIcons.push(file.slice(file.find("orientation/") + 12));
 }
 
 ::isThisBackgroundIconExist <- function( _directory )
@@ -318,7 +325,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 				id = 10,
 				type = "text",
 				icon = "ui/icons/asset_food.png",
-				text = "Needs to eat a [color=" + ::Const.UI.Color.NegativeValue + "]corpse[/color] every battle or will shrink in size"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_units.Tooltip1, ::Const.UI.Color.NegativeValue)
 			})
 		}
 	}
@@ -344,7 +351,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	},
 
 	function onSetAppearance( _playerEntity, _enemyEntity ) {
-		if (::Math.rand(1, 100) <= 15) m.Titles.push("the Young");
+		if (::Math.rand(1, 100) <= 15) m.Titles.push(::Nggh_MagicConcept.Strings.charmed_units.Text2);
 	}
 
 	function onBuildPerkTree() {
@@ -357,7 +364,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.OrcBerserker, {
 	StatMod = { Hitpoints = [-75, -55], Bravery = [-35, -25], Stamina = [-40, -40], MeleeSkill = [-10, -10], RangedSkill = [5, -5], MeleeDefense = [-5, -5], RangedDefense = [-5, -5], Initiative = [-25, -15] },
 	Skills = ["effects/berserker_rage_effect", "actives/charge"],
-	Perks = ["LegendComposure"],
+	Perks = [],
 	Requirements = ["NggHCharmEnemyOrk"],
 	Script = "nggh_mod_player_orc",
 	PerkTree = "OrcBerserker", 
@@ -396,7 +403,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.OrcWarrior, {
 	StatMod = { Hitpoints = [-50, -50], Bravery = [-15, -10], Stamina = [-80, -80], MeleeSkill = [-10, -10], RangedSkill = [0, 0], MeleeDefense = [-3, -3], RangedDefense = [-5, -5], Initiative = [-15, -10] },
 	Skills = ["actives/line_breaker"],
-	Perks = ["LegendComposure", "Stalwart", "ShieldBash"],
+	Perks = ["Stalwart", "ShieldBash"],
 	Requirements = ["NggHCharmEnemyOrk"],
 	Script = "nggh_mod_player_orc",
 	PerkTree = "OrcWarrior", 
@@ -427,7 +434,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.OrcWarlord, {
 	StatMod = { Hitpoints = [-90, -65], Bravery = [-35, -25], Stamina = [-110, -110], MeleeSkill = [-15, -9], RangedSkill = [0, 0], MeleeDefense = [0, 0], RangedDefense = [0, 0], Initiative = [-5, -5] },
 	Skills = ["actives/warcry", "actives/line_breaker", "perks/perk_captain"],
-	Perks = ["LegendComposure", "Stalwart", "ShieldBash"],
+	Perks = ["Stalwart", "ShieldBash"],
 	Requirements = ["NggHCharmEnemyOrk", "NggHCharmSpec"],
 	Script = "nggh_mod_player_orc",
 	PerkTree = "OrcWarlord", 
@@ -483,7 +490,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 //MilitiaVeteran = 19,
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.MilitiaVeteran, {
 	StatMod = { Hitpoints = [-2, 2], Bravery = [-2, 2], Stamina = [-2, 2], MeleeSkill = [-2, 2], RangedSkill = [-2, 2], MeleeDefense = [-2, 2], RangedDefense = [-2, 2], Initiative = [-2, 2] },
-	Perks = ["LegendSpecialistMilitiaSkill"],
+	Perks = ["LegendSpecialistMilitia"],
 	Background = "retired_soldier_background",
 	Difficulty = 0,
 
@@ -493,7 +500,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.MilitiaCaptain, {
 	StatMod = { Hitpoints = [-2, 2], Bravery = [-2, 2], Stamina = [-2, 2], MeleeSkill = [-2, 2], RangedSkill = [-2, 2], MeleeDefense = [-2, 2], RangedDefense = [-2, 2], Initiative = [-2, 2] },
 	Skills = ["perks/perk_captain"],
-	Perks = ["LegendSpecialistMilitiaSkill"],
+	Perks = ["LegendSpecialistMilitia"],
 	Background = "retired_soldier_background",
 	Difficulty = 10,
 
@@ -541,7 +548,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.Footman, {
 	StatMod = { Hitpoints = [-7, -15], Bravery = [-10, -10], Stamina = [-10, -10], MeleeSkill = [-8, -8], RangedSkill = [-5, -5], MeleeDefense = [0, -5], RangedDefense = [0, -3], Initiative = [-10, -10] },
 	Perks = ["Rotation"],
-	Background = "legend_noble_shield",
+	Background = "legend_foot_soldier_background",
 	Difficulty = 10,
 
 	function onfillTalentsValues( _talents ) {
@@ -555,7 +562,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	StatMod = { Hitpoints = [-25, -25], Bravery = [-15, -10], Stamina = [-15, -10], MeleeSkill = [-8, -8], RangedSkill = [0, 0], MeleeDefense = [-10, -5], RangedDefense = [0, 0], Initiative = [-5, 0] },
 	Perks = ["Rotation", "LoneWolf"],
 	Requirements = ["NggHCharmWords"],
-	Background = "legend_noble_2h",
+	Background = "legend_house_guard_background",
 	Difficulty = 30,
 
 	function onBuildPerkTree() {
@@ -576,7 +583,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Perks = ["Rotation", "Backstabber"],
 	Background = "beast_hunter_background",
 	Difficulty = 10,
-	Custom = {ID = "background.legend_noble_shield"},
+	Custom = {ID = "background.legend_foot_soldier"},
 
 	function onfillTalentsValues( _talents ) {
 		if (_talents[::Const.Attributes.MeleeSkill] == 0) _talents[::Const.Attributes.MeleeSkill] += 1;
@@ -588,7 +595,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.Arbalester, {
 	StatMod = { Hitpoints = [-12, -7], Bravery = [-10, -10], Stamina = [-10, -10], MeleeSkill = [0, 0], RangedSkill = [0, 0], MeleeDefense = [-2, -1], RangedDefense = [0, 0], Initiative = [0, 0] },
 	Perks = ["Rotation"],
-	Background = "legend_noble_ranged",
+	Background = "legend_arbalester_background",
 	Difficulty = 10,
 
 	function onfillTalentsValues( _talents ) {
@@ -603,7 +610,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Skills = ["perks/perk_captain"],
 	Perks = ["Rotation", "InspiringPresence"],
 	Requirements = ["NggHCharmWords"],
-	Background = "legend_noble_event_background",
+	Background = "legend_man_at_arms_background",
 	Difficulty = 35,
 	Custom = {ID = "background.legend_man_at_arms"},
 
@@ -622,11 +629,11 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	StatMod = { Hitpoints = [-30, -30], Bravery = [-20, -10], Stamina = [-15, -10], MeleeSkill = [-15, -10], RangedSkill = [0, 0], MeleeDefense = [-10, -7], RangedDefense = [0, 0], Initiative = [-15, -10] },
 	Perks = ["Rotation", "Duelist", "RallyTheTroops"],
 	Requirements = ["NggHCharmWords"],
-	Background = "legend_noble_background",
+	Background = "adventurous_noble_background",
 	Difficulty = 45,
 
 	function onSetAppearance( _playerEntity, _enemyEntity ) {
-		_playerEntity.setTitle("the Sergeant");
+		_playerEntity.setTitle(::Nggh_MagicConcept.Strings.charmed_units.Text3);
 	}
 
 	function onBuildPerkTree() {
@@ -863,7 +870,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	}
 
 	function onSetAppearance( _playerEntity, _enemyEntity ) {
-		if (::Math.rand(1, 100) <= 50) this.m.Titles.push(["the Shaman", "the Elder"]);
+		if (::Math.rand(1, 100) <= 50) this.m.Titles.push([::Nggh_MagicConcept.Strings.charmed_units.Text4, ::Nggh_MagicConcept.Strings.charmed_units.Text5]);
 	}
 
 });
@@ -962,7 +969,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 //Swordmaster = 49,
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.Swordmaster, {
 	StatMod = { Hitpoints = [-30, -20], Bravery = [-30, -20], Stamina = [-15, -15], MeleeSkill = [-25, -15], RangedSkill = [-10, -10], MeleeDefense = [-35, -30], RangedDefense = [-15, -10], Initiative = [-5, -5] },
-	Perks = ["Duelist", "SpecSword", "LegendSpecGreatSword"],
+	Perks = ["Duelist", "SpecSword"],
 	Requirements = ["NggHCharmAppearance"],
 	Background = "swordmaster_background",
 	Difficulty = 75,
@@ -1095,7 +1102,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 			id = 11,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Builds up [color=" + ::Const.UI.Color.PositiveValue + "]33%[/color] less fatigue for each tile travelled"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_units.Tooltip2, ::Const.UI.Color.PositiveValue)
 		});
 	}
 
@@ -1596,7 +1603,58 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 			id = 11,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Builds up [color=" + ::Const.UI.Color.PositiveValue + "]33%[/color] less fatigue for each tile travelled"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_units.Tooltip2, ::Const.UI.Color.PositiveValue)
+		});
+	}
+
+});
+
+//LegendEnragedHyena
+::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendEnragedHyena, {
+	StatMod = { Hitpoints = [-40, 0], Bravery = [-8, -8], Stamina = [-33, 0], MeleeSkill = [0, 0], RangedSkill = [0, 0], MeleeDefense = [4, 6], RangedDefense = [0, 0], Initiative = [0, 9] },
+	Perks = ["Berserk"],
+	Requirements = ["NggHCharmEnemyDirewolf"],
+	Script = "player_beast/nggh_mod_hyena_player",
+	PerkTree = "HyenaTree",
+	Difficulty = 10,
+
+	Custom =  {
+		BgModifiers = {
+			Ammo = 0, ArmorParts = 3, Meds = 0, Stash = 5, Healing = 0.0, Injury = 0.0, Repair = 0.0, Salvage = 0.0, Crafting = 0.0, Barter = 0.0, ToolConsumption = 0.0, MedConsumption = 0.0, Hunting = 0.3, Fletching = 0.0, Scout = 0.3, Gathering = 0.0, Training = 0.0, Enchanting = 0.0,
+			Terrain = [0.0, 0.0, 0.025, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.025, 0.0, 0.0, 0.025, 0.025],
+		},
+		ExcludedTalents = [2, 5],
+		Names = "WolfNames",
+	},
+
+	function onBuildAttributes( _properties ) {
+		if (m.TempData != null && m.TempData.IsMiniboss && _properties.ActionPoints < 16) _properties.ActionPoints += 2;
+	}
+
+	function onBuildPerkTree() {
+		if (::Math.rand(1, 100) <= 67) addPerk(::Const.Perks.PerkDefs.Dodge, 1);
+
+		addPerk(::Const.Perks.PerkDefs.Nimble, 4);
+	}
+
+	function onSetAppearance( _playerEntity, _enemyEntity ) {
+		_playerEntity.getFlags().add("frenzy");
+	}
+
+	function onfillTalentsValues( _talents ) {
+		if (_talents[::Const.Attributes.MeleeDefense] < 2) _talents[::Const.Attributes.MeleeDefense] += 1;
+	}
+
+	function onUpdate( _properties ) {
+		_properties.MovementFatigueCostMult *= 0.67;
+	}
+
+	function addTooltip( _tooltips ) {
+		_tooltips.push({
+			id = 11,
+			type = "text",
+			icon = "ui/icons/special.png",
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_units.Tooltip2, ::Const.UI.Color.PositiveValue)
 		});
 	}
 
@@ -1648,7 +1706,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Skills = ["perks/perk_captain"],
 	Perks = ["QuickHands", "Rotation", "Duelist", "RallyTheTroops"],
 	Requirements = ["NggHCharmWords"],
-	Background = "legend_noble_background",
+	Background = "adventurous_noble_background",
 	Difficulty = 45,
 
 	function onSetAppearance( _playerEntity, _enemyEntity ) {
@@ -1681,12 +1739,12 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	StatMod = { Hitpoints = [-10, -10], Bravery = [-15, -15], Stamina = [-20, -10], MeleeSkill = [0, 0], RangedSkill = [0, 0], MeleeDefense = [0, 0], RangedDefense = [0, 0], Initiative = [0, 0] },
 	Perks = ["Rotation"],
 	Requirements = ["NggHCharmWords"],
-	Background = "legend_noble_ranged",
+	Background = "legend_arbalester_background",
 	Difficulty = 30,
 	Custom = {ID = "background.legend_inventor"},
 
 	function onBuildPerkTree() {
-		addPerkGroup(::Const.Perks.InventorMagicTree.Tree);
+		addPerkGroup(::Const.Perks.InventorClassTree.Tree);
 	}
 	
 	function onSetAppearance( _playerEntity, _enemyEntity ) {
@@ -1886,7 +1944,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	function onSetAppearance( _playerEntity, _enemyEntity ) {
 		m.Names.extend(::Const.Strings.SouthernNames);
 		m.LastNames.extend(::Const.Strings.SouthernNamesLast);
-		m.Titles.extend(["The Executioner","the Silver Mace","the Plunderer","the Traders\' Bane","the Scourge","the Cursed","the Sand Giant","the Gilder\'s Chosen","the Mountain","the Scimitar","the Gilded","the Raging Nomad","the Immortal","the Headcollector","the Giant","the Rock","the Sandstorm","the Headcrusher","the Ifrit","the Lion"]);
+		m.Titles.extend([::Nggh_MagicConcept.Strings.charmed_units.Text6,::Nggh_MagicConcept.Strings.charmed_units.Text7,::Nggh_MagicConcept.Strings.charmed_units.Text8,::Nggh_MagicConcept.Strings.charmed_units.Text9,::Nggh_MagicConcept.Strings.charmed_units.Text10,::Nggh_MagicConcept.Strings.charmed_units.Text11,::Nggh_MagicConcept.Strings.charmed_units.Text12,::Nggh_MagicConcept.Strings.charmed_units.Text13,::Nggh_MagicConcept.Strings.charmed_units.Text14,::Nggh_MagicConcept.Strings.charmed_units.Text15,::Nggh_MagicConcept.Strings.charmed_units.Text16,::Nggh_MagicConcept.Strings.charmed_units.Text17,::Nggh_MagicConcept.Strings.charmed_units.Text18,::Nggh_MagicConcept.Strings.charmed_units.Text19,::Nggh_MagicConcept.Strings.charmed_units.Text20,::Nggh_MagicConcept.Strings.charmed_units.Text21,::Nggh_MagicConcept.Strings.charmed_units.Text22,::Nggh_MagicConcept.Strings.charmed_units.Text23,::Nggh_MagicConcept.Strings.charmed_units.Text24,::Nggh_MagicConcept.Strings.charmed_units.Text25]);
 	}
 
 	function onfillTalentsValues( _talents ) {
@@ -1898,7 +1956,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 //DesertDevil = 99,
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.DesertDevil, {
 	StatMod = { Hitpoints = [-20, -20], Bravery = [-20, -15], Stamina = [-15, -15], MeleeSkill = [-25, -25], RangedSkill = [-10, -10], MeleeDefense = [-15, -10], RangedDefense = [-10, -10], Initiative = [-5, -5] },
-	Perks = ["Duelist", "SpecSword", "LegendSpecGreatSword"],
+	Perks = ["Duelist", "SpecSword"],
 	Skill = ["actives/throw_dirt_skill"],
 	Requirements = ["NggHCharmAppearance"],
 	Background = "swordmaster_background",
@@ -1916,7 +1974,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	function onSetAppearance( _playerEntity, _enemyEntity ) {
 		m.Names.extend(::Const.Strings.SouthernNames);
 		m.LastNames.extend(::Const.Strings.SouthernNamesLast);
-		m.Titles.extend(["the Scorpion","the Ghost of the Sands","the Viper","the Blademaster","the Desert Devil","the Elusive","the Shadow","the Snake","the Whirlwind","the Sand Devil","the Sandviper","the Exiled","the Blade Dancer","the Swift","the Undefeated","the Dust Dancer","the Glistening Edge","the Crimson Edge","the Flying Blade","the Dust Devil","the Striking Wind","the Black Hawk"]);
+		m.Titles.extend([::Nggh_MagicConcept.Strings.charmed_units.Text26,::Nggh_MagicConcept.Strings.charmed_units.Text27,::Nggh_MagicConcept.Strings.charmed_units.Text28,::Nggh_MagicConcept.Strings.charmed_units.Text29,::Nggh_MagicConcept.Strings.charmed_units.Text30,::Nggh_MagicConcept.Strings.charmed_units.Text31,::Nggh_MagicConcept.Strings.charmed_units.Text32,::Nggh_MagicConcept.Strings.charmed_units.Text33,::Nggh_MagicConcept.Strings.charmed_units.Text34,::Nggh_MagicConcept.Strings.charmed_units.Text35,::Nggh_MagicConcept.Strings.charmed_units.Text36,::Nggh_MagicConcept.Strings.charmed_units.Text37,::Nggh_MagicConcept.Strings.charmed_units.Text38,::Nggh_MagicConcept.Strings.charmed_units.Text39,::Nggh_MagicConcept.Strings.charmed_units.Text40,::Nggh_MagicConcept.Strings.charmed_units.Text41,::Nggh_MagicConcept.Strings.charmed_units.Text42,::Nggh_MagicConcept.Strings.charmed_units.Text43,::Nggh_MagicConcept.Strings.charmed_units.Text44,::Nggh_MagicConcept.Strings.charmed_units.Text45,::Nggh_MagicConcept.Strings.charmed_units.Text46,::Nggh_MagicConcept.Strings.charmed_units.Text47]);
 	}
 
 	function onfillTalentsValues( _talents ) {
@@ -1990,8 +2048,8 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 
 });
 
-//BanditVeteran
-::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.BanditVeteran, {
+//LegendBanditExecutioner (BanditVeteran was removed in 19.5)
+::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendBanditExecutioner, {
 	StatMod = { Hitpoints = [-28, -20], Bravery = [-15, -10], Stamina = [-18, -10], MeleeSkill = [-8, -8], RangedSkill = [-5, -5], MeleeDefense = [-10, -5], RangedDefense = [-5, -5], Initiative = [-15, -15] },
 	Perks = ["Brawny", "Relentless"],
 	Requirements = ["NggHCharmWords"],
@@ -2004,6 +2062,67 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 
 	function onfillTalentsValues( _talents ) {
 		if (_talents[::Const.Attributes.MeleeSkill] < 3) _talents[::Const.Attributes.MeleeSkill] += 1;
+	}
+
+});
+
+//LegendBanditExecutionerHigh
+::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendBanditExecutionerHigh, {
+	StatMod = { Hitpoints = [-150, -135], Bravery = [-120, -110], Stamina = [-70, -60], MeleeSkill = [-55, -50], RangedSkill = [-10, -10], MeleeDefense = [-30, -25], RangedDefense = [-18, -15], Initiative = [-75, -60] },
+	Perks = ["NineLives", "Brawny"],
+	Requirements = ["NggHCharmAppearance"],
+	Background = "raider_background",
+	Difficulty = -10,
+
+	function onfillTalentsValues( _talents ) {
+		if (_talents[::Const.Attributes.MeleeSkill] < 3) _talents[::Const.Attributes.MeleeSkill] += 1;
+	}
+
+});
+
+//BanditMarauder
+::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.BanditMarauder, {
+	StatMod = { Hitpoints = [-45, -35], Bravery = [-20, -15], Stamina = [-25, -15], MeleeSkill = [-12, -10], RangedSkill = [-5, -5], MeleeDefense = [-10, -7], RangedDefense = [-5, -5], Initiative = [-15, -10] },
+	Perks = ["Brawny", "Relentless"],
+	Requirements = ["NggHCharmWords"],
+	Background = "raider_background",
+	Difficulty = 50,
+
+	function onfillTalentsValues( _talents ) {
+		if (_talents[::Const.Attributes.MeleeSkill] < 3) _talents[::Const.Attributes.MeleeSkill] += 1;
+	}
+
+});
+
+//ManAtArms
+::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.ManAtArms, {
+	StatMod = { Hitpoints = [-10, -5], Bravery = [-20, -15], Stamina = [-15, -10], MeleeSkill = [-8, -5], RangedSkill = [0, 0], MeleeDefense = [-5, -5], RangedDefense = [0, 0], Initiative = [-10, -5] },
+	Perks = ["Rotation", "ShieldExpert"],
+	Requirements = ["NggHCharmWords"],
+	Background = "legend_man_at_arms_background",
+	Difficulty = 40,
+});
+
+//LegendBarbarianBloodletter
+::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendBarbarianBloodletter, {
+	StatMod = { Hitpoints = [-40, -30], Bravery = [-30, -25], Stamina = [-30, -20], MeleeSkill = [-8, -5], RangedSkill = [-5, -5], MeleeDefense = [-5, -3], RangedDefense = [-15, -12], Initiative = [-20, -15] },
+	Skills = ["actives/barbarian_fury_skill"],
+	Perks = ["Brawny", "Berserk"],
+	Requirements = ["NggHCharmWords"],
+	Background = "barbarian_background",
+	Difficulty = 40,
+});
+
+//LegendEscapedGladiator
+::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendEscapedGladiator, {
+	StatMod = { Hitpoints = [-40, -28], Bravery = [-30, -30], Stamina = [-15, -10], MeleeSkill = [-8, -8], RangedSkill = [-3, -3], MeleeDefense = [-10, -8], RangedDefense = [0, 0], Initiative = [-15, -15] },
+	Perks = ["Footwork", "Underdog"],
+	Requirements = ["NggHCharmWords"],
+	Background = "gladiator_background",
+	Difficulty = 15,
+
+	function onSetAppearance( _playerEntity, _enemyEntity ) {
+		m.Titles.extend(::Const.Strings.GladiatorTitles);
 	}
 
 });
@@ -2038,7 +2157,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendBear, {
 	StatMod = { Hitpoints = [-125, -125], Bravery = [0, 0], Stamina = [-150, -150], MeleeSkill = [0, 0], RangedSkill = [0, 0], MeleeDefense = [0, 0], RangedDefense = [0, 0], Initiative = [0, 0] },
 	Skills = ["actives/legend_bear_bite_skill", "actives/legend_bear_claws_skill", "actives/unstoppable_charge_skill"],
-	Perks = ["Stalwart", "LegendComposure"],
+	Perks = ["Stalwart"],
 	Requirements = ["NggHCharmEnemyDirewolf"],
 	Script = "player_beast/nggh_mod_unhold_player",
 	PerkTree = "BearTree", 
@@ -2064,7 +2183,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendOrcElite, {
 	StatMod = { Hitpoints = [-100, -70], Bravery = [-35, -35], Stamina = [-120, -120], MeleeSkill = [-17, -9], RangedSkill = [-5, -2], MeleeDefense = [-5, -5], RangedDefense = [-5, -5], Initiative = [-25, -20] },
 	Skills = ["actives/line_breaker"],
-	Perks = ["LegendComposure", "Stalwart", "ShieldBash"],
+	Perks = ["Stalwart", "ShieldBash"],
 	Requirements = ["NggHCharmEnemyOrk"],
 	Script = "nggh_mod_player_orc",
 	PerkTree = "LegendOrcElite", 
@@ -2091,10 +2210,325 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 
 });
 
+// the stat changes of the new greenskins below are the ones of the unit they are based on, scaled by the difference in their stats
+
+//LegendOrcTyrant
+::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendOrcTyrant, {
+	StatMod = { Hitpoints = [-156, -113], Bravery = [-58, -42], Stamina = [-110, -110], MeleeSkill = [-19, -11], RangedSkill = [0, 0], MeleeDefense = [0, 0], RangedDefense = [0, 0], Initiative = [-6, -6] },
+	Skills = ["actives/warcry", "actives/line_breaker", "perks/perk_captain"],
+	Perks = ["Stalwart", "ShieldBash", "Brawny"],
+	Requirements = ["NggHCharmEnemyOrk", "NggHCharmSpec"],
+	Script = "nggh_mod_player_orc",
+	PerkTree = "OrcWarlord",
+	Difficulty = 42,
+
+	Custom =  {
+		BgModifiers = {
+			Ammo = 0, ArmorParts = 15, Meds = 10, Stash = 20, Healing = 0.05, Injury = 0.0, Repair = 0.0, Salvage = 0.2, Crafting = 0.0, Barter = 0.0, ToolConsumption = 0.0, MedConsumption = 0.0, Hunting = 0.2, Fletching = 0.0, Scout = 0.0, Gathering = 0.0, Training = 0.1, Enchanting = 0.0,
+			Terrain = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+		},
+		ExcludedTalents = [3,5,7],
+		Names = "OrcWarlordNames",
+	},
+
+	function onBuildPerkTree() {
+		if (::Is_PTR_Exist) {
+			if (::Math.rand(1, 100) <= 50) addPerkGroup(::Const.Perks.TacticianClassTree.Tree);
+
+			addPerkGroup(::Const.Perks.SergeantClassTree.Tree);
+			addPerkGroup(::Const.Perks.SoldierProfessionTree.Tree);
+			addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
+		}
+		else {
+			addPerkGroup(::Const.Perks.InspirationalTree.Tree);
+			addPerkGroup(::Const.Perks.IndestructibleTree.Tree);
+		}
+	}
+
+	function onfillTalentsValues( _talents ) {
+		if (_talents[::Const.Attributes.Bravery] < 3) _talents[::Const.Attributes.Bravery] += 1;
+		if (_talents[::Const.Attributes.MeleeSkill] == 0) _talents[::Const.Attributes.MeleeSkill] += 1;
+		if (_talents[::Const.Attributes.MeleeDefense] == 0) _talents[::Const.Attributes.MeleeDefense] += 1;
+	}
+
+});
+
+//LegendOrcMadBerserker
+::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendOrcMadBerserker, {
+	StatMod = { Hitpoints = [-94, -69], Bravery = [-47, -33], Stamina = [-65, -65], MeleeSkill = [-12, -12], RangedSkill = [5, -5], MeleeDefense = [-5, -5], RangedDefense = [-5, -5], Initiative = [-38, -23] },
+	Skills = ["effects/berserker_rage_effect", "actives/charge"],
+	Perks = ["Adrenaline"],
+	Requirements = ["NggHCharmEnemyOrk"],
+	Script = "nggh_mod_player_orc",
+	PerkTree = "OrcBerserker",
+	Difficulty = 60,
+
+	Custom =  {
+		BgModifiers = {
+			Ammo = 0, ArmorParts = 10, Meds = 5, Stash = 15, Healing = 0.05, Injury = 0.05, Repair = 0.0, Salvage = 0.1, Crafting = 0.0, Barter = 0.0, ToolConsumption = 0.0, MedConsumption = 0.0, Hunting = 0.1, Fletching = 0.0, Scout = 0.0, Gathering = 0.0, Training = 0.1, Enchanting = 0.0,
+			Terrain = [0.0, 0.0, 0.025, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+		},
+		ExcludedTalents = [5,7],
+		Names = "OrcNames",
+	},
+
+	function onSetAppearance( _playerEntity, _enemyEntity ) {
+		m.Titles.extend(::Const.Strings.BarbarianTitles);
+	}
+
+	function onBuildPerkTree() {
+		if (::Is_PTR_Exist) {
+			if (m.TempData != null && m.TempData.IsMiniboss) addPerkGroup(::Const.Perks.WildlingProfessionTree.Tree);
+
+			addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
+		}
+
+		addPerkGroup(::Const.Perks.ViciousTree.Tree);
+	}
+
+	function onfillTalentsValues( _talents ) {
+		if (_talents[::Const.Attributes.MeleeSkill] == 0) _talents[::Const.Attributes.MeleeSkill] = 1;
+	}
+
+});
+
+//LegendGoblinFiend
+::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendGoblinFiend, {
+	StatMod = { Hitpoints = [0, 0], Bravery = [-27, -29], Stamina = [-7, -7], MeleeSkill = [-13, -16], RangedSkill = [-12, -5], MeleeDefense = [-5, -5], RangedDefense = [-5, -5], Initiative = [-32, -29] },
+	Perks = ["Backstabber", "CripplingStrikes"],
+	Requirements = [],
+	Script = "nggh_mod_player_goblin",
+	PerkTree = "GoblinFighter",
+	Difficulty = 30,
+
+	Custom = {
+		BgModifiers = {
+			Ammo = 10, ArmorParts = 5, Meds = 5, Stash = 3, Healing = 0.0, Injury = 0.0, Repair = 0.1, Salvage = 0.0, Crafting = 0.075, Barter = 0.0, ToolConsumption = 0.0, MedConsumption = 0.0, Hunting = 0.1, Fletching = 0.0, Scout = 0.2, Gathering = 0.05, Training = 0.0, Enchanting = 0.0,
+			Terrain = [0.0, 0.0, 0.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+		},
+		ExcludedTalents = [0,1,2],
+		ID = "background.raider",
+		Names = "GoblinNames",
+	},
+
+	function onBuildPerkTree() {
+		if (::Is_PTR_Exist) addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
+		if (::Math.rand(1, 100) <= 33) addPerk(::Const.Perks.PerkDefs.LegendBigGameHunter, 6);
+		if (::Math.rand(1, 100) <= 33) addPerkGroup(::Const.Perks.NggH_GoblinMountTree.Tree);
+	}
+
+	function onSetAppearance( _playerEntity, _enemyEntity ) {
+		if (::Math.rand(1, 100) <= 40) m.Titles.extend(::Const.Strings.GoblinTitles);
+	}
+
+	function onfillTalentsValues( _talents ) {
+		if (_talents[::Const.Attributes.MeleeSkill] < 3 && _talents[::Const.Attributes.MeleeSkill] > 0) _talents[::Const.Attributes.MeleeSkill] += 1;
+	}
+
+});
+
+//LegendGoblinHarrier
+::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendGoblinHarrier, {
+	StatMod = { Hitpoints = [0, 0], Bravery = [-14, -15], Stamina = [-7, -7], MeleeSkill = [-14, -18], RangedSkill = [-12, -5], MeleeDefense = [-5, -5], RangedDefense = [-5, -5], Initiative = [-37, -33] },
+	Perks = ["Backstabber", "Overwhelm"],
+	Requirements = [],
+	Script = "nggh_mod_player_goblin",
+	PerkTree = "GoblinFighter",
+	Difficulty = 20,
+
+	Custom = {
+		BgModifiers = {
+			Ammo = 10, ArmorParts = 5, Meds = 5, Stash = 3, Healing = 0.0, Injury = 0.0, Repair = 0.1, Salvage = 0.0, Crafting = 0.075, Barter = 0.0, ToolConsumption = 0.0, MedConsumption = 0.0, Hunting = 0.1, Fletching = 0.0, Scout = 0.2, Gathering = 0.05, Training = 0.0, Enchanting = 0.0,
+			Terrain = [0.0, 0.0, 0.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+		},
+		ExcludedTalents = [0,1,2],
+		ID = "background.raider",
+		Names = "GoblinNames",
+	},
+
+	function onBuildPerkTree() {
+		if (::Is_PTR_Exist) addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
+		if (::Math.rand(1, 100) <= 33) addPerk(::Const.Perks.PerkDefs.LegendBigGameHunter, 6);
+		if (::Math.rand(1, 100) <= 33) addPerkGroup(::Const.Perks.NggH_GoblinMountTree.Tree);
+	}
+
+	function onSetAppearance( _playerEntity, _enemyEntity ) {
+		if (::Math.rand(1, 100) <= 40) m.Titles.extend(::Const.Strings.GoblinTitles);
+	}
+
+	function onfillTalentsValues( _talents ) {
+		if (_talents[::Const.Attributes.MeleeSkill] < 3 && _talents[::Const.Attributes.MeleeSkill] > 0) _talents[::Const.Attributes.MeleeSkill] += 1;
+	}
+
+});
+
+//LegendGoblinTribeDefender
+::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendGoblinTribeDefender, {
+	StatMod = { Hitpoints = [0, 0], Bravery = [-13, -12], Stamina = [-12, 0], MeleeSkill = [-7, -5], RangedSkill = [-12, -9], MeleeDefense = [-5, -3], RangedDefense = [-10, -5], Initiative = [-16, -15] },
+	Perks = ["LegendBallistics"],
+	Requirements = [],
+	Script = "nggh_mod_player_goblin",
+	PerkTree = "GoblinAmbusher",
+	Difficulty = 16,
+
+	Custom = {
+		BgModifiers = {
+			Ammo = 20, ArmorParts = 3, Meds = 5, Stash = 0, Healing = 0.0, Injury = 0.0, Repair = 0.0, Salvage = 0.0, Crafting = 0.0, Barter = 0.0, ToolConsumption = 0.0, MedConsumption = 0.0, Hunting = 0.2, Fletching = 0.1, Scout = 0.2, Gathering = 0.0, Training = 0.0, Enchanting = 0.0,
+			Terrain = [0.0, 0.0, 0.0, 0.0, 0.0, 0.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+		},
+		ExcludedTalents = [0,1],
+		ID = "background.hunter",
+		Names = "GoblinNames",
+	},
+
+	function onBuildPerkTree() {
+		if (::Math.rand(1, 100) <= 50) addPerk(::Const.Perks.PerkDefs.LegendBigGameHunter, 6);
+		if (::Math.rand(1, 100) <= 25) addPerkGroup(::Const.Perks.NggH_GoblinMountTree.Tree);
+	}
+
+	function onSetAppearance( _playerEntity, _enemyEntity ) {
+		if (::Math.rand(1, 100) <= 40) m.Titles.extend(::Const.Strings.GoblinTitles);
+	}
+
+	function onfillTalentsValues( _talents ) {
+		if (_talents[::Const.Attributes.RangedSkill] < 3) _talents[::Const.Attributes.RangedSkill] += 1;
+	}
+
+});
+
+//LegendGoblinWitchDoctor
+::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendGoblinWitchDoctor, {
+	StatMod = { Hitpoints = [0, 0], Bravery = [0, 0], Stamina = [0, 0], MeleeSkill = [-3, 0], RangedSkill = [-2, 0], MeleeDefense = [-5, -5], RangedDefense = [-10, -10], Initiative = [-30, -24] },
+	Skills = ["racial/goblin_shaman_racial", "actives/root_skill", "actives/insects_skill", "actives/grant_night_vision_skill"],
+	Perks = ["LegendTrueBeliever"],
+	Requirements = ["NggHCharmEnemyGoblin"],
+	Script = "nggh_mod_player_goblin",
+	PerkTree = "GoblinShaman",
+	Difficulty = 60,
+
+	Custom =  {
+		BgModifiers = {
+			Ammo = 0, ArmorParts = 0, Meds = 25, Stash = 0, Healing = 0.25, Injury = 0.25, Repair = 0.0, Salvage = 0.0, Crafting = 0.1, Barter = 0.0, ToolConsumption = 0.0, MedConsumption = 0.0, Hunting = 0.0, Fletching = 0.0, Scout = 0.0, Gathering = 0.1, Training = 0.0, Enchanting = 0.4,
+			Terrain = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+		},
+		ExcludedTalents = [2,6,7],
+		Names = "GoblinNames",
+	},
+
+	function onBuildPerkTree() {
+		if (::Math.rand(1, 100) <= 20) addPerkGroup(::Const.Perks.NggH_GoblinMountTree.Tree);
+	}
+
+	function onSetAppearance( _playerEntity, _enemyEntity ) {
+		if (::Math.rand(1, 100) <= 50) this.m.Titles.push([::Nggh_MagicConcept.Strings.charmed_units.Text4, ::Nggh_MagicConcept.Strings.charmed_units.Text5]);
+	}
+
+});
+
+// riders keep the hitpoints, stamina and initiative of a goblin, the rest of their stats belong to the mount
+
+//LegendGoblinDirewolfRider
+::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendGoblinDirewolfRider, {
+	StatMod = { Hitpoints = [-120, -120], Bravery = [-20, -20], Stamina = [-45, -45], MeleeSkill = [-13, -13], RangedSkill = [-1, 1], MeleeDefense = [0, 0], RangedDefense = [-5, -5], Initiative = [-43, -47] },
+	Perks = ["NggHGoblinMountTraining", "QuickHands", "CripplingStrikes"],
+	Requirements = [],
+	Script = "nggh_mod_player_goblin",
+	PerkTree = "GoblinWolfrider",
+	Difficulty = 20,
+
+	Custom = {
+		BgModifiers = {
+			Ammo = 10, ArmorParts = 15, Meds = 0, Stash = 3, Healing = 0.0, Injury = 0.0, Repair = 0.15, Salvage = 0.0, Crafting = 0.0, Barter = 0.0, ToolConsumption = 0.0, MedConsumption = 0.0, Hunting = 0.2, Fletching = 0.0, Scout = 0.3, Gathering = 0.0, Training = 0.0, Enchanting = 0.0,
+			Terrain = [0.0, 0.0, 0.05, 0.0, 0.0, 0.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+		},
+		ExcludedTalents = [1,7],
+		ID = "background.raider",
+		Names = "GoblinNames",
+	},
+
+	function onBuildAttributes( _properties ) {
+		_properties.ActionPoints = 9;
+	}
+
+	function onBuildPerkTree() {
+		if (::Is_PTR_Exist) addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
+		if (::Math.rand(1, 100) <= 25) addPerk(::Const.Perks.PerkDefs.LegendBigGameHunter, 6);
+
+		addPerkGroup(::Const.Perks.NggH_GoblinMountTree.Tree);
+	}
+
+	function onSetAppearance( _playerEntity, _enemyEntity ) {
+		if (::Math.rand(1, 100) <= 50) m.Titles.extend(::Const.Strings.GoblinTitles);
+	}
+
+	function onfillTalentsValues( _talents ) {
+		if (_talents[::Const.Attributes.MeleeDefense] < 3 && _talents[::Const.Attributes.MeleeDefense] > 0) _talents[::Const.Attributes.MeleeSkill] += 1;
+	}
+
+	function onAddEquipment() {
+		local mount;
+
+		if (::Is_AccessoryCompanions_Exist) {
+			mount = ::new("scripts/items/accessory/wardog_item");
+			mount.setType(::Const.Companions.TypeList.Direwolf);
+		}
+		else {
+			mount = ::new("scripts/items/accessory/wolf_item");
+		}
+
+		getContainer().getActor().getItems().equip(mount);
+	}
+
+});
+
+//LegendGoblinWhiteDirewolfRider
+::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendGoblinWhiteDirewolfRider, {
+	StatMod = { Hitpoints = [-160, -160], Bravery = [-25, -25], Stamina = [-55, -55], MeleeSkill = [-16, -16], RangedSkill = [-1, 1], MeleeDefense = [0, 0], RangedDefense = [-5, -5], Initiative = [-53, -57] },
+	Perks = ["NggHGoblinMountTraining", "QuickHands", "CripplingStrikes"],
+	Requirements = ["NggHCharmEnemyGoblin"],
+	Script = "nggh_mod_player_goblin",
+	PerkTree = "GoblinWolfrider",
+	Difficulty = 32,
+
+	Custom = {
+		BgModifiers = {
+			Ammo = 10, ArmorParts = 15, Meds = 0, Stash = 3, Healing = 0.0, Injury = 0.0, Repair = 0.15, Salvage = 0.0, Crafting = 0.0, Barter = 0.0, ToolConsumption = 0.0, MedConsumption = 0.0, Hunting = 0.2, Fletching = 0.0, Scout = 0.3, Gathering = 0.0, Training = 0.0, Enchanting = 0.0,
+			Terrain = [0.0, 0.0, 0.05, 0.0, 0.0, 0.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+		},
+		ExcludedTalents = [1,7],
+		ID = "background.raider",
+		Names = "GoblinNames",
+	},
+
+	function onBuildAttributes( _properties ) {
+		_properties.ActionPoints = 9;
+	}
+
+	function onBuildPerkTree() {
+		if (::Is_PTR_Exist) addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
+		if (::Math.rand(1, 100) <= 25) addPerk(::Const.Perks.PerkDefs.LegendBigGameHunter, 6);
+
+		addPerkGroup(::Const.Perks.NggH_GoblinMountTree.Tree);
+	}
+
+	function onSetAppearance( _playerEntity, _enemyEntity ) {
+		if (::Math.rand(1, 100) <= 50) m.Titles.extend(::Const.Strings.GoblinTitles);
+	}
+
+	function onfillTalentsValues( _talents ) {
+		if (_talents[::Const.Attributes.MeleeDefense] < 3 && _talents[::Const.Attributes.MeleeDefense] > 0) _talents[::Const.Attributes.MeleeSkill] += 1;
+	}
+
+	function onAddEquipment() {
+		getContainer().getActor().getItems().equip(::new("scripts/items/accessory/legend_white_wolf_item"));
+	}
+
+});
+
 //LegendOrcBehemoth
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendOrcBehemoth, {
 	StatMod = { Hitpoints = [-420, -400], Bravery = [-20, -15], Stamina = [-200, -200], MeleeSkill = [-12, -10], RangedSkill = [0, 0], MeleeDefense = [-7, -5], RangedDefense = [-5, -5], Initiative = [-7, 1] },
-	Skills = ["actives/line_breaker", "perks/perk_legend_taste_the_pain"],
+	Skills = ["actives/line_breaker", "effects/legend_taste_the_pain_effect"],
 	Perks = ["Stalwart"]
 	Requirements = ["NggHCharmEnemyOrk", "NggHCharmSpec"],
 	Script = "nggh_mod_player_orc",
@@ -2157,7 +2591,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 			id = 11,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Builds up [color=" + ::Const.UI.Color.PositiveValue + "]40%[/color] less fatigue for each tile travelled"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_units.Tooltip3, ::Const.UI.Color.PositiveValue)
 		});
 	}
 
@@ -2166,7 +2600,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 //LegendSkinGhoul
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendSkinGhoul, {
 	StatMod = { Hitpoints = [-80, -60], Bravery = [-30, -15], Stamina = [-10, -10], MeleeSkill = [-20, -15], RangedSkill = [0, 0], MeleeDefense = [-12, -10], RangedDefense = [-7, -7], Initiative = [-25, -25] },
-	Skills = ["actives/legend_skin_ghoul_claws", "actives/legend_skin_ghoul_swallow_whole_skill", "traits/fearless_trait"],
+	Skills = ["actives/legend_skin_ghoul_claws_skill", "actives/legend_skin_ghoul_swallow_whole_skill", "traits/fearless_trait"],
 	Requirements = ["NggHCharmEnemyGhoul", "NggHCharmSpec"],
 	Script = "player_beast/nggh_mod_ghoul_player",
 	PerkTree = "NachoTree", 
@@ -2201,7 +2635,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 				id = 10,
 				type = "text",
 				icon = "ui/icons/asset_food.png",
-				text = "Needs to eat a [color=" + ::Const.UI.Color.NegativeValue + "]corpse[/color] every battle or will shrink in size"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_units.Tooltip1, ::Const.UI.Color.NegativeValue)
 			});
 	}
 
@@ -2303,7 +2737,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 			id = 11,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Builds up [color=" + ::Const.UI.Color.PositiveValue + "]25%[/color] less fatigue for each tile travelled"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_units.Tooltip4, ::Const.UI.Color.PositiveValue)
 		});
 	}
 
@@ -2313,7 +2747,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 /* disable for now
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendDemonAlp, {
 	StatMod = { Hitpoints = [0, 0], Bravery = [-50, -50], Stamina = [-50, -25], MeleeSkill = [-5, 5], RangedSkill = [-5, 5], MeleeDefense = [-5, -5], RangedDefense = [-5, -5], Initiative = [0, 0] },
-	Skills = ["actives/legend_demon_shadows_skill", "actives/horrific_scream"],
+	Skills = ["actives/nggh_mod_alp_hellfire_skill", "actives/horrific_scream"],
 	Perks = ["Footwork"],
 	Requirements = ["NggHCharmEnemyAlp", "NggHCharmSpec"],
 	Script = "player_beast/nggh_mod_alp_player",
@@ -2385,7 +2819,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 //LegendPeasantButcher
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendPeasantButcher, {
 	StatMod = { Hitpoints = [0, 0], Bravery = [0, 0], Stamina = [0, 0], MeleeSkill = [0, 0], RangedSkill = [0, 0], MeleeDefense = [0, 0], RangedDefense = [0, 0], Initiative = [0, 0] },
-	Perks = ["LegendSpecialistButcherSkill"],
+	Perks = ["LegendSpecialistButcher"],
 	Background = "butcher_background",
 	Difficulty = 0,
 
@@ -2394,7 +2828,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 //LegendPeasantBlacksmith
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendPeasantBlacksmith, {
 	StatMod = { Hitpoints = [-20, -10], Bravery = [-5, 0], Stamina = [-40, -25], MeleeSkill = [-20, -10], RangedSkill = [10, 10], MeleeDefense = [-10, -10], RangedDefense = [-10, -5], Initiative = [-5, 0] },
-	Perks = ["LegendSpecialistHammerSkill"],
+	Perks = ["LegendSpecialistBlacksmith"],
 	Background = "legend_blacksmith_background",
 	Difficulty = 0,
 
@@ -2403,7 +2837,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 //LegendPeasantMonk
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendPeasantMonk, {
 	StatMod = { Hitpoints = [-5, 0], Bravery = [-35, -10], Stamina = [-5, -5], MeleeSkill = [0, 0], RangedSkill = [0, 0], MeleeDefense = [-12, -10], RangedDefense = [-10, 0], Initiative = [0, 0] },
-	Perks = ["LegendSpecBandage"],
+	Perks = [],
 	Background = "monk_background",
 	Difficulty = 24,
 
@@ -2412,7 +2846,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 //LegendPeasantFarmhand
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendPeasantFarmhand, {
 	StatMod = { Hitpoints = [-5, -5], Bravery = [0, 0], Stamina = [0, 0], MeleeSkill = [0, 0], RangedSkill = [0, 0], MeleeDefense = [-5, 0], RangedDefense = [0, 0], Initiative = [0, 0] },
-	Perks = ["LegendSpecialistPitchforkSkill"],
+	Perks = ["LegendSpecialistFarmhand"],
 	Background = "farmhand_background",
 	Difficulty = 10,
 
@@ -2421,7 +2855,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 //LegendPeasantMinstrel
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendPeasantMinstrel, {
 	StatMod = { Hitpoints = [0, 0], Bravery = [0, 0], Stamina = [0, 0], MeleeSkill = [0, 0], RangedSkill = [0, 0], MeleeDefense = [0, 0], RangedDefense = [0, 0], Initiative = [0, 0] },
-	Perks = ["LegendCheerOn", "LegendSpecialistLuteSkill"],
+	Perks = ["LegendCheerOn", "LegendSpecialistMusician"],
 	Background = "minstrel_background",
 	Difficulty = 25,
 
@@ -2430,7 +2864,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 //LegendPeasantPoacher
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendPeasantPoacher, {
 	StatMod = { Hitpoints = [0, 0], Bravery = [0, 0], Stamina = [0, 0], MeleeSkill = [0, 0], RangedSkill = [0, 0], MeleeDefense = [0, 0], RangedDefense = [0, 0], Initiative = [0, 0] },
-	Perks = ["LegendSpecialistShortbowSkill"],
+	Perks = ["LegendSpecialistPoacher"],
 	Background = "poacher_background",
 	Difficulty = 0,
 
@@ -2439,7 +2873,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 //LegendPeasantWoodsman
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendPeasantWoodsman, {
 	StatMod = { Hitpoints = [-40, -30], Bravery = [0, 0], Stamina = [0, 0], MeleeSkill = [0, 0], RangedSkill = [0, 0], MeleeDefense = [0, 0], RangedDefense = [0, 0], Initiative = [0, 0] },
-	Perks = ["LegendSpecialistWoodaxeSkill"],
+	Perks = ["LegendSpecialistWoodsman"],
 	Background = "lumberjack_background",
 	Difficulty = 22,
 
@@ -2448,7 +2882,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 //LegendPeasantMiner
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendPeasantMiner, {
 	StatMod = { Hitpoints = [0, 0], Bravery = [0, 0], Stamina = [0, 0], MeleeSkill = [0, 0], RangedSkill = [0, 0], MeleeDefense = [0, 0], RangedDefense = [0, 0], Initiative = [0, 0] },
-	Perks = ["LegendSpecialistPickaxeSkill"],
+	Perks = ["LegendSpecialistMiner"],
 	Background = "miner_background",
 	Difficulty = 13,
 
@@ -2467,7 +2901,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 //LegendPeasantWitchHunter
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendPeasantWitchHunter, {
 	StatMod = { Hitpoints = [-25, -10], Bravery = [-15, -10], Stamina = [-5, -5], MeleeSkill = [-2, 0], RangedSkill = [-10, -5], MeleeDefense = [-10, -10], RangedDefense = [-10, -5], Initiative = [-10, -10] },
-	Perks = ["Ballistics"],
+	Perks = ["LegendBallistics"],
 	Requirements = ["NggHCharmAppearance"],
 	Background = "witchhunter_background",
 	Difficulty = 27,
@@ -2527,7 +2961,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 			id = 10,
 			type = "text",
 			icon = "ui/icons/bravery.png",
-			text = "[color=" + ::Const.UI.Color.PositiveValue + "]+20[/color] Resolve at morale checks against fear, panic or mind control effects"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_units.Tooltip5, ::Const.UI.Color.PositiveValue)
 		});
 	}
 
@@ -2538,7 +2972,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	StatMod = { Hitpoints = [-23, -20], Bravery = [-25, -18], Stamina = [-10, -10], MeleeSkill = [-20, -15], RangedSkill = [0, 0], MeleeDefense = [-10, -10], RangedDefense = [-5, -5], Initiative = [-10, 0] },
 	Perks = ["Rotation", "Backstabber"],
 	Requirements = ["NggHCharmWords"],
-	Background = "legend_noble_2h",
+	Background = "legend_house_guard_background",
 	Difficulty = 42,
 
 	function onBuildPerkTree() {
@@ -2559,7 +2993,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Perks = ["Rotation", "LegendMasterySlings"],
 	Background = "nomad_background",
 	Difficulty = 27,
-	Custom = {ID = "background.legend_noble_ranged"},
+	Custom = {ID = "background.legend_arbalester"},
 
 	function onBuildPerkTree() {
 		if (::Math.rand(1, 100) <= 50) addPerk(::Const.Perks.PerkDefs.LegendBigGameHunter, 6);
@@ -2574,7 +3008,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 //LegendFencer
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendFencer, {
 	StatMod = { Hitpoints = [-35, -25], Bravery = [-25, -15], Stamina = [-15, -15], MeleeSkill = [-15, -10], RangedSkill = [0, 0], MeleeDefense = [-20, -15], RangedDefense = [-8, -5], Initiative = [-25, -20] },
-	Perks = ["Rotation", "Feint", "Duelist"],
+	Perks = ["Rotation", "LegendFeint", "Duelist"],
 	Requirements = ["NggHCharmWords"],
 	Background = "adventurous_noble_background",
 	Difficulty = 53,
@@ -2599,7 +3033,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	StatMod = { Hitpoints = [-75, -100], Bravery = [-15, -15], Stamina = [-10, -15], MeleeSkill = [-10, -12], RangedSkill = [-10, -10], MeleeDefense = [-15, -25], RangedDefense = [-15, -25], Initiative = [-5, -10] },
 	Perks = ["Rotation", "LegendBackToBasics"],
 	Requirements = ["NggHCharmWords"],
-	Background = "legend_noble_shield",
+	Background = "legend_foot_soldier_background",
 	Difficulty = 35,
 
 	function onfillTalentsValues( _talents ) {
@@ -2626,7 +3060,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.NobleEliteFootman, {
 	StatMod = { Hitpoints = [-7, -15], Bravery = [-10, -10], Stamina = [-10, -10], MeleeSkill = [-8, -8], RangedSkill = [-5, -5], MeleeDefense = [0, -5], RangedDefense = [0, -3], Initiative = [-10, -10] },
 	Perks = ["Rotation"],
-	Background = "legend_noble_shield",
+	Background = "legend_foot_soldier_background",
 	Difficulty = 10,
 
 	function onfillTalentsValues( _talents ) {
@@ -2640,7 +3074,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	StatMod = { Hitpoints = [-23, -20], Bravery = [-25, -18], Stamina = [-10, -10], MeleeSkill = [-20, -15], RangedSkill = [0, 0], MeleeDefense = [-10, -10], RangedDefense = [-5, -5], Initiative = [-10, 0] },
 	Perks = ["Rotation", "Backstabber"],
 	Requirements = ["NggHCharmWords"],
-	Background = "legend_noble_2h",
+	Background = "legend_house_guard_background",
 	Difficulty = 42,
 
 	function onBuildPerkTree() {
@@ -2659,7 +3093,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.NobleSureshot, {
 	StatMod = { Hitpoints = [-12, -7], Bravery = [-10, -10], Stamina = [-10, -10], MeleeSkill = [0, 0], RangedSkill = [0, 0], MeleeDefense = [-2, -1], RangedDefense = [0, 0], Initiative = [0, 0] },
 	Perks = ["Rotation"],
-	Background = "legend_noble_ranged",
+	Background = "legend_arbalester_background",
 	Difficulty = 10,
 
 	function onfillTalentsValues( _talents ) {
@@ -2679,19 +3113,91 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 });
 
 //LegendBasiliskDrone
-{
+::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendBasiliskDrone, {
+	StatMod = { Hitpoints = [-60, -40], Bravery = [-20, -10], Stamina = [-40, -30], MeleeSkill = [-10, -5], RangedSkill = [0, 0], MeleeDefense = [-2, 0], RangedDefense = [-2, 0], Initiative = [-15, -10] },
+	Skills = ["actives/legend_basilisk_peck_skill"],
+	Perks = ["CripplingStrikes"],
+	Requirements = ["NggHCharmEnemyLindwurm"],
+	Script = "player_beast/nggh_mod_basilisk_player",
+	PerkTree = "BasiliskTree",
+	Difficulty = 20,
 
-}
+	Custom = {
+		BgModifiers = {
+			Ammo = 0, ArmorParts = 0, Meds = 0, Stash = 10, Healing = 0.0, Injury = 0.0, Repair = 0.0, Salvage = 0.1, Crafting = 0.0, Barter = 0.0, ToolConsumption = 0.0, MedConsumption = 0.0, Hunting = 0.2, Fletching = 0.0, Scout = 0.1, Gathering = 0.0, Training = 0.0, Enchanting = 0.0,
+			Terrain = [0.0, 0.0, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015],
+		},
+		ExcludedTalents = [5],
+		Names = "SerpentNames",
+	},
+
+});
 
 //LegendBasiliskDroneLow
-{
+::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendBasiliskDroneLow, {
+	StatMod = { Hitpoints = [-45, -30], Bravery = [-15, -10], Stamina = [-30, -20], MeleeSkill = [-8, -4], RangedSkill = [0, 0], MeleeDefense = [-2, 0], RangedDefense = [-2, 0], Initiative = [-10, -5] },
+	Skills = ["actives/legend_basilisk_peck_skill"],
+	Requirements = ["NggHCharmEnemyLindwurm"],
+	Script = "player_beast/nggh_mod_basilisk_player",
+	PerkTree = "BasiliskTree",
+	Difficulty = 10,
 
-}
+	Custom = {
+		BgModifiers = {
+			Ammo = 0, ArmorParts = 0, Meds = 0, Stash = 10, Healing = 0.0, Injury = 0.0, Repair = 0.0, Salvage = 0.1, Crafting = 0.0, Barter = 0.0, ToolConsumption = 0.0, MedConsumption = 0.0, Hunting = 0.2, Fletching = 0.0, Scout = 0.1, Gathering = 0.0, Training = 0.0, Enchanting = 0.0,
+			Terrain = [0.0, 0.0, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015],
+		},
+		ExcludedTalents = [5],
+		Names = "SerpentNames",
+	},
+
+});
 
 //LegendBasiliskSentry
-{
+::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendBasiliskSentry, {
+	StatMod = { Hitpoints = [-45, -30], Bravery = [-20, -10], Stamina = [-40, -30], MeleeSkill = [-10, -5], RangedSkill = [0, 0], MeleeDefense = [-2, 0], RangedDefense = [-5, -2], Initiative = [-15, -10] },
+	Skills = ["actives/legend_basilisk_sentry_inject_skill", "actives/legend_basilisk_sentry_fowleye_skill"],
+	Perks = ["ReachAdvantage"],
+	Requirements = ["NggHCharmEnemyLindwurm", "NggHCharmSpec"],
+	Script = "player_beast/nggh_mod_basilisk_player",
+	PerkTree = "BasiliskSentryTree",
+	Difficulty = 25,
 
-}
+	Custom = {
+		BgModifiers = {
+			Ammo = 0, ArmorParts = 0, Meds = 0, Stash = 10, Healing = 0.0, Injury = 0.0, Repair = 0.0, Salvage = 0.1, Crafting = 0.0, Barter = 0.0, ToolConsumption = 0.0, MedConsumption = 0.0, Hunting = 0.2, Fletching = 0.0, Scout = 0.2, Gathering = 0.0, Training = 0.0, Enchanting = 0.0,
+			Terrain = [0.0, 0.0, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015],
+		},
+		ExcludedTalents = [5],
+		Names = "SerpentNames",
+	},
+
+});
+
+//LegendSpiderCluster
+::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendSpiderCluster, {
+	StatMod = { Hitpoints = [-20, -10], Bravery = [-10, -5], Stamina = [-20, -10], MeleeSkill = [-5, 0], RangedSkill = [0, 0], MeleeDefense = [0, 0], RangedDefense = [-5, -2], Initiative = [-40, -30] },
+	Skills = ["actives/spider_bite_skill", "racial/legend_cluster_spider_racial"],
+	Perks = ["Underdog"],
+	Requirements = ["NggHCharmEnemySpider"],
+	Script = "player_beast/nggh_mod_spider_cluster_player",
+	PerkTree = "SpiderClusterTree",
+	Difficulty = -10,
+
+	Custom = {
+		BgModifiers = {
+			Ammo = 0, ArmorParts = 0, Meds = 0, Stash = 0, Healing = 0.0, Injury = 0.0, Repair = 0.0, Salvage = 0.0, Crafting = 0.0, Barter = 0.0, ToolConsumption = 0.0, MedConsumption = 0.0, Hunting = 0.1, Fletching = 0.0, Scout = 0.2, Gathering = 0.0, Training = 0.0, Enchanting = 0.0,
+			Terrain = [0.0, 0.0, 0.015, 0.015, 0.015, 0.05, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015],
+		},
+		ExcludedTalents = [1, 5],
+		Names = "SpiderNames",
+	},
+
+	function onSetAppearance( _playerEntity, _enemyEntity ) {
+		_playerEntity.setSize(_enemyEntity.m.Size);
+	}
+
+});
 
 //BanditOutrider
 		
@@ -2729,7 +3235,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	//FreeCompanySpearman = 154,
 		{
 			StatMod = { Hitpoints = [-20, -8], Bravery = [-5, -5], Stamina = [-15, -15], MeleeSkill = [0, 0], RangedSkill = [0, 0], MeleeDefense = [-5, 0], RangedDefense = [0, 0], Initiative = [15, 35] },
-			Perks = ["LegendSpecialistMilitiaSkill", "LegendSpecialistMilitiaDamage"],
+			Perks = ["LegendSpecialistMilitia"],
 			Background = "militia_background",
 			Difficulty = 5,
 		},
@@ -2746,7 +3252,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 		{
 			StatMod = { Hitpoints = [-12, -10], Bravery = [0, 0], Stamina = [0, 0], MeleeSkill = [-5, 0], RangedSkill = [-5, -5], MeleeDefense = [0, 0], RangedDefense = [-5, -5], Initiative = [5, 25] },
 			Perks = ["BattleForged"],
-			Background = "legend_noble_shield",
+			Background = "legend_foot_soldier_background",
 			Difficulty = 5,
 		},
 
@@ -2761,7 +3267,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	//FreeCompanyCrossbow = 158,
 		{
 			StatMod = { Hitpoints = [-10, -5], Bravery = [0, 0], Stamina = [-10, -0], MeleeSkill = [0, 0], RangedSkill = [-5, -0], MeleeDefense = [0, 0], RangedDefense = [0, 0], Initiative = [-10, -5] },
-			Perks = ["Ballistics", "Anticipation"],
+			Perks = ["LegendBallistics", "Anticipation"],
 			Background = "legend_nightwatch_background",
 			Difficulty = 5,
 		},
@@ -2797,7 +3303,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 			StatMod = { Hitpoints = [-25, -25], Bravery = [0, 0], Stamina = [0, 0], MeleeSkill = [-10, -10], RangedSkill = [-5, -5], MeleeDefense = [0, 0], RangedDefense = [-5, -5], Initiative = [5, 25] },
 			Perks = ["BattleForged", "SteelBrow"],
 			Requirements = ["NggHCharmWords"],
-			Background = "legend_noble_shield",
+			Background = "legend_foot_soldier_background",
 			Difficulty = 36,
 		},
 

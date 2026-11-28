@@ -4,19 +4,19 @@ this.nggh_mod_named_redback_cloak_upgrade <- ::inherit("scripts/items/armor_upgr
 	{
 		this.nggh_mod_named_armor_upgrade.create();
 		this.m.ID = "named_armor_upgrade.legend_redback_cloak";
-		this.m.DefaultName = "Silk Cloak";
-		this.m.Description = "This flowing cloak is made from spider web, and offers excellent protection against ranged attacks.";
-		this.m.ArmorDescription = "A cloak of spider silk offers extra protection";
-		this.m.Icon = "armor_upgrades/named_upgrade_cloak_black.png";
+		this.m.DefaultName = ::Nggh_MagicConcept.Strings.nggh_mod_named_redback_cloak_upgrade.DefaultName;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_named_redback_cloak_upgrade.Description;
+		this.m.ArmorDescription = ::Nggh_MagicConcept.Strings.nggh_mod_named_redback_cloak_upgrade.ArmorDescription;
+		this.m.Icon = "armor_upgrades/nggh_named_upgrade_cloak_black.png";
 		this.m.IconLarge = this.m.Icon;
-		this.m.OverlayIcon = "armor_upgrades/icon_named_upgrade_cloak_black.png";
-		this.m.OverlayIconLarge = "armor_upgrades/inventory_named_upgrade_cloak_black.png";
+		this.m.OverlayIcon = "armor_upgrades/nggh_icon_named_upgrade_cloak_black.png";
+		this.m.OverlayIconLarge = "armor_upgrades/nggh_inventory_named_upgrade_cloak_black.png";
 		this.m.SpriteFront = null;
-		this.m.SpriteBack = "cloak_black";
+		this.m.SpriteBack = "cloak_redback_01";
 		this.m.SpriteDamagedFront = null;
-		this.m.SpriteDamagedBack = "cloak_black_damaged";
+		this.m.SpriteDamagedBack = "cloak_redback_01_damaged";
 		this.m.SpriteCorpseFront = null;
-		this.m.SpriteCorpseBack = "cloak_black_dead";
+		this.m.SpriteCorpseBack = "cloak_redback_01_dead";
 		this.m.Value = 5000;
 		this.m.ConditionModifier = 10;
 		this.m.SpecialValue = 50;
@@ -37,13 +37,13 @@ this.nggh_mod_named_redback_cloak_upgrade <- ::inherit("scripts/items/armor_upgr
 				id = 13,
 				type = "text",
 				icon = "ui/icons/armor_body.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + ::Math.floor(this.m.ConditionModifier) + "[/color] Durability"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_redback_cloak_upgrade.Tooltip1, ::Const.UI.Color.PositiveValue, ::Math.floor(this.m.ConditionModifier))
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Reduces any ranged damage to the body by [color=" + ::Const.UI.Color.NegativeValue + "]-" + this.m.SpecialValue + "%[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_redback_cloak_upgrade.Tooltip2, ::Const.UI.Color.NegativeValue, this.m.SpecialValue)
 			}
 		]);
 		return result;
@@ -55,7 +55,7 @@ this.nggh_mod_named_redback_cloak_upgrade <- ::inherit("scripts/items/armor_upgr
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Reduces any ranged damage to the body by [color=" + ::Const.UI.Color.NegativeValue + "]-" + this.m.SpecialValue + "%[/color]"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_redback_cloak_upgrade.Tooltip2, ::Const.UI.Color.NegativeValue, this.m.SpecialValue)
 		});
 	}
 

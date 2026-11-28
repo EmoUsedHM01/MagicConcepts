@@ -5,7 +5,7 @@ this.perk_nggh_simp_undying_love <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.simp_undying_love";
 		this.m.Name = ::Const.Strings.PerkName.NggH_Simp_UndyingLove;
 		this.m.Description = ::Const.Strings.PerkDescription.NggH_Simp_UndyingLove;
-		this.m.Icon = "ui/perks/perk_simp_undying_love.png";
+		this.m.Icon = "ui/perks/nggh_perk_simp_undying_love.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;

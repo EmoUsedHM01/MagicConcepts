@@ -4,15 +4,15 @@
 	{
 		__original();
 		m.Variants = [1];
-		m.Description = "A wooden shield made out of living heartwood.";
+		m.Description = ::Nggh_MagicConcept.Strings.legend_greenwood_schrat_shield.Description;
 	}
 
 	q.updateVariant = @(__original) function()
 	{
 		__original();
 		m.ShieldDecal = "bust_schrat_shield_0" + m.Variant + "_dead";
-		m.IconLarge = "shields/inventory_schrat_shield_0" + m.Variant + ".png";
-		m.Icon = "shields/icon_schrat_shield_0" + m.Variant + ".png";
+		m.IconLarge = "shields/nggh_inventory_schrat_shield_0" + m.Variant + ".png";
+		m.Icon = "shields/nggh_icon_schrat_shield_0" + m.Variant + ".png";
 	}
 
 	q.getTooltip <- function()
@@ -23,13 +23,13 @@
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Regenerates [color=" + ::Const.UI.Color.PositiveValue + "]4[/color] points of durability each turn."
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_greenwood_schrat_shield.Tooltip1, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 100,
 				type = "hint",
 				icon = "ui/icons/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Will be removed after battle[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_greenwood_schrat_shield.Tooltip2, ::Const.UI.Color.NegativeValue)
 			}
 		]);
 		return result;

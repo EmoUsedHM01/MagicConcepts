@@ -7,7 +7,7 @@ this.nggh_mod_spider_egg_player_agent <- ::inherit("scripts/ai/tactical/agent", 
 		this.m.Properties.BehaviorMult[::Const.AI.Behavior.ID.Retreat] = 0.0;
 		this.addBehavior(::new("scripts/ai/tactical/behaviors/ai_flee"));
 		this.addBehavior(::new("scripts/ai/tactical/behaviors/ai_break_free"));
-		this.addBehavior(::new("scripts/ai/tactical/behaviors/ai_egg_ride"));
+		this.addBehavior(::new("scripts/ai/tactical/behaviors/nggh_mod_ai_egg_ride"));
 	}
 
 });

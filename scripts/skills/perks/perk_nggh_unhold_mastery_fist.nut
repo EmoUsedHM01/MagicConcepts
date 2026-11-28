@@ -5,7 +5,7 @@ this.perk_nggh_unhold_mastery_fist <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.unhold_mastery_fist";
 		this.m.Name = ::Const.Strings.PerkName.NggH_Unhold_SpecFists;
 		this.m.Description = ::Const.Strings.PerkDescription.NggH_Unhold_SpecFists;
-		this.m.Icon = "ui/perks/unarmed_mastery_circle.png";
+		this.m.Icon = "ui/perks/legend_mastery_unarmed.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;

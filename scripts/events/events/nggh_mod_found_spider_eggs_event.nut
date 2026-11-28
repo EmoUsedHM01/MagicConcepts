@@ -9,17 +9,17 @@ this.nggh_mod_found_spider_eggs_event <- ::inherit("scripts/events/event", {
 	function create()
 	{
 		this.m.ID = "event.found_spider_eggs";
-		this.m.Title = "Deep in the forest...";
+		this.m.Title = ::Nggh_MagicConcept.Strings.nggh_mod_found_spider_eggs_event.Title;
 		this.m.Cooldown = 45.0 * ::World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_110.png[/img]%guide% seems to know this forest, it's behavior suggesting you follow it. As %guide% stops, you can tell this place must be one of the darkest places in the forest. You can see in the dark distance giant spiders the same as %guide% scuttling all over the place. They don't come at you as if somehow recognizing you as one of their own. While most of them act like you don't even exist a few would seem to follow %guide%. They seem willing to join your company.",
+			Text = ::Nggh_MagicConcept.Strings.nggh_mod_found_spider_eggs_event.Text5,
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Time to go back",
+					Text = ::Nggh_MagicConcept.Strings.nggh_mod_found_spider_eggs_event.Text1,
 					function getResult( _event )
 					{
 						::World.getTemporaryRoster().clear();
@@ -36,14 +36,14 @@ this.nggh_mod_found_spider_eggs_event <- ::inherit("scripts/events/event", {
 				if (_event.m.SpiderRecruit == null && _event.m.Count < 5)
 				{
 					_event.m.SpiderRecruit = roster.create("scripts/entity/tactical/player_beast/nggh_mod_spider_player");
-					_event.m.SpiderRecruit.improveMood(1.0, "Found a new queen");
+					_event.m.SpiderRecruit.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_found_spider_eggs_event.Text2);
 					_event.m.SpiderRecruit.setStartValuesEx();
 				}
 				
 				if (_event.m.SpiderRecruit != null && ::World.getPlayerRoster().getSize() < ::World.Assets.getBrothersMax())
 				{
 					Options.insert(0, {
-						Text = "We always need one more Webknecht",
+						Text = ::Nggh_MagicConcept.Strings.nggh_mod_found_spider_eggs_event.Text3,
 						function getResult( _event )
 						{
 							::World.getPlayerRoster().add(_event.m.SpiderRecruit);
@@ -60,7 +60,7 @@ this.nggh_mod_found_spider_eggs_event <- ::inherit("scripts/events/event", {
 				if (_event.m.Egg != null && ::World.getPlayerRoster().getSize() < ::World.Assets.getBrothersMax())
 				{
 					Options.insert(0, {
-						Text = "Webknecht Eggs are certainly useful",
+						Text = ::Nggh_MagicConcept.Strings.nggh_mod_found_spider_eggs_event.Text4,
 						function getResult( _event )
 						{
 							::World.getPlayerRoster().add(_event.m.Egg);
@@ -77,7 +77,7 @@ this.nggh_mod_found_spider_eggs_event <- ::inherit("scripts/events/event", {
 				this.List.push({
 					id = 4,
 					icon = "ui/icons/asset_brothers.png",
-					text = "Your roster: [color=" + ::Const.UI.Color.PositiveValue + "]" + ::World.getPlayerRoster().getSize() + "[/color]/[color=" + ::Const.UI.Color.NegativeValue + "]" + ::World.Assets.getBrothersMax() + "[/color]",
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_found_spider_eggs_event.Tooltip1, ::Const.UI.Color.PositiveValue, ::World.getPlayerRoster().getSize(), ::Const.UI.Color.NegativeValue, ::World.Assets.getBrothersMax()),
 				});
 				
 				if (_event.m.JustRecruit == 2)
@@ -85,7 +85,7 @@ this.nggh_mod_found_spider_eggs_event <- ::inherit("scripts/events/event", {
 					this.List.push({
 						id = 4,
 						icon = "ui/orientation/spider_02_orientation.png",
-						text = "Webknecht Eggs have joined the " + ::World.Assets.getName(),
+						text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_found_spider_eggs_event.Tooltip2, ::World.Assets.getName()),
 					});
 				}
 				else if (_event.m.JustRecruit == 1)
@@ -93,7 +93,7 @@ this.nggh_mod_found_spider_eggs_event <- ::inherit("scripts/events/event", {
 					this.List.push({
 						id = 4,
 						icon = "ui/orientation/spider_01_orientation.png",
-						text = "A Webknecht has joined the " + ::World.Assets.getName() + " (" + _event.m.Count + ")",
+						text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_found_spider_eggs_event.Tooltip3, ::World.Assets.getName(), _event.m.Count),
 					});
 				}
 			}
@@ -173,7 +173,7 @@ this.nggh_mod_found_spider_eggs_event <- ::inherit("scripts/events/event", {
 		this.m.Egg.setStartValuesEx();
 
 		this.m.SpiderRecruit = roster.create("scripts/entity/tactical/player_beast/nggh_mod_spider_player");
-		this.m.SpiderRecruit.improveMood(1.0, "Found a new queen");
+		this.m.SpiderRecruit.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_found_spider_eggs_event.Text2);
 		this.m.SpiderRecruit.setStartValuesEx();
 	}
 

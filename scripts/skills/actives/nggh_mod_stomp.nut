@@ -3,10 +3,10 @@ this.nggh_mod_stomp <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "active.stomp";
-		this.m.Name = "Stomp";
-		this.m.Description = "Using your immense weight to stomp the ground causing a shockwave blast that deals damage and staggers or even dazes nearby enemies. Impossible to dodge.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_stomp.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_stomp.Description;
 		this.m.Icon = "skills/active_220.png";
-		this.m.IconDisabled = "skills/active_220_sw.png";
+		this.m.IconDisabled = "skills/nggh_active_220_sw.png";
 		this.m.Overlay = "active_220";
 		this.m.SoundOnUse = [
 			"sounds/enemies/dlc6/skull_bang_01.wav",
@@ -44,13 +44,13 @@ this.nggh_mod_stomp <- ::inherit("scripts/skills/skill", {
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Deals damage[/color] to anyone near the user"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_stomp.Tooltip1, ::Const.UI.Color.NegativeValue)
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "May cause [color=" + ::Const.UI.Color.NegativeValue + "]Staggered[/color], [color=" + ::Const.UI.Color.NegativeValue + "]Dazed[/color] or [color=" + ::Const.UI.Color.NegativeValue + "]Distracted[/color] on hit"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_stomp.Tooltip2, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue)
 			}
 		]);
 		return ret;
@@ -113,7 +113,7 @@ this.nggh_mod_stomp <- ::inherit("scripts/skills/skill", {
 			
 			if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer)
 			{
-				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has distracted " + ::Const.UI.getColorizedEntityName(_target) + " for one turn");
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_stomp.Log1, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(_target)));
 			}
 		}
 		else if (effect == 2)
@@ -127,7 +127,7 @@ this.nggh_mod_stomp <- ::inherit("scripts/skills/skill", {
 			
 			if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer)
 			{
-				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has dazed " + ::Const.UI.getColorizedEntityName(_target) + " for 2 turns");
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_stomp.Log2, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(_target)));
 			}
 		}
 		else
@@ -136,7 +136,7 @@ this.nggh_mod_stomp <- ::inherit("scripts/skills/skill", {
 		
 			if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer)
 			{
-				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has staggered " + ::Const.UI.getColorizedEntityName(_target) + " for 2 turns");
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_stomp.Log3, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(_target)));
 			}
 		}
 	}

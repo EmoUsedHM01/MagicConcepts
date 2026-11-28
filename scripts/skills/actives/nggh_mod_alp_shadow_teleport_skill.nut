@@ -3,8 +3,8 @@ this.nggh_mod_alp_shadow_teleport_skill <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.alp_shadow_teleport";
-		this.m.Name = "Shadow Blink";
-		this.m.Description = "Moves between shadows.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_alp_shadow_teleport_skill.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_alp_shadow_teleport_skill.Description;
 		this.m.Icon = "skills/active_160.png";
 		this.m.IconDisabled = "skills/active_160.png";
 		this.m.Overlay = "active_160";
@@ -53,7 +53,7 @@ this.nggh_mod_alp_shadow_teleport_skill <- ::inherit("scripts/skills/skill", {
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Can only be used when your AP bar is full"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_alp_shadow_teleport_skill.Tooltip
 			}
 		];
 		

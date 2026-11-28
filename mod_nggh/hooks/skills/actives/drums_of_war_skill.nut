@@ -3,9 +3,9 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "Inspire your men with rhythm of war.";
+		m.Description = ::Nggh_MagicConcept.Strings.drums_of_war_skill.Description;
 		m.Icon = "skills/active_163.png";
-		m.IconDisabled = "skills/active_163_sw.png";
+		m.IconDisabled = "skills/nggh_active_163_sw.png";
 	}
 
 	q.getTooltip <- function()
@@ -15,7 +15,7 @@
 			id = 6,
 			type = "text",
 			icon = "ui/icons/fatigue.png",
-			text = "Lowers the fatigue of every brother by [color=" + ::Const.UI.Color.NegativeValue + "]-10[/color] instantly."
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.drums_of_war_skill.Tooltip, ::Const.UI.Color.NegativeValue)
 		});
 		return ret;
 	}

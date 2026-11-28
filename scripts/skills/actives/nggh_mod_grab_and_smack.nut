@@ -6,10 +6,10 @@ this.nggh_mod_grab_and_smack <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.grab_and_smack";
-		this.m.Name = "Grab \'n\' Smack";
-		this.m.Description = "Grabs a target and smacks that target to the side 3 times, dealing consistent damage and may stun said target.";
-		this.m.Icon = "skills/active_111_a.png";
-		this.m.IconDisabled = "skills/active_111_a_sw.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_grab_and_smack.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_grab_and_smack.Description;
+		this.m.Icon = "skills/nggh_active_111_a.png";
+		this.m.IconDisabled = "skills/nggh_active_111_a_sw.png";
 		this.m.Overlay = "active_111_a";
 		this.m.SoundOnUse = [
 			"sounds/enemies/unhold_fling_01.wav",
@@ -48,25 +48,25 @@ this.nggh_mod_grab_and_smack <- ::inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/hitchance.png",
-				text = "Has [color=" + ::Const.UI.Color.PositiveValue + "]+15%[/color] chance to hit. "
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_grab_and_smack.Tooltip1, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/hitchance.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Stunned[/color] target can never escape your grab"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_grab_and_smack.Tooltip2, ::Const.UI.Color.NegativeValue)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "A [color=" + ::Const.UI.Color.PositiveValue + "]3[/color] hits smacking combo"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_grab_and_smack.Tooltip3, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Deals [color=" + ::Const.UI.Color.NegativeValue + "]Fall Damage[/color] depending on the [color=" + ::Const.UI.Color.NegativeValue + "]Height[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_grab_and_smack.Tooltip4, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue)
 			}
 		]);
 		
@@ -122,7 +122,7 @@ this.nggh_mod_grab_and_smack <- ::inherit("scripts/skills/skill", {
 		if (_targetTile.getEntity().getCurrentProperties().IsImmuneToKnockBackAndGrab)
 		{
 			this.spawnAttackEffect(_targetTile, ::Const.Tactical.AttackEffectSwing);
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " can\'t grab " + ::Const.UI.getColorizedEntityName(target));
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_grab_and_smack.Log1, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(target)));
 			return false;
 		}
 
@@ -140,11 +140,11 @@ this.nggh_mod_grab_and_smack <- ::inherit("scripts/skills/skill", {
 		if (roll > hitChance)
 		{
 			this.spawnAttackEffect(_targetTile, ::Const.Tactical.AttackEffectSwing);
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " fails to grab " + ::Const.UI.getColorizedEntityName(target) + " (Chance: " + hitChance + ", Rolled: " + roll + ")");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_grab_and_smack.Log2, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(target), hitChance, roll));
 			return false;
 		}
 		
-		::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " grabs " + ::Const.UI.getColorizedEntityName(target) + " and starts to smacking around (Chance: " + hitChance + ", Rolled: " + roll + ")");
+		::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_grab_and_smack.Log3, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(target), hitChance, roll));
 
 		if (!_user.isHiddenToPlayer() || _targetTile.IsVisibleForPlayer)
 		{
@@ -182,7 +182,7 @@ this.nggh_mod_grab_and_smack <- ::inherit("scripts/skills/skill", {
 
 			if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer)
 			{
-				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has stunned " + ::Const.UI.getColorizedEntityName(_target) + " for one turn");
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_grab_and_smack.Log4, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(_target)));
 			}
 			break;
 
@@ -191,7 +191,7 @@ this.nggh_mod_grab_and_smack <- ::inherit("scripts/skills/skill", {
 
 			if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer)
 			{
-				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has staggered " + ::Const.UI.getColorizedEntityName(_target) + " for one turn");
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_grab_and_smack.Log5, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(_target)));
 			}
 			break;
 
@@ -200,7 +200,7 @@ this.nggh_mod_grab_and_smack <- ::inherit("scripts/skills/skill", {
 
 			if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer)
 			{
-				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has debilitated " + ::Const.UI.getColorizedEntityName(_target) + " for one turn");
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_grab_and_smack.Log6, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(_target)));
 			}
 			break;
 		}
@@ -224,7 +224,7 @@ this.nggh_mod_grab_and_smack <- ::inherit("scripts/skills/skill", {
 
 		if (!_user.isHiddenToPlayer() && (_targetTile.IsVisibleForPlayer || flingToTile.IsVisibleForPlayer))
 		{
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " flings back " + ::Const.UI.getColorizedEntityName(target));
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_grab_and_smack.Log7, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(target)));
 		}
 
 		local skills = target.getSkills();
@@ -338,7 +338,7 @@ this.nggh_mod_grab_and_smack <- ::inherit("scripts/skills/skill", {
 				"effects.distracted",
 				"effects.dazed",
 				"effects.horrified",
-				"effects.legend_dazed",
+				"effects.legend_stupefied",
 			];
 
 			foreach (idx, id in effects) 

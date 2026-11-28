@@ -3,9 +3,9 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "Move the tail closer to the body";
+		m.Description = ::Nggh_MagicConcept.Strings.move_tail_skill.Description;
 		m.Icon = "skills/active_109.png";
-		m.IconDisabled = "skills/active_109_sw.png";
+		m.IconDisabled = "skills/nggh_active_109_sw.png";
 	}
 
 	q.onAfterUpdate <- function( _properties )

@@ -7,9 +7,9 @@ this.nggh_mod_goblin_shaman_armor <- ::inherit("scripts/items/legend_armor/legen
 		this.m.Variant = 1;
 		this.updateVariant();
 		this.m.ID = "armor.body.goblin_shaman_armor";
-		this.m.Name = "Ritual Armor";
-		this.m.Description = "A ceremonial piece for shaman";
-		this.m.IconLarge = "armor/inventory_goblin_body_armor.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_shaman_armor.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_shaman_armor.Description;
+		this.m.IconLarge = "armor/nggh_inventory_goblin_body_armor.png";
 		this.m.SlotType = ::Const.ItemSlot.Body;
 		this.m.ShowOnCharacter = true;
 		this.m.ImpactSound = ::Const.Sound.ArmorLeatherImpact;
@@ -27,7 +27,7 @@ this.nggh_mod_goblin_shaman_armor <- ::inherit("scripts/items/legend_armor/legen
 		this.m.Sprite = "bust_goblin_02_armor_01";
 		this.m.SpriteDamaged = "bust_goblin_02_armor_01_damaged";
 		this.m.SpriteCorpse = "bust_goblin_02_armor_01_dead";
-		this.m.Icon = "armor/icon_goblin_02_armor_01.png";
+		this.m.Icon = "armor/nggh_icon_goblin_02_armor_01.png";
 	}
 
 	function onEquip()
@@ -73,7 +73,7 @@ this.nggh_mod_goblin_shaman_armor <- ::inherit("scripts/items/legend_armor/legen
 			id = 6,
 			type = "text",
 			icon = "ui/icons/bravery.png",
-			text = "[color=" + ::Const.UI.Color.PositiveValue + "]+25[/color] Resolve at morale checks against fear, panic or mind control effects."
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_goblin_shaman_armor.Tooltip1, ::Const.UI.Color.PositiveValue)
 		});
 		
 		local c = this.getContainer();
@@ -87,13 +87,13 @@ this.nggh_mod_goblin_shaman_armor <- ::inherit("scripts/items/legend_armor/legen
 				{
 					id = 11,
 					type = "text",
-					text = "[u][size=14]Set effect[/size][/u]"
+					text = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_shaman_armor.Tooltip2
 				},
 				{
 					id = 12,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = "Grants [color=" + ::Const.UI.Color.PositiveValue + "]" + ::Const.Strings.PerkName.LegendMindOverBody + "[/color] perk"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_goblin_shaman_armor.Tooltip3, ::Const.UI.Color.PositiveValue, ::Const.Strings.PerkName.LegendMindOverBody)
 				}
 			]);
 		}

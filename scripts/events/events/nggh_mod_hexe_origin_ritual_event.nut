@@ -39,18 +39,18 @@ this.nggh_mod_hexe_origin_ritual_event <- ::inherit("scripts/events/event", {
 	function create()
 	{
 		this.m.ID = "event.hexe_origin_ritual";
-		this.m.Title = "At some place...";
+		this.m.Title = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Title;
 		this.m.IsSpecial = true;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_36.png[/img]%hexe% finishes her preparation for the offerings. Her servants also stand in line, all that is left is a chant to start off the ritual.\n\nWhile speaking the unholy lines, a gust of pure blackness would engulf you and your thralls. It happens so quick, the offerings have already disappeared into the black void. And then a whisper could be heard from behind you %SPEECH_ON%Your offerings please me...%SPEECH_OFF%%hexe% let out a sigh of relief. So this is what must be done every week... Is such a price worth eternal beauty and power?",
+			Text = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Text12,
 			Image = "",
 			List = [],
 			Characters = [],
 			Banner = [],
 			Options = [
 				{
-					Text = "A price i have to pay.",
+					Text = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Text1,
 					function getResult( _event )
 					{
 						if (_event.m.ChosenItems.len() != 0)
@@ -79,7 +79,7 @@ this.nggh_mod_hexe_origin_ritual_event <- ::inherit("scripts/events/event", {
 					this.List.push({
 						id = 10,
 						icon = "ui/icons/asset_money.png",
-						text = "You sacrifice [color=" + ::Const.UI.Color.NegativeEventValue + "]" + _event.m.Money + "[/color] Crowns"
+						text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Tooltip1, ::Const.UI.Color.NegativeEventValue, _event.m.Money)
 					});
 					
 					::World.Assets.addMoney(-_event.m.Money);
@@ -92,7 +92,7 @@ this.nggh_mod_hexe_origin_ritual_event <- ::inherit("scripts/events/event", {
 					this.List.push({
 						id = 4,
 						icon = "ui/items/" + _item.getIcon(),
-						text = "You sacrifice " + _item.getName()
+						text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Tooltip2, _item.getName())
 					});
 					
 					Stash.remove(_item);
@@ -103,10 +103,10 @@ this.nggh_mod_hexe_origin_ritual_event <- ::inherit("scripts/events/event", {
 					this.List.push({
 						id = 10,
 						icon = "skills/status_effect_49.png",
-						text = _event.m.Hexe.getName() + " is lifted from the curse"
+						text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Tooltip3, _event.m.Hexe.getName())
 					});
 					
-					_event.m.Hexe.improveMood(6.0, "The curse is lifted. I have regained my beauty");
+					_event.m.Hexe.improveMood(6.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Text2);
 					this.List.push({
 						id = 10,
 						icon = ::Const.MoodStateIcon[_event.m.Hexe.getMoodState()],
@@ -141,7 +141,7 @@ this.nggh_mod_hexe_origin_ritual_event <- ::inherit("scripts/events/event", {
 							this.List.push({
 								id = 10,
 								icon = bro.getBackground().getIcon(),
-								text = bro.getNameOnly() + " regains the lost simp level"
+								text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Tooltip4, bro.getNameOnly())
 							});
 						}
 
@@ -152,14 +152,14 @@ this.nggh_mod_hexe_origin_ritual_event <- ::inherit("scripts/events/event", {
 				}
 				
 				local effect = ::new("scripts/skills/effects_world/nggh_mod_blessed_effect");
-				_event.m.Hexe.improveMood(1.0, "Blessed");
+				_event.m.Hexe.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Text3);
 				_event.m.Hexe.getSkills().add(effect);
 
 				this.List.extend([
 					{
 						id = 10,
 						icon = "skills/status_effect_73.png",
-						text = _event.m.Hexe.getName() + " is blessed with power"
+						text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Tooltip5, _event.m.Hexe.getName())
 					},
 					{
 						id = 10,
@@ -173,14 +173,14 @@ this.nggh_mod_hexe_origin_ritual_event <- ::inherit("scripts/events/event", {
 		
 		this.m.Screens.push({
 			ID = "B",
-			Text = "[img]gfx/ui/events/event_12.png[/img]%hexe% hurriedly finishes her preparation for the offerings but things aren't right. %hexe% has the feeling she hasn't gathered enough offerings for the ritual. Her mind racing, she wonders what could happen if she arose the ire of her master.\n\nSuddenly, a black wind would come forth. A chill running through her spine as she can at first hear whisperings in her mind but without a moments notice the whispers would become screams of rage. %SPEECH_ON%Such a pitiful offering, you dare think this is worthy of my attention!%SPEECH_OFF%Pain can be felt all over %hexe%'s body, she screams out a cry of agony. %hexe% can feel her false youth being torn from her as she watches her hands wrinkle and age rapidly. Even her own power feels weaker and weaker. %hexe% breaks down and begs for forgiveness, she wishes her god to pity her and give her another chance.%SPEECH_ON%There won't be next time. I expect a worthy offering next time. If you fail me, death will be a blessing once I'm done with you. %SPEECH_OFF%Still shivering, %hexe% forces herself to stand up. Her true form has been revealed and her power has been sapped so gathering the offerings will be a little harder but she has no other choice. She must gather more offerings or eternal torment awaits her.",
+			Text = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Text13,
 			Image = "",
 			List = [],
 			Characters = [],
 			Banner = [],
 			Options = [
 				{
-					Text = "No! This can\'t be.",
+					Text = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Text4,
 					function getResult( _event )
 					{
 						if (_event.isAmbushed())
@@ -211,7 +211,7 @@ this.nggh_mod_hexe_origin_ritual_event <- ::inherit("scripts/events/event", {
 				
 				effect.m.Factions = FactionIDs;
 				effect.m.PlayerRelations = RelationShips;
-				_event.m.Hexe.worsenMood(3.0, "Cursed for not collecting enough offerings");
+				_event.m.Hexe.worsenMood(3.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Text5);
 				_event.m.Hexe.getSkills().add(effect);
 
 				if (::Nggh_MagicConcept.Mod.ModSettings.getSetting("ritual_lose_level").getValue())
@@ -243,7 +243,7 @@ this.nggh_mod_hexe_origin_ritual_event <- ::inherit("scripts/events/event", {
 					{
 						id = 10,
 						icon = effect.getIcon(),
-						text = _event.m.Hexe.getName() + " is cursed"
+						text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Tooltip6, _event.m.Hexe.getName())
 					},
 					{
 						id = 10,
@@ -259,13 +259,13 @@ this.nggh_mod_hexe_origin_ritual_event <- ::inherit("scripts/events/event", {
 
 		this.m.Screens.push({
 			ID = "LevelupSimp",
-			Text = "[img]gfx/ui/events/event_140.png[/img] In addition to the blessing, you may offer some more to allow one of your chosen followers grants a gift of power. What is your answer? And who will you choose?",
+			Text = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Text14,
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Maybe at a later time.",
+					Text = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Text6,
 					function getResult( _event )
 					{
 						if (_event.isAmbushed())
@@ -306,8 +306,8 @@ this.nggh_mod_hexe_origin_ritual_event <- ::inherit("scripts/events/event", {
 
 				this.List.push({
 					id = 1,
-					icon = "ui/icons/dub.png",
-					text = "[color=" + ::Const.UI.Color.DamageValue + "]--- Demanded Offerings ---[/color]"
+					icon = "ui/icons/nggh_dub.png",
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Tooltip7, ::Const.UI.Color.DamageValue)
 				});
 
 				foreach (item in _event.m.ChosenItems)
@@ -324,13 +324,13 @@ this.nggh_mod_hexe_origin_ritual_event <- ::inherit("scripts/events/event", {
 
 		this.m.Screens.push({
 			ID = "Ambush",
-			Text = "[img]gfx/ui/events/event_43.png[/img]%SPEECH_START%That\'s it! We catch you red handed, witch. Burn her! Hang her! Don\'t let her bring her malice curse to our town.%SPEECH_OFF% A man shouts.\n\nWell-armed men starts to pour out from all side, they must be witch hunters hired by %town%. %hexe% silently thinks.%SPEECH_ON%Those bastards surely want me dead and at a time likes this.%SPEECH_OFF%",
+			Text = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Text15,
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "To arms!",
+					Text = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Text7,
 					function getResult( _event )
 					{
 						_event.spawnWitchHunterParty(::World.State.getPlayer().getTile());
@@ -742,7 +742,7 @@ this.nggh_mod_hexe_origin_ritual_event <- ::inherit("scripts/events/event", {
 	function increaseSimpLevel( _bro )
 	{
 		_bro.getSkills().getSkillByID("effects.simp").gainSimpLevel();
-		_bro.improveMood(1.0, this.m.Hexe.getName() + " loves me");
+		_bro.improveMood(1.0, ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Text8, this.m.Hexe.getName()));
 		_bro.getSkills().add(::new("scripts/skills/effects_world/nggh_mod_blessed_effect"));
 		::logInfo("Hexe Origin Ritual - " + _bro.getNameOnly() + " gains a simp level");
 		//return charm;
@@ -752,7 +752,7 @@ this.nggh_mod_hexe_origin_ritual_event <- ::inherit("scripts/events/event", {
 	{
 		_bro.getFlags().set("isCursed", true);
 		_bro.getSkills().getSkillByID("effects.simp").loseSimpLevel();
-		_bro.worsenMood(1.0, this.m.Hexe.getNameOnly() + " scares me");
+		_bro.worsenMood(1.0, ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Text9, this.m.Hexe.getNameOnly()));
 		//return charm;
 	}
 
@@ -774,7 +774,7 @@ this.nggh_mod_hexe_origin_ritual_event <- ::inherit("scripts/events/event", {
 		if (faction == null)
 			faction = ::World.FactionManager.getFaction(this.m.Town.getFaction());
 		
-		local party = faction.spawnEntity(_tile, "Witch Hunters", false, null, 0);
+		local party = faction.spawnEntity(_tile, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Text10, false, null, 0);
 		local template = ::Const.World.Common.buildDynamicTroopList(::Const.World.Spawn.Nggh_WitchHunter, this.getResources());
 		local troopMbMap = {};
 
@@ -783,7 +783,7 @@ this.nggh_mod_hexe_origin_ritual_event <- ::inherit("scripts/events/event", {
 		party.setMovementSpeed(::Const.World.MovementSettings.Speed * template.MovementSpeedMult);
 		party.setVisibilityMult(template.VisibilityMult);
 		party.setVisionRadius(::Const.World.Settings.Vision * template.VisionMult);
-		party.setDescription("Brave men sent from [color=" + ::Const.UI.Color.NegativeValue + "]" + this.m.Town.getName() + "[/color] to vanquish heretics.");
+		party.setDescription(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Text11, ::Const.UI.Color.NegativeValue, this.m.Town.getName()));
 		party.setFootprintType(::Const.World.FootprintsType.Militia);
 		party.setAttackableByAI(false);
 		party.setAlwaysAttackPlayer(true);
@@ -800,7 +800,7 @@ this.nggh_mod_hexe_origin_ritual_event <- ::inherit("scripts/events/event", {
 			local key = "Enemy" + troop.Type.ID;
 
 			if (!(key in troopMbMap))
-				troopMbMap[key] <- ::Const.LegendMod.GetFavEnemyBossChance(troop.Type.ID);
+				troopMbMap[key] <- ::Legends.FavoriteEnemy.getFavEnemyBossChance(troop.Type.ID);
 
 			local mb = troopMbMap[key];
 

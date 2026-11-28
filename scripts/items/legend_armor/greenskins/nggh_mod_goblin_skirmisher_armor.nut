@@ -7,9 +7,9 @@ this.nggh_mod_goblin_skirmisher_armor <- ::inherit("scripts/items/legend_armor/l
 		this.m.Variant = ::MSU.Array.rand(this.m.Variants);
 		this.updateVariant();
 		this.m.ID = "armor.body.goblin_skirmisher_armor";
-		this.m.Name = "Goblin Camouflage Outfit";
-		this.m.Description = "A simple leather cloth that was fashioned to look like bushes.";
-		this.m.IconLarge = "armor/inventory_goblin_body_armor.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_skirmisher_armor.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_skirmisher_armor.Description;
+		this.m.IconLarge = "armor/nggh_inventory_goblin_body_armor.png";
 		this.m.SlotType = ::Const.ItemSlot.Body;
 		this.m.ShowOnCharacter = true;
 		this.m.ImpactSound = ::Const.Sound.ArmorLeatherImpact;
@@ -28,7 +28,7 @@ this.nggh_mod_goblin_skirmisher_armor <- ::inherit("scripts/items/legend_armor/l
 		this.m.Sprite = "bust_goblin_04_armor_0" + this.m.Variant;
 		this.m.SpriteDamaged = "bust_goblin_04_armor_0" + this.m.Variant + "_damaged";
 		this.m.SpriteCorpse = "bust_goblin_04_armor_0" + this.m.Variant + "_dead";
-		this.m.Icon = "armor/icon_goblin_04_armor_0" + this.m.Variant + ".png";
+		this.m.Icon = "armor/nggh_icon_goblin_04_armor_0" + this.m.Variant + ".png";
 	}
 
 	function onEquip()
@@ -61,7 +61,7 @@ this.nggh_mod_goblin_skirmisher_armor <- ::inherit("scripts/items/legend_armor/l
 			id = 6,
 			type = "text",
 			icon = "ui/icons/ranged_defense.png",
-			text = "[color=" + ::Const.UI.Color.PositiveValue + "]+5[/color] Ranged Defense"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_goblin_skirmisher_armor.Tooltip1, ::Const.UI.Color.PositiveValue)
 		});
 		
 		local c = this.getContainer();
@@ -75,25 +75,25 @@ this.nggh_mod_goblin_skirmisher_armor <- ::inherit("scripts/items/legend_armor/l
 				{
 					id = 11,
 					type = "text",
-					text = "[u][size=14]Set effect[/size][/u]"
+					text = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_skirmisher_armor.Tooltip2
 				},
 				{
 					id = 6,
 					type = "text",
 					icon = "ui/icons/ranged_skill.png",
-					text = "[color=" + ::Const.UI.Color.PositiveValue + "]+5[/color] Ranged Skill"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_goblin_skirmisher_armor.Tooltip3, ::Const.UI.Color.PositiveValue)
 				},
 				{
 					id = 6,
 					type = "text",
 					icon = "ui/icons/ranged_defense.png",
-					text = "[color=" + ::Const.UI.Color.PositiveValue + "]+5[/color] Ranged Defense"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_goblin_skirmisher_armor.Tooltip1, ::Const.UI.Color.PositiveValue)
 				},
 				{
 					id = 12,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = "Will always start combat inside a bush"
+					text = ::Nggh_MagicConcept.Strings.nggh_mod_goblin_skirmisher_armor.Tooltip4
 				}
 			]);
 		}

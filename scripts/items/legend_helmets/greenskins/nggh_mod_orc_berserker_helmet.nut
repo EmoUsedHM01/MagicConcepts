@@ -7,8 +7,8 @@ this.nggh_mod_orc_berserker_helmet <- ::inherit("scripts/items/legend_helmets/le
 		this.m.Variant = 1;
 		this.updateVariant();
 		this.m.ID = "armor.head.orc_berserker_helmet";
-		this.m.Name = "Bone Head Gear";
-		this.m.Description = "A helmet made out of bones. A precious trophy of a brave warrior.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_orc_berserker_helmet.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_orc_berserker_helmet.Description;
 		this.m.ShowOnCharacter = true;
 		this.m.IsDroppedAsLoot = true;
 		this.m.ImpactSound = ["sounds/enemies/skeleton_hurt_03.wav"];
@@ -26,7 +26,7 @@ this.nggh_mod_orc_berserker_helmet <- ::inherit("scripts/items/legend_helmets/le
 		this.m.Sprite = "bust_orc_02_helmet_0" + this.m.Variant;
 		this.m.SpriteDamaged = "bust_orc_02_helmet_0" + this.m.Variant + "_damaged";
 		this.m.SpriteCorpse = "bust_orc_02_helmet_0" + this.m.Variant + "_dead";
-		this.m.Icon = "helmets/inventory_orc_02_helmet_01.png";
+		this.m.Icon = "helmets/nggh_inventory_orc_02_helmet_01.png";
 	}
 
 	function getLootLayers()
@@ -60,7 +60,7 @@ this.nggh_mod_orc_berserker_helmet <- ::inherit("scripts/items/legend_helmets/le
 			id = 10,
 			type = "text",
 			icon = "ui/icons/morale.png",
-			text = "Will always start combat at confident morale"
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_orc_berserker_helmet.Tooltip1
 		});
 
 		local c = this.getContainer();
@@ -73,13 +73,13 @@ this.nggh_mod_orc_berserker_helmet <- ::inherit("scripts/items/legend_helmets/le
 				{
 					id = 11,
 					type = "text",
-					text = "[u][size=14]Set effect[/size][/u]"
+					text = ::Nggh_MagicConcept.Strings.nggh_mod_orc_berserker_helmet.Tooltip2
 				},
 				{
 					id = 12,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = "Cannot be reduced to [color=" + ::Const.UI.Color.NegativeValue + "]" + ::Const.MoraleStateName[::Const.Orc.BerserkerArmorMoraleThreshold - 1] + "[/color] morale, only [color=" + ::Const.UI.Color.PositiveValue + "]" + ::Const.MoraleStateName[::Const.Orc.BerserkerArmorMoraleThreshold] + "[/color]"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_orc_berserker_helmet.Tooltip3, ::Const.UI.Color.NegativeValue, ::Const.MoraleStateName[::Const.Orc.BerserkerArmorMoraleThreshold - 1], ::Const.UI.Color.PositiveValue, ::Const.MoraleStateName[::Const.Orc.BerserkerArmorMoraleThreshold])
 				}
 			]);
 

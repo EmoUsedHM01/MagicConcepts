@@ -39,8 +39,8 @@
 		}
 
 		local hasNoble = ::Math.rand(1, 100) <= 40;
-		local party = _faction.spawnEntity(waypoints[0].getTile(), waypoints[0].getName() + " " + (hasNoble ? "Inquisition Company" : "Witch Hunting Party"), hasNoble, hasNoble ? ::Const.World.Spawn.Nggh_WitchHunterAndNoble : ::Const.World.Spawn.Nggh_WitchHunter, ::Math.rand(150, 325) * getReputationToDifficultyLightMult());
-		party.setDescription(hasNoble ? "Professional soldiers in service to local lords." : "Professional witch hunters hired by local lords to deal with problematic cults and witch covens.");
+		local party = _faction.spawnEntity(waypoints[0].getTile(), waypoints[0].getName() + " " + (hasNoble ? ::Nggh_MagicConcept.Strings.patrol_roads_action.Text1 : ::Nggh_MagicConcept.Strings.patrol_roads_action.Text2), hasNoble, hasNoble ? ::Const.World.Spawn.Nggh_WitchHunterAndNoble : ::Const.World.Spawn.Nggh_WitchHunter, ::Math.rand(150, 325) * getReputationToDifficultyLightMult());
+		party.setDescription(hasNoble ? ::Nggh_MagicConcept.Strings.patrol_roads_action.Text3 : ::Nggh_MagicConcept.Strings.patrol_roads_action.Text4);
 		party.setFootprintType(hasNoble ? ::Const.World.FootprintsType.Nobles : ::Const.World.FootprintsType.Militia);
 		party.setVisionRadius(::Const.World.Settings.Vision * 1.25);
 		party.getFlags().set("IsRandomlySpawned", true);

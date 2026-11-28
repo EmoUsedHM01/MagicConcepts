@@ -5,7 +5,7 @@ this.perk_nggh_kraken_bite <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.kraken_bite";
 		this.m.Name = ::Const.Strings.PerkName.NggHKrakenBite;
 		this.m.Description = ::Const.Strings.PerkDescription.NggHKrakenBite;
-		this.m.Icon = "ui/perks/perk_kraken_bite.png";
+		this.m.Icon = "ui/perks/nggh_perk_kraken_bite.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;

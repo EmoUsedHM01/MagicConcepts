@@ -5,10 +5,10 @@ this.nggh_mod_raise_all_undead_skill <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.raise_all_undead";
-		this.m.Name = "The Black Book";
-		this.m.Description = "Witness the true power that can overcome death. The Book allows you to raise all the dead on the map back to life and fight for you.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_raise_all_undead_skill.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_raise_all_undead_skill.Description;
 		this.m.Icon = "skills/active_213.png";
-		this.m.IconDisabled = "skills/active_213_sw.png";
+		this.m.IconDisabled = "skills/nggh_active_213_sw.png";
 		this.m.Overlay = "active_black_book";
 		this.m.SoundOnUse = [
 			"sounds/enemies/necromancer_01.wav",
@@ -43,7 +43,7 @@ this.nggh_mod_raise_all_undead_skill <- ::inherit("scripts/skills/skill", {
 				id = 8,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can only be used once per battle[/color] "
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_raise_all_undead_skill.Tooltip1, ::Const.UI.Color.NegativeValue)
 			});
 
 			return ret;
@@ -59,7 +59,7 @@ this.nggh_mod_raise_all_undead_skill <- ::inherit("scripts/skills/skill", {
 					id = 8,
 					type = "text",
 					icon = "ui/icons/kills.png",
-					text = "There is [color=" + ::Const.UI.Color.PositiveValue + "]" + count + "[/color] corpse(s) can be resurrected"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_raise_all_undead_skill.Tooltip2, ::Const.UI.Color.PositiveValue, count)
 				});
 			}
 			else
@@ -68,7 +68,7 @@ this.nggh_mod_raise_all_undead_skill <- ::inherit("scripts/skills/skill", {
 					id = 8,
 					type = "text",
 					icon = "ui/tooltips/warning.png",
-					text = "[color=" + ::Const.UI.Color.NegativeValue + "]There is no suitable corpse on the map[/color] "
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_raise_all_undead_skill.Tooltip3, ::Const.UI.Color.NegativeValue)
 				});
 			}
 		}
@@ -189,7 +189,7 @@ this.nggh_mod_raise_all_undead_skill <- ::inherit("scripts/skills/skill", {
 			}
 		}
 
-		::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has mastered death!");
+		::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_raise_all_undead_skill.Log, ::Const.UI.getColorizedEntityName(_user)));
 		this.m.IsSpent = true;
 		return true;
 	}

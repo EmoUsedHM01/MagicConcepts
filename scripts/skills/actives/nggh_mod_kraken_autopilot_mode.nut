@@ -4,11 +4,11 @@ this.nggh_mod_kraken_autopilot_mode <- ::inherit("scripts/skills/nggh_mod_toggle
 	{
 		this.nggh_mod_toggle_mode_skill.create();
 		this.m.ID = "actives.kraken_autopilot_mode";
-		this.m.Name = "Autopilot";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_autopilot_mode.Name;
 		this.m.FlagName = "tentacle_autopilot";
-		this.m.Description = "the autopilot mode of your tentacles.";
-		this.m.Icon = "skills/active_autopilot_tentacle_on.png";
-		this.m.IconDisabled = "skills/active_autopilot_tentacle_off.png";
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_autopilot_mode.Description;
+		this.m.Icon = "skills/nggh_active_autopilot_tentacle_on.png";
+		this.m.IconDisabled = "skills/nggh_active_autopilot_tentacle_off.png";
 	}
 
 	function onAfterSwitchMode()
@@ -44,7 +44,7 @@ this.nggh_mod_kraken_autopilot_mode <- ::inherit("scripts/skills/nggh_mod_toggle
 	    	
 	    	if (actor != null && !actor.isNull() && actor.isAlive() && !actor.isDying())
 			{
-				local protect = ::new("scripts/ai/tactical/behaviors/ai_protect_person");
+				local protect = ::new("scripts/ai/tactical/behaviors/nggh_mod_ai_protect_person");
 	    		protect.setVIP(actor.get());
 	    		_actor.getAIAgent().addBehavior(protect);
 	    	}

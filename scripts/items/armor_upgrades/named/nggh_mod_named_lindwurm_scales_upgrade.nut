@@ -4,13 +4,13 @@ this.nggh_mod_named_lindwurm_scales_upgrade <- ::inherit("scripts/items/armor_up
 	{
 		this.nggh_mod_named_armor_upgrade.create();
 		this.m.ID = "named_armor_upgrade.lindwurm_scales";
-		this.m.DefaultName = "Scale Cloak";
-		this.m.Description = "A cloak made out of the scales of a Lindwurm. Not only is it a rare and impressive trophy, it also offers additional protection and is untouchable by corroding Lindwurm blood.";
-		this.m.ArmorDescription = "A cloak made out of Lindwurm scales is worn over this armor for additional protection, including from the corrosive effects of Lindwurm blood.";
-		this.m.Icon = "armor_upgrades/named_upgrade_04.png";
+		this.m.DefaultName = ::Nggh_MagicConcept.Strings.nggh_mod_named_lindwurm_scales_upgrade.DefaultName;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_named_lindwurm_scales_upgrade.Description;
+		this.m.ArmorDescription = ::Nggh_MagicConcept.Strings.nggh_mod_named_lindwurm_scales_upgrade.ArmorDescription;
+		this.m.Icon = "armor_upgrades/nggh_named_upgrade_04.png";
 		this.m.IconLarge = this.m.Icon;
-		this.m.OverlayIcon = "armor_upgrades/icon_named_upgrade_04.png";
-		this.m.OverlayIconLarge = "armor_upgrades/inventory_named_upgrade_04.png";
+		this.m.OverlayIcon = "armor_upgrades/nggh_icon_named_upgrade_04.png";
+		this.m.OverlayIconLarge = "armor_upgrades/nggh_inventory_named_upgrade_04.png";
 		this.m.SpriteFront = null;
 		this.m.SpriteBack = "upgrade_04_back";
 		this.m.SpriteDamagedFront = null;
@@ -30,7 +30,7 @@ this.nggh_mod_named_lindwurm_scales_upgrade <- ::inherit("scripts/items/armor_up
 			id = 13,
 			type = "text",
 			icon = "ui/icons/armor_body.png",
-			text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + ::Math.floor(this.m.ConditionModifier) + "[/color] Durability"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_lindwurm_scales_upgrade.Tooltip1, ::Const.UI.Color.PositiveValue, ::Math.floor(this.m.ConditionModifier))
 		});
 
 		if (this.m.StaminaModifier < 0)
@@ -39,7 +39,7 @@ this.nggh_mod_named_lindwurm_scales_upgrade <- ::inherit("scripts/items/armor_up
 				id = 14,
 				type = "text",
 				icon = "ui/icons/fatigue.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]" + this.m.StaminaModifier + "[/color] Maximum Fatigue"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_lindwurm_scales_upgrade.Tooltip2, ::Const.UI.Color.NegativeValue, this.m.StaminaModifier)
 			});
 		}
 
@@ -47,7 +47,7 @@ this.nggh_mod_named_lindwurm_scales_upgrade <- ::inherit("scripts/items/armor_up
 			id = 15,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Unaffected by acidic Lindwurm blood"
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_named_lindwurm_scales_upgrade.Tooltip3
 		});
 		return result;
 	}
@@ -58,7 +58,7 @@ this.nggh_mod_named_lindwurm_scales_upgrade <- ::inherit("scripts/items/armor_up
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Unaffected by acidic Lindwurm blood"
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_named_lindwurm_scales_upgrade.Tooltip3
 		});
 	}
 

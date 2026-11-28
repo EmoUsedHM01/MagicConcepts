@@ -19,7 +19,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 		this.m.IsSpecial = true;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_12.png[/img]%SPEECH_START%Where am i? This is not my basement!%SPEECH_OFF%%SPEECH_START%Who are you? What do you mean i\'m in a game?%SPEECH_OFF%%SPEECH_START%My Gosh! Please don\'t hurt me, i\'m just a cute nacho with a rat fetish. Please don\'t force me to do weird stuffs%SPEECH_OFF%%SPEECH_START%By the way, can i pet you?%SPEECH_OFF%",
+			Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text42,
 			Image = "",
 			Banner = "",
 			List = [],
@@ -39,7 +39,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 					if (::Math.rand(1, 100) <= 50)
 					{
 						this.Options.push({
-							Text = "No! I will pet you instead",
+							Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text1,
 							function getResult( _event )
 							{
 								return "Pet1";
@@ -50,7 +50,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 					else
 					{
 						this.Options.push({
-							Text = "Ok! But just one",
+							Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text2,
 							function getResult( _event )
 							{
 								return "Pet2";
@@ -62,7 +62,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 					if (::Math.rand(1, 100) <= 40)
 					{
 						this.Options.push({
-							Text = "Yes and bless me with your wisdom",
+							Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text3,
 							function getResult( _event )
 							{
 								return "Tips";
@@ -82,7 +82,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 					if (_event.m.Index == 1)
 					{
 						this.Options.push({
-							Text = "I heard you like to eat discord member for snack, is that true?",
+							Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text4,
 							function getResult( _event )
 							{
 								return "EatDiscordMember";
@@ -93,7 +93,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 					else 
 					{
 					    this.Options.push({
-							Text = "Are you hungry, Luft?",
+							Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text5,
 							function getResult( _event )
 							{
 								return "Eat";
@@ -120,7 +120,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 				if (_event.m.HasMeal || _event.m.HasNewPerks || _event.m.HasPet)
 				{
 					this.Options.push({
-						Text = "I\'ll set you free, Luft!",
+						Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text6,
 						function getResult( _event )
 						{
 							return 0;
@@ -134,14 +134,14 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 
 		this.m.Screens.push({
 			ID = "PerkGroups",
-			Text = "[img]gfx/ui/events/event_15.png[/img]%SPEECH_START%What??? Please don't hold high hope on me!%SPEECH_OFF%",
+			Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text43,
 			Image = "",
 			Banner = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "How to use melee weapons",
+					Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text7,
 					function getResult( _event )
 					{	
 						local exclude = [];
@@ -174,7 +174,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 
 				},
 				{
-					Text = "How to use bow and arrow",
+					Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text8,
 					function getResult( _event )
 					{
 						_event.m.Luft.getBackground().addPerkGroup(::Const.Perks.BowTree.Tree);
@@ -202,7 +202,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 
 				},
 				{
-					Text = "How to throw and sling stone",
+					Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text9,
 					function getResult( _event )
 					{
 						_event.m.Luft.getBackground().addPerkGroup(::Const.Perks.SlingTree.Tree);
@@ -211,7 +211,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 						_event.m.Luft.getTalents()[::Const.Attributes.RangedSkill] = 2;
 						_event.m.Luft.m.Attributes = [];
 						_event.m.Luft.fillAttributeLevelUpValues(::Const.XP.MaxLevelWithPerkpoints - 1);
-						_event.m.Weapon = ::new("scripts/items/weapons/legend_sling");
+						_event.m.Weapon = ::new("scripts/items/weapons/legend_sturdy_sling");
 						_event.m.Luft.getItems().equip(_event.m.Weapon);
 
 						if (::Is_PTR_Exist)
@@ -224,10 +224,10 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 
 				},
 				{
-					Text = "How to do nothing",
+					Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text10,
 					function getResult( _event )
 					{
-						_event.m.Luft.improveMood(1.0, "Yay!!! Become useless");
+						_event.m.Luft.improveMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text11);
 						return "A";
 					}
 
@@ -249,7 +249,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 
 		this.m.Screens.push({
 			ID = "Eat",
-			Text = "[img]gfx/ui/events/event_61.png[/img]%SPEECH_START%O' boy! Just in time for breakfast. What will you give me? Such a good boy you are!%SPEECH_OFF%%SPEECH_START%I\'ll give you a pet for that.%SPEECH_OFF%",
+			Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text44,
 			Image = "",
 			Banner = "",
 			List = [],
@@ -269,12 +269,12 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 				   	this.Options.insert(0, {
 				   		Index = i,
 						Text = ::MSU.Array.rand([
-							"I have",
-							"Hope you like",
-							"Just some",
-							"Hmm yes!!!",
-							"How about some",
-							"Surprise! It\'s"
+							::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text12,
+							::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text13,
+							::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text14,
+							::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text15,
+							::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text16,
+							::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text17
 						]) + " [color=#bcad8c]" + food.getName() + "[/color]",
 
 						function getResult( _event )
@@ -293,7 +293,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 
 		this.m.Screens.push({
 			ID = "EatDiscordMember",
-			Text = "[img]gfx/ui/events/event_69.png[/img]%SPEECH_START%Of course! Magda often bans people without knowing they will be sent to my tummy by doing that. Don\'t tell Magda about that or you too will be my lunch.%SPEECH_OFF%%SPEECH_START%Do you want me to show you how i do it?%SPEECH_OFF%",
+			Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text45,
 			Image = "",
 			Banner = "",
 			List = [],
@@ -313,11 +313,11 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 				   	this.Options.insert(0, {
 				   		Name = food,
 						Text = ::MSU.Array.rand([
-							"Let\'s try with",
-							"I know just the person for you,",
-							"Hmm yes!!!",
-							"You can have",
-							"No hard feelings, "
+							::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text18,
+							::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text19,
+							::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text15,
+							::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text20,
+							::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text21
 						]) + " [color=#bcad8c]" + food + "[/color]",
 						
 						function getResult( _event )
@@ -336,14 +336,14 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 
 		this.m.Screens.push({
 			ID = "EatDiscordMember2",
-			Text = "[img]gfx/ui/events/event_12.png[/img]%SPEECH_START%Delicious! No you know why i like vore so much. You see, this is a delicacy of Discord. The finest fast food restaurant i have ever known.%SPEECH_OFF%",
+			Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text46,
 			Image = "",
 			Banner = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "To see to believe",
+					Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text22,
 					function getResult( _event )
 					{
 						return "A";
@@ -371,13 +371,13 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 					break;
 
 				case "MuffledMagda":
-					def = ::Const.Perks.PerkDefObjects[::Const.Perks.PerkDefs.LegendTeacher];
-					::World.Assets.getOrigin().addScenarioPerk(_event.m.Luft.getBackground(), ::Const.Perks.PerkDefs.LegendTeacher, 4);
+					def = ::Legends.Professions.ProfessionDefObjects[::Legends.Profession.LegendTraining];
+					::Nggh_MagicConcept.addProfession(_event.m.Luft.getBackground(), ::Legends.Profession.LegendTraining);
 					break;
 
-				case "Warrior Alpha Male (Luke)":
-					def = ::Const.Perks.PerkDefObjects[::Const.Perks.PerkDefs.LegendFavouredEnemyBeast];
-					::World.Assets.getOrigin().addScenarioPerk(_event.m.Luft.getBackground(), ::Const.Perks.PerkDefs.LegendFavouredEnemyBeast, 2);
+				case ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text41:
+					def = ::Legends.Professions.ProfessionDefObjects[::Legends.Profession.LegendFavouredEnemyBeast];
+					::Nggh_MagicConcept.addProfession(_event.m.Luft.getBackground(), ::Legends.Profession.LegendFavouredEnemyBeast);
 					break;
 
 				case "Necro":
@@ -386,13 +386,14 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 					break;
 
 				case "LordMidas":
-					def = ::Const.Perks.PerkDefObjects[::Const.Perks.PerkDefs.PTRDiscoveredTalent];
-					::World.Assets.getOrigin().addScenarioPerk(_event.m.Luft.getBackground(), ::Const.Perks.PerkDefs.PTRDiscoveredTalent, 3);
+					local talent = ::Is_PTR_Exist ? ::Const.Perks.PerkDefs.PTRDiscoveredTalent : ::Const.Perks.PerkDefs.Student;
+					def = ::Const.Perks.PerkDefObjects[talent];
+					::World.Assets.getOrigin().addScenarioPerk(_event.m.Luft.getBackground(), talent, 3);
 					break;
 
 				case "Enduriel":
-					def = ::Const.Perks.PerkDefObjects[::Const.Perks.PerkDefs.LegendSkillfulStacking];
-					::World.Assets.getOrigin().addScenarioPerk(_event.m.Luft.getBackground(), ::Const.Perks.PerkDefs.LegendSkillfulStacking, 4);
+					def = ::Legends.Professions.ProfessionDefObjects[::Legends.Profession.LegendSkillfulStacking];
+					::Nggh_MagicConcept.addProfession(_event.m.Luft.getBackground(), ::Legends.Profession.LegendSkillfulStacking);
 					break;
 
 				case "TaroEld":
@@ -404,7 +405,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 					this.List.push({
 						id = 10,
 						icon = trait.getIcon(),
-						text = _event.m.Luft.getName() + " gains '" + trait.getName() + "' trait"
+						text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip1, _event.m.Luft.getName(), trait.getName())
 					});
 					break;
 
@@ -422,21 +423,21 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 					break;
 				
 				case "Wuxiangjinxing":
-					def = ::Const.Perks.PerkDefObjects[::Const.Perks.PerkDefs.LegendPackleader];
-					::World.Assets.getOrigin().addScenarioPerk(_event.m.Luft.getBackground(), ::Const.Perks.PerkDefs.LegendPackleader, 5);
+					def = ::Const.Perks.PerkDefObjects[::Const.Perks.PerkDefs.LegendPackLeader];
+					::World.Assets.getOrigin().addScenarioPerk(_event.m.Luft.getBackground(), ::Const.Perks.PerkDefs.LegendPackLeader, 5);
 					break;
 				}
 
 				this.List.push({
 					id = 10,
 					icon = def.Icon,
-					text = _event.m.Luft.getName() + " gains '" + def.Name + "' perk"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip2, _event.m.Luft.getName(), def.Name)
 				});
 				
 				this.List.insert(0, {
 					id = 10,
 					icon = ::Const.MoodStateIcon[_event.m.Luft.getMoodState()],
-					text = _event.m.Luft.getName() + " is fulled"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip3, _event.m.Luft.getName())
 				});
 			}
 
@@ -444,7 +445,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 
 		this.m.Screens.push({
 			ID = "Weapons",
-			Text = "[img]gfx/ui/events/event_62.png[/img]%SPEECH_START%Today isn\'t my birthday, but i have a gift out of nowhere from a mysterious person on the other side of the monitor screen. Thanks! I want to pet you more.%SPEECH_OFF%",
+			Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text47,
 			Image = "",
 			Banner = "",
 			List = [],
@@ -464,14 +465,14 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 					this.List.push({
 						id = 10,
 						icon = "ui/items/" + _event.m.Weapon.getIcon(),
-						text = _event.m.Luft.getName() + " gets a " + _event.m.Weapon.getName()
+						text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip4, _event.m.Luft.getName(), _event.m.Weapon.getName())
 					});
 				}
 
 				if (_event.m.HasGivenWeapon)
 				{
 					this.Options.push({
-						Text = "Surprise!!!",
+						Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text23,
 						function getResult( _event )
 						{
 							return "A";
@@ -481,7 +482,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 
 					if (_event.m.Weapon == null)
 					{
-						_event.m.Luft.worsenMood(0.5, "I got trolled");
+						_event.m.Luft.worsenMood(0.5, ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text24);
 
 						this.List.push({
 							id = 10,
@@ -494,7 +495,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 				{
 				    this.Options.extend([
 					    {
-							Text = "A Stick",
+							Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text25,
 							function getResult( _event )
 							{
 							
@@ -503,7 +504,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 
 						},
 						{
-							Text = "A Long Stick",
+							Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text26,
 							function getResult( _event )
 							{
 								_event.m.Weapon = ::new("scripts/items/weapons/legend_staff");
@@ -513,7 +514,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 
 						},
 						{
-							Text = "A Pointy Stick",
+							Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text27,
 							function getResult( _event )
 							{
 								_event.m.Weapon = ::new("scripts/items/weapons/militia_spear");
@@ -523,7 +524,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 
 						},
 						{
-							Text = "A Stick With A String",
+							Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text28,
 							function getResult( _event )
 							{
 								
@@ -533,7 +534,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 
 						},
 						{
-							Text = "A Hard To Use Stick",
+							Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text29,
 							function getResult( _event )
 							{
 								_event.m.Weapon = ::new("scripts/items/weapons/wooden_flail");
@@ -543,7 +544,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 
 						},
 						{
-							Text = "Nothing",
+							Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text30,
 							function getResult( _event )
 							{
 								return "Weapons";
@@ -567,7 +568,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 			Characters = [],
 			Options = [
 				{
-					Text = "That\'s right! Who\'s the good Luft?",
+					Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text31,
 					function getResult( _event )
 					{
 						_event.m.HasPet = true;
@@ -585,7 +586,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 					this.Characters.push(_event.m.Luft.getImagePath());
 				}
 
-				_event.m.Luft.improveMood(4.0, "Got a head pat");
+				_event.m.Luft.improveMood(4.0, ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text32);
 				_event.m.Luft.addXP(100, false);
 				
 				this.List.push({
@@ -596,7 +597,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 				this.List.push({
 					id = 17,
 					icon = "ui/icons/xp_received.png",
-					text = _event.m.Luft.getName() + " gains [color=" + ::Const.UI.Color.PositiveEventValue + "]250[/color] XP"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip5, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
 				});
 			}
 
@@ -611,7 +612,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 			Characters = [],
 			Options = [
 				{
-					Text = "Love it",
+					Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text33,
 					function getResult( _event )
 					{
 						_event.m.HasPet = true;
@@ -629,7 +630,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 					this.Characters.push(_event.m.Luft.getImagePath());
 				}
 
-				_event.m.Luft.improveMood(0.5, "I just pat someone");
+				_event.m.Luft.improveMood(0.5, ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text34);
 				_event.m.Luft.addXP(250, false);
 				
 				this.List.push({
@@ -640,7 +641,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 				this.List.push({
 					id = 17,
 					icon = "ui/icons/xp_received.png",
-					text = _event.m.Luft.getName() + " gains [color=" + ::Const.UI.Color.PositiveEventValue + "]250[/color] XP"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip5, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
 				});
 			}
 
@@ -655,7 +656,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 			Characters = [],
 			Options = [
 				{
-					Text = "Please tell me more!",
+					Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text35,
 					function getResult( _event )
 					{
 						return "Tips";
@@ -663,7 +664,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 
 				},
 				{
-					Text = "How wise you\'re!",
+					Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text36,
 					function getResult( _event )
 					{
 						return "A";
@@ -677,7 +678,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 
 				foreach (tip in ::Const.LuftTips)
 				{
-					this.Text += "%SPEECH_START%" + tip + "%SPEECH_OFF% | ";
+					this.Text += ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text37, tip);
 				}
 
 				this.Text += "}";
@@ -690,7 +691,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 
 				if (!_event.m.IsReceivedBuff)
 				{
-					_event.m.Luft.improveMood(0.5, "Someone asked for my wisdom");
+					_event.m.Luft.improveMood(0.5, ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text38);
 					_event.m.Luft.getBaseProperties().Bravery += 5;
 					_event.m.Luft.getSkills().update();
 					_event.m.IsReceivedBuff = true;
@@ -705,7 +706,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 						{
 							id = 17,
 							icon = "ui/icons/bravery.png",
-							text = _event.m.Luft.getName() + " gains [color=" + ::Const.UI.Color.PositiveEventValue + "]+5[/color] Resolve"
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip6, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
 						}
 					]);
 				}
@@ -715,7 +716,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 
 		this.m.Screens.push({
 			ID = "E",
-			Text = "[img]gfx/ui/events/event_61.png[/img]%SPEECH_START%Thanks, man! It\'s delicious%SPEECH_OFF%",
+			Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text48,
 			Image = "",
 			Banner = "",
 			List = [],
@@ -724,10 +725,10 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 			function start( _event )
 			{
 				this.Banner = "ui/banners/" + ::World.Assets.getBanner() + "s.png";
-				local option_text = "You\'re welcome Luft";
+				local option_text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Option_text1;
 				local isTrolled = false;
 				local food = _event.m.Foods[_event.m.Food];
-				_event.m.Luft.improveMood(0.5, "Have a good meal");
+				_event.m.Luft.improveMood(0.5, ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text39);
 				_event.m.Luft.grow(true);
 
 				local size = 9990 + _event.m.Luft.getSize();
@@ -748,12 +749,12 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 						{
 							id = 17,
 							icon = "ui/icons/fatigue.png",
-							text = _event.m.Luft.getName() + " gains [color=" + ::Const.UI.Color.PositiveEventValue + "]+5[/color] Fatigue"
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip7, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
 						},
 						{
 							id = 17,
 							icon = "ui/icons/melee_skill.png",
-							text = _event.m.Luft.getName() + " gains [color=" + ::Const.UI.Color.PositiveEventValue + "]+3[/color] Melee Skill"
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip8, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
 						},
 					]);
 					break;
@@ -765,12 +766,12 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 						{
 							id = 17,
 							icon = "ui/icons/ranged_skill.png",
-							text = _event.m.Luft.getName() + " gains [color=" + ::Const.UI.Color.PositiveEventValue + "]+5[/color] Ranged Skill"
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip9, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
 						},
 						{
 							id = 17,
 							icon = "ui/icons/ranged_defense.png",
-							text = _event.m.Luft.getName() + " gains [color=" + ::Const.UI.Color.PositiveEventValue + "]+3[/color] Ranged Defense"
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip10, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
 						},
 					]);
 					break;
@@ -782,12 +783,12 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 						{
 							id = 17,
 							icon = "ui/icons/initiative.png",
-							text = _event.m.Luft.getName() + " gains [color=" + ::Const.UI.Color.PositiveEventValue + "]+5[/color] Initiative"
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip11, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
 						},
 						{
 							id = 17,
 							icon = "ui/icons/bravery.png",
-							text = _event.m.Luft.getName() + " gains [color=" + ::Const.UI.Color.PositiveEventValue + "]+3[/color] Resolve"
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip12, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
 						},
 					]);
 					break;
@@ -799,12 +800,12 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 						{
 							id = 17,
 							icon = "ui/icons/fatigue.png",
-							text = _event.m.Luft.getName() + " gains [color=" + ::Const.UI.Color.PositiveEventValue + "]+5[/color] Fatigue"
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip7, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
 						},
 						{
 							id = 17,
 							icon = "ui/icons/bravery.png",
-							text = _event.m.Luft.getName() + " gains [color=" + ::Const.UI.Color.PositiveEventValue + "]+3[/color] Resolve"
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip12, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
 						},
 					]);
 					break;
@@ -816,12 +817,12 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 						{
 							id = 17,
 							icon = "ui/icons/health.png",
-							text = _event.m.Luft.getName() + " gains [color=" + ::Const.UI.Color.PositiveEventValue + "]+5[/color] Hitpoints"
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip13, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
 						},
 						{
 							id = 17,
 							icon = "ui/icons/melee_skill.png",
-							text = _event.m.Luft.getName() + " gains [color=" + ::Const.UI.Color.PositiveEventValue + "]+3[/color] Melee Skill"
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip8, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
 						},
 					]);
 					break;
@@ -833,12 +834,12 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 						{
 							id = 17,
 							icon = "ui/icons/health.png",
-							text = _event.m.Luft.getName() + " gains [color=" + ::Const.UI.Color.PositiveEventValue + "]+5[/color] Hitpoints"
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip13, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
 						},
 						{
 							id = 17,
 							icon = "ui/icons/bravery.png",
-							text = _event.m.Luft.getName() + " gains [color=" + ::Const.UI.Color.PositiveEventValue + "]+2[/color] Resolve"
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip14, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
 						},
 					]);
 					break;
@@ -850,19 +851,19 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 						{
 							id = 17,
 							icon = "ui/icons/health.png",
-							text = _event.m.Luft.getName() + " gains [color=" + ::Const.UI.Color.PositiveEventValue + "]+5[/color] Hitpoints"
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip13, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
 						},
 						{
 							id = 17,
 							icon = "ui/icons/fatigue.png",
-							text = _event.m.Luft.getName() + " gains [color=" + ::Const.UI.Color.PositiveEventValue + "]+7[/color] Fatigue"
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip15, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
 						},
 					]);
 					break;
 
 				case "supplies.strange_meat":
-					this.Text = "[img]gfx/ui/events/event_14.png[/img]%SPEECH_START%Hmm yes! I hope this is not rat meat%SPEECH_OFF%";
-					option_text = "It\'s rat meat";
+					this.Text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text49;
+					option_text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Option_text2;
 					isTrolled = true;
 					_event.m.Luft.getBaseProperties().Hitpoints += 2;
 					_event.m.Luft.getBaseProperties().Bravery += 2;
@@ -876,42 +877,42 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 						{
 							id = 17,
 							icon = "ui/icons/health.png",
-							text = _event.m.Luft.getName() + " gains [color=" + ::Const.UI.Color.PositiveEventValue + "]+2[/color] Hitpoints"
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip16, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
 						},
 						{
 							id = 17,
 							icon = "ui/icons/bravery.png",
-							text = _event.m.Luft.getName() + " gains [color=" + ::Const.UI.Color.PositiveEventValue + "]+2[/color] Resolve"
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip14, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
 						},
 						{
 							id = 17,
 							icon = "ui/icons/fatigue.png",
-							text = _event.m.Luft.getName() + " gains [color=" + ::Const.UI.Color.PositiveEventValue + "]+2[/color] Fatigue"
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip17, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
 						},
 						{
 							id = 17,
 							icon = "ui/icons/initiative.png",
-							text = _event.m.Luft.getName() + " gains [color=" + ::Const.UI.Color.PositiveEventValue + "]+2[/color] Initiative"
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip18, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
 						},
 						{
 							id = 17,
 							icon = "ui/icons/melee_skill.png",
-							text = _event.m.Luft.getName() + " gains [color=" + ::Const.UI.Color.PositiveEventValue + "]+2[/color] Melee Skill"
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip19, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
 						},
 						{
 							id = 17,
 							icon = "ui/icons/ranged_skill.png",
-							text = _event.m.Luft.getName() + " gains [color=" + ::Const.UI.Color.PositiveEventValue + "]+2[/color] Ranged Skill"
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip20, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
 						},
 						{
 							id = 17,
 							icon = "ui/icons/melee_defense.png",
-							text = _event.m.Luft.getName() + " gains [color=" + ::Const.UI.Color.PositiveEventValue + "]+2[/color] Melee Defense"
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip21, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
 						},
 						{
 							id = 17,
 							icon = "ui/icons/ranged_defense.png",
-							text = _event.m.Luft.getName() + " gains [color=" + ::Const.UI.Color.PositiveEventValue + "]+2[/color] Ranged Defense"
+							text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Tooltip22, _event.m.Luft.getName(), ::Const.UI.Color.PositiveEventValue)
 						},
 					]);
 					break;
@@ -931,7 +932,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 					{
 						if (isTrolled)
 						{
-							_event.m.Luft.worsenMood(2.0, "Someone fed me with rat meat");
+							_event.m.Luft.worsenMood(2.0, ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text40);
 						}
 
 						return "A";
@@ -946,7 +947,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 
 	function onPrepare()
 	{
-		this.m.Title = "The Skin Ghoul Mascot";
+		this.m.Title = ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Title;
 		
 		foreach (b in ::World.getPlayerRoster().getAll())
 		{
@@ -982,7 +983,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 			"Enduriel",
 			"TaroEld",
 			"MuffledMagda",
-			"Warrior Alpha Male (Luke)",
+			::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event.Text41,
 			"Uberbagel",
 			"Wuxiangjinxing",
 			"Necro"

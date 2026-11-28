@@ -3,11 +3,11 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Name = "Tail Sweep";
-		m.Description = "Swing your tail in a wide arc that hits three adjacent tiles in counter-clockwise order. Never hit yourself.";
-		m.KilledString = "Crushed";
+		m.Name = ::Nggh_MagicConcept.Strings.tail_slam_skill.Name;
+		m.Description = ::Nggh_MagicConcept.Strings.tail_slam_skill.Description;
+		m.KilledString = ::Nggh_MagicConcept.Strings.tail_slam_skill.KilledString;
 		m.Icon = "skills/active_108.png";
-		m.IconDisabled = "skills/active_108_sw.png";
+		m.IconDisabled = "skills/nggh_active_108_sw.png";
 		m.Order = ::Const.SkillOrder.OffensiveTargeted + 1;
 	}
 
@@ -19,25 +19,25 @@
 				id = 6,
 				type = "text",
 				icon = "ui/icons/hitchance.png",
-				text = "Has [color=" + ::Const.UI.Color.NegativeValue + "]" + m.HitChanceBonus + "%[/color] chance to hit"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.tail_slam_skill.Tooltip1, ::Const.UI.Color.NegativeValue, m.HitChanceBonus)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Has a chance to [color=" + ::Const.UI.Color.NegativeValue + "]Daze[/color], [color=" + ::Const.UI.Color.NegativeValue + "]Stun[/color] or [color=" + ::Const.UI.Color.NegativeValue + "]Knock Back[/color] on a hit"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.tail_slam_skill.Tooltip2, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Never hit [color=" + ::Const.UI.Color.NegativeValue + "]yourself[/color] or [color=" + ::Const.UI.Color.NegativeValue + "]your kind[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.tail_slam_skill.Tooltip3, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Can hit up to 3 targets"
+				text = ::Nggh_MagicConcept.Strings.tail_slam_skill.Tooltip4
 			}
 		]);
 

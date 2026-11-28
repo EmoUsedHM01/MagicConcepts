@@ -4,13 +4,13 @@ this.nggh_mod_named_serpent_skin_upgrade <- ::inherit("scripts/items/armor_upgra
 	{
 		this.nggh_mod_named_armor_upgrade.create();
 		this.m.ID = "named_armor_upgrade.serpent_skin";
-		this.m.DefaultName = "Skin Mantle";
-		this.m.Description = "A mantle crafted from the thin and shimmering scales of desert serpents, especially resistant to heat and flames.";
-		this.m.ArmorDescription = "A mantle of serpent skin has been attached to this armor, which makes it more resistant to heat and flames.";
-		this.m.Icon = "armor_upgrades/named_upgrade_27.png";
+		this.m.DefaultName = ::Nggh_MagicConcept.Strings.nggh_mod_named_serpent_skin_upgrade.DefaultName;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_named_serpent_skin_upgrade.Description;
+		this.m.ArmorDescription = ::Nggh_MagicConcept.Strings.nggh_mod_named_serpent_skin_upgrade.ArmorDescription;
+		this.m.Icon = "armor_upgrades/nggh_named_upgrade_27.png";
 		this.m.IconLarge = this.m.Icon;
-		this.m.OverlayIcon = "armor_upgrades/icon_named_upgrade_27.png";
-		this.m.OverlayIconLarge = "armor_upgrades/inventory_named_upgrade_27.png";
+		this.m.OverlayIcon = "armor_upgrades/nggh_icon_named_upgrade_27.png";
+		this.m.OverlayIconLarge = "armor_upgrades/nggh_inventory_named_upgrade_27.png";
 		this.m.SpriteFront = null;
 		this.m.SpriteBack = "upgrade_27_back";
 		this.m.SpriteDamagedFront = null;
@@ -30,7 +30,7 @@ this.nggh_mod_named_serpent_skin_upgrade <- ::inherit("scripts/items/armor_upgra
 			id = 13,
 			type = "text",
 			icon = "ui/icons/armor_body.png",
-			text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + ::Math.floor(this.m.ConditionModifier) + "[/color] Durability"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_serpent_skin_upgrade.Tooltip1, ::Const.UI.Color.PositiveValue, ::Math.floor(this.m.ConditionModifier))
 		});
 
 		if (this.m.StaminaModifier < 0)
@@ -39,7 +39,7 @@ this.nggh_mod_named_serpent_skin_upgrade <- ::inherit("scripts/items/armor_upgra
 				id = 14,
 				type = "text",
 				icon = "ui/icons/fatigue.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]" + this.m.StaminaModifier + "[/color] Maximum Fatigue"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_serpent_skin_upgrade.Tooltip2, ::Const.UI.Color.NegativeValue, this.m.StaminaModifier)
 			});
 		}
 
@@ -47,7 +47,7 @@ this.nggh_mod_named_serpent_skin_upgrade <- ::inherit("scripts/items/armor_upgra
 			id = 15,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Reduces damage from fire and firearms by [color=" + ::Const.UI.Color.NegativeValue + "]33%[/color]"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_serpent_skin_upgrade.Tooltip3, ::Const.UI.Color.NegativeValue)
 		});
 		return result;
 	}
@@ -58,7 +58,7 @@ this.nggh_mod_named_serpent_skin_upgrade <- ::inherit("scripts/items/armor_upgra
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Reduces damage from fire and firearms by [color=" + ::Const.UI.Color.NegativeValue + "]33%[/color]"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_serpent_skin_upgrade.Tooltip3, ::Const.UI.Color.NegativeValue)
 		});
 	}
 

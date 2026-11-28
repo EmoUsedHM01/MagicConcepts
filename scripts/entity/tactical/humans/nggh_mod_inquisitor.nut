@@ -66,7 +66,7 @@ this.nggh_mod_inquisitor <- ::inherit("scripts/entity/tactical/human", {
 		this.m.Skills.add(::new("scripts/skills/perks/perk_battle_forged"));
 		this.m.Skills.add(::new("scripts/skills/perks/perk_reach_advantage"));
 		this.m.Skills.add(::new("scripts/skills/perks/perk_underdog"));
-		this.m.Skills.add(::new("scripts/skills/perks/perk_last_stand"));
+		this.m.Skills.add(::new("scripts/skills/perks/perk_legend_last_stand"));
 		this.m.Skills.add(::new("scripts/skills/perks/perk_rotation"));
 		this.m.Skills.add(::new("scripts/skills/perks/perk_recover"));
 		this.m.Skills.add(::new("scripts/skills/actives/rally_the_troops"));
@@ -82,9 +82,9 @@ this.nggh_mod_inquisitor <- ::inherit("scripts/entity/tactical/human", {
 		if("Assets" in ::World && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Legendary)
 		{
 			this.m.Skills.add(::new("scripts/skills/perks/perk_legend_smashing_shields"));
-			this.m.Skills.add(::new("scripts/skills/perks/perk_legend_forceful_swing"));
-			this.m.Skills.add(::new("scripts/skills/perks/perk_bloody_harvest"));
-			this.m.Skills.add(::new("scripts/skills/perks/perk_legend_composure"));
+			this.m.Skills.add(::new("scripts/skills/effects/legend_forceful_swings_effect"));
+			this.m.Skills.add(::new("scripts/skills/perks/perk_legend_bloody_harvest"));
+			this.m.BaseProperties.IsImmuneToStun = true;
 			this.m.Skills.add(::new("scripts/skills/perks/perk_steel_brow"));
 			this.m.Skills.add(::new("scripts/skills/traits/fearless_trait"));
 
@@ -94,7 +94,6 @@ this.nggh_mod_inquisitor <- ::inherit("scripts/entity/tactical/human", {
 			}
 			else
 			{
-				this.m.Skills.add(::new("scripts/skills/perks/perk_legend_full_force"));
 				this.m.Skills.add(::new("scripts/skills/perks/perk_legend_back_to_basics"));
 			}
 		}
@@ -133,13 +132,12 @@ this.nggh_mod_inquisitor <- ::inherit("scripts/entity/tactical/human", {
 
 			this.m.Skills.add(::new("scripts/skills/perks/perk_shield_bash"));
 			this.m.Skills.add(::new("scripts/skills/perks/perk_shield_expert"));
-			this.m.Skills.add(::new("scripts/skills/perks/perk_legend_specialist_shield_skill"));
-			this.m.Skills.add(::new("scripts/skills/perks/perk_legend_specialist_shield_push"));
+			this.m.Skills.add(::new("scripts/skills/perks/perk_legend_mastery_shields"));
 		}
 
 		if (this.m.Items.hasEmptySlot(::Const.ItemSlot.Body))
 		{
-			this.m.Items.equip(::Const.World.Common.pickArmor([
+			this.m.Items.equip(::Legends.Items.pickArmor([
 				[1, "coat_of_plates"],
 				[1, "coat_of_scales"]
 			]));
@@ -147,7 +145,7 @@ this.nggh_mod_inquisitor <- ::inherit("scripts/entity/tactical/human", {
 
 		if (this.m.Items.hasEmptySlot(::Const.ItemSlot.Head))
 		{
-			this.m.Items.equip(::Const.World.Common.pickHelmet([
+			this.m.Items.equip(::Legends.Items.pickHelmet([
 				[25, "full_helm"],
 				[5, "legend_helm_breathed"],
 				[5, "legend_helm_full"],
@@ -218,7 +216,7 @@ this.nggh_mod_inquisitor <- ::inherit("scripts/entity/tactical/human", {
 			break;
 
 		case 2:
-			this.m.Items.equip(::Const.World.Common.pickArmor(::Const.World.Common.convNameToList([
+			this.m.Items.equip(::Legends.Items.pickArmor(::Legends.Items.convNameToList([
 				"armor/named/brown_coat_of_plates_armor",
 				"armor/named/golden_scale_armor",
 				"armor/named/green_coat_of_plates_armor",
@@ -230,11 +228,11 @@ this.nggh_mod_inquisitor <- ::inherit("scripts/entity/tactical/human", {
 			this.m.Items.equip(::new("scripts/items/" + ::MSU.Array.rand(::Const.Items.NamedShields)));
 		}
 
-		this.m.Items.equip(::Const.World.Common.pickHelmet([
+		this.m.Items.equip(::Legends.Items.pickHelmet([
 			[3, "named/legend_frogmouth_helm_crested_painted"],
 			[3, "named/bascinet_named"],
 			[2, "named/kettle_helm_named"],
-			[3, "named/deep_sallet_named"],
+			[3, "named/deep_cervelliere_named"],
 			[3, "named/barbute_named"],
 			[3, "named/italo_norman_helm_named"],
 			[1, "named/legend_helm_full_named"]

@@ -36,7 +36,7 @@
 				getSkills().add(::new("scripts/skills/perks/perk_fearsome"));
 
 			if (::World.getTime().Days >= 200)
-				getSkills().add(::new("scripts/skills/perks/perk_legend_ubernimble"));
+				getSkills().add(::new("scripts/skills/perks/perk_legend_unburdened"));
 		}
 
 		setHitpointsPct(1.0);

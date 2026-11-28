@@ -3,8 +3,8 @@ this.nggh_mod_kraken_command_release_skill <- ::inherit("scripts/skills/skill", 
 	function create()
 	{
 		this.m.ID = "actives.kraken_command_release";
-		this.m.Name = "Release Prey";
-		this.m.Description = "Release an ensnared prey.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_command_release_skill.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_command_release_skill.Description;
 		this.m.Icon = "skills/active_151.png";
 		this.m.IconDisabled = "skills/active_151_sw.png";
 		this.m.Overlay = "active_151";

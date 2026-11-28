@@ -1,19 +1,19 @@
 this.nggh_mod_named_stollwurm_scales_legend_upgrade <- ::inherit("scripts/items/legend_armor/legend_named_armor_upgrade", {
 	m = {
-		DefaultName = "Scale Cloak"
+		DefaultName = ::Nggh_MagicConcept.Strings.nggh_mod_named_stollwurm_scales_legend_upgrade.DefaultName
 	},
 	function create()
 	{
 		this.legend_named_armor_upgrade.create();
 		this.m.ID = "legend_armor_upgrade.legend_stollwurm_scales";
 		this.m.Type = ::Const.Items.ArmorUpgrades.Cloak;
-		this.m.Name = "Stollwurm Scale Cloak";
-		this.m.Description = "A cloak made out of the scales of a Stollwurm. Not only is it a rare and impressive trophy, it also offers additional protection";
-		this.m.ArmorDescription = "A cloak made out of Stollwurm scales is worn over this armor for additional protection.";
-		this.m.Icon = "armor_upgrades/named_upgrade_stollwurm.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_named_stollwurm_scales_legend_upgrade.Name1;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_named_stollwurm_scales_legend_upgrade.Description;
+		this.m.ArmorDescription = ::Nggh_MagicConcept.Strings.nggh_mod_named_stollwurm_scales_legend_upgrade.ArmorDescription;
+		this.m.Icon = "armor_upgrades/nggh_named_upgrade_stollwurm.png";
 		this.m.IconLarge = this.m.Icon;
-		this.m.OverlayIcon = "armor_upgrades/icon_named_upgrade_stollwurm.png";
-		this.m.OverlayIconLarge = "armor_upgrades/inventory_named_upgrade_stollwurm.png";
+		this.m.OverlayIcon = "armor_upgrades/nggh_icon_named_upgrade_stollwurm.png";
+		this.m.OverlayIconLarge = "armor_upgrades/nggh_inventory_named_upgrade_stollwurm.png";
 		this.m.SpriteFront = null;
 		this.m.SpriteBack = "upgrade_stollwurm_back";
 		this.m.SpriteDamagedFront = null;
@@ -49,7 +49,7 @@ this.nggh_mod_named_stollwurm_scales_legend_upgrade <- ::inherit("scripts/items/
 			return;
 		}
 
-		this.m.Name = _prefix + "\'s " + this.m.DefaultName;
+		this.m.Name = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_named_stollwurm_scales_legend_upgrade.Name2, _prefix, this.m.DefaultName);
 	}
 
 	function getTooltip()
@@ -59,7 +59,7 @@ this.nggh_mod_named_stollwurm_scales_legend_upgrade <- ::inherit("scripts/items/
 			id = 15,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Immune to stun, knockback and grab, and acid"
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_named_stollwurm_scales_legend_upgrade.Tooltip
 		});
 		return result;
 	}
@@ -70,7 +70,7 @@ this.nggh_mod_named_stollwurm_scales_legend_upgrade <- ::inherit("scripts/items/
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Immune to stun, knockback and grab, and acid"
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_named_stollwurm_scales_legend_upgrade.Tooltip
 		});
 	}
 

@@ -7,7 +7,7 @@ this.nggh_mod_charmed_pet_effect <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "effects.charmed_pet";
-		this.m.Name = "Charmed";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_charmed_pet_effect.Name;
 		this.m.Icon = "skills/status_effect_85.png";
 		this.m.IconMini = "status_effect_85_mini";
 		this.m.Overlay = "status_effect_85";
@@ -18,7 +18,7 @@ this.nggh_mod_charmed_pet_effect <- ::inherit("scripts/skills/skill", {
 	
 	function getDescription()
 	{
-		return "This character has been charmed by you. He no longer has any control over his actions and is a puppet that has no choice but to obey his master.";
+		return ::Nggh_MagicConcept.Strings.nggh_mod_charmed_pet_effect.Text;
 	}
 
 	function getTooltip()

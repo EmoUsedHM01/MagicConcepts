@@ -12,7 +12,7 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "The toughest among the strongest. Who dares to challenge those like them?";
+		m.Description = ::Nggh_MagicConcept.Strings.champion_racial.Description;
 		//m.Mult = !::Nggh_MagicConcept.Mod.ModSettings.getSetting("balance_mode").getValue() ? 1.0 : 0.67;
 		m.Type = ::Const.SkillType.Racial | ::Const.SkillType.StatusEffect;
 		m.Order = ::Const.SkillOrder.First + 1;
@@ -67,55 +67,55 @@
 				id = 10,
 				type = "text",
 				icon = "ui/icons/health.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + ::Math.floor((m.GainHP ? 1.35 : 1.0) * 35 * mult) + "%[/color] Hitpoints"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip1, ::Const.UI.Color.PositiveValue, ::Math.floor((m.GainHP ? 1.35 : 1.0) * 35 * mult))
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + ::Math.floor(15 * mult) + "%[/color] Attack Damage"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip2, ::Const.UI.Color.PositiveValue, ::Math.floor(15 * mult))
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + ::Math.floor(15 * mult) + "%[/color] Initiative"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip3, ::Const.UI.Color.PositiveValue, ::Math.floor(15 * mult))
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/melee_skill.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + ::Math.floor(15 * mult) + "%[/color] Melee Skill"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip4, ::Const.UI.Color.PositiveValue, ::Math.floor(15 * mult))
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/ranged_skill.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + ::Math.floor((m.GainHP ? 1.0 : 1.25) * 25 * mult) + "%[/color] Ranged Skill"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip5, ::Const.UI.Color.PositiveValue, ::Math.floor((m.GainHP ? 1.0 : 1.25) * 25 * mult))
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/melee_defense.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + ::Math.floor((m.GainHP ? 1.0 : 1.25) * 25 * mult) + "%[/color] Melee Defense"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip6, ::Const.UI.Color.PositiveValue, ::Math.floor((m.GainHP ? 1.0 : 1.25) * 25 * mult))
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/ranged_defense.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + ::Math.floor(15 * mult) + "%[/color] Ranged Defense"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip7, ::Const.UI.Color.PositiveValue, ::Math.floor(15 * mult))
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + ::Math.floor(50 * mult) + "%[/color] Resolve"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip8, ::Const.UI.Color.PositiveValue, ::Math.floor(50 * mult))
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/fatigue.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + ::Math.floor(50 * mult) + "%[/color] Max Fatigue"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.champion_racial.Tooltip9, ::Const.UI.Color.PositiveValue, ::Math.floor(50 * mult))
 			}
 		];
 	}

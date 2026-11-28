@@ -5,7 +5,7 @@ this.perk_nggh_ghost_phase_through <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.ghost_phase";
 		this.m.Name = ::Const.Strings.PerkName.NggHGhostPhase;
 		this.m.Description = ::Const.Strings.PerkDescription.NggHGhostPhase;
-		this.m.Icon = "ui/perks/perk_ghost_phase.png";
+		this.m.Icon = "ui/perks/nggh_perk_ghost_phase.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;

@@ -9,8 +9,8 @@ this.nggh_mod_luft_background <- ::inherit("scripts/skills/backgrounds/character
 	{
 		this.character_background.create();
 		this.m.ID = "background.luft";
-		this.m.Name = "Skin Ghoul Mascot";
-		this.m.Icon = "ui/backgrounds/background_luft.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_luft_background.Name;
+		this.m.Icon = "ui/backgrounds/nggh_background_luft.png";
 		this.m.HiringCost = 9999999;
 		this.m.DailyCost = 0;
 		this.m.Excluded = [
@@ -23,7 +23,8 @@ this.nggh_mod_luft_background <- ::inherit("scripts/skills/backgrounds/character
 		this.addBackgroundType(::Const.BackgroundType.Performing);
 		this.m.AlignmentMin = ::Const.LegendMod.Alignment.Dreaded;
 		this.m.AlignmentMax = ::Const.LegendMod.Alignment.Merciless;
-		this.m.Modifiers.Stash = ::Const.LegendMod.ResourceModifiers.Stash[2];
+		this.m.Modifiers <- ::Nggh_MagicConcept.newBgModifiers();
+		this.m.Modifiers.Stash = ::Const.LegendMod.ResourceModifiers.Stash[2] - ::Const.LegendMod.ResourceModifiers.Stash[0];
 		this.m.Modifiers.Crafting = ::Const.LegendMod.ResourceModifiers.Crafting[1];
 		this.m.Modifiers.Enchanting = 0.5;
 
@@ -44,7 +45,6 @@ this.nggh_mod_luft_background <- ::inherit("scripts/skills/backgrounds/character
 				::Const.Perks.PerkDefs.Dodge,
 				::Const.Perks.PerkDefs.SteelBrow,
 				::Const.Perks.PerkDefs.Gifted,
-				::Const.Perks.PerkDefs.LegendDebilitate,
 				::Const.Perks.PerkDefs.SunderingStrikes,
 				::Const.Perks.PerkDefs.Taunt,
 				::Const.Perks.PerkDefs.NggHNachoFrenzy,
@@ -54,7 +54,6 @@ this.nggh_mod_luft_background <- ::inherit("scripts/skills/backgrounds/character
 			[
 				// 2
 				::Const.Perks.PerkDefs.Anticipation,
-				::Const.Perks.PerkDefs.LegendSprint,
 				::Const.Perks.PerkDefs.Footwork,
 				::Const.Perks.PerkDefs.Rotation,
 				::Const.Perks.PerkDefs.DevastatingStrikes,
@@ -171,6 +170,8 @@ this.nggh_mod_luft_background <- ::inherit("scripts/skills/backgrounds/character
 
 	function onUpdate( _properties )
 	{
+		::Nggh_MagicConcept.applyBgModifiers(_properties, this.m.Modifiers);
+
 		// being too beautiful/ugly has its disadvantage
 		_properties.TargetAttractionMult *= 1.25;
 
@@ -189,7 +190,7 @@ this.nggh_mod_luft_background <- ::inherit("scripts/skills/backgrounds/character
 
 	function onBuildDescription()
 	{
-		return "You know him when you join BB Legends Mod discord. The one and only lovable nacho who knows more than scratching and eating, he can pet you and charm you. With his sassy ghoulish body and cute jester hat, no nacho can resist his call. \n\nHe likes to pet everything from Unholds, Direwolves to his own nacho buddies, Poss, discord members. His pat meets no bounds, if he saw you, he will pet you. \n\nPssss! Some said he likes to eat discord member for dinner.";
+		return ::Nggh_MagicConcept.Strings.nggh_mod_luft_background.Text1;
 	}
 
 	function getTooltip()
@@ -209,19 +210,19 @@ this.nggh_mod_luft_background <- ::inherit("scripts/skills/backgrounds/character
 				id = 13,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Discord Mod"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_background.Tooltip1
 			},
 			{
 				id = 13,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Likes to pet everything"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_background.Tooltip2
 			},
 			{
 				id = 13,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Magically turns any hat put on his head into a jester hat"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_luft_background.Tooltip3
 			},
 			/*
 			{
@@ -246,7 +247,7 @@ this.nggh_mod_luft_background <- ::inherit("scripts/skills/backgrounds/character
 				id = 10,
 				type = "text",
 				icon = "ui/icons/asset_food.png",
-				text = "Needs to eat a [color=" + ::Const.UI.Color.NegativeValue + "]corpse[/color] every battle or will shrink in size"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_background.Tooltip4, ::Const.UI.Color.NegativeValue)
 			})
 		}
 
@@ -254,7 +255,7 @@ this.nggh_mod_luft_background <- ::inherit("scripts/skills/backgrounds/character
 			id = 13,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Immune to [color=" + ::Const.UI.Color.NegativeValue + "]Charm[/color] and [color=" + ::Const.UI.Color.NegativeValue + "]Hex[/color]"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_luft_background.Tooltip5, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue)
 		});
 		ret.extend(::Const.CharmedUtilities.getTooltip(actor));
 		ret.extend(this.getAttributesTooltip());
@@ -462,20 +463,20 @@ this.nggh_mod_luft_background <- ::inherit("scripts/skills/backgrounds/character
 	function onNewDay()
 	{
 		local name = this.getContainer().getActor().getNameOnly();
-		local wrongName = name.find("Luft") == null;
+		local wrongName = name.find(::Nggh_MagicConcept.Strings.nggh_mod_luft_background.Text3) == null;
 		local title = this.getContainer().getActor().m.Title;
-		local wrongTitle = title.len() == 0 || title.find("Rat Enjoyer") == null;
+		local wrongTitle = title.len() == 0 || title.find(::Nggh_MagicConcept.Strings.nggh_mod_luft_background.Text2) == null;
 
 		if (wrongName)
 		{
-			this.getContainer().getActor().setName("Luft");
-			this.getContainer().getActor().worsenMood(0.5, "My name is Luft. Quit changing it");
+			this.getContainer().getActor().setName(::Nggh_MagicConcept.Strings.nggh_mod_luft_background.Text3);
+			this.getContainer().getActor().worsenMood(0.5, ::Nggh_MagicConcept.Strings.nggh_mod_luft_background.Text4);
 		}
 
 		if (wrongTitle)
 		{
-			this.getContainer().getActor().setTitle("The Rat Enjoyer");
-			this.getContainer().getActor().worsenMood(0.5, "I like rat. Please don\'t changing it");
+			this.getContainer().getActor().setTitle(::Nggh_MagicConcept.Strings.nggh_mod_luft_background.Text5);
+			this.getContainer().getActor().worsenMood(0.5, ::Nggh_MagicConcept.Strings.nggh_mod_luft_background.Text6);
 		}
 	}
 

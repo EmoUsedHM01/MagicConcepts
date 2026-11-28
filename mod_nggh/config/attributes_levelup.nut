@@ -284,6 +284,76 @@ if (!("Nggh_AttributesLevelUp" in ::Const))
 	}
 ];
 
+::Const.Nggh_AttributesLevelUp.Basilisk <- [
+	{
+		Min = 3,
+		Max = 5
+	},
+	{
+		Min = 2,
+		Max = 4
+	},
+	{
+		Min = 3,
+		Max = 5
+	},
+	{
+		Min = 2,
+		Max = 4
+	},
+	{
+		Min = 2,
+		Max = 4
+	},
+	{
+		Min = 1,
+		Max = 1
+	},
+	{
+		Min = 1,
+		Max = 2
+	},
+	{
+		Min = 1,
+		Max = 2
+	}
+];
+
+::Const.Nggh_AttributesLevelUp.SpiderCluster <- [
+	{
+		Min = 1,
+		Max = 3
+	},
+	{
+		Min = 1,
+		Max = 3
+	},
+	{
+		Min = 2,
+		Max = 4
+	},
+	{
+		Min = 4,
+		Max = 6
+	},
+	{
+		Min = 2,
+		Max = 3
+	},
+	{
+		Min = 1,
+		Max = 1
+	},
+	{
+		Min = 1,
+		Max = 2
+	},
+	{
+		Min = 3,
+		Max = 4
+	}
+];
+
 ::Const.Nggh_AttributesLevelUp.SpiderEggs <- [
 	{
 		Min = 5,

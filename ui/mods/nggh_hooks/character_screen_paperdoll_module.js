@@ -10,7 +10,7 @@ CharacterScreenPaperdollModule.prototype.onBrotherSelected = function (
 		for (var i = 0; i < _brother[CharacterScreenIdentifier.Paperdoll.Equipment].BlockedSlots.length; i++) {
 			var slot = this.getSlot(_brother[CharacterScreenIdentifier.Paperdoll.Equipment].BlockedSlots[i]);
 			var isSmall = _brother[CharacterScreenIdentifier.Paperdoll.Equipment].BlockedSlots[i] >= 3;
-			var image = isSmall ? 'missing_component_70x70.png' : 'missing_component_140x70.png';
+			var image = isSmall ? 'nggh_missing_component_70x70.png' : 'nggh_missing_component_140x70.png';
 			slot.Container.assignPaperdollItemImage(
 				Path.ITEMS + image,
 				false,
@@ -32,7 +32,7 @@ CharacterScreenPaperdollModule.prototype.assignEquipment = function (
 		for (var i = 0; i < _data.BlockedSlots.length; i++) {
 			var slot = this.getSlot(_data.BlockedSlots[i]);
 			var isSmall = _data.BlockedSlots[i] >= 3;
-			var image = isSmall ? 'missing_component_70x70.png' : 'missing_component_140x70.png';
+			var image = isSmall ? 'nggh_missing_component_70x70.png' : 'nggh_missing_component_140x70.png';
 			slot.Container.assignPaperdollItemImage(
 				Path.ITEMS + image,
 				false,

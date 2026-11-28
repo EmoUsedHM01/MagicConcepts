@@ -75,7 +75,6 @@
 
 		if (::Is_PTR_Exist) {
 			m.Skills.add(::new("scripts/skills/perks/perk_ptr_follow_up"));
-			m.Skills.add(::new("scripts/skills/perks/perk_legend_net_repair"));
 		}
 
 		if (("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Legendary) {
@@ -85,7 +84,6 @@
 			m.Skills.add(::new("scripts/skills/perks/perk_sundering_strikes"));
 			m.Skills.add(::new("scripts/skills/perks/perk_anticipation"));
 			m.Skills.add(::new("scripts/skills/perks/perk_legend_mastery_nets"));
-			m.Skills.add(::new("scripts/skills/perks/perk_legend_net_repair"));
 
 			if (::Is_PTR_Exist)
 				m.Skills.add(::new("scripts/skills/perks/perk_ptr_pattern_recognition"));
@@ -137,19 +135,18 @@
 			// special melee witch hunter
 			if (hasWitchHunterTag) {
 				m.BaseProperties.MeleeDamageMult *= 1.25;
-				m.Skills.add(::new("scripts/skills/effects/legend_hunting_big_game"));
-				m.Items.equip(::Const.World.Common.pickArmor([[2, "werewolf_mail_armor"],[1, "northern_mercenary_armor_00"],[3, "northern_mercenary_armor_01"],[2, "mail_shirt"],[4, "mail_hauberk"],[1, "light_scale_armor"],[3, "leather_scale_armor"]]));
-				m.Items.equip(::Const.World.Common.pickHelmet([[1, "witchhunter_hat"],[1, "hood"],[1, "rondel_helm"]]));
+				m.Items.equip(::Legends.Items.pickArmor([[2, "werewolf_mail_armor"],[1, "northern_mercenary_armor_00"],[3, "northern_mercenary_armor_01"],[2, "mail_shirt"],[4, "mail_hauberk"],[1, "light_scale_armor"],[3, "leather_scale_armor"]]));
+				m.Items.equip(::Legends.Items.pickHelmet([[1, "witchhunter_hat"],[1, "hood"],[1, "rondel_helm"]]));
 				
 				if (::Is_PTR_Exist)
 					m.Skills.addPerkTree(::Const.Perks.TwoHandedTree);
 			}
 			// regular melee witch hunter
 			else {
-				m.Items.equip(::Const.World.Common.pickArmor([[1, "thick_tunic"]]));
+				m.Items.equip(::Legends.Items.pickArmor([[1, "thick_tunic"]]));
 
 				if (::Math.rand(1, 100) <= 66)
-					m.Items.equip(::Const.World.Common.pickHelmet([[1, "witchhunter_hat"],[6, "hood"]]));
+					m.Items.equip(::Legends.Items.pickHelmet([[1, "witchhunter_hat"],[6, "hood"]]));
 			}
 
 			return;
@@ -177,7 +174,6 @@
 		m.Skills.add(::new("scripts/skills/perks/perk_nimble"));
 		m.Skills.add(::new("scripts/skills/perks/perk_quick_hands"));
 		m.Skills.add(::new("scripts/skills/perks/perk_footwork"));
-		m.Skills.add(::new("scripts/skills/effects/legend_hunting_big_game"));
 
 		if (("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Legendary) { 
 			m.Skills.add(::new("scripts/skills/perks/perk_recover"));
@@ -195,8 +191,8 @@
 				m.Skills.addTreeOfEquippedWeapon(5);
 		}
 
-		m.Items.equip(::Const.World.Common.pickArmor([[1, "padded_leather"],[2, "werewolf_hide_armor"],[2, "mail_shirt"]]));
-		m.Items.equip(::Const.World.Common.pickHelmet([[3, "witchhunter_hat"],[2, "hood"]]));
+		m.Items.equip(::Legends.Items.pickArmor([[1, "padded_leather"],[2, "werewolf_hide_armor"],[2, "mail_shirt"]]));
+		m.Items.equip(::Legends.Items.pickHelmet([[3, "witchhunter_hat"],[2, "hood"]]));
 	}
 
 })

@@ -11,7 +11,7 @@ this.nggh_mod_world_cursed_badly_effect <- ::inherit("scripts/skills/effects_wor
 	
 	function getDescription()
 	{
-		return this.m.Description + "The effect will be weakened as time passes but you need to make sure the next ritual is succeeded or there will be an even worse fate awaits you.";
+		return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_world_cursed_badly_effect.Text, this.m.Description);
 	}
 
 	function getTooltip()
@@ -33,7 +33,7 @@ this.nggh_mod_world_cursed_badly_effect <- ::inherit("scripts/skills/effects_wor
 				id = 13,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-" + penalty + "%[/color] Resolve"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_world_cursed_badly_effect.Tooltip1, ::Const.UI.Color.NegativeValue, penalty)
 			},
 		];
 		
@@ -44,13 +44,13 @@ this.nggh_mod_world_cursed_badly_effect <- ::inherit("scripts/skills/effects_wor
 					id = 16,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can\'t use Captive Charm[/color]"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_world_cursed_badly_effect.Tooltip2, ::Const.UI.Color.NegativeValue)
 				},
 				{
 					id = 10,
 					type = "text",
 					icon = "ui/icons/morale.png",
-					text = "Will start combat at wavering morale"
+					text = ::Nggh_MagicConcept.Strings.nggh_mod_world_cursed_badly_effect.Tooltip3
 				},
 			]);
 		}

@@ -3,7 +3,7 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "Release a cloud of noxious gasses that suffocates living beings. The cloud lasts for at least 3 rounds.";
+		m.Description = ::Nggh_MagicConcept.Strings.miasma_skill.Description;
 		m.Icon = "skills/active_101.png";
 		m.IconDisabled = "skills/active_101_sw.png";
 		m.Order =  ::Const.SkillOrder.UtilityTargeted + 3;
@@ -23,13 +23,13 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Has a range of [color=" +  ::Const.UI.Color.PositiveValue + "]" + getMaxRange() + "[/color] tiles"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.miasma_skill.Tooltip1, ::Const.UI.Color.PositiveValue, getMaxRange())
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/damage_received.png",
-				text = "Deals [color=" + ::Const.UI.Color.DamageValue + "]5[/color] - [color=" + ::Const.UI.Color.DamageValue + "]10[/color] poison damage per turn"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.miasma_skill.Tooltip2, ::Const.UI.Color.DamageValue, ::Const.UI.Color.DamageValue)
 			}
 		]);
 

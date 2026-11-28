@@ -3,8 +3,8 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Name = "Godly Regeneration";
-		m.Description = "Such unimaginable scene unfolds before your eyes. Is this regeneration?";
+		m.Name = ::Nggh_MagicConcept.Strings.trickster_god_racial.Name;
+		m.Description = ::Nggh_MagicConcept.Strings.trickster_god_racial.Description;
 		m.Icon = "skills/status_effect_79.png";
 		m.IconMini = "status_effect_79_mini";
 		m.Type = ::Const.SkillType.Racial | ::Const.SkillType.StatusEffect;
@@ -31,7 +31,7 @@
 				id = 10,
 				type = "text",
 				icon = "ui/icons/days_wounded.png",
-				text = "Regenerates [color=" + ::Const.UI.Color.PositiveValue + "]6%[/color] of max health per turn"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.trickster_god_racial.Tooltip, ::Const.UI.Color.PositiveValue)
 			}
 		];
 	}

@@ -3,8 +3,8 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Name = "Webknecht Venom";
-		m.Description = "A giant spider is dangerous to play with, especially when it has deadly venom.";
+		m.Name = ::Nggh_MagicConcept.Strings.spider_racial.Name;
+		m.Description = ::Nggh_MagicConcept.Strings.spider_racial.Description;
 		m.Icon = "skills/status_effect_54.png";
 		m.IconMini = "status_effect_54_mini";
 		m.Type = ::Const.SkillType.Racial | ::Const.SkillType.StatusEffect;
@@ -36,13 +36,13 @@
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Inflicts [color=" + ::Const.UI.Color.DamageValue + "]" + poison + "[/color] poison damage per turn, for " + (getContainer().getActor().getCurrentProperties().IsSpecializedInDaggers ? 3 : 4) + " turns"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.spider_racial.Tooltip1, ::Const.UI.Color.DamageValue, poison, (getContainer().getActor().getCurrentProperties().IsSpecializedInDaggers ? 3 : 4))
 			},
 			{
 				id = 9,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Inflicts [color=" + ::Const.UI.Color.DamageValue + "]100%[/color] more direct damage against targets that are [color=" + ::Const.UI.Color.NegativeValue + "]Trapped[/color] in Web, Net, Vines"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.spider_racial.Tooltip2, ::Const.UI.Color.DamageValue, ::Const.UI.Color.NegativeValue)
 			}
 		];
 	}
@@ -62,7 +62,7 @@
 			if (m.SoundOnUse.len() != 0)
 				::Sound.play(::MSU.Array.rand(m.SoundOnUse), ::Const.Sound.Volume.RacialEffect * 1.5, _targetEntity.getPos());
 
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_targetEntity) + " is poisoned");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.spider_racial.Log, ::Const.UI.getColorizedEntityName(_targetEntity)));
 			spawnIcon("status_effect_54", _targetEntity.getTile());
 		}
 

@@ -6,7 +6,7 @@ this.nggh_mod_kraken_move_ensnared_skill <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.kraken_move_ensnared";
-		this.m.Name = "Drag";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_move_ensnared_skill.Name;
 		this.m.Description = "";
 		this.m.Icon = "skills/active_147.png";
 		this.m.Overlay = "active_147";
@@ -76,7 +76,7 @@ this.nggh_mod_kraken_move_ensnared_skill <- ::inherit("scripts/skills/skill", {
 
 		if (!_user.isHiddenToPlayer() || _targetTile.IsVisibleForPlayer)
 		{
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " is dragged towards certain death");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_move_ensnared_skill.Log, ::Const.UI.getColorizedEntityName(_user)));
 		}
 
 		if (isGhoul && _user.m.Size > 1)

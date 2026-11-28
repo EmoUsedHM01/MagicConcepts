@@ -3,11 +3,11 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Name = "Wolf Bite";
-		m.Description = "Ripping off your enemy face with your powerful wolf jaw. Do poorly against armor.";
-		m.KilledString = "Mangled";
+		m.Name = ::Nggh_MagicConcept.Strings.wolf_bite.Name;
+		m.Description = ::Nggh_MagicConcept.Strings.wolf_bite.Description;
+		m.KilledString = ::Nggh_MagicConcept.Strings.wolf_bite.KilledString;
 		m.Icon = "skills/active_71.png";
-		m.IconDisabled = "skills/active_71_sw.png";
+		m.IconDisabled = "skills/active_71_bw.png";
 	}
 
 	q.isIgnoredAsAOO <- function()

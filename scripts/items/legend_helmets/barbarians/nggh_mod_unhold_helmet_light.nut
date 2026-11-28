@@ -7,8 +7,8 @@ this.nggh_mod_unhold_helmet_light <- ::inherit("scripts/items/legend_helmets/leg
 		this.m.Variant = 2;
 		this.updateVariant();
 		this.m.ID = "armor.head.unhold_helmet_light";
-		this.m.Name = "Unhold Restrainting Headgear";
-		this.m.Description = "Barbarians of the north often use this to restraint captured unhold.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_helmet_light.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_helmet_light.Description;
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
 		this.m.HideHair = false;
@@ -31,7 +31,7 @@ this.nggh_mod_unhold_helmet_light <- ::inherit("scripts/items/legend_helmets/leg
 		this.m.Sprite = "bust_armored_unhold_head_" + variant;
 		this.m.SpriteDamaged = "bust_armored_unhold_head_" + variant;
 		this.m.SpriteCorpse = "bust_armored_unhold_head_" + variant + "_dead";
-		this.m.Icon = "helmets/inventory_armored_unhold_head_02.png";
+		this.m.Icon = "helmets/nggh_inventory_armored_unhold_head_02.png";
 	}
 
 	function getLootLayers()

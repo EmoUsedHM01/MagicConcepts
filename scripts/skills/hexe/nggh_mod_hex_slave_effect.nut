@@ -48,8 +48,8 @@ this.nggh_mod_hex_slave_effect <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "effects.hex_slave";
-		this.m.Name = "Hex";
-		this.m.KilledString = "Died from a hex";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_hex_slave_effect.Name;
+		this.m.KilledString = ::Nggh_MagicConcept.Strings.nggh_mod_hex_slave_effect.KilledString;
 		this.m.Icon = "skills/status_effect_84.png";
 		this.m.IconMini = "status_effect_84_mini";
 		this.m.SoundOnUse = [
@@ -66,7 +66,7 @@ this.nggh_mod_hex_slave_effect <- ::inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "This character has been cursed to feel the pain and receive all the wounds on behalf of someone. Be careful, as it could kill him. The effect will persist for another [color=" + ::Const.UI.Color.NegativeValue + "]1[/color] turn(s).";
+		return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hex_slave_effect.Text, ::Const.UI.Color.NegativeValue);
 	}
 
 	function getTooltip()

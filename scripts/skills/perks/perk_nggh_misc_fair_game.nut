@@ -5,7 +5,7 @@ this.perk_nggh_misc_fair_game <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.fair_game";
 		this.m.Name = ::Const.Strings.PerkName.NggHMiscFairGame;
 		this.m.Description = ::Const.Strings.PerkDescription.NggHMiscFairGame;
-		this.m.Icon = "ui/perks/perk_fair_game.png";
+		this.m.Icon = "ui/perks/nggh_perk_fair_game.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;
@@ -34,14 +34,14 @@ this.perk_nggh_misc_fair_game <- ::inherit("scripts/skills/skill", {
 			_hitInfo.DamageRegular *= 1.5;
 			_hitInfo.DamageArmor *= 1.5;
 			this.spawnIcon("status_effect_106", _targetEntity.getTile());
-			::Tactical.EventLog.logEx("It\'s a devastating hit (Chance: " + chance + ", Rolled: " + rolled + ")");
+			::Tactical.EventLog.logEx(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_misc_fair_game.Log1, chance, rolled));
 		}
 		else
 		{
 			_hitInfo.DamageRegular *= 0.5;
 			_hitInfo.DamageArmor *= 0.5;
 		    this.spawnIcon("status_effect_111", _targetEntity.getTile());
-		    ::Tactical.EventLog.logEx("It\'s a pathetic hit (Chance: " + chance + ", Rolled: " + rolled + ")");
+		    ::Tactical.EventLog.logEx(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_misc_fair_game.Log2, chance, rolled));
 		}
 	}
 

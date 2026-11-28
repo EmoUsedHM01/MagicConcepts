@@ -5,12 +5,17 @@ this.nggh_mod_player_orc <- ::inherit("scripts/entity/tactical/nggh_mod_inhuman_
 	},
 	function isBehemoth()
 	{
-		return this.getFlags().get("Type") == ::Const.EntityType.LegendOrcBehemoth;
+		return this.getOrcType() == ::Const.EntityType.LegendOrcBehemoth;
 	}
 
 	function isWarlord()
 	{
-		return this.getFlags().get("Type") == ::Const.EntityType.OrcWarlord;
+		return this.getOrcType() == ::Const.EntityType.OrcWarlord;
+	}
+
+	function getOrcType()
+	{
+		return ::Const.Orc.getBaseType(this.getFlags().get("Type"));
 	}
 
 	function getStrengthMult()
@@ -19,6 +24,12 @@ this.nggh_mod_player_orc <- ::inherit("scripts/entity/tactical/nggh_mod_inhuman_
 		{
 		case ::Const.EntityType.LegendOrcBehemoth:
 			return 7.0;
+
+		case ::Const.EntityType.LegendOrcTyrant:
+			return 3.5;
+
+		case ::Const.EntityType.LegendOrcMadBerserker:
+			return 2.5;
 
 		case ::Const.EntityType.LegendOrcElite:
 			return 2.75;
@@ -598,7 +609,7 @@ this.nggh_mod_player_orc <- ::inherit("scripts/entity/tactical/nggh_mod_inhuman_
 		else if (::Math.rand(1, 100) <= 1)
 			this.getBackground().addPerk(::Const.Perks.PerkDefs.NggHMiscChampion, 6);
 
-		if (!this.m.Skills.hasSkill("trait.legend_intensive_training_trait"))
+		if (!this.m.Skills.hasSkill("trait.legend_intensive_training"))
 			this.m.Skills.add(::new("scripts/skills/traits/legend_intensive_training_trait"));
 
 		this.getFlags().set("Type", _type);
@@ -710,7 +721,7 @@ this.nggh_mod_player_orc <- ::inherit("scripts/entity/tactical/nggh_mod_inhuman_
 		this.setSpriteOffset("status_rooted_back", this.getSpriteOffset("status_rooted"));
 		this.getSprite("status_rooted_back").Scale = this.getSprite("status_rooted").Scale;
 
-		switch(this.getFlags().get("Type"))
+		switch(this.getOrcType())
 		{
 		case ::Const.EntityType.LegendOrcBehemoth:
 			this.applyOrcBehemothSettings();
@@ -1198,7 +1209,7 @@ this.nggh_mod_player_orc <- ::inherit("scripts/entity/tactical/nggh_mod_inhuman_
 	
 	function assignRandomEquipment()
 	{
-		switch(this.getFlags().get("Type"))
+		switch(this.getOrcType())
 		{
 		case ::Const.EntityType.LegendOrcBehemoth:
 			this.assignOrcBehemothEquipment();
@@ -1297,7 +1308,7 @@ this.nggh_mod_player_orc <- ::inherit("scripts/entity/tactical/nggh_mod_inhuman_
 	{
 		if (_type == "body")
 		{
-			switch(this.getFlags().get("Type"))
+			switch(this.getOrcType())
 			{
 			case ::Const.EntityType.LegendOrcElite:
 			case ::Const.EntityType.OrcWarrior:
@@ -1318,7 +1329,7 @@ this.nggh_mod_player_orc <- ::inherit("scripts/entity/tactical/nggh_mod_inhuman_
 
 		if (_type == "head")
 		{
-			switch(this.getFlags().get("Type"))
+			switch(this.getOrcType())
 			{
 			case ::Const.EntityType.LegendOrcElite:
 			case ::Const.EntityType.OrcWarrior:

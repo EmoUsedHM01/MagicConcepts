@@ -5,9 +5,9 @@ this.nggh_mod_rune_repulsion <- ::inherit("scripts/items/legend_armor/legend_arm
 		this.legend_armor_upgrade.create();
 		this.m.ID = "legend_armor_upgrade.legend_rune_repulsion";
 		this.m.Type = ::Const.Items.ArmorUpgrades.Rune;
-		this.m.Name = "Armor Rune Sigil: Repulsion";
-		this.m.Description = "An inscribed rock that can be attached to a character\'s armor.";
-		this.m.ArmorDescription = "Includes An inscribed rock that can see people flying for hitting you.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_rune_repulsion.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_rune_repulsion.Description;
+		this.m.ArmorDescription = ::Nggh_MagicConcept.Strings.nggh_mod_rune_repulsion.ArmorDescription;
 		this.m.Icon = "rune_sigils/rune_stone_3.png";
 		this.m.IconLarge = this.m.Icon;
 		this.m.OverlayIcon = "layers/glow_runed_icon.png";
@@ -30,7 +30,7 @@ this.nggh_mod_rune_repulsion <- ::inherit("scripts/items/legend_armor/legend_arm
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "This item has the power of the rune sigil of Repulsion:\n[color=" + ::Const.UI.Color.PositiveValue + "]50%[/color] to knock back your attacker. [color=" + ::Const.UI.Color.PositiveValue + "]Immune[/color] to knockbacks and grabs."
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rune_repulsion.Tooltip, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue)
 		});
 		return result;
 	}
@@ -41,7 +41,7 @@ this.nggh_mod_rune_repulsion <- ::inherit("scripts/items/legend_armor/legend_arm
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "This item has the power of the rune sigil of Repulsion:\n[color=" + ::Const.UI.Color.PositiveValue + "]50%[/color] to knock back your attacker. [color=" + ::Const.UI.Color.PositiveValue + "]Immune[/color] to knockbacks and grabs."
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rune_repulsion.Tooltip, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue)
 		});
 	}
 

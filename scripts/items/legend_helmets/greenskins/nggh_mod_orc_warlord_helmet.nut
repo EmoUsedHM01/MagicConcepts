@@ -7,8 +7,8 @@ this.nggh_mod_orc_warlord_helmet <- ::inherit("scripts/items/legend_helmets/lege
 		this.m.Variant = 1;
 		this.updateVariant();
 		this.m.ID = "armor.head.orc_warlord_helmet";
-		this.m.Name = "Warlord Battle Helm";
-		this.m.Description = "A makeshift helmet made out of looted armors from the toughest opponents that the owner of this helmet has fought.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_orc_warlord_helmet.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_orc_warlord_helmet.Description;
 		this.m.ShowOnCharacter = true;
 		this.m.ImpactSound = ::Const.Sound.ArmorHalfplateImpact;
 		this.m.InventorySound = this.m.ImpactSound;
@@ -25,7 +25,7 @@ this.nggh_mod_orc_warlord_helmet <- ::inherit("scripts/items/legend_helmets/lege
 		this.m.Sprite = "bust_orc_04_helmet_0" + this.m.Variant;
 		this.m.SpriteDamaged = "bust_orc_04_helmet_0" + this.m.Variant + "_damaged";
 		this.m.SpriteCorpse = "bust_orc_04_helmet_0" + this.m.Variant + "_dead";
-		this.m.Icon = "helmets/inventory_orc_04_helmet_01.png";
+		this.m.Icon = "helmets/nggh_inventory_orc_04_helmet_01.png";
 	}
 
 	function onEquip()

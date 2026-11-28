@@ -5,8 +5,8 @@ this.nggh_mod_nacho_eat_effect <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "effects.nacho_eat";
-		this.m.Name = "Strengthen";
-		this.m.Icon = "ui/perks/perk_energize_meal.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_nacho_eat_effect.Name;
+		this.m.Icon = "ui/perks/nggh_perk_energize_meal.png";
 		this.m.IconMini = "perk_energize_meal_mini";
 		this.m.Overlay = "perk_energize_meal";
 		this.m.Type = ::Const.SkillType.StatusEffect;
@@ -17,7 +17,7 @@ this.nggh_mod_nacho_eat_effect <- ::inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "Delicious! This meal has given this character a healthier body for [color=" + ::Const.UI.Color.PositiveValue + "]" + this.m.TurnsLeft + "[/color] more turn(s). This effect can be stacked.";
+		return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_nacho_eat_effect.Text, ::Const.UI.Color.PositiveValue, this.m.TurnsLeft);
 	}
 
 	function onAdded()
@@ -42,19 +42,19 @@ this.nggh_mod_nacho_eat_effect <- ::inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+25%[/color] Attack Damage"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_nacho_eat_effect.Tooltip1, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/fatigue.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+5[/color] Fatigue Recovery per turn"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_nacho_eat_effect.Tooltip2, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+10[/color] Resolve"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_nacho_eat_effect.Tooltip3, ::Const.UI.Color.PositiveValue)
 			},
 		];
 	}

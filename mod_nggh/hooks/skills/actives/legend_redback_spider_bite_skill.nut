@@ -3,9 +3,9 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "A spider bite that can leave nasty wounds. Deal more damage to target get entangled in web or any kind of ensnare.";
+		m.Description = ::Nggh_MagicConcept.Strings.legend_redback_spider_bite_skill.Description;
 		m.Icon = "skills/active_115.png";
-		m.IconDisabled = "skills/active_115_sw.png";
+		m.IconDisabled = "skills/nggh_active_115_sw.png";
 		m.InjuriesOnBody = ::Const.Injury.CuttingAndPiercingBody;
 		m.InjuriesOnHead = ::Const.Injury.CuttingAndPiercingHead;
 	}

@@ -3,9 +3,9 @@ this.nggh_mod_kraken_change_tentacle_mode_all <- ::inherit("scripts/skills/skill
 	function create()
 	{
 		this.m.ID = "actives.kraken_change_tentacle_mode_all";
-		this.m.Name = "Change Tentacle Mode (All)";
-		this.m.Description = "Switching between the Ensnaring and Attacking modes of all tentacles on the map.";
-		this.m.Icon = "skills/active_change_tentacle_mode_all.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_change_tentacle_mode_all.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_change_tentacle_mode_all.Description;
+		this.m.Icon = "skills/nggh_active_change_tentacle_mode_all.png";
 		this.m.Type = ::Const.SkillType.Active;
 		this.m.Order = ::Const.SkillOrder.Last + 2;
 		this.m.IsSerialized = false;

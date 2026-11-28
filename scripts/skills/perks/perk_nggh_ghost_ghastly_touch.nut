@@ -5,7 +5,7 @@ this.perk_nggh_ghost_ghastly_touch <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.ghost_ghastly_touch";
 		this.m.Name = ::Const.Strings.PerkName.NggHGhostGhastlyTouch;
 		this.m.Description = ::Const.Strings.PerkDescription.NggHGhostGhastlyTouch;
-		this.m.Icon = "ui/perks/perk_ghost_ghastly_touch.png";
+		this.m.Icon = "ui/perks/nggh_perk_ghost_ghastly_touch.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;

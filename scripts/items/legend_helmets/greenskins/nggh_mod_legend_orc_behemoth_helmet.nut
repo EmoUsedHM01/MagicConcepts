@@ -7,8 +7,8 @@ this.nggh_mod_legend_orc_behemoth_helmet <- ::inherit("scripts/items/legend_helm
 		this.m.Variant = 1;
 		this.updateVariant();
 		this.m.ID = "armor.head.legend_orc_behemoth_helmet";
-		this.m.Name = "Behemoth Helmet";
-		this.m.Description = "A giant helmet make for the toughest, the most badass champion.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_legend_orc_behemoth_helmet.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_legend_orc_behemoth_helmet.Description;
 		this.m.ShowOnCharacter = true;
 		this.m.ImpactSound = ::Const.Sound.ArmorHalfplateImpact;
 		this.m.InventorySound = this.m.ImpactSound;
@@ -25,7 +25,7 @@ this.nggh_mod_legend_orc_behemoth_helmet <- ::inherit("scripts/items/legend_helm
 		this.m.Sprite = "legend_orc_behemoth_helmet_01";
 		this.m.SpriteDamaged = "legend_orc_behemoth_helmet_01_damaged";
 		this.m.SpriteCorpse = "legend_orc_behemoth_helmet_01_dead";
-		this.m.Icon = "helmets/inventory_legend_orc_behemoth_helmet_01.png";
+		this.m.Icon = "helmets/nggh_inventory_legend_orc_behemoth_helmet_01.png";
 	}
 
 	function onEquip()

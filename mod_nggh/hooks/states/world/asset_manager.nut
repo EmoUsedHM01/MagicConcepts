@@ -74,5 +74,14 @@
 			}
 		}
 	}
-	
+
+	q.updateLook = @(__original) function( _updateTo = -1 )
+	{
+		__original(_updateTo);
+		local origin = getOrigin();
+
+		if (origin != null && (origin.getID() == "scenario.hexe" || origin.getID() == "scenario.kraken"))
+			origin.updateLook();
+	}
+
 });

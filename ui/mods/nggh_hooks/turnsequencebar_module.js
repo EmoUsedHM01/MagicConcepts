@@ -45,7 +45,7 @@ ws_turnsequencebar_module.mMagicStatsRows =
 {
     MagicPoints:
     {
-        ImagePath: Path.GFX + 'ui/icons/magic_point.png',
+        ImagePath: Path.GFX + 'ui/icons/nggh_magic_point.png',
         StyleName: 'magic-points',
         TooltipId: TooltipIdentifier.CharacterStats.Hitpoints,
         Row: null,

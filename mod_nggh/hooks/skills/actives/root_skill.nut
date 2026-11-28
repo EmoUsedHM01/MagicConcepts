@@ -3,9 +3,9 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "Unleash roots from the ground to ensnare your foes. Fatigue and AP costs reduced while raining and with staff mastery. ";
+		m.Description = ::Nggh_MagicConcept.Strings.root_skill.Description;
 		m.Icon = "skills/active_70.png";
-		m.IconDisabled = "skills/active_70_sw.png";
+		m.IconDisabled = "skills/nggh_active_70_sw.png";
 	}
 
 	q.onAdded <- function()
@@ -22,19 +22,19 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Has a range of [color=" + ::Const.UI.Color.PositiveValue + "]" + getMaxRange() + "[/color] tiles"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.root_skill.Tooltip1, ::Const.UI.Color.PositiveValue, getMaxRange())
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Can hit up to 7 targets"
+				text = ::Nggh_MagicConcept.Strings.root_skill.Tooltip2
 			},
 			{
 				id = 9,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Trapped targets in Vines"
+				text = ::Nggh_MagicConcept.Strings.root_skill.Tooltip3
 			}
 		]);
 		return ret;

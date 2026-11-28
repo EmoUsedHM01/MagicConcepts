@@ -6,9 +6,9 @@
 	{
 		__original();
 		m.Order = ::Const.SkillOrder.Any;
-		m.Description = "A fearsome howl that boosts the fighting spirit of its pack members.";
+		m.Description = ::Nggh_MagicConcept.Strings.legend_white_wolf_howl_skill.Description;
 		m.Icon = "skills/active_22.png";
-		m.IconDisabled = "skills/active_22_sw.png";
+		m.IconDisabled = "skills/nggh_active_22_sw.png";
 		m.FatigueCost = 35;
 		m.MaxRange = 4;
 	}
@@ -21,7 +21,7 @@
 			id = 6,
 			type = "text",
 			icon = "ui/icons/vision.png",
-			text = "Has an effective range of [color=" + ::Const.UI.Color.PositiveValue + "]" + getMaxRange() + "[/color] tiles radius"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_white_wolf_howl_skill.Tooltip1, ::Const.UI.Color.PositiveValue, getMaxRange())
 		});
 
 		if (m.IsSpent)
@@ -29,7 +29,7 @@
 				id = 8,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can only be used once per battle[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_white_wolf_howl_skill.Tooltip2, ::Const.UI.Color.NegativeValue)
 			});
 
 		return ret;

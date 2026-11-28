@@ -13,10 +13,10 @@ this.nggh_mod_patting_skill <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.patting";
-		this.m.Name = "Petting";
-		this.m.Description = "An indescribable nice pat, you can feel the love deep inside and want to be petted more and more. Just kidding!!! This is a dangerous mental attack that can distract or incapacitate anyone unlucky enough to fall for its trick unless your head is crushed by its memetic power first.";
-		this.m.Icon = "skills/patting_skill.png";
-		this.m.IconDisabled = "skills/patting_skill_sw.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_patting_skill.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_patting_skill.Description;
+		this.m.Icon = "skills/nggh_patting_skill.png";
+		this.m.IconDisabled = "skills/nggh_patting_skill_sw.png";
 		this.m.Overlay = "patting_skill";
 		this.m.SoundOnUse = ::Const.Sound.JesterImpact;
 		this.m.Type = ::Const.SkillType.Active;
@@ -45,7 +45,7 @@ this.nggh_mod_patting_skill <- ::inherit("scripts/skills/skill", {
 			id = 9,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Has a [color=" + ::Const.UI.Color.PositiveValue + "]100%[/color] chance to hit the head"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_patting_skill.Tooltip1, ::Const.UI.Color.PositiveValue)
 		});
 		
 		if (this.getContainer().getActor().getCurrentProperties().IsSpecializedInHammers)
@@ -53,14 +53,14 @@ this.nggh_mod_patting_skill <- ::inherit("scripts/skills/skill", {
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Has a [color=" + ::Const.UI.Color.PositiveValue + "]50%[/color] chance to distract on a hit"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_patting_skill.Tooltip2, ::Const.UI.Color.PositiveValue)
 			});
 		else
 			ret.push({
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Has a [color=" + ::Const.UI.Color.PositiveValue + "]" + this.m.StunChance + "%[/color] chance to distract on a hit"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_patting_skill.Tooltip3, ::Const.UI.Color.PositiveValue, this.m.StunChance)
 			});
 
 		return ret;
@@ -97,7 +97,7 @@ this.nggh_mod_patting_skill <- ::inherit("scripts/skills/skill", {
 				target.getSkills().add(::new("scripts/skills/effects/distracted_effect"));
 
 				if (!_user.isHiddenToPlayer() && (_targetTile.IsVisibleForPlayer))
-					::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_targetTile.getEntity()) + " is distracted due to the pet");
+					::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_patting_skill.Log, ::Const.UI.getColorizedEntityName(_targetTile.getEntity())));
 			}
 		}
 
@@ -132,14 +132,14 @@ this.nggh_mod_patting_skill <- ::inherit("scripts/skills/skill", {
 		local actor = this.getContainer().getActor();
 
 		if (this.m.Hit == 0 && this.m.Count > 0)
-			actor.worsenMood(1.0, "They dodged all my head pats");
+			actor.worsenMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_patting_skill.Text1);
 		else if (this.m.Hit == 0)
-			actor.worsenMood(0.2, "Can\'t give any head pat in this battle");
+			actor.worsenMood(0.2, ::Nggh_MagicConcept.Strings.nggh_mod_patting_skill.Text2);
 		else
-			actor.improveMood(0.2, "Just pet someone in last ballte");
+			actor.improveMood(0.2, ::Nggh_MagicConcept.Strings.nggh_mod_patting_skill.Text3);
 
 		if (this.m.Kill != 0)
-			actor.improveMood(0.2, "I just killed someone with my head pat");
+			actor.improveMood(0.2, ::Nggh_MagicConcept.Strings.nggh_mod_patting_skill.Text4);
 	}
 
 	function onTargetHit( _skill, _targetEntity, _bodyPart, _damageInflictedHitpoints, _damageInflictedArmor )

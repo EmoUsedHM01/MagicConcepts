@@ -10,10 +10,10 @@ this.nggh_mod_nacho_vomit_skill <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.nacho_vomit";
-		this.m.Name = "Throw Up";
-		this.m.Description = "Time to look back what i ate this morning. Uwwwww Owhwhwhwh! Looks better than i thought.";
-		this.m.Icon = "skills/active_nacho_vomit.png";
-		this.m.IconDisabled = "skills/active_nacho_vomit_sw.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_nacho_vomit_skill.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_nacho_vomit_skill.Description;
+		this.m.Icon = "skills/active_103.png";
+		this.m.IconDisabled = "skills/nggh_active_nacho_vomit_sw.png";
 		this.m.Overlay = "active_nacho_vomit";
 		this.m.SoundOnHit = [
 			"sounds/enemies/swallow_whole_01.wav",
@@ -68,7 +68,7 @@ this.nggh_mod_nacho_vomit_skill <- ::inherit("scripts/skills/skill", {
 					id = 6,
 					type = "text",
 					icon = "ui/tooltips/warning.png",
-					text = "[color=" + ::Const.UI.Color.NegativeValue + "]Don\'t have anything inside your belly[/color]"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_nacho_vomit_skill.Tooltip1, ::Const.UI.Color.NegativeValue)
 				}
 			]);
 		}
@@ -80,7 +80,7 @@ this.nggh_mod_nacho_vomit_skill <- ::inherit("scripts/skills/skill", {
 					id = 6,
 					type = "text",
 					icon = "ui/tooltips/warning.png",
-					text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can not be used in " + this.m.Cooldown + " turn(s)[/color]"
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_nacho_vomit_skill.Tooltip2, ::Const.UI.Color.NegativeValue, this.m.Cooldown)
 				}
 			]);
 		}
@@ -124,7 +124,7 @@ this.nggh_mod_nacho_vomit_skill <- ::inherit("scripts/skills/skill", {
 			return false;
 
 		if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer)
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " throws up " + ::Const.UI.getColorizedEntityName(e) + " out.");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_nacho_vomit_skill.Log, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(e)));
 
 		local skill = this.getContainer().getSkillByID("actives.swallow_whole");
 

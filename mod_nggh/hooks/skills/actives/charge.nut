@@ -3,9 +3,9 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "Throw yourself at the enemies and slam at them with your hugemungus body.";
+		m.Description = ::Nggh_MagicConcept.Strings.charge.Description;
 		m.Icon = "skills/active_52.png";
-		m.IconDisabled = "skills/active_52_sw.png";
+		m.IconDisabled = "skills/nggh_active_52_sw.png";
 	}
 
 	q.onAdded <- function()
@@ -31,13 +31,13 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Has a range of [color=" + ::Const.UI.Color.PositiveValue + "]" + getMaxRange() + "[/color] tiles"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charge.Tooltip1, ::Const.UI.Color.PositiveValue, getMaxRange())
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Has a [color=" + ::Const.UI.Color.PositiveValue + "]100%[/color] chance to stun"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charge.Tooltip2, ::Const.UI.Color.PositiveValue)
 			}
 		])
 
@@ -46,7 +46,7 @@
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can only be used once per turn[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charge.Tooltip3, ::Const.UI.Color.NegativeValue)
 			});
 
 		return ret;

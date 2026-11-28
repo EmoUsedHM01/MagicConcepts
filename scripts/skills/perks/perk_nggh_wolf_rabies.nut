@@ -7,7 +7,7 @@ this.perk_nggh_wolf_rabies <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.rabies";
 		this.m.Name = ::Const.Strings.PerkName.NggHWolfRabies;
 		this.m.Description = ::Const.Strings.PerkDescription.NggHWolfRabies;
-		this.m.Icon = "ui/perks/perk_enrage_wolf.png";
+		this.m.Icon = "skills/status_effect_06.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;
@@ -51,7 +51,7 @@ this.perk_nggh_wolf_rabies <- ::inherit("scripts/skills/skill", {
 			b.Initiative += 25;
 		}
 		
-		actor.setName("Frenzied " + actor.getNameOnly());
+		actor.setName(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.perk_nggh_wolf_rabies.Text, actor.getNameOnly()));
 		actor.getFlags().add("frenzy");
 		actor.setDirty(true);
 		this.m.IsNew = true;

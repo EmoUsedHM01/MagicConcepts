@@ -42,8 +42,8 @@ nggh_mod_RSH_shielding <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		::Legends.Effects.onCreate(this, ::Legends.Effect.NgGHRshShielding);
-		m.Description = "An invisible magical barrier that can protect you from most physical attacks.";
-		m.Icon = "skills/effect_mc_02.png";
+		m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_RSH_shielding.Description;
+		m.Icon = "skills/nggh_effect_mc_02.png";
 		m.IconMini = "effect_mc_02_mini";
 		m.Overlay = "effect_mc_02";
 		m.Type = ::Const.SkillType.StatusEffect;
@@ -82,7 +82,7 @@ nggh_mod_RSH_shielding <- ::inherit("scripts/skills/skill", {
 				id = 5,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "The Barrier needs [color=" + ::Const.UI.Color.PositiveValue + "]" + m.Cooldown + "[/color] turn(s) to start repairing itself."
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_RSH_shielding.Tooltip, ::Const.UI.Color.PositiveValue, m.Cooldown)
 			});
 		}
 		
@@ -135,14 +135,14 @@ nggh_mod_RSH_shielding <- ::inherit("scripts/skills/skill", {
 			_hitInfo.DamageFatigue = 0;
 			_hitInfo.DamageDirect = 0.0;
 			this.setHitpoints(-overflow);
-			::Tactical.EventLog.log(this.getName() + " absorbs [b]" + damage + "[/b] damage");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_RSH_shielding.Log1, this.getName(), damage));
 		}
 		else {
 			_hitInfo.DamageRegular = ::Math.max(1, overflow);
 			_hitInfo.DamageArmor = _hitInfo.DamageRegular;
 
 			if (this.getHitpoints() > 0)
-				::Tactical.EventLog.log(this.getName() + " absorbs [b]" + this.getHitpoints() + "[/b] damage");
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_RSH_shielding.Log1, this.getName(), this.getHitpoints()));
 
 			shieldBreak = true;
 		}
@@ -156,7 +156,7 @@ nggh_mod_RSH_shielding <- ::inherit("scripts/skills/skill", {
 		this.setHitpoints(0);
 		m.IsRegenerate = true;
 		m.Cooldown = 3;
-		::Tactical.EventLog.log(this.getName() + " is broken");
+		::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_RSH_shielding.Log2, this.getName()));
 	}
 	
 	function onTurnEnd()
@@ -177,7 +177,7 @@ nggh_mod_RSH_shielding <- ::inherit("scripts/skills/skill", {
 			
 			if (!actor.isHiddenToPlayer() && HitPointsAdded != 0) {
 				this.spawnIcon("status_effect_322a", this.getContainer().getActor().getTile());
-				::Tactical.EventLog.log(this.getName() + " restores " + HitPointsAdded + " hitpoints");
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_RSH_shielding.Log3, this.getName(), HitPointsAdded));
 			}
 		}
 	}

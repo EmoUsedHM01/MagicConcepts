@@ -3,11 +3,11 @@ this.nggh_mod_unhold_hand_to_hand <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.unhold_hand_to_hand";
-		this.m.Name = "Hand-to-Hand Attack";
-		this.m.Description = "Use your limbs to inflict damage on your enemy. Damage depends on training.";
-		this.m.KilledString = "Smashed";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_hand_to_hand.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_hand_to_hand.Description;
+		this.m.KilledString = ::Nggh_MagicConcept.Strings.nggh_mod_unhold_hand_to_hand.KilledString;
 		this.m.Icon = "skills/active_112.png";
-		this.m.IconDisabled = "skills/active_112_sw.png";
+		this.m.IconDisabled = "skills/nggh_active_112_sw.png";
 		this.m.Overlay = "active_112";
 		this.m.SoundOnHit = [
 			"sounds/enemies/unhold_swipe_hit_01.wav",
@@ -56,7 +56,7 @@ this.nggh_mod_unhold_hand_to_hand <- ::inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/hitchance.png",
-				text = "Has [color=" + ::Const.UI.Color.PositiveValue + "]+5%[/color] chance to hit"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_hand_to_hand.Tooltip1, ::Const.UI.Color.PositiveValue)
 			});
 		}
 
@@ -64,7 +64,7 @@ this.nggh_mod_unhold_hand_to_hand <- ::inherit("scripts/skills/skill", {
 			id = 6,
 			type = "text",
 			icon = "ui/icons/hitchance.png",
-			text = "Has [color=" + ::Const.UI.Color.NegativeValue + "]100%[/color] to stagger target"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_hand_to_hand.Tooltip2, ::Const.UI.Color.NegativeValue)
 		});
 
 		return ret;
@@ -118,7 +118,7 @@ this.nggh_mod_unhold_hand_to_hand <- ::inherit("scripts/skills/skill", {
 		_target.getSkills().add(::new("scripts/skills/effects/staggered_effect"));
 
 		if (!_user.isHiddenToPlayer() && _target.getTile().IsVisibleForPlayer)
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has staggered " + ::Const.UI.getColorizedEntityName(_target) + " for one turn");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_unhold_hand_to_hand.Log, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(_target)));
 	}
 
 });

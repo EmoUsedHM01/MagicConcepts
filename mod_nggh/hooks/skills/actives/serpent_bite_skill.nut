@@ -3,10 +3,10 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "A bite from a giant snake can be painful for a \"little\" bit.";
-		m.KilledString = "Bitten to bits";
+		m.Description = ::Nggh_MagicConcept.Strings.serpent_bite_skill.Description;
+		m.KilledString = ::Nggh_MagicConcept.Strings.serpent_bite_skill.KilledString;
 		m.Icon = "skills/active_196.png";
-		m.IconDisabled = "skills/active_196_sw.png";
+		m.IconDisabled = "skills/nggh_active_196_sw.png";
 		m.ChanceDisembowel = 25;
 	}
 
@@ -19,7 +19,7 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Has a range of [color=" + ::Const.UI.Color.PositiveValue + "]" + getMaxRange() + "[/color] tiles"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.serpent_bite_skill.Tooltip, ::Const.UI.Color.PositiveValue, getMaxRange())
 			});
 
 		return ret;

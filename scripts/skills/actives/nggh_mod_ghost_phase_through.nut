@@ -3,10 +3,10 @@ this.nggh_mod_ghost_phase_through <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.ghost_phase";
-		this.m.Name = "Phase Through";
-		this.m.Description = "Flying in a straight line, passing through any living being in your way while dealing small damage to said victim. May cause distraction.";
-		this.m.Icon = "skills/active_ghost_phase.png";
-		this.m.IconDisabled = "skills/PiercingBoltSkill_bw.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_ghost_phase_through.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_ghost_phase_through.Description;
+		this.m.Icon = "skills/nggh_active_ghost_phase.png";
+		this.m.IconDisabled = "skills/legend_piercing_bolt_bw.png";
 		this.m.Overlay = "active_ghost_phase";
 		this.m.SoundOnUse = [
 			"sounds/enemies/ghost_death_01.wav",
@@ -43,19 +43,19 @@ this.nggh_mod_ghost_phase_through <- ::inherit("scripts/skills/skill", {
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Has a range of [color=" + ::Const.UI.Color.PositiveValue + "]" + this.getMaxRange() + "[/color] tiles"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_ghost_phase_through.Tooltip1, ::Const.UI.Color.PositiveValue, this.getMaxRange())
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Deal damage to any entity you have passed through"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_ghost_phase_through.Tooltip2
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Completely ignores armor"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_ghost_phase_through.Tooltip3
 			}
 		]);
 

@@ -19,8 +19,8 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Name = "Rock Unhold Regeneration";
-		m.Description = "Unholds have unbelievable regeneration that no other creature can match. It can easily regrow a missing limb within hours. This one has an especially resilient skin like a set of armor.";
+		m.Name = ::Nggh_MagicConcept.Strings.legend_rock_unhold_racial.Name;
+		m.Description = ::Nggh_MagicConcept.Strings.legend_rock_unhold_racial.Description;
 		m.Icon = "skills/status_effect_79.png";
 		m.IconMini = "status_effect_79_mini";
 		//m.RecoverMult = !::Nggh_MagicConcept.Mod.ModSettings.getSetting("balance_mode").getValue() ? 10 : 3;
@@ -53,31 +53,31 @@
 				id = 10,
 				type = "text",
 				icon = "ui/icons/armor_body.png",
-				text = "Regenerates [color=" + ::Const.UI.Color.PositiveValue + "]" + getRecoverMult() + "%[/color] of max armor per turn"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_rock_unhold_racial.Tooltip1, ::Const.UI.Color.PositiveValue, getRecoverMult())
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/days_wounded.png",
-				text = "Regenerates [color=" + ::Const.UI.Color.PositiveValue + "]" + ::Math.floor(getRecoverMult() * 1.5) + "%[/color] of max health per turn"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_rock_unhold_racial.Tooltip2, ::Const.UI.Color.PositiveValue, ::Math.floor(getRecoverMult() * 1.5))
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/tooltips/negative.png",
-				text = "Health regeneration is stopped while being under the effect of [color=" + ::Const.UI.Color.NegativeValue + "]Poisoned[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_rock_unhold_racial.Tooltip3, ::Const.UI.Color.NegativeValue)
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Is [color=" + ::Const.UI.Color.PositiveValue + "]resistant[/color] against piercing, cutting or burning damage"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_rock_unhold_racial.Tooltip4, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Is [color=" + ::Const.UI.Color.NegativeValue + "]vulnerable[/color] against blunt damage"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_rock_unhold_racial.Tooltip5, ::Const.UI.Color.NegativeValue)
 			}
 		];
 	}
@@ -117,8 +117,8 @@
 			if (m.SoundOnUse.len() != 0)
 				::Sound.play(::MSU.Array.rand(m.SoundOnUse), ::Const.Sound.Volume.RacialEffect * 1.25, actor.getPos());
 
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + " regenerated " + addedBodyArmor + " points of body armor");
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + " regenerated " + addedHeadArmor + " points of head armor");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_rock_unhold_racial.Log1, ::Const.UI.getColorizedEntityName(actor), addedBodyArmor));
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_rock_unhold_racial.Log2, ::Const.UI.getColorizedEntityName(actor), addedHeadArmor));
 			spawnIcon("status_effect_79", actor.getTile());
 		}
 	}

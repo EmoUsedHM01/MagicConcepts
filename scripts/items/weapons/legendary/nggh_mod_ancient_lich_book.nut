@@ -4,10 +4,10 @@ this.nggh_mod_ancient_lich_book <- ::inherit("scripts/items/weapons/weapon", {
 	{
 		this.weapon.create();
 		this.m.ID = "weapon.nggh_ancient_lich_book";
-		this.m.Name = "The Black Book";
-		this.m.Description = "An old and eerie looking tome with a fleshen cover. Its pages are filled with inscrutable writing and mysterious drawings that you can\'t begin to understand. The longer you look at the book, the more uneasy it makes you feel. Perhaps someone with more knowledge in ancient languages could make some sense of it.";
-		this.m.IconLarge = "tools/ancient_lich_book.png";
-		this.m.Icon = "tools/ancient_lich_book_70x70.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_ancient_lich_book.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_ancient_lich_book.Description;
+		this.m.IconLarge = "tools/nggh_ancient_lich_book.png";
+		this.m.Icon = "tools/nggh_ancient_lich_book_70x70.png";
 		this.m.WeaponType = ::Const.Items.WeaponType.MagicStaff;
 		this.m.SlotType = ::Const.ItemSlot.Mainhand;
 		this.m.BlockedSlotType = ::Const.ItemSlot.Offhand;
@@ -31,7 +31,7 @@ this.nggh_mod_ancient_lich_book <- ::inherit("scripts/items/weapons/weapon", {
 			id = 64,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Contains forbidden knowledge of the ancient"
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_ancient_lich_book.Tooltip
 		});
 
 		foreach (i, a in result )

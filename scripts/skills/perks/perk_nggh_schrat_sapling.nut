@@ -12,7 +12,7 @@ perk_nggh_schrat_sapling <- ::inherit("scripts/skills/skill", {
 		m.ID = "perk.sapling";
 		m.Name = ::Const.Strings.PerkName.NggHSchratSapling;
 		m.Description = ::Const.Strings.PerkDescription.NggHSchratSapling;
-		m.Icon = "ui/perks/perk_sapling.png";
+		m.Icon = "ui/perks/nggh_perk_sapling.png";
 		m.Type = ::Const.SkillType.Perk;
 		m.Order = ::Const.SkillOrder.Perk;
 		m.IsActive = false;

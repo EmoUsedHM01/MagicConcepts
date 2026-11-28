@@ -3,7 +3,7 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "Raise a corpse back to life as an undead, faithfully follows your bidding.";
+		m.Description = ::Nggh_MagicConcept.Strings.raise_undead.Description;
 		m.IconDisabled = "skills/active_26_sw.png";
 	}
 

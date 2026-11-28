@@ -3,8 +3,8 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "This character doesn\'t have an actual body or a definite form. Making it extremely hard to land on a hit.";
-		m.Icon = "skills/racial_ghost.png";
+		m.Description = ::Nggh_MagicConcept.Strings.ghost_racial.Description;
+		m.Icon = "skills/nggh_racial_ghost.png";
 		m.IconMini = "racial_ghost_mini";
 		m.Type = ::Const.SkillType.Racial | ::Const.SkillType.StatusEffect;
 		m.Order = ::Const.SkillOrder.First + 1;

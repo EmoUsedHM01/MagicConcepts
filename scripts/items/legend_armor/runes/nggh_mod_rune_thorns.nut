@@ -5,9 +5,9 @@ this.nggh_mod_rune_thorns <- ::inherit("scripts/items/legend_armor/legend_armor_
 		this.legend_armor_upgrade.create();
 		this.m.ID = "legend_armor_upgrade.legend_rune_thorns";
 		this.m.Type = ::Const.Items.ArmorUpgrades.Rune;
-		this.m.Name = "Armor Rune Sigil: Thorns";
-		this.m.Description = "An inscribed rock that can be attached to a character\'s armor.";
-		this.m.ArmorDescription = "Includes An inscribed rock that can punish those put a dent to your armor.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_rune_thorns.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_rune_thorns.Description;
+		this.m.ArmorDescription = ::Nggh_MagicConcept.Strings.nggh_mod_rune_thorns.ArmorDescription;
 		this.m.Icon = "rune_sigils/rune_stone_3.png";
 		this.m.IconLarge = this.m.Icon;
 		this.m.OverlayIcon = "layers/glow_runed_icon.png";
@@ -30,7 +30,7 @@ this.nggh_mod_rune_thorns <- ::inherit("scripts/items/legend_armor/legend_armor_
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "This item has the power of the rune sigil of Thorns:\n[color=" + ::Const.UI.Color.PositiveValue + "]+25%[/color] Damage taken to armor.\nReflect [color=" + ::Const.UI.Color.PositiveValue + "]35[/color]-[color=" + ::Const.UI.Color.PositiveValue + "]65%[/color] Damage taken to armor back to the attacker."
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rune_thorns.Tooltip, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue)
 		});
 		return result;
 	}
@@ -41,7 +41,7 @@ this.nggh_mod_rune_thorns <- ::inherit("scripts/items/legend_armor/legend_armor_
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "This item has the power of the rune sigil of Thorns:\n[color=" + ::Const.UI.Color.PositiveValue + "]+25%[/color] Damage taken to armor.\nReflect [color=" + ::Const.UI.Color.PositiveValue + "]35[/color]-[color=" + ::Const.UI.Color.PositiveValue + "]65%[/color] Damage taken to armor back to the attacker."
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rune_thorns.Tooltip, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue)
 		});
 	}
 

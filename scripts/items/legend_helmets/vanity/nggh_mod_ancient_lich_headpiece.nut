@@ -6,13 +6,13 @@ this.nggh_mod_ancient_lich_headpiece <- ::inherit("scripts/items/legend_helmets/
 		this.m.Type = ::Const.Items.HelmetUpgrades.Vanity;
 		this.m.ItemType = this.m.ItemType | ::Const.Items.ItemType.Legendary;
 		this.m.ID = "armor.head.nggh_ancient_lich_headpiece";
-		this.m.Name = "Ancient High Priest Headpiece";
-		this.m.Description = "A well-crafted headpiece with intricate decoration. Part of the high priest ceremonial headdress in ancient time.";
-		this.m.ArmorDescription = "A Headpiece from ancient time offers both physical and mental protection.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_ancient_lich_headpiece.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_ancient_lich_headpiece.Description;
+		this.m.ArmorDescription = ::Nggh_MagicConcept.Strings.nggh_mod_ancient_lich_headpiece.ArmorDescription;
 		this.m.Sprite = "bust_helmet_skeleton_82";
 		this.m.SpriteDamaged = this.m.Sprite + "_damaged";
 		this.m.SpriteCorpse = this.m.Sprite + "_dead";
-		this.m.Icon = "legend_helmets/inventory_ancient_lich_headpiece.png";
+		this.m.Icon = "legend_helmets/nggh_inventory_ancient_lich_headpiece.png";
 		this.m.IconLarge = this.m.Icon;
 		this.m.OverlayIcon = this.m.Icon;
 		this.m.OverlayIconLarge = this.m.OverlayIcon;
@@ -40,19 +40,19 @@ this.nggh_mod_ancient_lich_headpiece <- ::inherit("scripts/items/legend_helmets/
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Allows the wearer to see at night and negates any penalties due to nighttime."
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_ancient_lich_headpiece.Tooltip1
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/chance_to_hit_head.png",
-				text = "Makes enemies more likely to attack you"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_ancient_lich_headpiece.Tooltip2
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Doubles your Resolve if defending against fear and mind control abilities"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_ancient_lich_headpiece.Tooltip3
 			}
 		]);
 

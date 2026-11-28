@@ -11,12 +11,8 @@ this.nggh_mod_black_marsh_stew_blueprint <- ::inherit("scripts/crafting/legend_f
 				Num = 1,
 			},
 		]);
-		this.initSkills([
-			{
-				Scripts = [
-					"scripts/skills/hexe/nggh_mod_hex_spell"
-				]
-			}
+		this.initSkillsOneOf([
+			::new("scripts/skills/hexe/nggh_mod_hex_spell"),
 		]);
 	}
 

@@ -6,9 +6,9 @@
 		//m.IsMagicSkill = true;
 		//m.MagicPointsCost = 1;
 		//m.IsRequireStaff = true;
-		m.Description = "A simple chant to give a group of your men the ability to see through the darkness of the night.";
+		m.Description = ::Nggh_MagicConcept.Strings.grant_night_vision_skill.Description;
 		m.Icon = "skills/active_156.png";
-		m.IconDisabled = "skills/active_156_sw.png";
+		m.IconDisabled = "skills/nggh_active_156_sw.png";
 		m.Order = ::Const.SkillOrder.UtilityTargeted + 3;
 		m.IsTargetingActor = false;
 	}
@@ -21,7 +21,7 @@
 			id = 9,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Removes [color=" + ::Const.UI.Color.NegativeValue + "]Nighttime[/color] penalties to a group of allies"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.grant_night_vision_skill.Tooltip1, ::Const.UI.Color.NegativeValue)
 		});
 		
 		if (m.IsSpent)
@@ -29,7 +29,7 @@
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can only be used once per turn[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.grant_night_vision_skill.Tooltip2, ::Const.UI.Color.NegativeValue)
 			});
 
 		return ret;

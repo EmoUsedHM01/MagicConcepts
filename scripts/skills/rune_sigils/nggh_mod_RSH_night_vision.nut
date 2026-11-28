@@ -5,7 +5,7 @@ nggh_mod_RSH_night_vision <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		::Legends.Effects.onCreate(this, ::Legends.Effect.NgGHRshNightVision);
-		m.Description = "Rune Sigil: Night Vision";
+		m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_RSH_night_vision.Description;
 		m.Icon = "ui/rune_sigils/legend_rune_sigil.png";
 		m.Type = ::Const.SkillType.Special | ::Const.SkillType.StatusEffect;
 		m.Order = ::Const.SkillOrder.VeryLast;

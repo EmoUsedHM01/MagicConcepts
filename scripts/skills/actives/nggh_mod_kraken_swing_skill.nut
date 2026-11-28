@@ -3,8 +3,8 @@ this.nggh_mod_kraken_swing_skill <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.sweep";
-		this.m.Name = "Sweep";
-		this.m.Description = "Swinging your tentacle in a wide arc that hits three adjacent tiles in counter-clockwise order. Be careful around your own allies unless you want to relieve your payroll!";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_swing_skill.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_swing_skill.Description;
 		this.m.Icon = "skills/active_06.png";
 		this.m.IconDisabled = "skills/active_06_sw.png";
 		this.m.Overlay = "active_06";
@@ -49,14 +49,14 @@ this.nggh_mod_kraken_swing_skill <- ::inherit("scripts/skills/skill", {
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Can hit up to 3 targets"
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_swing_skill.Tooltip1
 		});
 
 		ret.push({
 			id = 6,
 			type = "text",
 			icon = "ui/icons/hitchance.png",
-			text = "Has [color=" + ::Const.UI.Color.NegativeValue + "]-10%[/color] chance to hit"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_swing_skill.Tooltip2, ::Const.UI.Color.NegativeValue)
 		});
 		
 		return ret;

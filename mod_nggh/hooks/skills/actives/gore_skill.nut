@@ -6,10 +6,10 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "Dealing devastating damage by ramming with an incredible speed, easily punch through enemy formation.";
-		m.KilledString = "Crushed";
+		m.Description = ::Nggh_MagicConcept.Strings.gore_skill.Description;
+		m.KilledString = ::Nggh_MagicConcept.Strings.gore_skill.KilledString;
 		m.Icon = "skills/active_166.png";
-		m.IconDisabled = "skills/active_166_sw.png";
+		m.IconDisabled = "skills/nggh_active_166_sw.png";
 		m.IsAOE = true;
 	}
 
@@ -38,25 +38,25 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/stat_screen_dmg_dealt.png",
-				text = "Always inflicts at least [color=" + ::Const.UI.Color.DamageValue + "]" + m.ModMinDamage + "[/color] damage to hitpoints, regardless of armor"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gore_skill.Tooltip1, ::Const.UI.Color.DamageValue, m.ModMinDamage)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Has a range within [color=" + ::Const.UI.Color.PositiveValue + "]" + getMinRange() + "[/color] - [color=" + ::Const.UI.Color.PositiveValue + "]" + getMaxRange() + "[/color] tiles"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gore_skill.Tooltip2, ::Const.UI.Color.PositiveValue, getMinRange(), ::Const.UI.Color.PositiveValue, getMaxRange())
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Can [color=" + ::Const.UI.Color.PositiveValue + "]Stagger[/color] and [color=" + ::Const.UI.Color.PositiveValue + "]Knock Back[/color] on a hit"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.gore_skill.Tooltip3, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Can hit up to 5 targets"
+				text = ::Nggh_MagicConcept.Strings.gore_skill.Tooltip4
 			},
 		]);
 

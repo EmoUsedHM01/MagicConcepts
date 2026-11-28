@@ -7,7 +7,7 @@ this.mod_nggh_named_schrat_shield <- ::inherit("scripts/items/shields/named/name
 		this.updateVariant();
 		this.m.ID = "shield.named_schrat";
 		this.m.NameList = ["Shield","Protector","Board","Wall","Cover","Bark","Guardian","Defender","Barricade","Barrier","Bastion","Fortress","Guard","Rampart","Keeper","Warden","Carapace"];
-		this.m.Description = "This shield was used by a living tree to defend against your attacks. A great trophy from a great battle, and is also a bit lighter for its size. By holding it on your hand, you somehow feel safe and calm.";
+		this.m.Description = ::Nggh_MagicConcept.Strings.mod_nggh_named_schrat_shield.Description;
 		this.m.AddGenericSkill = true;
 		this.m.ShowOnCharacter = true;
 		this.m.Value = 3500;
@@ -26,7 +26,7 @@ this.mod_nggh_named_schrat_shield <- ::inherit("scripts/items/shields/named/name
 
 	function setName( _name )
 	{
-		this.m.Name = _name + "\'s " + ::MSU.Array.rand(this.m.NameList);
+		this.m.Name = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.mod_nggh_named_schrat_shield.Name, _name, ::MSU.Array.rand(this.m.NameList));
 	}
 
 	function updateVariant()
@@ -34,8 +34,8 @@ this.mod_nggh_named_schrat_shield <- ::inherit("scripts/items/shields/named/name
 		this.m.Sprite = "bust_schrat_shield_0" + this.m.Variant;
 		this.m.SpriteDamaged = "bust_schrat_shield_0" + this.m.Variant + "_damaged";
 		this.m.ShieldDecal = "bust_schrat_shield_0" + this.m.Variant + "_dead";
-		this.m.IconLarge = "shields/inventory_named_schrat_shield_0" + this.m.Variant + ".png";
-		this.m.Icon = "shields/icon_named_schrat_shield_0" + this.m.Variant + ".png";
+		this.m.IconLarge = "shields/nggh_inventory_named_schrat_shield_0" + this.m.Variant + ".png";
+		this.m.Icon = "shields/nggh_icon_named_schrat_shield_0" + this.m.Variant + ".png";
 	}
 
 	function getTooltip()
@@ -46,7 +46,7 @@ this.mod_nggh_named_schrat_shield <- ::inherit("scripts/items/shields/named/name
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Takes [color=" + ::Const.UI.Color.PositiveValue + "]33%[/color] less damage from piercing attacks."
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.mod_nggh_named_schrat_shield.Tooltip, ::Const.UI.Color.PositiveValue)
 		});
 
 		return result;

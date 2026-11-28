@@ -5,7 +5,7 @@ nggh_mod_RSW_corrosion <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		::Legends.Effects.onCreate(this, ::Legends.Effect.NgGHRswCorrosion);
-		m.Description = "Rune Sigil: Corrosion";
+		m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_RSW_corrosion.Description;
 		m.Icon = "ui/rune_sigils/legend_rune_sigil.png";
 		m.Type = ::Const.SkillType.Special | ::Const.SkillType.StatusEffect;
 		m.Order = ::Const.SkillOrder.VeryLast;

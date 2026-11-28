@@ -6,10 +6,10 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Name = "Wardog Bite";
-		m.Description = "Ripping off your enemy face with your powerful dog jaw. Do poorly against armor.";
+		m.Name = ::Nggh_MagicConcept.Strings.wardog_bite.Name;
+		m.Description = ::Nggh_MagicConcept.Strings.wardog_bite.Description;
 		m.Icon = "skills/active_84.png";
-		m.IconDisabled = "skills/active_84_sw.png";
+		m.IconDisabled = "skills/nggh_active_84_sw.png";
 		m.Order = ::Const.SkillOrder.OffensiveTargeted + 5;
 	}
 

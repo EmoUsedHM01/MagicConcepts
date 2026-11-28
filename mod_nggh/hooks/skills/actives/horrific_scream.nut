@@ -5,9 +5,9 @@
 		__original();
 		//m.IsMagicSkill = true;
 		//m.MagicPointsCost = 4;
-		m.Description = "Blare out a piercing, unworldly sound that is more than likely to distress anyone unfortunate enough to hear it.";
+		m.Description = ::Nggh_MagicConcept.Strings.horrific_scream.Description;
 		m.Icon = "skills/active_41.png";
-		m.IconDisabled = "skills/active_41_sw.png";
+		m.IconDisabled = "ui/perks/legend_vala_trance_malevolent_active_bw.png";
 		m.Order = ::Const.SkillOrder.UtilityTargeted;
 		m.FatigueCost = 25;
 	}
@@ -19,7 +19,7 @@
 			id = 7,
 			type = "text",
 			icon = "ui/icons/vision.png",
-			text = "Has a range of [color=" + ::Const.UI.Color.PositiveValue + "]" + getMaxRange() + "[/color] tiles"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.horrific_scream.Tooltip, ::Const.UI.Color.PositiveValue, getMaxRange())
 		});
 		return ret;
 	}

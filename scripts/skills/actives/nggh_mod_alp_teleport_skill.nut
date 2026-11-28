@@ -6,8 +6,8 @@ this.nggh_mod_alp_teleport_skill <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.alp_teleport_active";
-		this.m.Name = "Fade";
-		this.m.Description = "Fading out your physical body and reappear at some other place.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_alp_teleport_skill.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_alp_teleport_skill.Description;
 		this.m.Icon = "skills/active_160.png";
 		this.m.IconDisabled = "skills/active_160.png";
 		this.m.Overlay = "active_160";
@@ -70,7 +70,7 @@ this.nggh_mod_alp_teleport_skill <- ::inherit("scripts/skills/skill", {
 				id = 11,
 				type = "text",
 				icon = "ui/icons/cancel.png",
-				text = "Builds up [color=" + ::Const.UI.Color.NegativeValue + "]33%[/color] more fatigue due to daytime"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_alp_teleport_skill.Tooltip, ::Const.UI.Color.NegativeValue)
 			});
 		}
 		

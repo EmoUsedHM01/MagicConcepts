@@ -5,8 +5,8 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Name = "Tough Scales";
-		m.Description = "Serpents have tough scales that protect them from high heat and can also deflect firearm shots, making them quite resistant to those kinds of attack.";
+		m.Name = ::Nggh_MagicConcept.Strings.serpent_racial.Name;
+		m.Description = ::Nggh_MagicConcept.Strings.serpent_racial.Description;
 		m.Icon = "skills/status_effect_113.png";
 		m.IconMini = "status_effect_113_mini";
 		m.Type = ::Const.SkillType.Racial | ::Const.SkillType.StatusEffect;
@@ -38,13 +38,13 @@
 				id = 10,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = "While engaging in melee, [color=" + ::Const.UI.Color.PositiveValue + "]+15[/color] Initiative to Turn Order"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.serpent_racial.Tooltip1, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/sturdiness.png",
-				text = "Takes [color=" + ::Const.UI.Color.PositiveValue + "]33%[/color] less burning damage"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.serpent_racial.Tooltip2, ::Const.UI.Color.PositiveValue)
 			}
 		];
 	}

@@ -3,9 +3,9 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "Swing your mighty hand to the side, dealing damage to mutiple targets who are unlucky enough to get hit. May cause knock back.";
+		m.Description = ::Nggh_MagicConcept.Strings.sweep_skill.Description;
 		m.Icon = "skills/active_112.png";
-		m.IconDisabled = "skills/active_112_sw.png";
+		m.IconDisabled = "skills/nggh_active_112_sw.png";
 		m.Overlay = "active_112";
 	}
 
@@ -17,13 +17,13 @@
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Can hit up to 3 targets and never hit allies"
+				text = ::Nggh_MagicConcept.Strings.sweep_skill.Tooltip1
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/hitchance.png",
-				text = "May cause [color=" + ::Const.UI.Color.NegativeValue + "]Knock Back[/color] on hit"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.sweep_skill.Tooltip2, ::Const.UI.Color.NegativeValue)
 			}
 		]);
 		return ret;

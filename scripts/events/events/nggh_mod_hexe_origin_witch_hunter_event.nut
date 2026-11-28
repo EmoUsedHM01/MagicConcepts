@@ -10,18 +10,18 @@ this.nggh_mod_hexe_origin_witch_hunter_event <- ::inherit("scripts/events/event"
 	function create()
 	{
 		this.m.ID = "event.witch_hunter";
-		this.m.Title = "Along the way...";
+		this.m.Title = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_witch_hunter_event.Title;
 		this.m.Cooldown = 21.0 * ::World.getTime().SecondsPerDay;
 
 		this.m.Screens.push({
 			ID = "Encounter",
-			Text = "[img]gfx/ui/events/event_07.png[/img]A man steps out onto the road. More start to materialize behind him. Well-armed with eyes focus on you. %SPEECH_ON%Foul witch! Your tricks can\'t fool us who serve as the Lord Hammer. Good men from %townname% have spoken about your devious deeds. Gossip or truth, everything is cleared now.%SPEECH_OFF%Dogs of the Church, such flith are corrupted no differ than myself dare to challenge me. The man speaks more.%SPEECH_ON%In the name of the Lord, we shall smite you heretics. Prepare to receive your divine jugdment.%SPEECH_OFF%",
+			Text = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_witch_hunter_event.Text6,
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "You will regret for crossing my path.",
+					Text = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_witch_hunter_event.Text1,
 					function getResult( _event )
 					{
 						local playerTile = ::World.State.getPlayer().getTile();
@@ -67,13 +67,13 @@ this.nggh_mod_hexe_origin_witch_hunter_event <- ::inherit("scripts/events/event"
 		});
 		this.m.Screens.push({
 			ID = "Ambush",
-			Text = "[img]gfx/ui/events/event_12.png[/img]Arrows suddenly rain from nowhere. A band of men surround you from all side. They are screaming out.%SPEECH_ON%Kill the witch! Burn that heretic!%SPEECH_OFF%%SPEECH_START%For the safety of %townname%, let that witch be purged.%SPEECH_OFF%This is no doubt an ambush from witch hunters.",
+			Text = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_witch_hunter_event.Text7,
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "To arms!",
+					Text = ::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_witch_hunter_event.Text2,
 					function getResult( _event )
 					{
 						_event.spawnWitchHunterParty(::World.State.getPlayer().getTile());
@@ -94,9 +94,9 @@ this.nggh_mod_hexe_origin_witch_hunter_event <- ::inherit("scripts/events/event"
 					this.List.push({
 						id = 10,
 						icon = injury.getIcon(),
-						text = _event.m.Hexe.getName() + " is hit by arrow, suffers " + injury.getNameOnly()
+						text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_witch_hunter_event.Tooltip, _event.m.Hexe.getName(), injury.getNameOnly())
 					});
-					_event.m.Hexe.worsenMood(1.0, "Injured by an ambush");
+					_event.m.Hexe.worsenMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_witch_hunter_event.Text3);
 					this.Characters.push(_event.m.Hexe.getImagePath());
 				}
 				
@@ -117,9 +117,9 @@ this.nggh_mod_hexe_origin_witch_hunter_event <- ::inherit("scripts/events/event"
 					this.List.push({
 						id = 10,
 						icon = injury.getIcon(),
-						text = bro.getName() + " is hit by arrow, suffers " + injury.getNameOnly()
+						text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_witch_hunter_event.Tooltip, bro.getName(), injury.getNameOnly())
 					});
-					bro.worsenMood(1.0, "Injured by an ambush");
+					bro.worsenMood(1.0, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_witch_hunter_event.Text3);
 				}
 			}
 
@@ -254,7 +254,7 @@ this.nggh_mod_hexe_origin_witch_hunter_event <- ::inherit("scripts/events/event"
 		if (faction == null)
 			faction = ::World.FactionManager.getFaction(this.m.Town.getFaction());
 
-		local party = faction.spawnEntity(_tile, "Witch Hunters", false, null, 0);
+		local party = faction.spawnEntity(_tile, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_witch_hunter_event.Text4, false, null, 0);
 		local template = ::Const.World.Common.buildDynamicTroopList(::Const.World.Spawn.Nggh_WitchHunter, this.getResources());
 		local troopMbMap = {};
 
@@ -263,7 +263,7 @@ this.nggh_mod_hexe_origin_witch_hunter_event <- ::inherit("scripts/events/event"
 		party.setMovementSpeed(::Const.World.MovementSettings.Speed * template.MovementSpeedMult);
 		party.setVisibilityMult(template.VisibilityMult);
 		party.setVisionRadius(::Const.World.Settings.Vision * template.VisionMult);
-		party.setDescription("Brave men sent from [color=" + ::Const.UI.Color.NegativeValue + "]" + this.m.Town.getName() + "[/color] to vanquish heretics.");
+		party.setDescription(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_witch_hunter_event.Text5, ::Const.UI.Color.NegativeValue, this.m.Town.getName()));
 		party.setFootprintType(::Const.World.FootprintsType.Militia);
 		party.setAttackableByAI(false);
 		party.setAlwaysAttackPlayer(true);
@@ -279,7 +279,7 @@ this.nggh_mod_hexe_origin_witch_hunter_event <- ::inherit("scripts/events/event"
 			local key = "Enemy" + troop.Type.ID;
 
 			if (!(key in troopMbMap))
-				troopMbMap[key] <- ::Const.LegendMod.GetFavEnemyBossChance(troop.Type.ID);
+				troopMbMap[key] <- ::Legends.FavoriteEnemy.getFavEnemyBossChance(troop.Type.ID);
 			
 			local mb = troopMbMap[key];
 

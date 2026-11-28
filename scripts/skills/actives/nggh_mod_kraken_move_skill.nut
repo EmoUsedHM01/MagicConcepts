@@ -3,10 +3,10 @@ this.nggh_mod_kraken_move_skill <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.kraken_move";
-		this.m.Name = "Move Tentacle";
-		this.m.Description = "Move your tentacle to your desire tile.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_move_skill.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_move_skill.Description;
 		this.m.Icon = "skills/active_149.png";
-		this.m.IconDisabled = "skills/active_149_sw.png";
+		this.m.IconDisabled = "skills/nggh_active_149_sw.png";
 		this.m.Overlay = "active_149";
 		this.m.SoundOnUse = [
 			"sounds/enemies/dlc2/tentacle_disappear_01.wav",
@@ -48,13 +48,13 @@ this.nggh_mod_kraken_move_skill <- ::inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Has a range of [color=" + ::Const.UI.Color.PositiveValue + "]" + this.getMaxRange() + "[/color] tiles"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_move_skill.Tooltip1, ::Const.UI.Color.PositiveValue, this.getMaxRange())
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Instant movement"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_move_skill.Tooltip2
 			},
 		]);
 		return ret;
@@ -93,7 +93,7 @@ this.nggh_mod_kraken_move_skill <- ::inherit("scripts/skills/skill", {
 
 		if (!_user.isHiddenToPlayer() || _targetTile.IsVisibleForPlayer)
 		{
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " moves");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_move_skill.Log, ::Const.UI.getColorizedEntityName(_user)));
 		}
 
 		if (_user.getTile().IsVisibleForPlayer)

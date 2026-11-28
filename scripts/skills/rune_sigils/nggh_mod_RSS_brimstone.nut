@@ -5,7 +5,7 @@ nggh_mod_RSS_brimstone <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		::Legends.Effects.onCreate(this, ::Legends.Effect.NgGHRssBrimstone);
-		m.Description = "Rune Sigil: Brimstone";
+		m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_RSS_brimstone.Description;
 		m.Icon = "ui/rune_sigils/legend_rune_sigil.png";
 		m.Type = ::Const.SkillType.Special | ::Const.SkillType.StatusEffect;
 		m.Order = ::Const.SkillOrder.VeryLast;

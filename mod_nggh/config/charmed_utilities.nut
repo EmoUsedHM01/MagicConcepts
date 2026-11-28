@@ -22,12 +22,12 @@ if (!("CharmedUtilities" in ::Const))
 		"actives.shieldwall",
 		"actives.knock_back",
 		"actives.drums_of_war",
-		"actives.legend_piercing_shot",
-		"actives.legend_cascade",
-		"actives.legend_daze",
+		"actives.legend_piercing_bolt",
+		"actives.legend_volley",
+		"actives.legend_cacophony",
 		"actives.legend_entice",
-		"actives.legend_drums_of_life",
-		"actives.legend_drums_of_war",
+		"actives.legend_song_of_life",
+		"actives.legend_war_chant",
 		"actives.load_mortar_player",
 	],
 
@@ -48,7 +48,6 @@ if (!("CharmedUtilities" in ::Const))
 		    _background.m.ID = bg.m.ID;
 			_background.m.ExcludedTalents = bg.m.ExcludedTalents;
 			_background.m.BackgroundType = bg.m.BackgroundType;
-			_background.m.Modifiers = bg.m.Modifiers;
 			_background.m.IsSavingBackgroundType = true;
 			_background.m.IsSavingModifier = true;
 			
@@ -64,6 +63,9 @@ if (!("CharmedUtilities" in ::Const))
 
 			if ("PerkGroupMultipliers" in bg.m)
 				_background.m.PerkGroupMultipliers = bg.m.PerkGroupMultipliers;
+
+			_background.m.ProfessionTreeBranches = bg.m.ProfessionTreeBranches;
+			_background.m.CustomProfessionTree = bg.m.CustomProfessionTree;
 		}
 		
 		if (_data.Entity != null && _data.Entity.getName().find(::Const.Strings.EntityName[_data.Type]) == null)
@@ -96,15 +98,15 @@ if (!("CharmedUtilities" in ::Const))
 				names.extend(::Const.Strings.CharacterNames);
 		}
 
-		if (::Const.Goblin.Variants.find(_data.Type) != null)
+		if (::Const.Goblin.Variants.find(::Const.Goblin.getBaseType(_data.Type)) != null)
 			_background.m.Race = 1;
-		else if (::Const.Orc.Variants.find(_data.Type) != null)
+		else if (::Const.Orc.Variants.find(::Const.Orc.getBaseType(_data.Type)) != null)
 			_background.m.Race = 2;
 		else if (!_data.IsHuman)
 			_background.m.Race = 3;
 		
 		_background.m.Names = names != null ? names : [];
-		_background.m.Name = "Charmed " + ::Const.Strings.EntityName[_data.Type];
+		_background.m.Name = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Name, ::Const.Strings.EntityName[_data.Type]);
 		_background.m.Icon = "ui/backgrounds/" + ::Const.CharmedUnits.getBackgroundIcon(_data.Type);
 	}
 
@@ -115,6 +117,7 @@ if (!("CharmedUtilities" in ::Const))
 		actor.m.StarWeights = this.buildAttributes.call(_background, null, null);
 		_background.onfillTalentsValues(actor);
 		local attributes = _background.buildPerkTree();
+		::Nggh_MagicConcept.setupProfessions(_background);
 		_background.setAppearance();
 
 		if (!_isFromScenario && actor.getFlags().has("nggh_character"))
@@ -255,7 +258,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/fatigue.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + (_baseProperties.FatigueRecoveryRate - 15) + "[/color] Fatigue Recovery per turn"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip1, ::Const.UI.Color.PositiveValue, (_baseProperties.FatigueRecoveryRate - 15))
 			});
 		}
 		else if (_baseProperties.FatigueRecoveryRate < 15)
@@ -264,7 +267,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/fatigue.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-" + (15 - _baseProperties.FatigueRecoveryRate) + "[/color] Fatigue Recovery per turn"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip2, ::Const.UI.Color.NegativeValue, (15 - _baseProperties.FatigueRecoveryRate))
 			});
 		}
 
@@ -276,7 +279,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + (value - 100) + "%[/color] Attack damage"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip3, ::Const.UI.Color.PositiveValue, (value - 100))
 			});
 		}
 		else if (value < 100)
@@ -285,7 +288,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-" + (100 - value) + "%[/color] Attack damage"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip4, ::Const.UI.Color.NegativeValue, (100 - value))
 			});
 		}
 
@@ -297,7 +300,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/direct_damage.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+" + (value - 100) + "%[/color]  Damage that ignores armor"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip5, ::Const.UI.Color.PositiveValue, (value - 100))
 			});
 		}
 		else if (value < 100)
@@ -306,7 +309,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/direct_damage.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-" + (100 - value) + "%[/color]  Damage that ignores armor"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip6, ::Const.UI.Color.NegativeValue, (100 - value))
 			});
 		}
 
@@ -316,7 +319,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Immune to [color=" + ::Const.UI.Color.NegativeValue + "]Overwhelm[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip7, ::Const.UI.Color.NegativeValue)
 			});
 		}
 		
@@ -326,7 +329,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Immune to [color=" + ::Const.UI.Color.NegativeValue + "]Zone of Control[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip8, ::Const.UI.Color.NegativeValue)
 			});
 		}
 		
@@ -336,7 +339,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Immune to [color=" + ::Const.UI.Color.NegativeValue + "]Stun[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip9, ::Const.UI.Color.NegativeValue)
 			});
 		}
 		
@@ -346,7 +349,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Immune to [color=" + ::Const.UI.Color.NegativeValue + "]Root[/color], [color=" + ::Const.UI.Color.NegativeValue + "]Net[/color], [color=" + ::Const.UI.Color.NegativeValue + "]Web[/color], [color=" + ::Const.UI.Color.NegativeValue + "]Ensnare[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip10, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue)
 			});
 		}
 		
@@ -356,7 +359,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Immune to [color=" + ::Const.UI.Color.NegativeValue + "]Knock Back[/color] and [color=" + ::Const.UI.Color.NegativeValue + "]Grab[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip11, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue)
 			});
 		}
 		
@@ -366,7 +369,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Immune to [color=" + ::Const.UI.Color.NegativeValue + "]Disarm[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip12, ::Const.UI.Color.NegativeValue)
 			});
 		}
 		
@@ -376,7 +379,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Immune to being [color=" + ::Const.UI.Color.NegativeValue + "]Surrounded[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip13, ::Const.UI.Color.NegativeValue)
 			});
 		}
 		
@@ -386,7 +389,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Immune to [color=" + ::Const.UI.Color.NegativeValue + "]Bleeding[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip14, ::Const.UI.Color.NegativeValue)
 			});
 		}
 		
@@ -396,7 +399,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Immune to [color=" + ::Const.UI.Color.NegativeValue + "]Poison[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip15, ::Const.UI.Color.NegativeValue)
 			});
 		}
 		
@@ -406,7 +409,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Immune to [color=" + ::Const.UI.Color.NegativeValue + "]Damage Reflection[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip16, ::Const.UI.Color.NegativeValue)
 			});
 		}
 			
@@ -416,7 +419,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Immune to [color=" + ::Const.UI.Color.NegativeValue + "]Fire[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip17, ::Const.UI.Color.NegativeValue)
 			});
 		}	
 		
@@ -426,7 +429,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Not being affected by [color=" + ::Const.UI.Color.NegativeValue + "]Nighttime[/color] penalties"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip18, ::Const.UI.Color.NegativeValue)
 			});
 		}
 		
@@ -436,7 +439,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Not being affected by [color=" + ::Const.UI.Color.NegativeValue + "]Injuries[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip19, ::Const.UI.Color.NegativeValue)
 			});
 		}
 		
@@ -446,7 +449,7 @@ if (!("CharmedUtilities" in ::Const))
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Not being affected by [color=" + ::Const.UI.Color.NegativeValue + "]Fresh Injuries[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.charmed_utilities.Tooltip20, ::Const.UI.Color.NegativeValue)
 			});
 		}
 

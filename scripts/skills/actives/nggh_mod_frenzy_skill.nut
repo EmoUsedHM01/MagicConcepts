@@ -3,10 +3,10 @@ this.nggh_mod_frenzy_skill <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.frenzy";
-		this.m.Name = "Frenzy";
-		this.m.Description = "Enters a state of frenzines. Becomes reckless but gains fearsome physical strength, enough to rip a human in half. Suffers an aftermath effect when the frenziness wears off.";
-		this.m.Icon = "ui/perks/perk_madden_active.png";
-		this.m.IconDisabled = "ui/perks/perk_madden_active_sw.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_frenzy_skill.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_frenzy_skill.Description;
+		this.m.Icon = "ui/perks/nggh_perk_madden_active.png";
+		this.m.IconDisabled = "ui/perks/nggh_perk_madden_active_sw.png";
 		this.m.Overlay = "perk_madden_active";
 		this.m.SoundOnUse = [
 			"sounds/enemies/ghoul_hurt_13.wav",
@@ -45,49 +45,49 @@ this.nggh_mod_frenzy_skill <- ::inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+15%[/color] Attack Damage"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_frenzy_skill.Tooltip1, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/melee_skill.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+15%[/color] Melee Skill"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_frenzy_skill.Tooltip2, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+50%[/color] Initiative"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_frenzy_skill.Tooltip3, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/melee_defense.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-50%[/color] Melee Defense"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_frenzy_skill.Tooltip4, ::Const.UI.Color.NegativeValue)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "All skills cost [color=" + ::Const.UI.Color.PositiveValue + "]1[/color] less AP"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_frenzy_skill.Tooltip5, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Can applied additional [color=" + ::Const.UI.Color.PositiveValue + "]Overwhelmed[/color] effect on target"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_frenzy_skill.Tooltip6, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Becomes immune to knocked back or grab"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_frenzy_skill.Tooltip7
 			}
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Becomes immune to stun"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_frenzy_skill.Tooltip8
 			},
 		]);
 

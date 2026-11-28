@@ -5,9 +5,9 @@ this.nggh_mod_rune_shielding <- ::inherit("scripts/items/legend_helmets/legend_h
 		this.legend_helmet_upgrade.create();
 		this.m.ID = "legend_helmet_upgrade.legend_rune_shielding";
 		this.m.Type = ::Const.Items.HelmetUpgrades.Rune;
-		this.m.Name = "Helmet Rune Sigil: Shielding";
-		this.m.Description = "An inscribed rock that can be attached to a character\'s helmet.";
-		this.m.ArmorDescription = "Includes An inscribed rock that grants an invisible protective barrier around you.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_rune_shielding.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_rune_shielding.Description;
+		this.m.ArmorDescription = ::Nggh_MagicConcept.Strings.nggh_mod_rune_shielding.ArmorDescription;
 		this.m.Icon = "rune_sigils/rune_stone_2.png";
 		this.m.IconLarge = this.m.Icon;
 		this.m.OverlayIcon = "layers/glow_runed_icon.png";
@@ -29,7 +29,7 @@ this.nggh_mod_rune_shielding <- ::inherit("scripts/items/legend_helmets/legend_h
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "This item has the power of the rune sigil of Shielding:\nGrant a [color=" + ::Const.UI.Color.PositiveValue + "]Protective Barrier[/color]."
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rune_shielding.Tooltip, ::Const.UI.Color.PositiveValue)
 		});
 		return result;
 	}
@@ -40,7 +40,7 @@ this.nggh_mod_rune_shielding <- ::inherit("scripts/items/legend_helmets/legend_h
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "This item has the power of the rune sigil of Shielding:\nGrant a [color=" + ::Const.UI.Color.PositiveValue + "]Protective Barrier[/color]."
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_rune_shielding.Tooltip, ::Const.UI.Color.PositiveValue)
 		});
 	}
 

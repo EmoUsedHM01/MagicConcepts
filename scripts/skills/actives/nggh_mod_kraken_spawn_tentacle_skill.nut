@@ -3,10 +3,10 @@ this.nggh_mod_kraken_spawn_tentacle_skill <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.kraken_spawn_tentacle";
-		this.m.Name = "Regrow Tentacle";
-		this.m.Description = "Instantly regrow your tentacle to hunt for prey.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_spawn_tentacle_skill.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_spawn_tentacle_skill.Description;
 		this.m.Icon = "skills/active_149.png";
-		this.m.IconDisabled = "skills/active_149_sw.png";
+		this.m.IconDisabled = "skills/nggh_active_149_sw.png";
 		this.m.Overlay = "active_149";
 		this.m.SoundOnUse = [
 			"sounds/enemies/dlc2/krake_hurt_01.wav",
@@ -42,13 +42,13 @@ this.nggh_mod_kraken_spawn_tentacle_skill <- ::inherit("scripts/skills/skill", {
 			id = 7,
 			type = "text",
 			icon = "ui/icons/vision.png",
-			text = "Has a range of [color=" + ::Const.UI.Color.PositiveValue + "]" + this.getMaxRange() + "[/color] tiles"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_spawn_tentacle_skill.Tooltip1, ::Const.UI.Color.PositiveValue, this.getMaxRange())
 		});
 		ret.push({
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Current tentacle(s): [color=" + ::Const.UI.Color.PositiveValue + "]" + this.getContainer().getActor().getTentacles().len() + "[/color]"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_spawn_tentacle_skill.Tooltip2, ::Const.UI.Color.PositiveValue, this.getContainer().getActor().getTentacles().len())
 		});
 		return ret;
 	}

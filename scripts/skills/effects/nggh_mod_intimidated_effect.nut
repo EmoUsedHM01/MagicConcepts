@@ -5,9 +5,9 @@ this.nggh_mod_intimidated_effect <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "effects.intimidated";
-		this.m.Name = "Intimidated";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_intimidated_effect.Name1;
 		this.m.Description = "TODO";
-		this.m.Icon = "ui/perks/perk_intimidate.png";
+		this.m.Icon = "ui/perks/nggh_perk_intimidate.png";
 		this.m.IconMini = "perk_intimidate_mini";
 		this.m.Overlay = "perk_intimidate";
 		this.m.Type = ::Const.SkillType.StatusEffect;
@@ -22,7 +22,7 @@ this.nggh_mod_intimidated_effect <- ::inherit("scripts/skills/skill", {
 
 		if (this.m.IsWorsen)
 		{
-			this.m.Name = "Intimidated (Extreme)";
+			this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_intimidated_effect.Name2;
 		}
 	}
 

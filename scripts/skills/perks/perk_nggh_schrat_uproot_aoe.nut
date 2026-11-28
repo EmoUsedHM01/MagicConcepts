@@ -5,7 +5,7 @@ this.perk_nggh_schrat_uproot_aoe <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.uproot_aoe";
 		this.m.Name = ::Const.Strings.PerkName.NggHSchratUprootAoE;
 		this.m.Description = ::Const.Strings.PerkDescription.NggHSchratUprootAoE;
-		this.m.Icon = "ui/perks/perk_uproot_aoe.png";
+		this.m.Icon = "ui/perks/nggh_perk_uproot_aoe.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;

@@ -3,11 +3,11 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Name = "Tail Thresh";
-		m.Description = "Use your tail to hit all the targets around you, foe and friend alike, with a reckless threshing around. Has a chance to stun targets hit for one turn.";
-		m.KilledString = "Crushed";
+		m.Name = ::Nggh_MagicConcept.Strings.tail_slam_big_skill.Name;
+		m.Description = ::Nggh_MagicConcept.Strings.tail_slam_big_skill.Description;
+		m.KilledString = ::Nggh_MagicConcept.Strings.tail_slam_big_skill.KilledString;
 		m.Icon = "skills/active_108.png";
-		m.IconDisabled = "skills/active_108_sw.png";
+		m.IconDisabled = "skills/nggh_active_108_sw.png";
 		m.Order = ::Const.SkillOrder.OffensiveTargeted + 2;
 	}
 
@@ -19,25 +19,25 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/hitchance.png",
-				text = "Has [color=" + ::Const.UI.Color.NegativeValue + "]" + m.HitChanceBonus + "%[/color] chance to hit"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.tail_slam_big_skill.Tooltip1, ::Const.UI.Color.NegativeValue, m.HitChanceBonus)
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Has a chance to [color=" + ::Const.UI.Color.NegativeValue + "]Daze[/color], [color=" + ::Const.UI.Color.NegativeValue + "]Stun[/color] or [color=" + ::Const.UI.Color.NegativeValue + "]Knock Back[/color] on a hit"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.tail_slam_big_skill.Tooltip2, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue)
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Never hit [color=" + ::Const.UI.Color.NegativeValue + "]yourself[/color] or [color=" + ::Const.UI.Color.NegativeValue + "]your kind[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.tail_slam_big_skill.Tooltip3, ::Const.UI.Color.NegativeValue, ::Const.UI.Color.NegativeValue)
 			},
 			{
 				id = 9,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Can hit up to 6 targets"
+				text = ::Nggh_MagicConcept.Strings.tail_slam_big_skill.Tooltip4
 			}
 		]);
 		return ret;

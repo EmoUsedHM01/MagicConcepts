@@ -3,9 +3,9 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "Charge forward with unbeleivable speed and ram at enemy formation. Can cause knock back or stun. Can not be used in melee.";
+		m.Description = ::Nggh_MagicConcept.Strings.unstoppable_charge_skill.Description;
 		m.Icon = "skills/active_110.png";
-		m.IconDisabled = "skills/active_110_sw.png";
+		m.IconDisabled = "skills/nggh_active_110_sw.png";
 	}
 
 	q.getTooltip = @() function()
@@ -16,13 +16,13 @@
 				id = 6,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Has a range of [color=" + ::Const.UI.Color.PositiveValue + "]" + getMaxRange() + "[/color] tiles"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.unstoppable_charge_skill.Tooltip1, ::Const.UI.Color.PositiveValue, getMaxRange())
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "May inflict [color=" + ::Const.UI.Color.PositiveValue + "]Stun[/color] or cause [color=" + ::Const.UI.Color.PositiveValue + "]Knock Back[/color] to nearby foes"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.unstoppable_charge_skill.Tooltip2, ::Const.UI.Color.PositiveValue, ::Const.UI.Color.PositiveValue)
 			}
 		]);
 		
@@ -31,7 +31,7 @@
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can not be used because this character is engaged in melee[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.unstoppable_charge_skill.Tooltip3, ::Const.UI.Color.NegativeValue)
 			});
 
 		if (m.IsSpent)
@@ -39,7 +39,7 @@
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can only be used once per turn[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.unstoppable_charge_skill.Tooltip4, ::Const.UI.Color.NegativeValue)
 			});
 		
 		return ret;

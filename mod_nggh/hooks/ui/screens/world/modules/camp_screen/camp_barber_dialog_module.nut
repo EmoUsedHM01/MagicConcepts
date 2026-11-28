@@ -21,8 +21,8 @@
 		}
 
 		return {
-			Title = "Barber",
-			SubTitle = "Customize the appearance of your mercenaries at the barber",
+			Title = ::Nggh_MagicConcept.Strings.camp_barber_dialog_module.Title,
+			SubTitle = ::Nggh_MagicConcept.Strings.camp_barber_dialog_module.SubTitle,
 			Roster = roster,
 			Assets = m.Parent.queryAssetsInformation()
 		};

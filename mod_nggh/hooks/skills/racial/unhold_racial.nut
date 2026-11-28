@@ -19,8 +19,8 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Name = "Unhold Regeneration";
-		m.Description = "Unholds have unbelievable regeneration that no other creature can match. It can easily regrow a missing limb within hours.";
+		m.Name = ::Nggh_MagicConcept.Strings.unhold_racial.Name;
+		m.Description = ::Nggh_MagicConcept.Strings.unhold_racial.Description;
 		m.Icon = "skills/status_effect_79.png";
 		m.IconMini = "status_effect_79_mini";
 		//m.RecoverMult = !::Nggh_MagicConcept.Mod.ModSettings.getSetting("balance_mode").getValue() ? 10 : 5;
@@ -58,13 +58,13 @@
 				id = 10,
 				type = "text",
 				icon = "ui/icons/days_wounded.png",
-				text = "Regenerates [color=" + ::Const.UI.Color.PositiveValue + "]" + getRecoverMult() + "%[/color] of max health per turn"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.unhold_racial.Tooltip1, ::Const.UI.Color.PositiveValue, getRecoverMult())
 			},
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/tooltips/negative.png",
-				text = "Health regeneration is stopped while being under the effect of [color=" + ::Const.UI.Color.NegativeValue + "]Poisoned[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.unhold_racial.Tooltip2, ::Const.UI.Color.NegativeValue)
 			},
 		];
 	}
@@ -90,7 +90,7 @@
 			if (m.SoundOnUse.len() != 0)
 				::Sound.play(::MSU.Array.rand(m.SoundOnUse), ::Const.Sound.Volume.RacialEffect * 1.25, actor.getPos());
 
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + " heals for " + healthAdded + " points");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.unhold_racial.Log, ::Const.UI.getColorizedEntityName(actor), healthAdded));
 			spawnIcon("status_effect_79", actor.getTile());
 		}
 	}

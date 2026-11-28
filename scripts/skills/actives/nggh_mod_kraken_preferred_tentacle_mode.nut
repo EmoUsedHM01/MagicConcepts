@@ -4,11 +4,11 @@ this.nggh_mod_kraken_preferred_tentacle_mode <- ::inherit("scripts/skills/nggh_m
 	{
 		this.nggh_mod_toggle_mode_skill.create();
 		this.m.ID = "actives.kraken_prefer_tentacle_mode";
-		this.m.Name = "Preferred Mode";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_preferred_tentacle_mode.Name;
 		this.m.FlagName = "tentacle_mode";
 		//this.m.Description = "the autopilot mode of your spawned spiders.";
-		this.m.Icon = "skills/active_kraken_tentacle_rage_on.png";
-		this.m.IconDisabled = "skills/active_kraken_tentacle_rage_off.png";
+		this.m.Icon = "skills/nggh_active_kraken_tentacle_rage_on.png";
+		this.m.IconDisabled = "skills/nggh_active_kraken_tentacle_rage_off.png";
 		this.m.Order += 3;
 	}
 
@@ -41,7 +41,7 @@ this.nggh_mod_kraken_preferred_tentacle_mode <- ::inherit("scripts/skills/nggh_m
 
 	function getDescription()
 	{
-		return "Allows you to determine what behaviour your newly spawned tentacles should prioritize while autopilot is enabled. [color=" + ::Const.UI.Color.NegativeValue + "]Does not affect already existing tentacles[/color]";
+		return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_preferred_tentacle_mode.Text, ::Const.UI.Color.NegativeValue);
 	}
 
 	function getIcon()
@@ -74,8 +74,8 @@ this.nggh_mod_kraken_preferred_tentacle_mode <- ::inherit("scripts/skills/nggh_m
 			ret.push({
 				id = 6,
 				type = "text",
-				icon = "ui/icons/net.png",
-				text = "Spawned tentacle will be in [color=" + ::Const.UI.Color.PositiveValue + "]Ensnaring[/color] mode"
+				icon = "ui/icons/nggh_net.png",
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_preferred_tentacle_mode.Tooltip1, ::Const.UI.Color.PositiveValue)
 			});
 
 			return ret;
@@ -85,7 +85,7 @@ this.nggh_mod_kraken_preferred_tentacle_mode <- ::inherit("scripts/skills/nggh_m
 			id = 6,
 			type = "text",
 			icon = "ui/icons/damage_dealt.png",
-			text = "Spawned tentacle will be in [color=" + ::Const.UI.Color.NegativeValue + "]Attacking[/color] mode"
+			text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_kraken_preferred_tentacle_mode.Tooltip2, ::Const.UI.Color.NegativeValue)
 		});
 
 		return ret;

@@ -3,10 +3,10 @@ this.nggh_mod_uproot_aoe_skill <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "active.uproot_aoe";
-		this.m.Name = "Shatter The Earth";
-		this.m.Description = "Using hidden roots to create a ground eruption, sending rock shrapnels everywhere.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_uproot_aoe_skill.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_uproot_aoe_skill.Description;
 		this.m.Icon = "skills/active_220.png";
-		this.m.IconDisabled = "skills/active_220_sw.png";
+		this.m.IconDisabled = "skills/nggh_active_220_sw.png";
 		this.m.Overlay = "active_220";
 		this.m.SoundOnUse = [
 			"sounds/enemies/dlc6/skull_bang_01.wav",
@@ -59,19 +59,19 @@ this.nggh_mod_uproot_aoe_skill <- ::inherit("scripts/skills/skill", {
 				id = 7,
 				type = "text",
 				icon = "ui/icons/hitchance.png",
-				text = "Has [color=" + ::Const.UI.Color.PositiveValue + "]+10%[/color] chance to hit"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_uproot_aoe_skill.Tooltip1, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 9,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Can hit up to 6 targets"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_uproot_aoe_skill.Tooltip2
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Breaks [color=" + ::Const.UI.Color.PositiveValue + "]Defensive Stance[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_uproot_aoe_skill.Tooltip3, ::Const.UI.Color.PositiveValue)
 			}
 		]);
 		return ret;
@@ -88,7 +88,7 @@ this.nggh_mod_uproot_aoe_skill <- ::inherit("scripts/skills/skill", {
 
 		if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer)
 		{
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has staggered " + ::Const.UI.getColorizedEntityName(_target) + " for one turn");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_uproot_aoe_skill.Log, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(_target)));
 		}
 	}
 	

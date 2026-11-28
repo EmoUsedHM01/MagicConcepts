@@ -3,9 +3,9 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Description = "Teleport away by using unknown power at the same time causes the surrounding temperature to drop down absolute zero. ";
+		m.Description = ::Nggh_MagicConcept.Strings.teleport_skill.Description;
 		m.Icon = "skills/active_167.png";
-		m.IconDisabled = "skills/active_167_sw.png";
+		m.IconDisabled = "skills/nggh_active_167_sw.png";
 		m.Overlay = "active_167";
 	}
 
@@ -37,19 +37,19 @@
 				id = 6,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Has a range of  [color=" + ::Const.UI.Color.PositiveValue + "]" + getMaxRange() + "[/color] tiles"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.teleport_skill.Tooltip1, ::Const.UI.Color.PositiveValue, getMaxRange())
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Creates snow tiles and inflicts \'Chilled\' status effect to anyone nearby"
+				text = ::Nggh_MagicConcept.Strings.teleport_skill.Tooltip2
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Teleport instantly"
+				text = ::Nggh_MagicConcept.Strings.teleport_skill.Tooltip3
 			},
 		]);
 		return ret;

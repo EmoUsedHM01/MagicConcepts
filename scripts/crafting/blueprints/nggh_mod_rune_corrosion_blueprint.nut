@@ -2,10 +2,8 @@ nggh_mod_rune_corrosion_blueprint <- ::inherit("scripts/crafting/legend_rune", {
 	m = {},
 	function create()
 	{
-		m.Rune = ::Legends.Rune.NgGHRswCorrosion;
+		::Nggh_MagicConcept.setupRuneBlueprint(this, ::Legends.Rune.NgGHRswCorrosion, "blueprint.rune_corrosion");
 		legend_rune.create();
-		m.ID = "blueprint.rune_corrosion";
-		m.Type = ::Const.Items.ItemType.Misc;
 	}
 
 });

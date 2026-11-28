@@ -8,8 +8,8 @@ this.nggh_mod_frenzy_effect <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "effects.frenzy";
-		this.m.Name = "Frenzy";
-		this.m.Icon = "ui/perks/perk_madden.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_frenzy_effect.Name;
+		this.m.Icon = "ui/perks/nggh_perk_madden.png";
 		this.m.IconMini = "perk_madden_mini";
 		this.m.Overlay = "perk_madden";
 		this.m.Type = ::Const.SkillType.StatusEffect;
@@ -19,7 +19,7 @@ this.nggh_mod_frenzy_effect <- ::inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "RAAAARGH! This character is in a frenzy state for [color=" + ::Const.UI.Color.PositiveValue + "]" + this.m.TurnsLeft + "[/color] more turn(s). Becomes too reckless but at the same time shows unimaginable strength.";
+		return ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_frenzy_effect.Text, ::Const.UI.Color.PositiveValue, this.m.TurnsLeft);
 	}
 
 	function getTooltip()
@@ -39,49 +39,49 @@ this.nggh_mod_frenzy_effect <- ::inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+15%[/color] Attack Damage"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_frenzy_effect.Tooltip1, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/melee_skill.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+15%[/color] Melee Skill"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_frenzy_effect.Tooltip2, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = "[color=" + ::Const.UI.Color.PositiveValue + "]+50%[/color] Initiative"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_frenzy_effect.Tooltip3, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/melee_defense.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]-50%[/color] Melee Defense"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_frenzy_effect.Tooltip4, ::Const.UI.Color.NegativeValue)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "All skills cost [color=" + ::Const.UI.Color.PositiveValue + "]1[/color] less AP"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_frenzy_effect.Tooltip5, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Can applied additional [color=" + ::Const.UI.Color.PositiveValue + "]Overwhelmed[/color] effect on target"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_frenzy_effect.Tooltip6, ::Const.UI.Color.PositiveValue)
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Become immune to knocked back or grab"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_frenzy_effect.Tooltip7
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Becomes immune to stun"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_frenzy_effect.Tooltip8
 			},
 		];
 	}
@@ -149,7 +149,7 @@ this.nggh_mod_frenzy_effect <- ::inherit("scripts/skills/skill", {
 		if (!this.getContainer().hasSkill("effects.nacho_eat") && !this.getContainer().getActor().getCurrentProperties().IsImmuneToDaze)
 		{
 			this.getContainer().add(::new("scripts/skills/effects/dazed_effect"));
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(this.getContainer().getActor()) + " is dazed for 2 turns");
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_frenzy_effect.Log, ::Const.UI.getColorizedEntityName(this.getContainer().getActor())));
 		}
 	}
 

@@ -4,10 +4,10 @@ this.nggh_mod_picked_up_rock <- ::inherit("scripts/items/weapons/weapon", {
 	{
 		this.weapon.create();
 		this.m.ID = "weapon.picked_up_rock";
-		this.m.Name = "A Huge Ass Rock";
-		this.m.Description = "A rock you just picked up moment ago. It\'s quite heavy too.";
-		this.m.IconLarge = "weapons/ranged/huge_ass_rock.png";
-		this.m.Icon = "weapons/ranged/huge_ass_rock_70x70.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_picked_up_rock.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_picked_up_rock.Description;
+		this.m.IconLarge = "weapons/ranged/nggh_huge_ass_rock.png";
+		this.m.Icon = "weapons/ranged/nggh_huge_ass_rock_70x70.png";
 		this.m.WeaponType = ::Const.Items.WeaponType.Throwing;
 		this.m.SlotType = ::Const.ItemSlot.Offhand;
 		this.m.ItemType = ::Const.Items.ItemType.Weapon | ::Const.Items.ItemType.RangedWeapon | ::Const.Items.ItemType.Ammo | ::Const.Items.ItemType.Defensive | ::Const.Items.ItemType.OneHanded;
@@ -36,7 +36,7 @@ this.nggh_mod_picked_up_rock <- ::inherit("scripts/items/weapons/weapon", {
 			id = 8,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Disappears after being used"
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_picked_up_rock.Tooltip
 		});
 
 		return ret;

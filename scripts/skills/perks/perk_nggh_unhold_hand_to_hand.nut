@@ -5,7 +5,7 @@ this.perk_nggh_unhold_hand_to_hand <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.unhold_hand_to_hand";
 		this.m.Name = ::Const.Strings.PerkName.NggH_Unhold_UnarmedAttack;
 		this.m.Description = ::Const.Strings.PerkDescription.NggH_Unhold_UnarmedAttack;
-		this.m.Icon = "ui/perks/perk_unhold_hand_to_hand.png";
+		this.m.Icon = "ui/perks/nggh_perk_unhold_hand_to_hand.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 		this.m.IsActive = false;

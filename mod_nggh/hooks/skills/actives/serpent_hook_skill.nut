@@ -7,10 +7,10 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		m.Name = "Serpent Drag";
-		m.Description = "Constrict a target and drag them closer to you. Will break any defensive stance that target had before being dragged. Can be used on allies.";
+		m.Name = ::Nggh_MagicConcept.Strings.serpent_hook_skill.Name;
+		m.Description = ::Nggh_MagicConcept.Strings.serpent_hook_skill.Description;
 		m.Icon = "skills/active_192.png";
-		m.IconDisabled = "skills/active_192_sw.png";
+		m.IconDisabled = "skills/nggh_active_192_sw.png";
 		m.Delay = 500;
 		m.Order = ::Const.SkillOrder.UtilityTargeted - 1;
 		m.IsIgnoringRiposte = true;
@@ -63,13 +63,13 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Has a range of [color=" + ::Const.UI.Color.PositiveValue + "]" + getMaxRange() + "[/color] tiles"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.serpent_hook_skill.Tooltip1, ::Const.UI.Color.PositiveValue, getMaxRange())
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Has a [color=" + ::Const.UI.Color.PositiveValue + "]100%[/color] chance to stagger on a hit"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.serpent_hook_skill.Tooltip2, ::Const.UI.Color.PositiveValue)
 			},
 		]);
 
@@ -78,7 +78,7 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Has a [color=" + ::Const.UI.Color.PositiveValue + "]" + ::Math.max(10, ::Math.floor(p.getMeleeSkill() * improve.getMult())) + "%[/color] chance to disarm on a hit"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.serpent_hook_skill.Tooltip3, ::Const.UI.Color.PositiveValue, ::Math.max(10, ::Math.floor(p.getMeleeSkill() * improve.getMult())))
 			});
 
 		return ret;
@@ -169,7 +169,7 @@
 		local pullToTile;
 
 		if (target.getCurrentProperties().IsImmuneToKnockBackAndGrab && (!target.isAlliedWith(_user) || !isImprovedDrag())) {
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " fails to drag in " + ::Const.UI.getColorizedEntityName(_targetTile.getEntity()));
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.serpent_hook_skill.Log1, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(_targetTile.getEntity())));
 			return false;
 		}
 
@@ -185,7 +185,7 @@
 			return false;
 
 		if (!_user.isHiddenToPlayer() && pullToTile.IsVisibleForPlayer)
-			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " drags in " + ::Const.UI.getColorizedEntityName(_targetTile.getEntity()));
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.serpent_hook_skill.Log2, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(_targetTile.getEntity())));
 
 		local scaleBackup = target.getSprite("status_rooted").Scale;
 
@@ -216,9 +216,9 @@
 		skills.removeByID("effects.shieldwall");
 		skills.removeByID("effects.spearwall");
 		skills.removeByID("effects.riposte");
-		skills.removeByID("effects.legend_vala_chant_disharmony_effect");
-		skills.removeByID("effects.legend_vala_chant_fury_effect");
-		skills.removeByID("effects.legend_vala_chant_senses_effect");
+		skills.removeByID("effects.legend_vala_chant_disharmony");
+		skills.removeByID("effects.legend_vala_chant_fury");
+		skills.removeByID("effects.legend_vala_chant_senses");
 		skills.removeByID("effects.legend_vala_currently_chanting");
 		skills.removeByID("effects.legend_vala_in_trance");
 		target.setCurrentMovementType(::Const.Tactical.MovementType.Involuntary);
@@ -255,15 +255,17 @@
 			target.getSkills().add(::new("scripts/skills/effects/staggered_effect"));
 			
 			if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer)
-				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has staggered " + ::Const.UI.getColorizedEntityName(target) + " for one turn");
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.serpent_hook_skill.Log3, ::Const.UI.getColorizedEntityName(_user), ::Const.UI.getColorizedEntityName(target)));
 		}
 
 		return true;
 	}
 
-	q.onPulledDown = @(__original) function( _entity, _tag )
+	q.onPulledDown <- function( _entity, _tag )
 	{
-		__original(_entity, _tag);
+		if (_tag.HitInfo.DamageRegular != 0)
+			_entity.onDamageReceived(_tag.Attacker, _tag.Skill, _tag.HitInfo);
+
 		_tag.Skill.getContainer().onTargetHit(_tag.Skill, _entity, _tag.HitInfo.BodyPart, _tag.HitInfo.DamageInflictedHitpoints, _tag.HitInfo.DamageInflictedArmor);
 	}
 
@@ -286,7 +288,7 @@
 			
 			if (::Math.rand(1, 100) <= chance){
 				_data.Target.getSkills().add(::new("scripts/skills/effects/disarmed_effect"));
-				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_data.User) + " has disarmed " + ::Const.UI.getColorizedEntityName(_data.Target) + " for one turn");
+				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.serpent_hook_skill.Log4, ::Const.UI.getColorizedEntityName(_data.User), ::Const.UI.getColorizedEntityName(_data.Target)));
 			}
 		}
 		

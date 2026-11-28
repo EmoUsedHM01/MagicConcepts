@@ -7,11 +7,11 @@ this.nggh_mod_mounted_charge <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.nggh_mounted_charge";
-		this.m.Name = "Mounted Charge";
-		this.m.Description = "Push your mount forward with speed, ending in an impact that staggers an enemy.";
-		this.m.Icon = "skills/horse_charge.png";
-		this.m.IconDisabled = "skills/horse_charge_bw.png";
-		this.m.Overlay = "horse_charge";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_mounted_charge.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_mounted_charge.Description;
+		this.m.Icon = "skills/legend_horse_charge.png";
+		this.m.IconDisabled = "skills/legend_horse_charge_bw.png";
+		this.m.Overlay = "legend_horse_charge";
 		this.m.SoundOnUse = [];
 		this.m.SoundOnHit = [
 			"sounds/combat/knockback_hit_01.wav",
@@ -56,13 +56,13 @@ this.nggh_mod_mounted_charge <- ::inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Improves your next mounted charge attack within this round"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_mounted_charge.Tooltip1
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Mounted charge attack may knock back, stagger or daze on hit"
+				text = ::Nggh_MagicConcept.Strings.nggh_mod_mounted_charge.Tooltip2
 			},
 		]);
 
@@ -74,7 +74,7 @@ this.nggh_mod_mounted_charge <- ::inherit("scripts/skills/skill", {
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can not be used while rooted[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_mounted_charge.Tooltip3, ::Const.UI.Color.NegativeValue)
 			});
 		}
 
@@ -84,7 +84,7 @@ this.nggh_mod_mounted_charge <- ::inherit("scripts/skills/skill", {
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]You are using a ranged weapon[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_mounted_charge.Tooltip4, ::Const.UI.Color.NegativeValue)
 			});
 		}
 
@@ -94,7 +94,7 @@ this.nggh_mod_mounted_charge <- ::inherit("scripts/skills/skill", {
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can not be used while engaging in melee[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_mounted_charge.Tooltip5, ::Const.UI.Color.NegativeValue)
 			});
 		}
 

@@ -7,8 +7,8 @@ this.nggh_mod_orc_warrior_medium_helmet <- ::inherit("scripts/items/legend_helme
 		this.m.Variant = ::MSU.Array.rand(this.m.Variants);
 		this.updateVariant();
 		this.m.ID = "armor.head.orc_warrior_medium_helmet";
-		this.m.Name = "Looted Kettle Hat";
-		this.m.Description = "A makeshift helmet crafted from looted kettle hat of fallen foes in the past, quite durable.";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_orc_warrior_medium_helmet.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_orc_warrior_medium_helmet.Description;
 		this.m.ShowOnCharacter = true;
 		this.m.ImpactSound = ::Const.Sound.ArmorHalfplateImpact;
 		this.m.InventorySound = this.m.ImpactSound;
@@ -25,7 +25,7 @@ this.nggh_mod_orc_warrior_medium_helmet <- ::inherit("scripts/items/legend_helme
 		this.m.Sprite = "bust_orc_03_helmet_0" + this.m.Variant;
 		this.m.SpriteDamaged = "bust_orc_03_helmet_0" + this.m.Variant + "_damaged";
 		this.m.SpriteCorpse = "bust_orc_03_helmet_0" + this.m.Variant + "_dead";
-		this.m.Icon = "helmets/inventory_orc_03_helmet_0" + this.m.Variant + ".png";
+		this.m.Icon = "helmets/nggh_inventory_orc_03_helmet_0" + this.m.Variant + ".png";
 	}
 
 	function onEquip()

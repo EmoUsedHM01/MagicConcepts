@@ -67,9 +67,9 @@
 		else if (type <= 60)
 			loot = ::new("scripts/items/" + ::MSU.Array.rand(clone ::Const.Items.NamedShields));
 		else if (type <= 80)
-			loot = ::Const.World.Common.pickHelmet(::Const.World.Common.convNameToList(clone ::Const.Items.NamedHelmets));
+			loot = ::Legends.Items.pickHelmet(::Legends.Items.convNameToList(clone ::Const.Items.NamedHelmets));
 		else if (type <= 100)
-			loot = ::Const.World.Common.pickArmor(::Const.World.Common.convNameToList(clone ::Const.Items.NamedArmors));
+			loot = ::Legends.Items.pickArmor(::Legends.Items.convNameToList(clone ::Const.Items.NamedArmors));
 
 		if (loot != null)
 			loot.drop(_tile);

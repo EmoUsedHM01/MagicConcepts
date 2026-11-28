@@ -3,7 +3,7 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		this.m.IconDisabled = "skills/active_116_sw.png";
+		this.m.IconDisabled = "skills/active_116_bw.png";
 		this.m.Order =  ::Const.SkillOrder.UtilityTargeted + 2;
 	}
 
@@ -15,13 +15,13 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Has a range of [color=" +  ::Const.UI.Color.PositiveValue + "]" + this.getMaxRange() + "[/color] tiles"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.sleep_skill.Tooltip1, ::Const.UI.Color.PositiveValue, this.getMaxRange())
 			},
 			{
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Puts target to [color=" +  ::Const.UI.Color.PositiveValue + "]Sleep[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.sleep_skill.Tooltip2, ::Const.UI.Color.PositiveValue)
 			}
 		]);
 
@@ -70,7 +70,7 @@
 		{
 			if (!this.isViableTarget(_user, target)) {
 				if (!_user.isHiddenToPlayer() && !target.isHiddenToPlayer())
-					::Tactical.EventLog.log( ::Const.UI.getColorizedEntityName(target) + " can not be put to sleep.");
+					::Tactical.EventLog.log( ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.sleep_skill.Log1, ::Const.UI.getColorizedEntityName(target)));
 				
 				continue;
 			}
@@ -88,7 +88,7 @@
 			{
 				if (!_user.isHiddenToPlayer() && !target.isHiddenToPlayer())
 				{
-					::Tactical.EventLog.log( ::Const.UI.getColorizedEntityName(target) + " resists the urge to sleep thanks to his resolve (Chance: " + chance + ", Rolled: " +  ::Math.rand(chance + 1, 100) + ")");
+					::Tactical.EventLog.log( ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.sleep_skill.Log2, ::Const.UI.getColorizedEntityName(target), chance, ::Math.rand(chance + 1, 100)));
 				}
 				
 				target.getFlags().increment("resist_sleep");
@@ -97,7 +97,7 @@
 
 			if (!_user.isHiddenToPlayer() && !target.isHiddenToPlayer())
 			{
-				::Tactical.EventLog.log( ::Const.UI.getColorizedEntityName(target) + " falls to sleep (Chance: " + chance + ", Rolled: " +  ::Math.rand(1, chance) + ")");
+				::Tactical.EventLog.log( ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.sleep_skill.Log3, ::Const.UI.getColorizedEntityName(target), chance, ::Math.rand(1, chance)));
 			}
 
 			local sleep =  ::new("scripts/skills/effects/sleeping_effect");
@@ -218,7 +218,7 @@
 		{
 			ret.push({
 				icon = "ui/icons/cancel.png",
-				text = "Extremely high magic resistance"
+				text = ::Nggh_MagicConcept.Strings.sleep_skill.Tooltip3
 			});
 			
 			return ret;
@@ -228,7 +228,7 @@
 		{
 			ret.push({
 				icon = "ui/icons/cancel.png",
-				text = "Why?"
+				text = ::Nggh_MagicConcept.Strings.sleep_skill.Tooltip4
 			});
 			
 			return ret;
@@ -238,7 +238,7 @@
 		{
 			ret.push({
 				icon = "ui/icons/cancel.png",
-				text = "Immune to sleep"
+				text = ::Nggh_MagicConcept.Strings.sleep_skill.Tooltip5
 			});
 			
 			return ret;
@@ -248,7 +248,7 @@
 		{
 			ret.push({
 				icon = "ui/icons/cancel.png",
-				text = "Stunned"
+				text = ::Nggh_MagicConcept.Strings.sleep_skill.Tooltip6
 			});
 			
 			return ret;
@@ -258,7 +258,7 @@
 		{
 			ret.push({
 				icon = "ui/icons/cancel.png",
-				text = "Allied"
+				text = ::Nggh_MagicConcept.Strings.sleep_skill.Tooltip7
 			});
 			
 			return ret;
@@ -268,7 +268,7 @@
 		{
 			ret.push({
 				icon = "ui/icons/cancel.png",
-				text = "Mindless"
+				text = ::Nggh_MagicConcept.Strings.sleep_skill.Tooltip8
 			});
 			
 			return ret;
@@ -277,11 +277,11 @@
 		ret.extend([
 			{
 				icon = "ui/icons/bravery.png",
-				text = "Target\'s resolve: [color=#0b0084]" + bravery + "[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.sleep_skill.Tooltip9, bravery)
 			},
 			{
 				icon = "ui/tooltips/positive.png",
-				text = green("30%") + " Default bonus"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.sleep_skill.Tooltip10, green("30%"))
 			}
 		]);
 
@@ -292,7 +292,7 @@
 		{
 			ret.push({
 				icon = "ui/tooltips/negative.png",
-				text = red(_difficulty + "%") + " Too close"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.sleep_skill.Tooltip11, red(_difficulty + "%"))
 			});
 
 			_difficulty -= 10;
@@ -303,7 +303,7 @@
 			local add = ::Math.floor(_difficulty * attempts * 0.1);
 			ret.push({
 				icon = "ui/tooltips/positive.png",
-				text = green(add + "%") + " Failed attempt(s)"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.sleep_skill.Tooltip12, green(add + "%"))
 			});
 
 			_difficulty += add;
@@ -315,11 +315,11 @@
 			ret.insert(0, 
 			{
 				icon = "ui/icons/bravery.png",
-				text = "Your resolve: [color=#0b0084]" + properties.getBravery() + "[/color]"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.sleep_skill.Tooltip13, properties.getBravery())
 			});
 			ret.push({
 				icon = "ui/tooltips/positive.png",
-				text = green(add + "%") + " Overslept perk"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.sleep_skill.Tooltip14, green(add + "%"))
 			});
 
 			_difficulty += add;
@@ -330,7 +330,7 @@
 			local add = ::Math.floor(_difficulty * (defenderProperties.MoraleEffectMult - 1.0));
 			ret.push({
 				icon = "ui/tooltips/positive.png",
-				text = green(add + "%") + " Sensitive"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.sleep_skill.Tooltip15, green(add + "%"))
 			});
 		}
 		else if (defenderProperties.MoraleEffectMult < 1.0 && defenderProperties.MoraleEffectMult > 0)
@@ -338,7 +338,7 @@
 			local add = ::Math.floor(_difficulty * (1.0 - defenderProperties.MoraleEffectMult));
 			ret.push({
 				icon = "ui/tooltips/negative.png",
-				text = red(add + "%") + " Insensitive"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.sleep_skill.Tooltip16, red(add + "%"))
 			});
 		}
 
@@ -374,7 +374,7 @@
 		{
 			ret.push({
 				icon = "ui/tooltips/positive.png",
-				text = green(threatBonus + "%") + " Intimidated"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.sleep_skill.Tooltip17, green(threatBonus + "%"))
 			});
 		}
 			
@@ -384,7 +384,7 @@
 		{
 			ret.push({
 				icon = "ui/tooltips/positive.png",
-				text = green(modAllies + "%") + " Surrounded"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.sleep_skill.Tooltip18, green(modAllies + "%"))
 			});
 		}
 
@@ -394,7 +394,7 @@
 		{
 			ret.push({
 				icon = "ui/tooltips/negative.png",
-				text = red(modEnemies + "%") + " Allies nearby"
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.sleep_skill.Tooltip19, red(modEnemies + "%"))
 			});
 		}
 

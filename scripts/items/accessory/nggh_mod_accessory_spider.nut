@@ -91,9 +91,9 @@ this.nggh_mod_accessory_spider <- ::inherit("scripts/items/item", {
 		this.m.SlotType = ::Const.ItemSlot.Accessory;
 		this.m.ItemType = ::Const.Items.ItemType.Accessory;
 		this.m.ID = "accessory.temp_spider";
-		this.m.Name = "Webknecht";
-		this.m.Description = "A Spider, that\'s all.";
-		this.m.Icon = "tools/egg_70x70.png";
+		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_accessory_spider.Name;
+		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_accessory_spider.Description;
+		this.m.Icon = "tools/nggh_egg_70x70.png";
 		this.m.IsUsable = false;
 		this.m.IsAllowedInBag = false;
 		this.m.IsDroppedAsLoot = false;
@@ -119,7 +119,7 @@ this.nggh_mod_accessory_spider <- ::inherit("scripts/items/item", {
 		result.push({
 			id = 66,
 			type = "text",
-			text = "Priceless"
+			text = ::Nggh_MagicConcept.Strings.nggh_mod_accessory_spider.Tooltip
 		});
 		
 		result.push({

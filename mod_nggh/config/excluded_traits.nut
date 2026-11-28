@@ -5,7 +5,7 @@ if (!("Nggh_ExcludedTraits" in ::Const))
 }
 
 ::Const.Nggh_ExcludedTraits.DefaultBeast <- [
-	"trait.legend_fear_dark",
+	"trait.legend_nyctophobia",
 	"trait.eagle_eyes",
 	"trait.short_sighted",
 	"trait.tough",
@@ -64,25 +64,25 @@ if (!("Nggh_ExcludedTraits" in ::Const))
 	"trait.weasel",
 	"trait.huge",
 	"trait.lucky",
-	"trait.steady_hands",
-	"trait.slack",
+	"trait.legend_steady_hands",
+	"trait.legend_slack",
 	"trait.frail",
 	"trait.natural",
-	"trait.unpredictable",
-	"trait.predictable",
-	"trait.pragmatic",
-	"trait.light",
-	"trait.heavy",
+	"trait.legend_unpredictable",
+	"trait.legend_predictable",
+	"trait.legend_pragmatic",
+	"trait.legend_light",
+	"trait.legend_lumbering",
 	"trait.firm",
-	"trait.ambitious",
-	"trait.aggressive",
-	"trait.gift_of_people",
-	"trait.double_tongued",
-	"trait.seductive",
+	"trait.legend_ambitious",
+	"trait.legend_aggressive",
+	"trait.legend_charming",
+	"trait.legend_double_tongued",
+	"trait.legend_seductive",
 ];
 
 ::Const.Nggh_ExcludedTraits.Alp <- [
-	"trait.legend_fear_dark",
+	"trait.legend_nyctophobia",
 	"trait.short_sighted",
 	"trait.tiny",
 	"trait.cocky",
@@ -126,11 +126,11 @@ if (!("Nggh_ExcludedTraits" in ::Const))
 	"trait.night_blind",
 	"trait.night_owl",
 	"trait.paranoid",
-	"trait.steady_hands",
-	"trait.pragmatic",
-	"trait.gift_of_people",
-	"trait.double_tongued",
-	"trait.seductive",
+	"trait.legend_steady_hands",
+	"trait.legend_pragmatic",
+	"trait.legend_charming",
+	"trait.legend_double_tongued",
+	"trait.legend_seductive",
 ];
 
 ::Const.Nggh_ExcludedTraits.Hyena <- [
@@ -146,11 +146,13 @@ if (!("Nggh_ExcludedTraits" in ::Const))
 	"trait.survivor",
 	"trait.night_blind",
 	"trait.paranoid",
-	"trait.steady_hands",
-	"trait.gift_of_people",
-	"trait.double_tongued",
-	"trait.seductive",
+	"trait.legend_steady_hands",
+	"trait.legend_charming",
+	"trait.legend_double_tongued",
+	"trait.legend_seductive",
 ];
+
+::Const.Nggh_ExcludedTraits.Basilisk <- clone ::Const.Nggh_ExcludedTraits.Hyena;
 
 ::Const.Nggh_ExcludedTraits.Ghoul <- [
 	"trait.tiny",
@@ -164,10 +166,10 @@ if (!("Nggh_ExcludedTraits" in ::Const))
 	"trait.disloyal",
 	"trait.survivor",
 	"trait.paranoid",
-	"trait.gift_of_people",
-	"trait.double_tongued",
-	"trait.seductive",
-	"trait.legend_fear_dark",
+	"trait.legend_charming",
+	"trait.legend_double_tongued",
+	"trait.legend_seductive",
+	"trait.legend_nyctophobia",
 ];
 
 ::Const.Nggh_ExcludedTraits.Lindwurm <- [
@@ -186,11 +188,11 @@ if (!("Nggh_ExcludedTraits" in ::Const))
 	"trait.night_blind",
 	"trait.fear_beasts",
 	"trait.weasel",
-	"trait.steady_hands",
-	"trait.light",
-	"trait.gift_of_people",
-	"trait.double_tongued",
-	"trait.legend_fear_dark",
+	"trait.legend_steady_hands",
+	"trait.legend_light",
+	"trait.legend_charming",
+	"trait.legend_double_tongued",
+	"trait.legend_nyctophobia",
 ];
 
 ::Const.Nggh_ExcludedTraits.Schrat <- [
@@ -210,15 +212,15 @@ if (!("Nggh_ExcludedTraits" in ::Const))
 	"trait.disloyal",
 	"trait.swift",
 	"trait.weasel",
-	"trait.light",
-	"trait.gift_of_people",
-	"trait.double_tongued",
-	"trait.legend_fear_dark",
+	"trait.legend_light",
+	"trait.legend_charming",
+	"trait.legend_double_tongued",
+	"trait.legend_nyctophobia",
 ];
 
 ::Const.Nggh_ExcludedTraits.SchratSmall <- [
-	"trait.heavy",
-	"trait.slack",
+	"trait.legend_lumbering",
+	"trait.legend_slack",
 	"trait.fat",
 	"trait.drunkard",
 	"trait.fainthearted",
@@ -232,8 +234,8 @@ if (!("Nggh_ExcludedTraits" in ::Const))
 	"trait.loyal",
 	"trait.disloyal",
 	"trait.weasel",
-	"trait.gift_of_people",
-	"trait.double_tongued",
+	"trait.legend_charming",
+	"trait.legend_double_tongued",
 ];
 
 ::Const.Nggh_ExcludedTraits.Serpent <- [
@@ -251,12 +253,12 @@ if (!("Nggh_ExcludedTraits" in ::Const))
 	"trait.clubfooted",
 	"trait.loyal",
 	"trait.disloyal",
-	"trait.steady_hands",
-	"trait.gift_of_people",
+	"trait.legend_steady_hands",
+	"trait.legend_charming",
 ];
 
 ::Const.Nggh_ExcludedTraits.Spider <- [
-	"trait.legend_fear_dark",
+	"trait.legend_nyctophobia",
 	"trait.bright",
 	"trait.drunkard",
 	"trait.dastard",
@@ -268,14 +270,16 @@ if (!("Nggh_ExcludedTraits" in ::Const))
 	"trait.loyal",
 	"trait.disloyal",
 	"trait.night_blind",
-	"trait.steady_hands",
-	"trait.gift_of_people",
-	"trait.double_tongued",
-	"trait.seductive",
+	"trait.legend_steady_hands",
+	"trait.legend_charming",
+	"trait.legend_double_tongued",
+	"trait.legend_seductive",
 ];
 
+::Const.Nggh_ExcludedTraits.SpiderCluster <- clone ::Const.Nggh_ExcludedTraits.Spider;
+
 ::Const.Nggh_ExcludedTraits.SpiderEggs <- [
-	"trait.legend_fear_dark",
+	"trait.legend_nyctophobia",
 	"trait.eagle_eyes",
 	"trait.short_sighted",
 	"trait.strong",
@@ -325,16 +329,16 @@ if (!("Nggh_ExcludedTraits" in ::Const))
 	"trait.fear_greenskins",
 	"trait.teamplayer",
 	"trait.weasel",
-	"trait.steady_hands",
-	"trait.slack",
+	"trait.legend_steady_hands",
+	"trait.legend_slack",
 	"trait.frail",
-	"trait.pragmatic",
+	"trait.legend_pragmatic",
 	"trait.firm",
-	"trait.ambitious",
-	"trait.aggressive",
-	"trait.gift_of_people",
-	"trait.double_tongued",
-	"trait.seductive",
+	"trait.legend_ambitious",
+	"trait.legend_aggressive",
+	"trait.legend_charming",
+	"trait.legend_double_tongued",
+	"trait.legend_seductive",
 ];
 
 ::Const.Nggh_ExcludedTraits.TricksterGod <- [
@@ -358,11 +362,11 @@ if (!("Nggh_ExcludedTraits" in ::Const))
 	"trait.paranoid",
 	"trait.teamplayer",
 	"trait.lucky",
-	"trait.steady_hands",
-	"trait.light",
-	"trait.gift_of_people",
-	"trait.double_tongued",
-	"trait.seductive",
+	"trait.legend_steady_hands",
+	"trait.legend_light",
+	"trait.legend_charming",
+	"trait.legend_double_tongued",
+	"trait.legend_seductive",
 ];
 
 ::Const.Nggh_ExcludedTraits.Unhold <- [
@@ -378,8 +382,8 @@ if (!("Nggh_ExcludedTraits" in ::Const))
 	"trait.disloyal",
 	"trait.survivor",
 	"trait.weasel",
-	"trait.gift_of_people",
-	"trait.double_tongued",
+	"trait.legend_charming",
+	"trait.legend_double_tongued",
 ];
 
 ::Const.Nggh_ExcludedTraits.Kraken <- [
@@ -421,14 +425,14 @@ if (!("Nggh_ExcludedTraits" in ::Const))
 	"trait.fear_greenskins",
 	"trait.teamplayer",
 	"trait.weasel",
-	"trait.steady_hands",
-	"trait.slack",
+	"trait.legend_steady_hands",
+	"trait.legend_slack",
 	"trait.frail",
-	"trait.predictable",
-	"trait.pragmatic",
-	"trait.light",
+	"trait.legend_predictable",
+	"trait.legend_pragmatic",
+	"trait.legend_light",
 	"trait.firm",
-	"trait.double_tongued",
+	"trait.legend_double_tongued",
 ];
 
 ::Const.Nggh_ExcludedTraits.Orc <- [
@@ -454,7 +458,7 @@ if (!("Nggh_ExcludedTraits" in ::Const))
 ];
 
 ::Const.Nggh_ExcludedTraits.SandGolem <- [
-	"trait.legend_fear_dark",
+	"trait.legend_nyctophobia",
 	"trait.eagle_eyes",
 	"trait.short_sighted",
 	"trait.hesitant",
@@ -502,13 +506,13 @@ if (!("Nggh_ExcludedTraits" in ::Const))
 	"trait.fear_greenskins",
 	"trait.teamplayer",
 	"trait.weasel",
-	"trait.steady_hands",
+	"trait.legend_steady_hands",
 	"trait.frail",
-	"trait.light",
+	"trait.legend_light",
 	"trait.firm",
-	"trait.ambitious",
-	"trait.gift_of_people",
-	"trait.double_tongued",
-	"trait.seductive",
+	"trait.legend_ambitious",
+	"trait.legend_charming",
+	"trait.legend_double_tongued",
+	"trait.legend_seductive",
 ];
 

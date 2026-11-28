@@ -12,72 +12,80 @@ if (!::Is_PTR_Exist)
 		Script = "scripts/skills/perks/perk_nggh_charm_enemy_spider",
 		Name = ::Const.Strings.PerkName.NggHCharmEnemySpider,
 		Tooltip = ::Const.Strings.PerkDescription.NggHCharmEnemySpider,
-		Icon = "ui/perks/nggh_charmed_spider_01.png",
-		IconDisabled = "ui/perks/nggh_charmed_spider_01_sw.png"
+		Icon = "ui/perks/nggh_charm_spiders.png",
+		IconDisabled = "ui/perks/nggh_charm_spiders_sw.png"
 	},
 	NggHCharmEnemyDirewolf = {
 		ID = "perk.charm_enemy_direwolf",
 		Script = "scripts/skills/perks/perk_nggh_charm_enemy_direwolf",
 		Name = ::Const.Strings.PerkName.NggHCharmEnemyDirewolf,
 		Tooltip = ::Const.Strings.PerkDescription.NggHCharmEnemyDirewolf,
-		Icon = "ui/perks/nggh_charmed_direwolf_01.png",
-		IconDisabled = "ui/perks/nggh_charmed_direwolf_01_sw.png"
+		Icon = "ui/perks/nggh_charm_direwolves.png",
+		IconDisabled = "ui/perks/nggh_charm_direwolves_sw.png"
 	},
 	NggHCharmEnemyAlp = {
 		ID = "perk.charm_enemy_alp",
 		Script = "scripts/skills/perks/perk_nggh_charm_enemy_alp",
 		Name = ::Const.Strings.PerkName.NggHCharmEnemyAlp,
 		Tooltip = ::Const.Strings.PerkDescription.NggHCharmEnemyAlp,
-		Icon = "ui/perks/nggh_charmed_alps_01.png",
-		IconDisabled = "ui/perks/nggh_charmed_alps_01_sw.png"
+		Icon = "ui/perks/nggh_charm_alps.png",
+		IconDisabled = "ui/perks/nggh_charm_alps_sw.png"
 	},
 	NggHCharmEnemyGhoul = {
 		ID = "perk.charm_enemy_ghoul",
 		Script = "scripts/skills/perks/perk_nggh_charm_enemy_ghoul",
 		Name = ::Const.Strings.PerkName.NggHCharmEnemyGhoul,
 		Tooltip = ::Const.Strings.PerkDescription.NggHCharmEnemyGhoul,
-		Icon = "ui/perks/nggh_charmed_ghoul_01.png",
-		IconDisabled = "ui/perks/nggh_charmed_ghoul_01_sw.png"
+		Icon = "ui/perks/nggh_charm_ghouls.png",
+		IconDisabled = "ui/perks/nggh_charm_ghouls_sw.png"
 	},
 	NggHCharmEnemyUnhold = {
 		ID = "perk.charm_enemy_unhold",
 		Script = "scripts/skills/perks/perk_nggh_charm_enemy_unhold",
 		Name = ::Const.Strings.PerkName.NggHCharmEnemyUnhold,
 		Tooltip = ::Const.Strings.PerkDescription.NggHCharmEnemyUnhold,
-		Icon = "ui/perks/nggh_charmed_unhold_01.png",
-		IconDisabled = "ui/perks/nggh_charmed_unhold_01_sw.png"
+		Icon = "ui/perks/nggh_charm_unholds.png",
+		IconDisabled = "ui/perks/nggh_charm_unholds_sw.png"
 	},
 	NggHCharmEnemySchrat = {
 		ID = "perk.charm_enemy_schrat",
 		Script = "scripts/skills/perks/perk_nggh_charm_enemy_schrat",
 		Name = ::Const.Strings.PerkName.NggHCharmEnemySchrat,
 		Tooltip = ::Const.Strings.PerkDescription.NggHCharmEnemySchrat,
-		Icon = "ui/perks/nggh_charmed_schrat_01.png",
-		IconDisabled = "ui/perks/nggh_charmed_schrat_01_sw.png"
+		Icon = "ui/perks/nggh_charm_schrats.png",
+		IconDisabled = "ui/perks/nggh_charm_schrats_sw.png"
 	},
 	NggHCharmEnemyLindwurm = {
 		ID = "perk.charm_enemy_lindwurm",
 		Script = "scripts/skills/perks/perk_nggh_charm_enemy_lindwurm",
 		Name = ::Const.Strings.PerkName.NggHCharmEnemyLindwurm,
 		Tooltip = ::Const.Strings.PerkDescription.NggHCharmEnemyLindwurm,
-		Icon = "ui/perks/nggh_charmed_lindwurm_01.png",
-		IconDisabled = "ui/perks/nggh_charmed_lindwurm_01_sw.png"
+		Icon = "ui/perks/nggh_charm_lindwurms.png",
+		IconDisabled = "ui/perks/nggh_charm_lindwurms_sw.png"
+	},
+	NggHCharmEnemyBasilisk = {
+		ID = "perk.charm_enemy_basilisk",
+		Script = "scripts/skills/perks/perk_nggh_charm_enemy_basilisk",
+		Name = ::Const.Strings.PerkName.NggHCharmEnemyBasilisk,
+		Tooltip = ::Const.Strings.PerkDescription.NggHCharmEnemyBasilisk,
+		Icon = "ui/perks/nggh_charm_basilisks.png",
+		IconDisabled = "ui/perks/nggh_charm_basilisks_sw.png"
 	},
 	NggHCharmEnemyOrk = {
 		ID = "perk.charm_enemy_ork",
 		Script = "scripts/skills/perks/perk_nggh_charm_enemy_ork",
 		Name = ::Const.Strings.PerkName.NggHCharmEnemyOrk,
 		Tooltip = ::Const.Strings.PerkDescription.NggHCharmEnemyOrk,
-		Icon = "ui/perks/nggh_charmed_ork_01.png",
-		IconDisabled = "ui/perks/nggh_charmed_ork_01_sw.png"
+		Icon = "ui/perks/nggh_charm_orcs.png",
+		IconDisabled = "ui/perks/nggh_charm_orcs_sw.png"
 	},
 	NggHCharmEnemyGoblin = {
 		ID = "perk.charm_enemy_goblin",
 		Script = "scripts/skills/perks/perk_nggh_charm_enemy_goblin",
 		Name = ::Const.Strings.PerkName.NggHCharmEnemyGoblin,
 		Tooltip = ::Const.Strings.PerkDescription.NggHCharmEnemyGoblin,
-		Icon = "ui/perks/nggh_charmed_goblin_01.png",
-		IconDisabled = "ui/perks/nggh_charmed_goblin_01_sw.png"
+		Icon = "ui/perks/nggh_charm_goblins.png",
+		IconDisabled = "ui/perks/nggh_charm_goblins_sw.png"
 	},
 
 	// charm humans and better charm perks
@@ -271,7 +279,7 @@ if (!::Is_PTR_Exist)
 		Name = ::Const.Strings.PerkName.NggH_Spider_Web,
 		Tooltip = ::Const.Strings.PerkDescription.NggH_Spider_Web,
 		Icon = "ui/perks/nggh_perk_spider_web.png",
-		IconDisabled = "skills/status_effect_80.png"
+		IconDisabled = "ui/perks/nggh_perk_spider_web_sw.png"
 	},
 
 // serpent
@@ -383,7 +391,7 @@ if (!::Is_PTR_Exist)
 		Name = ::Const.Strings.PerkName.NggHAlpAfterimage,
 		Tooltip = ::Const.Strings.PerkDescription.NggHAlpAfterimage,
 		Icon = "ui/perks/nggh_perk_afterimage.png",
-		IconDisabled = "skills/status_effect_102.png"
+		IconDisabled = "ui/perks/nggh_perk_afterimage_sw.png"
 	},
 	NggHAlpLivingNightmare = {
 		ID = "perk.alp_living_nightmare",
@@ -433,7 +441,7 @@ if (!::Is_PTR_Exist)
 		Name = ::Const.Strings.PerkName.NggHAlpShadowCopy,
 		Tooltip = ::Const.Strings.PerkDescription.NggHAlpShadowCopy,
 		Icon = "ui/perks/nggh_perk_afterimage.png",
-		IconDisabled = "skills/status_effect_102.png"
+		IconDisabled = "ui/perks/nggh_perk_afterimage_sw.png"
 	},
 
 // nacho

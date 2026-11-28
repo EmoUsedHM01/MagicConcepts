@@ -5,8 +5,8 @@ this.nggh_mod_intimidate_skill <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "actives.intimidate";
 		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_intimidate_skill.Name;
 		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_intimidate_skill.Description;
-		this.m.Icon = "ui/perks/nggh_active_intimidate.png";
-		this.m.IconDisabled = "ui/perks/nggh_active_intimidate_sw.png";
+		this.m.Icon = "skills/nggh_active_intimidate.png";
+		this.m.IconDisabled = "skills/nggh_active_intimidate_sw.png";
 		this.m.Overlay = "active_intimidate";
 		this.m.SoundOnUse = [
 			"sounds/enemies/lindwurm_flee_01.wav",

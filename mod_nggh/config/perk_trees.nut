@@ -62,7 +62,8 @@
 			::Const.Perks.PerkDefs.NggHCharmEnemyDirewolf
 		],
 		[
-			::Const.Perks.PerkDefs.NggHCharmEnemyGoblin
+			::Const.Perks.PerkDefs.NggHCharmEnemyGoblin,
+			::Const.Perks.PerkDefs.NggHCharmEnemyBasilisk
 		],
 		[],
 		[],

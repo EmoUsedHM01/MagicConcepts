@@ -1001,6 +1001,7 @@
 ::Const.Strings.PerkName.NggHCharmEnemyUnhold <- "Enthralled Beast - Unholds";
 ::Const.Strings.PerkName.NggHCharmEnemySchrat <- "Enthralled Beast - Schrats";
 ::Const.Strings.PerkName.NggHCharmEnemyLindwurm <- "Enthralled Beast - Lindwurms";
+::Const.Strings.PerkName.NggHCharmEnemyBasilisk <- "Enthralled Beast - Basilisks";
 ::Const.Strings.PerkName.NggHCharmEnemyOrk <- "Captive Brute - Orks";
 ::Const.Strings.PerkName.NggHCharmEnemyGoblin <- "Captive Trickter - Goblins";
 // hexe charm basic
@@ -1162,9 +1163,15 @@
 
 ::Const.Strings.PerkDescription.NggHCharmEnemyLindwurm <- "\'Some say they are giant serpents, some call them as dragons. All to describe certain fearsome beasts that have acidic blood and a towering body. Imagine of having one under your command.\'"
 	+ "\n\n[color=" + ::Const.UI.Color.Passive + "][u]Passive:[/u][/color]"
-		+ "\n• Allows you to permanently charm Lindwurm and Basilisk Drone."
-		+ "\n• Satisfies one of two conditions to permanently charm Stollwurm and Basilisk Sentry."
+		+ "\n• Allows you to permanently charm Lindwurm."
+		+ "\n• Satisfies one of two conditions to permanently charm Stollwurm."
 		+ "\n• Reduces the Resolve of any opponent engaged in melee by the amount equals to [color=" + ::Const.UI.Color.PositiveValue + "]10%[/color] of your current Resolve.";
+
+::Const.Strings.PerkDescription.NggHCharmEnemyBasilisk <- "\'Feathered, scaled and ill-tempered, basilisks strike at the head with a beak that cracks helmets. A flock that heeds your call is a fearsome thing.\'"
+	+ "\n\n[color=" + ::Const.UI.Color.Passive + "][u]Passive:[/u][/color]"
+		+ "\n• Allows you to permanently charm Basilisk Drone."
+		+ "\n• Satisfies one of two conditions to permanently charm Basilisk Sentry."
+		+ "\n• Increases the chance to hit the head by [color=" + ::Const.UI.Color.PositiveValue + "]5%[/color].";
 
 ::Const.Strings.PerkDescription.NggHCharmEnemyOrk <- "\'Warriors with physical strength that no human can match. Such brute strength should be used to fight for your causes.\'"
 	+ "\n\n[color=" + ::Const.UI.Color.Passive + "][u]Passive:[/u][/color]" 

@@ -84,7 +84,8 @@ this.nggh_mod_luft_background <- ::inherit("scripts/skills/backgrounds/character
 				::Const.Perks.PerkDefs.NggHMiscLineBreaker,
 				::Const.Perks.PerkDefs.NggHNachoEat,
 				::Const.Perks.PerkDefs.NggHCharmEnemyGoblin,
-				::Const.Perks.PerkDefs.NggHCharmEnemyOrk
+				::Const.Perks.PerkDefs.NggHCharmEnemyOrk,
+				::Const.Perks.PerkDefs.NggHCharmEnemyBasilisk
 			],
 			[
 				// 5

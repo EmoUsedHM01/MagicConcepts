@@ -5,8 +5,8 @@ this.nggh_mod_frenzy_skill <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "actives.frenzy";
 		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_frenzy_skill.Name;
 		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_frenzy_skill.Description;
-		this.m.Icon = "ui/perks/nggh_perk_madden_active.png";
-		this.m.IconDisabled = "ui/perks/nggh_perk_madden_active_sw.png";
+		this.m.Icon = "skills/nggh_active_madden.png";
+		this.m.IconDisabled = "skills/nggh_active_madden_sw.png";
 		this.m.Overlay = "perk_madden_active";
 		this.m.SoundOnUse = [
 			"sounds/enemies/ghoul_hurt_13.wav",

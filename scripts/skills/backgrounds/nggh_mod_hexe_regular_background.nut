@@ -245,7 +245,8 @@ this.nggh_mod_hexe_regular_background <- ::inherit("scripts/skills/backgrounds/n
 		this.addPerk(::MSU.Array.rand([
 			::Const.Perks.PerkDefs.NggHCharmEnemyGoblin,
 			::Const.Perks.PerkDefs.NggHCharmEnemyOrk,
-			::Const.Perks.PerkDefs.NggHCharmEnemyGhoul
+			::Const.Perks.PerkDefs.NggHCharmEnemyGhoul,
+			::Const.Perks.PerkDefs.NggHCharmEnemyBasilisk
 		]), 3);
 		this.addPerk(::MSU.Array.rand([
 			::Const.Perks.PerkDefs.NggHCharmEnemyUnhold,

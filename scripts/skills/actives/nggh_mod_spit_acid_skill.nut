@@ -7,8 +7,8 @@ this.nggh_mod_spit_acid_skill <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "actives.spit_acid";
 		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_spit_acid_skill.Name;
 		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_spit_acid_skill.Description;
-		this.m.Icon = "ui/perks/nggh_active_lindwurm_acid.png";
-		this.m.IconDisabled = "ui/perks/nggh_active_lindwurm_acid_sw.png";
+		this.m.Icon = "skills/nggh_active_lindwurm_acid.png";
+		this.m.IconDisabled = "skills/nggh_active_lindwurm_acid_sw.png";
 		this.m.Overlay = "active_lindwurm_acid";
 		this.m.SoundOnUse = [
 			"sounds/enemies/lindwurm_gorge_01.wav",

@@ -5,8 +5,8 @@ this.nggh_mod_attach_egg <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "actives.attach_egg";
 		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_attach_egg.Name;
 		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_attach_egg.Description;
-		this.m.Icon = "ui/perks/nggh_active_attach_egg.png";
-		this.m.IconDisabled = "ui/perks/nggh_active_attach_egg_sw.png";
+		this.m.Icon = "skills/nggh_active_attach_egg.png";
+		this.m.IconDisabled = "skills/nggh_active_attach_egg_sw.png";
 		this.m.Overlay = "active_attach_egg";
 		this.m.SoundOnUse = [
 			"sounds/enemies/dlc2/giant_spider_egg_spawn_01.wav",

@@ -5,8 +5,8 @@ this.nggh_mod_kraken_enrage_skill <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "actives.kraken_enrage";
 		this.m.Name = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_enrage_skill.Name;
 		this.m.Description = ::Nggh_MagicConcept.Strings.nggh_mod_kraken_enrage_skill.Description;
-		this.m.Icon = "ui/perks/nggh_perk_madden_active.png";
-		this.m.IconDisabled = "ui/perks/nggh_perk_madden_active_sw.png";
+		this.m.Icon = "skills/nggh_active_madden.png";
+		this.m.IconDisabled = "skills/nggh_active_madden_sw.png";
 		this.m.Overlay = "perk_madden_active";
 		this.m.Type = ::Const.SkillType.Active;
 		this.m.Order = ::Const.SkillOrder.Any;

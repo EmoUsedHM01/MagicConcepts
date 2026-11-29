@@ -86,9 +86,6 @@ this.nggh_mod_named_staff <- ::inherit("scripts/items/weapons/named/named_weapon
 		skill.m.IconDisabled = "skills/staff_knock_out_vala_bw.png";
 		this.addSkill(skill);
 
-		if (::Is_PTR_Exist)
-			this.addSkill(::new("scripts/skills/actives/ptr_staff_sweep_skill"));
-
 		local data = ::Const.Nggh_NamedStaff_MagicSkills[this.m.MagicType];
 		local magic = ::new("scripts/skills/" + data.Script);
 		magic.setFatigueCost(magic.getFatigueCostRaw() + data.AdditionalFatigue);

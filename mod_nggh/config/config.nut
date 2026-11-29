@@ -297,13 +297,6 @@ if (!("Goblin" in ::Const)) {
 	"perk.gifted",
 	"perk.bags_and_belts",
 	"perk.legend_back_to_basics",
-	"perk_ptr_promised_potential",
-	"perk.ptr_discovered_talent",
-	"perk_ptr_rising_star",
-	"perk.perk_ptr_follow_up",
-	//"perk_ptr_king_of_all_weapons",
-	//"perk_ptr_family_ties",
-	//"perk_ptr_family_pride",
 ];
 
 foreach (def in ::Const.Perks.PerkDefObjects) {

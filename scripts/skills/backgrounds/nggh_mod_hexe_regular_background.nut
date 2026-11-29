@@ -34,35 +34,6 @@ this.nggh_mod_hexe_regular_background <- ::inherit("scripts/skills/backgrounds/n
 		if (::Math.rand(0, 1) == 0) {
 			this.m.PerkTreeDynamic.Magic.push(::Const.Perks.BardMagicTree);
 		}
-
-		if (::Is_PTR_Exist) {
-			this.m.PerkTreeDynamic = {
-				//ExpertiseMultipliers = [],
-				//WeightMultipliers = [],
-				Traits = [
-					::Const.Perks.TalentedTree,
-					::Const.Perks.CalmTree
-				],
-				Defense = [
-					::Const.Perks.LightArmorTree
-				],
-				Weapon = [
-					::Const.Perks.PolearmTree,
-				],
-				Profession = [
-					::Const.Perks.ApothecaryProfessionTree,
-					::Const.Perks.ServiceProfessionTree,
-				],
-				Styles = [
-					::Const.Perks.TwoHandedTree,
-				],
-				Magic = []
-			};
-
-			if (::Math.rand(1, 100) <= 25) {
-				this.m.PerkTreeDynamic.Weapon.push(::Const.Perks.SlingTree);
-			}
-		}
 	}
 
 	function onAdded() {

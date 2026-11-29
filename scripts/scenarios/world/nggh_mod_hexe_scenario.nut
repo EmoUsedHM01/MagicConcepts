@@ -776,11 +776,6 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 				// add specialized perk group too
 				local background = beast.getBackground();
 				background.addPerkGroup(::Const.Perks.SpearTree.Tree);
-
-				if (::Is_PTR_Exist)
-				{
-					background.addPerkGroup(::Const.Perks.TwoHandedTree.Tree);
-				}
 			}
 			
 			_hexe.setTitle("the Daemon Countess");

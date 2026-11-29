@@ -164,11 +164,6 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 						]));
 						_event.m.Luft.getItems().equip(_event.m.Weapon);
 
-						if (::Is_PTR_Exist)
-						{
-							_event.m.Luft.getBackground().addPerkGroup(::Math.rand(1, 2) == 1 ? ::Const.Perks.OneHandedTree.Tree : ::Const.Perks.TwoHandedTree.Tree);
-						}
-
 						return "A";
 					}
 
@@ -192,11 +187,6 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 						_event.m.Luft.getItems().equip(_event.m.Weapon);
 						_event.m.Luft.getItems().equip(::new("scripts/items/ammo/" + choose[1]));
 
-						if (::Is_PTR_Exist)
-						{
-							_event.m.Luft.getBackground().addPerkGroup(::Const.Perks.RangedTree.Tree);
-						}
-
 						return "A";
 					}
 
@@ -213,11 +203,6 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 						_event.m.Luft.fillAttributeLevelUpValues(::Const.XP.MaxLevelWithPerkpoints - 1);
 						_event.m.Weapon = ::new("scripts/items/weapons/legend_sturdy_sling");
 						_event.m.Luft.getItems().equip(_event.m.Weapon);
-
-						if (::Is_PTR_Exist)
-						{
-							_event.m.Luft.getBackground().addPerkGroup(::Const.Perks.RangedTree.Tree);
-						}
 
 						return "A";
 					}
@@ -386,7 +371,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 					break;
 
 				case "LordMidas":
-					local talent = ::Is_PTR_Exist ? ::Const.Perks.PerkDefs.PTRDiscoveredTalent : ::Const.Perks.PerkDefs.Student;
+					local talent = ::Const.Perks.PerkDefs.Student;
 					def = ::Const.Perks.PerkDefObjects[talent];
 					::World.Assets.getOrigin().addScenarioPerk(_event.m.Luft.getBackground(), talent, 3);
 					break;
@@ -410,16 +395,8 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 					break;
 
 				case "Uberbagel":
-					if (::Is_PTR_Exist)
-					{
-						def = ::Const.Perks.PerkDefObjects[::Const.Perks.PerkDefs.PTRRisingStar];
-						::World.Assets.getOrigin().addScenarioPerk(_event.m.Luft.getBackground(), ::Const.Perks.PerkDefs.PTRRisingStar, 6);
-					}
-					else 
-					{
-						def = ::Const.Perks.PerkDefObjects[::Const.Perks.PerkDefs.Gifted];
-						::World.Assets.getOrigin().addScenarioPerk(_event.m.Luft.getBackground(), ::Const.Perks.PerkDefs.Gifted, 2);
-					}
+					def = ::Const.Perks.PerkDefObjects[::Const.Perks.PerkDefs.Gifted];
+					::World.Assets.getOrigin().addScenarioPerk(_event.m.Luft.getBackground(), ::Const.Perks.PerkDefs.Gifted, 2);
 					break;
 				
 				case "Wuxiangjinxing":
@@ -992,11 +969,6 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 		if (::Math.rand(1, 100) <= 25)
 		{
 			foods.push("Poss");
-		}
-
-		if (::Is_PTR_Exist)
-		{
-			foods.push("LordMidas");
 		}
 
 		while (foods.len() > 4)

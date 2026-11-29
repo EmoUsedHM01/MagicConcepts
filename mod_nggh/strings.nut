@@ -4599,7 +4599,6 @@ Medium armor provides a sweet spot between movement and protection.
 // scripts\skills\backgrounds\nggh_mod_charmed_background.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_charmed_background <- {
 	BackgroundDescription = "A victim who has fallen for your wicked charm and is now no less than a slave to the mistress's desires.",
-	Tooltip1 = "All melee attack skills cost [color=%positive%]1[/color] less AP",
 	Tooltip2 = "Receives [color=%negative%]penalties[/color] if the combined Maximum Fatigue penalty of body and head armor is above {1}",
 };
 

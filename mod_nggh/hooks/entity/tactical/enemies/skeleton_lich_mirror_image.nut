@@ -33,13 +33,6 @@
 
 		NineLives.addNineLivesCount(8);
 
-		if (::Is_PTR_Exist) {
-			if (::Math.rand(1, 100) <= 50)
-				getSkills().add(::new("scripts/skills/perks/perk_ptr_menacing"));
-			else
-				getSkills().add(::new("scripts/skills/perks/perk_ptr_bully"));
-		}
-
 		local scream = getSkills().getSkillByID("actives.horrific_scream");
 		if (scream != null) scream.m.MaxRange = 4;
 		local possess = getSkills().getSkillByID("actives.ghost_possess");

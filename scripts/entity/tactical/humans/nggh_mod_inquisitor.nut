@@ -71,14 +71,6 @@ this.nggh_mod_inquisitor <- ::inherit("scripts/entity/tactical/human", {
 		this.m.Skills.add(::new("scripts/skills/perks/perk_recover"));
 		this.m.Skills.add(::new("scripts/skills/actives/rally_the_troops"));
 
-		if (::Is_PTR_Exist)
-		{
-			this.m.Skills.add(::new("scripts/skills/perks/perk_ptr_man_of_steel"));
-			this.m.Skills.add(::new("scripts/skills/perks/perk_ptr_exude_confidence"));
-			this.m.Skills.add(::new("scripts/skills/perks/perk_ptr_bulwark"));
-			this.m.Skills.add(::new("scripts/skills/perks/perk_ptr_pattern_recognition"));
-		}
-
 		if("Assets" in ::World && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Legendary)
 		{
 			this.m.Skills.add(::new("scripts/skills/perks/perk_legend_smashing_shields"));
@@ -88,14 +80,7 @@ this.nggh_mod_inquisitor <- ::inherit("scripts/entity/tactical/human", {
 			this.m.Skills.add(::new("scripts/skills/perks/perk_steel_brow"));
 			this.m.Skills.add(::new("scripts/skills/traits/fearless_trait"));
 
-			if (::Is_PTR_Exist)
-			{
-				this.m.Skills.add(::new("scripts/skills/perks/perk_ptr_personal_armor"));
-			}
-			else
-			{
-				this.m.Skills.add(::new("scripts/skills/perks/perk_legend_back_to_basics"));
-			}
+			this.m.Skills.add(::new("scripts/skills/perks/perk_legend_back_to_basics"));
 		}
 	}
 
@@ -162,29 +147,6 @@ this.nggh_mod_inquisitor <- ::inherit("scripts/entity/tactical/human", {
 				[5, "legend_frogmouth_helm"],
 				[1, "legend_frogmouth_helm_crested"]
 			]))
-		}
-
-		if (::Is_PTR_Exist)
-		{
-			local tier = 6
-
-			if (("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Legendary)
-			{
-				tier = 7;
-			}
-			
-			if (this.getMainhandItem().isItemType(::Const.Items.ItemType.TwoHanded))
-			{
-				this.m.BaseProperties.MeleeDefense += 10;
-				this.m.Skills.addPerkTree(::Const.Perks.TwoHandedTree, tier);
-			}
-			else
-			{
-				this.m.BaseProperties.MeleeDamageMult *= 1.2;
-				this.m.Skills.addPerkTree(::Const.Perks.OneHandedTree, tier);
-			}
-
-			this.m.Skills.addTreeOfEquippedWeapon(tier);
 		}
 	}
 

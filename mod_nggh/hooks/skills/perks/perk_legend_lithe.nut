@@ -1,5 +1,3 @@
-if (::Is_PTR_Exist)
-	return;
 
 ::Nggh_MagicConcept.HooksMod.hook("scripts/skills/perks/perk_legend_lithe", function(q) {
 	q.getBonus = @(__original) function(_useDurability = true, _actor = null)

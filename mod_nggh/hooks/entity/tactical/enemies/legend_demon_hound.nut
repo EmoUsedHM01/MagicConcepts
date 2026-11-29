@@ -54,12 +54,6 @@
 		getSkills().add(::new("scripts/skills/perks/perk_rotation"));
 		getSkills().add(::new("scripts/skills/racial/legend_werewolf_racial"));
 
-		if (::Is_PTR_Exist) {
-			getSkills().add(::new("scripts/skills/perks/perk_ptr_vengeful_spite"));
-			getSkills().add(::new("scripts/skills/perks/perk_ptr_menacing"));
-			getSkills().add(::new("scripts/skills/perks/perk_ptr_bully"));
-		}
-
 		setHitpointsPct(1.0);
 		return true;
 	}

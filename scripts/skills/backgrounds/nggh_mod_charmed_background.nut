@@ -453,15 +453,6 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 
 		if (this.isGoblin())
 		{
-			if (::Is_PTR_Exist)
-			{
-				ret.push({
-					id = 9,
-					type = "text",
-					icon = "ui/icons/special.png",
-					text = ::Nggh_MagicConcept.Strings.nggh_mod_charmed_background.Tooltip1
-				})
-			}
 
 			ret.push({
 				id = 10,

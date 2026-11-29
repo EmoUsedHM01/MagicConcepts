@@ -355,7 +355,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	}
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
 	}
 
 });
@@ -384,11 +383,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	}
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) {
-			if (m.TempData != null && m.TempData.IsMiniboss) addPerkGroup(::Const.Perks.WildlingProfessionTree.Tree);
-
-			addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
-		} 
 
 		addPerkGroup(::Const.Perks.ViciousTree.Tree);
 	}
@@ -419,7 +413,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	},
 	
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
 
 		addPerkGroup(::Const.Perks.IndestructibleTree.Tree);
 	}
@@ -450,17 +443,8 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	},
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) {
-			if (::Math.rand(1, 100) <= 50) addPerkGroup(::Const.Perks.TacticianClassTree.Tree);
-
-			addPerkGroup(::Const.Perks.SergeantClassTree.Tree);
-			addPerkGroup(::Const.Perks.SoldierProfessionTree.Tree);
-			addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
-		}
-		else {
-			addPerkGroup(::Const.Perks.InspirationalTree.Tree);
-			addPerkGroup(::Const.Perks.IndestructibleTree.Tree);
-		}
+		addPerkGroup(::Const.Perks.InspirationalTree.Tree);
+		addPerkGroup(::Const.Perks.IndestructibleTree.Tree);
 	}
 
 	function onfillTalentsValues( _talents ) {
@@ -566,7 +550,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Difficulty = 30,
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) addPerkGroup(::Const.Perks.TwoHandedTree.Tree);
 
 		addPerkGroup(::Const.Perks.SwordTree.Tree);
 	}
@@ -637,14 +620,8 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	}
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) {
-			addPerkGroup(::Const.Perks.SergeantClassTree.Tree);
-			addPerkGroup(::Const.Perks.SoldierProfessionTree.Tree);
-		}
-		else {
-			addPerkGroup(::Const.Perks.InspirationalTree.Tree);
-			addPerkGroup(::Const.Perks.IndestructibleTree.Tree);
-		}
+		addPerkGroup(::Const.Perks.InspirationalTree.Tree);
+		addPerkGroup(::Const.Perks.IndestructibleTree.Tree);
 	}
 
 	function onfillTalentsValues( _talents ) {
@@ -664,14 +641,8 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Difficulty = 45,
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) {
-			addPerkGroup(::Const.Perks.TacticianClassTree.Tree);
-			addPerkGroup(::Const.Perks.SoldierProfessionTree.Tree);
-		}
-		else {
-			addPerkGroup(::Const.Perks.InspirationalTree.Tree);
-			addPerkGroup(::Const.Perks.MartyrTree.Tree);
-		}
+		addPerkGroup(::Const.Perks.InspirationalTree.Tree);
+		addPerkGroup(::Const.Perks.MartyrTree.Tree);
 	}
 
 	function onfillTalentsValues( _talents ) {
@@ -711,7 +682,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Difficulty = 5,
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
 	}
 
 });
@@ -727,11 +697,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Custom = {ID = "background.raider"},
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) {
-			if (::Math.rand(1, 100) <= 33) addPerkGroup(::Const.Perks.TacticianClassTree.Tree);
-
-			addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
-		} 
 	}
 
 	function onfillTalentsValues( _talents ) {
@@ -795,7 +760,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	},
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
 		if (::Math.rand(1, 100) <= 33) addPerk(::Const.Perks.PerkDefs.LegendBigGameHunter, 6);
 		if (::Math.rand(1, 100) <= 33) addPerkGroup(::Const.Perks.NggH_GoblinMountTree.Tree);
 	}
@@ -831,9 +795,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 
 	function onBuildPerkTree() {
 		if (::Math.rand(1, 100) <= 25) addPerkGroup(::Const.Perks.NggH_GoblinMountTree.Tree);
-		if (!::Is_PTR_Exist) return;
-		addPerkGroup(::Const.Perks.TacticianClassTree.Tree);
-		addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
 	}
 
 	function onSetAppearance( _playerEntity, _enemyEntity ) {
@@ -899,7 +860,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	}
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
 		if (::Math.rand(1, 100) <= 25) addPerk(::Const.Perks.PerkDefs.LegendBigGameHunter, 6);
 		
 		addPerkGroup(::Const.Perks.NggH_GoblinMountTree.Tree);
@@ -954,7 +914,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Custom =  {ExcludedTalents = [4, 6]}
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) addPerkGroup(::Const.Perks.RangedTree.Tree);
 
 		addPerkGroup(::Const.Perks.CrossbowTree.Tree);
 		addPerkGroup(::Const.Perks.BowTree.Tree);
@@ -976,12 +935,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Custom =  {ExcludedTalents = [0,5,7]}
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) {
-			addPerkGroup(::Const.Perks.SwordmasterProfessionTree.Tree);
-			addPerkGroup(::Const.Perks.OneHandedTree.Tree);
-			addPerkGroup(::Const.Perks.TwoHandedTree.Tree);
-			addPerk(::Const.Perks.PerkDefs.BFFencer, 6);
-		} 
 	}
 
 	function onSetAppearance( _playerEntity, _enemyEntity ) {
@@ -1004,11 +957,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Custom =  {ExcludedTalents = [3,5,7]},
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) {
-			addPerkGroup(::Const.Perks.SoldierProfessionTree.Tree);
-			addPerkGroup(::Const.Perks.TwoHandedTree.Tree);
-			addPerk(::Const.Perks.PerkDefs.PTRManOfSteel, 6);
-		} 
 		
 		addPerkGroup(::Const.Perks.IndestructibleTree.Tree);
 	}
@@ -1034,7 +982,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Custom =  {ExcludedTalents = [3,4]},
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) addPerk(::Const.Perks.PerkDefs.PTRMarksmanship, 6);
 		
 		addPerkGroup(::Const.Perks.FastTree.Tree);
 		addPerk(::Const.Perks.PerkDefs.LegendBigGameHunter, 6);
@@ -1344,10 +1291,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Difficulty = 0,
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) {
-			addPerkGroup(::Const.Perks.WildlingProfessionTree.Tree);
-			addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
-		}
 	}
 
 });
@@ -1360,10 +1303,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Difficulty = 5,
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) {
-			addPerkGroup(::Const.Perks.WildlingProfessionTree.Tree);
-			addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
-		}
 	}
 
 });
@@ -1378,10 +1317,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Difficulty = 42,
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) {
-			addPerkGroup(::Const.Perks.WildlingProfessionTree.Tree);
-			addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
-		}
 	}
 
 });
@@ -1395,10 +1330,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Custom = {ID = "background.barbarian"},
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) {
-			addPerkGroup(::Const.Perks.WildlingProfessionTree.Tree);
-			addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
-		}
 	}
 
 });
@@ -1413,10 +1344,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Custom = {ID = "background.houndmaster"},
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) {
-			addPerkGroup(::Const.Perks.WildlingProfessionTree.Tree);
-			addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
-		}
 	}
 
 });
@@ -1481,11 +1408,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Custom = {ID = "background.barbarian"},
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) {
-			addPerkGroup(::Const.Perks.WildlingProfessionTree.Tree);
-			addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
-			addPerkGroup(::Const.Perks.TwoHandedTree.Tree);
-		} 
 		
 		addPerkGroup(::Const.Perks.ViciousTree.Tree);
 	},
@@ -1716,15 +1638,8 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	}
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) {
-			addPerkGroup(::Const.Perks.TacticianClassTree.Tree);
-			addPerkGroup(::Const.Perks.SergeantClassTree.Tree);
-			addPerkGroup(::Const.Perks.SoldierProfessionTree.Tree);
-		}
-		else {
-			addPerkGroup(::Const.Perks.InspirationalTree.Tree);
-			addPerkGroup(::Const.Perks.MartyrTree.Tree);
-		}
+		addPerkGroup(::Const.Perks.InspirationalTree.Tree);
+		addPerkGroup(::Const.Perks.MartyrTree.Tree);
 	}
 
 	function onfillTalentsValues( _talents ) {
@@ -1763,11 +1678,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Difficulty = 45,
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) {
-			addPerkGroup(::Const.Perks.AssassinProfessionTree.Tree);
-			addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
-			addPerkGroup(::Const.Perks.OneHandedTree.Tree);
-		}
 		
 		addPerkGroup(::Const.Perks.DaggerTree.Tree);
 		addPerkGroup(::Const.Perks.ThrowingTree.Tree);
@@ -1818,7 +1728,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Difficulty = 0,
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
 	}
 
 });
@@ -1831,7 +1740,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Difficulty = 10,
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
 	}
 
 });
@@ -1844,7 +1752,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Difficulty = 5,
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
 	}
 
 });
@@ -1857,7 +1764,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Difficulty = 10,
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
 	}
 
 });
@@ -1873,11 +1779,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Custom = {ID = "background.nomad"}
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) {
-			if (::Math.rand(1, 100) <= 33) addPerkGroup(::Const.Perks.TacticianClassTree.Tree);
-
-			addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
-		} 
 	}
 
 	function onSetAppearance( _playerEntity, _enemyEntity ) {
@@ -1909,7 +1810,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	}
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) this.addPerk(::Const.Perks.PerkDefs.PTRMarksmanship, 6);
 
 		addPerkGroup(::Const.Perks.FastTree.Tree);
 		addPerk(::Const.Perks.PerkDefs.LegendBigGameHunter, 6);
@@ -1932,11 +1832,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Custom =  {ExcludedTalents = [3, 7]}
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) {
-			addPerkGroup(::Const.Perks.SoldierProfessionTree.Tree);
-			addPerkGroup(::Const.Perks.TwoHandedTree.Tree);
-			addPerk(::Const.Perks.PerkDefs.PTRManOfSteel, 6);
-		} 
 		
 		addPerkGroup(::Const.Perks.IndestructibleTree.Tree);
 	}
@@ -1964,11 +1859,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Custom =  {ExcludedTalents = [0, 5]}
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) {
-			addPerkGroup(::Const.Perks.SwordmasterProfessionTree.Tree);
-			addPerkGroup(::Const.Perks.OneHandedTree.Tree);
-			addPerkGroup(::Const.Perks.TwoHandedTree.Tree);
-		} 
 	}
 
 	function onSetAppearance( _playerEntity, _enemyEntity ) {
@@ -2011,11 +1901,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Custom =  {ExcludedTalents = [3,5,7]},
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) {
-			addPerkGroup(::Const.Perks.SoldierProfessionTree.Tree);
-			addPerkGroup(::Const.Perks.TwoHandedTree.Tree);
-			addPerk(::Const.Perks.PerkDefs.PTRManOfSteel, 6);
-		} 
 		
 		addPerkGroup(::Const.Perks.IndestructibleTree.Tree);
 	}
@@ -2057,7 +1942,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Difficulty = 55,
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
 	}
 
 	function onfillTalentsValues( _talents ) {
@@ -2138,10 +2022,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Custom = {ID = "background.raider"},
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) {
-			addPerkGroup(::Const.Perks.TacticianClassTree.Tree);
-			addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
-		} 
 	},
 
 	function onfillTalentsValues( _talents ) {
@@ -2199,7 +2079,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	}
 	
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
 
 		addPerkGroup(::Const.Perks.IndestructibleTree.Tree);
 	}
@@ -2232,17 +2111,8 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	},
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) {
-			if (::Math.rand(1, 100) <= 50) addPerkGroup(::Const.Perks.TacticianClassTree.Tree);
-
-			addPerkGroup(::Const.Perks.SergeantClassTree.Tree);
-			addPerkGroup(::Const.Perks.SoldierProfessionTree.Tree);
-			addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
-		}
-		else {
-			addPerkGroup(::Const.Perks.InspirationalTree.Tree);
-			addPerkGroup(::Const.Perks.IndestructibleTree.Tree);
-		}
+		addPerkGroup(::Const.Perks.InspirationalTree.Tree);
+		addPerkGroup(::Const.Perks.IndestructibleTree.Tree);
 	}
 
 	function onfillTalentsValues( _talents ) {
@@ -2277,11 +2147,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	}
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) {
-			if (m.TempData != null && m.TempData.IsMiniboss) addPerkGroup(::Const.Perks.WildlingProfessionTree.Tree);
-
-			addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
-		}
 
 		addPerkGroup(::Const.Perks.ViciousTree.Tree);
 	}
@@ -2312,7 +2177,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	},
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
 		if (::Math.rand(1, 100) <= 33) addPerk(::Const.Perks.PerkDefs.LegendBigGameHunter, 6);
 		if (::Math.rand(1, 100) <= 33) addPerkGroup(::Const.Perks.NggH_GoblinMountTree.Tree);
 	}
@@ -2347,7 +2211,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	},
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
 		if (::Math.rand(1, 100) <= 33) addPerk(::Const.Perks.PerkDefs.LegendBigGameHunter, 6);
 		if (::Math.rand(1, 100) <= 33) addPerkGroup(::Const.Perks.NggH_GoblinMountTree.Tree);
 	}
@@ -2451,7 +2314,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	}
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
 		if (::Math.rand(1, 100) <= 25) addPerk(::Const.Perks.PerkDefs.LegendBigGameHunter, 6);
 
 		addPerkGroup(::Const.Perks.NggH_GoblinMountTree.Tree);
@@ -2505,7 +2367,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	}
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
 		if (::Math.rand(1, 100) <= 25) addPerk(::Const.Perks.PerkDefs.LegendBigGameHunter, 6);
 
 		addPerkGroup(::Const.Perks.NggH_GoblinMountTree.Tree);
@@ -2545,7 +2406,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	},
 	
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) addPerkGroup(::Const.Perks.RaiderProfessionTree.Tree);
 
 		addPerkGroup(::Const.Perks.LargeTree.Tree);
 	}
@@ -2909,25 +2769,8 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	function onBeforeBuildPerkTree() {
 		if (m.TempData.Entity == null || m.TempData.Entity == null || !m.TempData.Entity.m.IsMeleeWitchHunter) return;
 
-		if (::Is_PTR_Exist) {
-			foreach (perkGroup in m.PerkGroupMultipliers)
-			{
-				if (perkGroup[1].ID == "Bow")
-				{
-					perkGroup[1] = ::Const.Perks.PolearmTree;
-					break;
-				}
-			}
-
-			m.PerkTreeDynamic.Class = [::Const.Perks.BeastClassTree];
-			m.PerkTreeDynamic.Weapon = [::Const.Perks.SpearTree, ::Const.Perks.ThrowingTree];
-			m.PerkTreeDynamic.Styles =  [::Const.Perks.TwoHandedTree];
-		}
-		else
-		{
-			m.PerkTreeDynamic.Class = [::Const.Perks.BeastClassTree];
-			m.PerkTreeDynamic.Weapon = [::Const.Perks.SpearTree, ::Const.Perks.ThrowingTree, ::Const.Perks.SwordTree, ::Const.Perks.PolearmTree];
-		}
+		m.PerkTreeDynamic.Class = [::Const.Perks.BeastClassTree];
+		m.PerkTreeDynamic.Weapon = [::Const.Perks.SpearTree, ::Const.Perks.ThrowingTree, ::Const.Perks.SwordTree, ::Const.Perks.PolearmTree];
 	},
 
 	function onBuildPerkTree() {
@@ -2976,7 +2819,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Difficulty = 42,
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) addPerkGroup(::Const.Perks.TwoHandedTree.Tree);
 
 		addPerkGroup(::Const.Perks.PolearmTree.Tree);
 	}
@@ -3014,10 +2856,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Difficulty = 53,
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) {
-			addPerkGroup(::Const.Perks.OneHandedTree.Tree);
-			addPerk(::Const.Perks.PerkDefs.BFFencer, 6);
-		}
 
 		addPerkGroup(::Const.Perks.SwordTree.Tree);
 		addPerkGroup(::Const.Perks.SwordTree.Tree);
@@ -3078,7 +2916,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	Difficulty = 42,
 
 	function onBuildPerkTree() {
-		if (::Is_PTR_Exist) addPerkGroup(::Const.Perks.TwoHandedTree.Tree);
 
 		addPerkGroup(::Const.Perks.PolearmTree.Tree);
 	}

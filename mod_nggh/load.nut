@@ -35,14 +35,6 @@ foreach (file in ::IO.enumerateFiles("mod_nggh/hooks"))
 	::include(file);
 }
 
-if (::Is_PTR_Exist)
-{
-	foreach (file in ::IO.enumerateFiles("mod_nggh/tweak_ptr"))
-	{
-		::include(file);
-	}
-}
-
 if (::Is_AccessoryCompanions_Exist)
 {
 	foreach (file in ::IO.enumerateFiles("mod_nggh/tweak_ac"))

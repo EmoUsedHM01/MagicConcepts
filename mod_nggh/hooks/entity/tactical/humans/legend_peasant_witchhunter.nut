@@ -73,10 +73,6 @@
 		m.Skills.add(::new("scripts/skills/perks/perk_legend_assured_conquest"));
 		m.Skills.add(::new("scripts/skills/perks/perk_legend_push_the_advantage"));
 
-		if (::Is_PTR_Exist) {
-			m.Skills.add(::new("scripts/skills/perks/perk_ptr_follow_up"));
-		}
-
 		if (("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Legendary) {
 			m.Skills.add(::new("scripts/skills/perks/perk_pathfinder"));
 			m.Skills.add(::new("scripts/skills/perks/perk_head_hunter"));
@@ -84,9 +80,6 @@
 			m.Skills.add(::new("scripts/skills/perks/perk_sundering_strikes"));
 			m.Skills.add(::new("scripts/skills/perks/perk_anticipation"));
 			m.Skills.add(::new("scripts/skills/perks/perk_legend_mastery_nets"));
-
-			if (::Is_PTR_Exist)
-				m.Skills.add(::new("scripts/skills/perks/perk_ptr_pattern_recognition"));
 
 			m.Skills.add(::new("scripts/skills/traits/fearless_trait"));
 		}
@@ -106,21 +99,6 @@
 
 		if (m.IsMeleeWitchHunter) {
 			local weapon = ::new("scripts/items/weapons/spetum");
-
-			if (::Is_PTR_Exist) {
-				// shenanigans shit just in case if spetum is no longer treated as spear, it still gets the correct perks in ptr
-				m.Items.equip(weapon);
-
-				if (("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Legendary) {
-					m.BaseProperties.MeleeSkill += 5;
-					m.Skills.addTreeOfEquippedWeapon(7);
-				}
-				else {
-					m.Skills.addTreeOfEquippedWeapon(5);
-				}
-
-				m.Items.unequip(weapon);
-			}
 			
 			// put it back to the bag
 			m.Items.addToBag(weapon);
@@ -128,18 +106,12 @@
 			// weapon for first encounter, throw first ask questions later :)
 			m.Items.equip(::new("scripts/items/weapons/" + (hasWitchHunterTag && ::Math.rand(1, 100) <= 50 ? "javelin" : "throwing_spear")));
 			m.Items.equip(::new("scripts/items/tools/" + (hasWitchHunterTag && ::Math.rand(1, 100) <= 33 ? "reinforced_throwing_net" : "throwing_net")));
-			
-			if (::Is_PTR_Exist)
-				m.Skills.addTreeOfEquippedWeapon(7);
 
 			// special melee witch hunter
 			if (hasWitchHunterTag) {
 				m.BaseProperties.MeleeDamageMult *= 1.25;
 				m.Items.equip(::Legends.Items.pickArmor([[2, "werewolf_mail_armor"],[1, "northern_mercenary_armor_00"],[3, "northern_mercenary_armor_01"],[2, "mail_shirt"],[4, "mail_hauberk"],[1, "light_scale_armor"],[3, "leather_scale_armor"]]));
 				m.Items.equip(::Legends.Items.pickHelmet([[1, "witchhunter_hat"],[1, "hood"],[1, "rondel_helm"]]));
-				
-				if (::Is_PTR_Exist)
-					m.Skills.addPerkTree(::Const.Perks.TwoHandedTree);
 			}
 			// regular melee witch hunter
 			else {
@@ -180,15 +152,6 @@
 			m.Skills.add(::new("scripts/skills/perks/perk_rotation"));
 			m.Skills.add(::new("scripts/skills/perks/perk_crippling_strikes"));
 			m.Skills.add(::new("scripts/skills/perks/perk_fast_adaption"));
-		}
-
-		if (::Is_PTR_Exist) {
-			m.Skills.add(::new("scripts/skills/perks/perk_anticipation"));
-
-			if (("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Legendary)
-				m.Skills.addTreeOfEquippedWeapon(7);
-			else
-				m.Skills.addTreeOfEquippedWeapon(5);
 		}
 
 		m.Items.equip(::Legends.Items.pickArmor([[1, "padded_leather"],[2, "werewolf_hide_armor"],[2, "mail_shirt"]]));

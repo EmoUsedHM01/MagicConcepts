@@ -116,20 +116,6 @@ this.nggh_mod_luft_background <- ::inherit("scripts/skills/backgrounds/character
 			[],
 			[]
 		];
-
-		if (::Is_PTR_Exist)
-		{
-			this.addPerkTreesToCustomPerkTree(this.m.CustomPerkTree, [
-				::Const.Perks.ViciousTree,
-				::Const.Perks.LightArmorTree,
-				::Const.Perks.ResilientTree,
-				::Const.Perks.TalentedTree,
-				::Const.Perks.RangedTree
-			]);
-			this.m.CustomPerkTree[5].push(::Const.Perks.PerkDefs.PTRUnstoppable);
-			this.m.CustomPerkTree[5].push(::Const.Perks.PerkDefs.PTRFreshAndFurious);
-			this.m.CustomPerkTree[5].push(::Const.Perks.PerkDefs.PTRTheRushOfBattle);
-		}
 	}
 
 	function addPerkTreesToCustomPerkTree(_customPerkTree, _treesToAdd)

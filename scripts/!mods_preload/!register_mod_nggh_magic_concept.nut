@@ -26,7 +26,6 @@
 	//::Nggh_MagicConcept.Mod.Registry.setUpdateSource(::MSU.System.Registry.ModSourceDomain.NexusMods);
 
 	// important consts and objects
-	::Is_PTR_Exist <- ::Hooks.hasMod("mod_legends_PTR");
 	::Is_PlanYourPerks_Exist <- ::Hooks.hasMod("mod_plan_perks");
 	::Is_AccessoryCompanions_Exist <- ::Hooks.hasMod("mod_ACU");
 

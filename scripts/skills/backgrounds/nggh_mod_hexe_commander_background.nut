@@ -63,7 +63,6 @@ this.nggh_mod_hexe_commander_background <- ::inherit("scripts/skills/backgrounds
 
 		this.m.CustomPerkTree = this.getDefaultCustomPerkTree();
 		this.addSpecializePerks();
-		this.addPTR_Perks();
 		this.addHexenPerks();
 	}
 
@@ -144,24 +143,6 @@ this.nggh_mod_hexe_commander_background <- ::inherit("scripts/skills/backgrounds
 		this.m.CustomPerkTree[5].push(::Const.Perks.PerkDefs.LegendHeightenedReflexes);
 		this.m.CustomPerkTree[6].push(::Const.Perks.PerkDefs.LegendMasteryMagicMissile);
 		this.addPerkTreesToCustomPerkTree(this.m.CustomPerkTree, [::Const.Perks.PolearmTree, ::Const.Perks.SlingTree]);
-	}
-
-	function addPTR_Perks() {
-		if (!::Is_PTR_Exist) {
-			return;
-		}
-
-		local list = [::Const.Perks.LightArmorTree, ::Const.Perks.MediumArmorTree, ::Const.Perks.TalentedTree];
-
-		if (this.m.IsHavingWhipTree) {
-			this.m.CustomPerkTree[4].push(::Const.Perks.PerkDefs.PTRBloodlust);
-			this.m.CustomPerkTree[6].push(::Const.Perks.PerkDefs.PTRMauler);
-			list.push(::Const.Perks.OneHandedTree);
-		} else {
-			list.extend([::Const.Perks.TwoHandedTree, ::Const.Perks.RangedTree]);
-		}
-
-		this.addPerkTreesToCustomPerkTree(this.m.CustomPerkTree, list);
 	}
 
 	function addHexenPerks() {

@@ -33,6 +33,17 @@ if (!("CharmedUtilities" in ::Const))
 
 /////////////////////////////////////////////////////////
 
+	function getChampionNameList( _type )
+	{
+		foreach (troop in ::Const.World.Spawn.Troops)
+		{
+			if (typeof troop == "table" && ("ID" in troop) && troop.ID == _type && ("NameList" in troop) && troop.NameList != null && troop.NameList.len() != 0)
+				return troop.NameList;
+		}
+
+		return null;
+	}
+
 	function processingCharmedBackground( _data, _background )
 	{
 		if (_data == null || typeof _data != "table")
@@ -98,6 +109,14 @@ if (!("CharmedUtilities" in ::Const))
 				names.extend(::Const.Strings.CharacterNames);
 		}
 
+		if (!_background.m.HasFixedName)
+		{
+			local championNames = this.getChampionNameList(_data.Type);
+
+			if (championNames != null)
+				names = clone championNames;
+		}
+
 		if (::Const.Goblin.Variants.find(::Const.Goblin.getBaseType(_data.Type)) != null)
 			_background.m.Race = 1;
 		else if (::Const.Orc.Variants.find(::Const.Orc.getBaseType(_data.Type)) != null)
@@ -129,6 +148,10 @@ if (!("CharmedUtilities" in ::Const))
 
 		// finishing
 		this.onSetup.call(_background);
+
+		// Legends saves one hiring bias per attribute limit, charmed units never get the limits
+		if (("Hiring" in actor.m) && actor.m.Hiring.AttributeLimits.len() == 0)
+			actor.m.Hiring.AttributeBias.clear();
 	}
 
 	// special functions, all of them will use call.(background);

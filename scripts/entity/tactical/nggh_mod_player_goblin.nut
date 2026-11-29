@@ -437,12 +437,6 @@ this.nggh_mod_player_goblin <- ::inherit("scripts/entity/tactical/nggh_mod_inhum
 	function onAfterInit()
 	{
 		this.nggh_mod_inhuman_player.onAfterInit();
-
-		if (::Is_PTR_Exist) {
-			local racial = ::new("scripts/skills/racial/ptr_goblin_racial");
-			racial.m.IsSerialized = false;
-			this.getSkills().add(racial);
-		}
 	}
 
 	function addDefaultStatusSprites()

@@ -5,6 +5,7 @@
 ::Const.CharacterProperties.IsSpecializedInWhips <- false;
 ::Const.CharacterProperties.IsSpecializedInMagic <- false;
 ::Const.CharacterProperties.IsSpecializedInMountedCharge <- false;
+::Const.CharacterProperties.IsSpecializedInDevour <- false;
 /* new character properties
 ::Const.CharacterProperties.IsHasMagicTraining <- false;
 ::Const.CharacterProperties.MagicalPower <- 1.0;

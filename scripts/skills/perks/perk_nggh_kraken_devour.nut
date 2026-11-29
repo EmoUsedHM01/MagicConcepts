@@ -15,7 +15,7 @@ this.perk_nggh_kraken_devour <- ::inherit("scripts/skills/skill", {
 
 	function onUpdate( _properties )
 	{
-		_properties.IsSpecializedInGreatSwords = true;
+		_properties.IsSpecializedInDevour = true;
 	}
 
 });

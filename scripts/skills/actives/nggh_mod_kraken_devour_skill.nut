@@ -145,7 +145,7 @@ this.nggh_mod_kraken_devour_skill <- ::inherit("scripts/skills/skill", {
 			::Tactical.State.m.StrategicProperties.Loot.push("scripts/items/supplies/strange_meat_item");
 		}
 
-		if (this.getContainer().getActor().getCurrentProperties().IsSpecializedInGreatSwords)
+		if (this.getContainer().getActor().getCurrentProperties().IsSpecializedInDevour)
 		{
 			local tentacles = this.getContainer().getActor().getTentacles();
 
@@ -200,7 +200,7 @@ this.nggh_mod_kraken_devour_skill <- ::inherit("scripts/skills/skill", {
 			return false;
 		}
 
-		if (_user.getCurrentProperties().IsSpecializedInGreatSwords)
+		if (_user.getCurrentProperties().IsSpecializedInDevour)
 		{
 			this.m.Cooldown = 1;
 		}

@@ -261,7 +261,7 @@ this.nggh_mod_player_beast <- ::inherit("scripts/entity/tactical/nggh_mod_inhuma
 		this.getBackground().onfillTalentsValues(this);
 		this.fillAttributeLevelUpValues(::Const.XP.MaxLevelWithPerkpoints - 1);
 
-		if (_setName)
+		if (_setName && (this.getBackground() == null || !("Names" in this.getBackground().m) || this.getBackground().m.Names.len() == 0))
 			this.setName(::Const.Strings.EntityName[_type]);
 
 		if (_isElite || (!_randomizedTalents && ::Math.rand(1, 100) == 1))

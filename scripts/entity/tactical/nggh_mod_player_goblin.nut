@@ -599,7 +599,7 @@ this.nggh_mod_player_goblin <- ::inherit("scripts/entity/tactical/nggh_mod_inhum
 		this.getBackground().onfillTalentsValues(this);
 		this.fillAttributeLevelUpValues(::Const.XP.MaxLevelWithPerkpoints - 1);
 
-		if (_setName)
+		if (_setName && (this.getBackground() == null || !("Names" in this.getBackground().m) || this.getBackground().m.Names.len() == 0))
 		{
 			this.setName(::Const.Strings.EntityName[_type]);
 		}

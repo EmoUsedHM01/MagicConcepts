@@ -15,9 +15,9 @@
 		m.Icon = "shields/nggh_icon_schrat_shield_0" + m.Variant + ".png";
 	}
 
-	q.getTooltip <- function()
+	q.getTooltip = @(__original) function()
 	{
-		local result = shield.getTooltip();
+		local result = __original();
 		result.extend([
 			{
 				id = 6,

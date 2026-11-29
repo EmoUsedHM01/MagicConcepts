@@ -98,6 +98,13 @@
 
 	ID = [
 		"accessory.legend_white_warwolf",
+		"accessory.wardog",
+		"accessory.warhound",
+		"accessory.warwolf",
+		"accessory.armored_wardog",
+		"accessory.armored_warhound",
+		"accessory.heavily_armored_wardog",
+		"accessory.heavily_armored_warhound",
 		"accessory.legend_wardog",
 		"accessory.legend_warhound",
 		"accessory.legend_warwolf",
@@ -154,16 +161,23 @@
 		case "accessory.wardog":
 		case "accessory.armored_wardog":
 		case "accessory.heavily_armored_wardog":
+		case "accessory.legend_wardog":
+		case "accessory.legend_armored_wardog":
+		case "accessory.legend_heavily_armored_wardog":
 			return ::Const.GoblinRider.Mounts.Wardog;
 			
 		case "accessory.warhound":
 		case "accessory.armored_warhound":
 		case "accessory.heavily_armored_warhound":
+		case "accessory.legend_warhound":
+		case "accessory.legend_armored_warhound":
+		case "accessory.legend_heavily_armored_warhound":
 			return ::Const.GoblinRider.Mounts.Hound;
 
 		case "accessory.warwolf":
 		case "accessory.armored_wolf":
 		case "accessory.heavily_armored_wolf":
+		case "accessory.legend_warwolf":
 			return ::Const.GoblinRider.Mounts.Wolf;
 		
 		case "accessory.legend_white_warwolf":
@@ -240,6 +254,9 @@
 		case "accessory.wardog":
 		case "accessory.armored_wardog":
 		case "accessory.heavily_armored_wardog":
+		case "accessory.legend_wardog":
+		case "accessory.legend_armored_wardog":
+		case "accessory.legend_heavily_armored_wardog":
 			_appearance.Body = "bust_dog_01_body_0" + variant;
 			_appearance.Head = "bust_dog_01_head_0" + variant;
 			_appearance.Injury = "bust_dog_01_injured";
@@ -249,6 +266,9 @@
 		case "accessory.warhound":
 		case "accessory.armored_warhound":
 		case "accessory.heavily_armored_warhound":
+		case "accessory.legend_warhound":
+		case "accessory.legend_armored_warhound":
+		case "accessory.legend_heavily_armored_warhound":
 			_appearance.Body = "bust_hound_0" + variant + "_body";
 			_appearance.Head = "bust_hound_0" + variant + "_head";
 			_appearance.Injury = "bust_hound_01_injured";
@@ -258,6 +278,7 @@
 		case "accessory.warwolf":
 		case "accessory.armored_wolf":
 		case "accessory.heavily_armored_wolf":
+		case "accessory.legend_warwolf":
 			_appearance.Flipping = true;
 			_appearance.Body = "bust_wolf_0" + variant + "_body";
 			_appearance.Head = "bust_wolf_0" + variant + "_head";

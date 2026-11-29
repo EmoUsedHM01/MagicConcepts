@@ -9,7 +9,7 @@
 ::Nggh_MagicConcept.HooksMod <- ::Hooks.register(::Nggh_MagicConcept.ID, ::Nggh_MagicConcept.Version, "NecrOwO\'s Forbidden Magic");
 
 // mods need to run this mod
-::Nggh_MagicConcept.HooksMod.require(["mod_msu >= 1.9.0", "mod_legends >= 19.5.0"]);
+::Nggh_MagicConcept.HooksMod.require(["mod_msu >= 1.9.0", "mod_legends >= 19.5.0-alpha1"]);
 
 // this queue is to load the mod
 ::Nggh_MagicConcept.HooksMod.queue([">mod_msu", ">mod_legends", "<mod_sellswords"], function () {

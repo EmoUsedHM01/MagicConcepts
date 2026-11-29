@@ -7,9 +7,9 @@
 		m.ArmamentIcon = "icon_goblin_balls";
 	}
 
-	q.getTooltip <- function()
+	q.getTooltip = @(__original) function()
 	{
-		local result = weapon.getTooltip();
+		local result = __original();
 
 		result.push({
 			id = 4,

@@ -279,6 +279,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 
 		local background = ::new("scripts/skills/backgrounds/nggh_mod_charmed_background");
 		background.setTempData(data);
+		background.m.IsItemTransferDeferred = true;
 		victim.getSkills().add(background);
 
 		// setup the background with given data

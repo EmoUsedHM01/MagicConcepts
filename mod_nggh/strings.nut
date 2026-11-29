@@ -1103,7 +1103,7 @@
 // mounting
 ::Const.Strings.PerkName.NggHGoblinMountTraining <- "Mount Training";
 ::Const.Strings.PerkName.NggHGoblinMountedArchery <- "Mounted Archery";
-::Const.Strings.PerkName.NggHGoblinMountedCharge <- ::Const.Strings.PerkName.LegendHorseCharge;
+::Const.Strings.PerkName.NggHGoblinMountedCharge <- "Mounted Charge";
 // ghost
 ::Const.Strings.PerkName.NggHGhostGhastlyTouch <- "Death Touch";
 ::Const.Strings.PerkName.NggHGhostSpectralBody <- "Shapeless Phantom";
@@ -1114,7 +1114,6 @@
 ::Const.Strings.PerkName.NggHMiscLineBreaker <- "Line Breaker";
 ::Const.Strings.PerkName.NggHMiscChampion <- "The Champion";
 ::Const.Strings.PerkName.NggHMiscDaytime <- "Endure The Light";
-::Const.Strings.PerkName.NggHMiscNighttime <- "Nocturnal";
 ::Const.Strings.PerkName.NggHMiscFairGame <- "Fair Game";
 // simp
 ::Const.Strings.PerkName.NggH_Simp_NoFoodOnlyLove <- "Love Is All I Need";
@@ -2119,14 +2118,6 @@ There is nothing to fear in the light. Embrace it!
 • Gain [color=%positive%]+10[/color] Resolve.
 ";
 
-::Const.Strings.PerkDescription.NggHMiscNighttime <- @"
-Nighttime is your time.
-
-[color=%passive%][u]Passive:[/u][/color]
-• Grants [color=%status%]Nocturnal[/color], which gives [color=%positive%]+5%[/color] damage, [color=%positive%]+10%[/color] Melee Defense and [color=%positive%]+10%[/color] Ranged Defense.
-
-• You are unaffected by [color=%status%]Nighttime[/color].
-";
 
 ::Const.Strings.PerkDescription.NggHMiscFairGame <- @"
 A fair trade-off.
@@ -2251,7 +2242,7 @@ Medium armor provides a sweet spot between movement and protection.
 	Text4 = "the Shaman",
 	Text5 = "the Elder",
 	Tooltip2 = "Builds up [color=%negative%]33%[/color] less Fatigue for each tile travelled",
-	Text6 = "The Executioner",
+	Text6 = "the Executioner",
 	Text7 = "the Silver Mace",
 	Text8 = "the Plunderer",
 	Text9 = "the Traders\' Bane",
@@ -2303,20 +2294,20 @@ Medium armor provides a sweet spot between movement and protection.
 	Name = "Charmed {1}",
 	Tooltip1 = "[color=%positive%]+{1}[/color] Fatigue Recovery per turn",
 	Tooltip2 = "[color=%negative%]-{1}[/color] Fatigue Recovery per turn",
-	Tooltip3 = "[color=%positive%]+{1}%[/color] Attack damage",
-	Tooltip4 = "[color=%negative%]-{1}%[/color] Attack damage",
-	Tooltip5 = "[color=%positive%]+{1}%[/color]  Damage that ignores armor",
-	Tooltip6 = "[color=%negative%]-{1}%[/color]  Damage that ignores armor",
+	Tooltip3 = "[color=%positive%]+{1}%[/color] Attack Damage",
+	Tooltip4 = "[color=%negative%]-{1}%[/color] Attack Damage",
+	Tooltip5 = "[color=%positive%]+{1}%[/color] damage that ignores armor",
+	Tooltip6 = "[color=%negative%]-{1}%[/color] damage that ignores armor",
 	Tooltip7 = "Immune to [color=%status%]Overwhelm[/color]",
 	Tooltip8 = "Immune to [color=%status%]Zone of Control[/color]",
 	Tooltip9 = "Immune to [color=%status%]Stun[/color]",
-	Tooltip10 = "Immune to [color=%status%]Root[/color], [color=%status%]Net[/color], [color=%status%]Web[/color], [color=%status%]Ensnare[/color]",
-	Tooltip11 = "Immune to [color=%status%]Knock Back[/color] and [color=%status%]Grab[/color]",
+	Tooltip10 = "Immune to [color=%status%]Root[/color], [color=%status%]Net[/color], [color=%status%]Web[/color] and [color=%status%]Ensnare[/color]",
+	Tooltip11 = "Immune to knockback and grab",
 	Tooltip12 = "Immune to [color=%status%]Disarm[/color]",
 	Tooltip13 = "Immune to being [color=%status%]Surrounded[/color]",
 	Tooltip14 = "Immune to [color=%status%]Bleeding[/color]",
 	Tooltip15 = "Immune to [color=%status%]Poison[/color]",
-	Tooltip16 = "Immune to [color=%negative%]Damage Reflection[/color]",
+	Tooltip16 = "Immune to damage reflection",
 	Tooltip17 = "Immune to [color=%status%]Fire[/color]",
 	Tooltip18 = "Not affected by [color=%status%]Nighttime[/color] penalties",
 	Tooltip19 = "Not affected by [color=%status%]Injuries[/color]",
@@ -2338,12 +2329,12 @@ Medium armor provides a sweet spot between movement and protection.
 	Name11 = "Night Vision",
 	Name12 = "Life Siphon",
 	Name13 = "Resistant to Ranged Attacks",
-	Text1 = "They say [color=#bcad8c]Ijirok[/color] can be charmed or just put IJIROK to the seed.",
-	Text2 = "I heard there is an ultimate [color=#bcad8c]Simp[/color] level earned by love and rejection.",
-	Text3 = "Necro told me, Spiders may guide you to their [color=#bcad8c]Nest[/color] while traveling through forest.",
-	Text4 = "Gosh! I wish i would be jumped scared by a burrowed Stollwurm in a middle of combat. It would be fun to see, I\'m telling you.",
-	Text5 = "I had a dream about a necromancer origin where you can collect body parts to make your own undead. It likes something coming out of frankenstein movie. I\'m not hating it, switching body parts seems fun to me.",
-	Text6 = "It\' best to keep a spare named item in your stash. You never know you will meet someone willing to make a deal for it.",
+	Text1 = "They say the [color=#bcad8c]Ijirok[/color] can be charmed. Or just put IJIROK in the seed.",
+	Text2 = "I heard there is an ultimate [color=#bcad8c]Simp[/color] level, earned through love and rejection.",
+	Text3 = "Necro told me that spiders may guide you to their [color=#bcad8c]Nest[/color] while you travel through forests.",
+	Text4 = "Gosh! I wish I could be jump-scared by a burrowed Stollwurm in the middle of combat. It would be fun to see, I\'m telling you.",
+	Text5 = "I had a dream about a necromancer origin where you collect body parts to make your own undead. Like something out of a Frankenstein movie. I\'m not hating it, swapping body parts seems fun to me.",
+	Text6 = "It\'s best to keep a spare named item in your stash. You never know when you\'ll meet someone willing to make a deal for it.",
 };
 
 // mod_nggh\config\hexe_origin.nut
@@ -2351,7 +2342,7 @@ Medium armor provides a sweet spot between movement and protection.
 	Text1 = "EGGS EGGS EGGS",
 	Text2 = "SCRAMBLED EGG",
 	Text3 = "EGG EDGE ECT",
-	Text4 = "TRICKTER GOD",
+	Text4 = "TRICKSTER GOD",
 	Text5 = "EARTHEN DRAGON",
 	Text6 = "WITCH COVEN",
 	Text7 = "HEXEN COVEN",
@@ -2416,22 +2407,22 @@ Medium armor provides a sweet spot between movement and protection.
 	ShortTooltip1 = "This item has the power of the rune sigil of Corrosion:\nAttacks cover the target in acid for [color=%negative%]1[/color]-[color=%negative%]2[/color] turns, destroying [color=%negative%]10%[/color] of their armor each turn.",
 	RuneTooltip1 = "This item has the power of the rune sigil of Corrosion:\nAttacks cover the target in acid for [color=%negative%]1[/color]-[color=%negative%]2[/color] turns, destroying [color=%negative%]10%[/color] of their armor each turn.",
 	Name10 = "Weapon Rune Sigil: Fortune",
-	Tooltip2 = "This item has the power of the rune sigil of Fortune:\nKilled enemy has [color=%positive%](XP / {1})%[/color] to drop a random item, you may get a free named item if you are super lucky!",
-	ShortTooltip2 = "This item has the power of the rune sigil of Fortune:\nKilled enemy has [color=%positive%](XP / {1})%[/color] to drop a random item, you may get a free named item if you are super lucky!",
-	RuneTooltip2 = "This item has the power of the rune sigil of Fortune:\nKilled enemy has [color=%positive%](XP / {1})%[/color] to drop a random item, you may get a free named item if you are super lucky!",
+	Tooltip2 = "This item has the power of the rune sigil of Fortune:\nKilled enemies have a [color=%positive%](XP / {1})%[/color] chance to drop a random item. If you are very lucky, it may even be a named item!",
+	ShortTooltip2 = "This item has the power of the rune sigil of Fortune:\nKilled enemies have a [color=%positive%](XP / {1})%[/color] chance to drop a random item. If you are very lucky, it may even be a named item!",
+	RuneTooltip2 = "This item has the power of the rune sigil of Fortune:\nKilled enemies have a [color=%positive%](XP / {1})%[/color] chance to drop a random item. If you are very lucky, it may even be a named item!",
 	Name11 = "Weapon Rune Sigil: Unstable",
 	Tooltip3 = "This item has the power of the rune sigil of Unstable:\nAttacks have a [color=%positive%]10%[/color] chance to deal triple damage, and a [color=%negative%]10%[/color] chance to deal only a third of their damage.",
 	ShortTooltip3 = "This item has the power of the rune sigil of Unstable:\nAttacks have a [color=%positive%]10%[/color] chance to deal triple damage, and a [color=%negative%]10%[/color] chance to deal only a third of their damage.",
 	RuneTooltip3 = "This item has the power of the rune sigil of Unstable:\nAttacks have a [color=%positive%]10%[/color] chance to deal triple damage, and a [color=%negative%]10%[/color] chance to deal only a third of their damage.",
 	Name12 = "Helmet Rune Sigil: Night Vision",
 	Description2 = "An inscribed rock that can be attached to a character\'s helmet.",
-	Tooltip4 = "This item has the power of the rune sigil of Night Vision:\nNot affected by [color=%status%]Nighttime[/color] effect.",
-	ShortTooltip4 = "This item has the power of the rune sigil of Night Vision:\nNot affected by [color=%status%]Nighttime[/color] effect.",
-	RuneTooltip4 = "This item has the power of the rune sigil of Night Vision:\nNot affected by [color=%status%]Nighttime[/color] effect",
+	Tooltip4 = "This item has the power of the rune sigil of Night Vision:\nNot affected by [color=%status%]Nighttime[/color] penalties.",
+	ShortTooltip4 = "This item has the power of the rune sigil of Night Vision:\nNot affected by [color=%status%]Nighttime[/color] penalties.",
+	RuneTooltip4 = "This item has the power of the rune sigil of Night Vision:\nNot affected by [color=%status%]Nighttime[/color] penalties.",
 	Name13 = "Helmet Rune Sigil: Shielding",
-	Tooltip5 = "This item has the power of the rune sigil of Shielding:\nGrant a [color=%status%]Protective Barrier[/color] that can repel physical attacks.",
-	ShortTooltip5 = "This item has the power of the rune sigil of Shielding:\nGrant a [color=%status%]Protective Barrier[/color] that can repel physical attacks.",
-	RuneTooltip5 = "This item has the power of the rune sigil of Shielding:\nGrant a [color=%status%]Protective Barrier[/color] that can repel physical attacks.",
+	Tooltip5 = "This item has the power of the rune sigil of Shielding:\nGrants a [color=%status%]Protective Barrier[/color] that repels physical attacks.",
+	ShortTooltip5 = "This item has the power of the rune sigil of Shielding:\nGrants a [color=%status%]Protective Barrier[/color] that repels physical attacks.",
+	RuneTooltip5 = "This item has the power of the rune sigil of Shielding:\nGrants a [color=%status%]Protective Barrier[/color] that repels physical attacks.",
 	Name14 = "Armor Rune Sigil: Repulsion",
 	Description3 = "An inscribed rock that can be attached to a character\'s armor.",
 	Tooltip6 = "This item has the power of the rune sigil of Repulsion:\nAttackers that damage your armor have a [color=%positive%]50%[/color] chance to be knocked back.\nImmune to knockback and grab.",
@@ -2462,17 +2453,17 @@ Medium armor provides a sweet spot between movement and protection.
 	Title = "Near %townname%",
 	Text2 = "Too good a trade to refuse.",
 	Text3 = "Betrayed {1} and struck a deal with witches",
-	Text4 = "Being sold out by mistress",
+	Text4 = "Sold out by your mistress",
 	Tooltip = "{1} has joined your company",
 	Text5 = "I will never yield that boy to you hags. To arms!",
 	Text6 = "Welcome to the company, sister!",
 	Text7 = "Be quick! We don\'t have time to play around",
 	Text8 = "A witch has joined {1}",
-	Text9 = "Suspect you to be a heretic",
-	Text10 = "[img]gfx/ui/events/event_106.png[/img]{%randombrother% whistles and tips his cap at the beautiful ladies which have arrived seemingly out of nowhere to swoon before the company. You hold the sellsword back and step forward, but before you can speak one of the women holds her hands up and strides to meet you.%SPEECH_ON%Let me show you my true self, sellsword.%SPEECH_OFF%Her arms go to her sides and there turn grey and shrivel like wet almond skin. Once bright and silken hair falls out in long wispy strands until her grotesque skull is bared, the last roots there holding clumped assemblage of gnats and lice like final congregates upon a dying world. She bows, her face up toward you with a yellow grin shorn across it.%SPEECH_ON%We\'ve great power, sellsword, of this you surely see. I offer you a deal.%SPEECH_OFF%She produces a tiny vial in each hand, one carrying a drop of green liquid, the other blue. She smiles and spins them in her fingers as she talks.%SPEECH_ON%A drink for the body, or for the spirit. Men would kill for either. I offer you one in exchange for the firstborn\'s life. Or you want to keep one of my slave as a pet. What worth is the offspring of a stranger? You\'ve slaughtered your fair share, have you not? Stand aside, sellsword, and let us have this one. Or confront us, risk your men\'s lives, and your own, all for some runt who won\'t remember your face in due time. It\'s your choice.%SPEECH_OFF%}",
-	Text11 = "[img]gfx/ui/events/event_106.png[/img]{With a flip of her hand and a bump of her wrist the witch shunts the green and blue vial down her sleeve.%SPEECH_ON%A smart man you are, sellsword.%SPEECH_OFF%She snorts harshly, her fat nose shriveling into a maggot\'s girth before flopping back down.%SPEECH_ON%I do sense sharp minded men in your blood, sellsword. I\'d almost want to have the blood for myself.%SPEECH_OFF%Her eyes stare at you like a cat upon a delimbed cricket, a cricket which still dares to move. But then her smile returns, more gum than teeth, more black than pink.%SPEECH_ON%Ah, well, a deal is a deal. Here you are.%SPEECH_OFF% As she speaks a creature comes out of the shadow behind her, it lowers its head at you. Distracted by it when you look back the witches are gone. You hear the faint cry of horrific torture, its distance seemingly both near and far, and you\'ve little doubt that it is the demise of %employer%\'s firstborn.}",
-	Text12 = "[img]gfx/ui/events/event_106.png[/img]{A lone woman crosses your path and approaches between a gap of trees.%SPEECH_ON% Let us not fight immediately, I have an offer to tell you. You surely know who am i, don\'t you?%SPEECH_OFF%You gesture  her to continue.%SPEECH_ON%You see, I\'ve great power, don\'t you think power like this would be needed at some time. Let me have the firstborn\'s life in exchange of my service. You won\'t regret for allowing me joining your company, i can guarantee that. Think about.%SPEECH_OFF%}",
-	Text13 = "[img]gfx/ui/events/event_106.png[/img]{The witch smiles.%SPEECH_ON%A man is nothing without an able body to maneuver him through the world. Thanks for letting me be a part of your company. Well then please allow me to fetch my pay.%SPEECH_OFF%. The witch walks quickly through you then puts on a sprint likes a cat pounds at its prey. A lone cry is all that\'s left, piping up in else where near here. No doubt it is the demise of %employer%\'s firstborn.}",
+	Text9 = "Suspected of being a heretic",
+	Text10 = "[img]gfx/ui/events/event_106.png[/img]{%randombrother% whistles and tips his cap at the beautiful ladies which have arrived seemingly out of nowhere to swoon before the company. You hold the sellsword back and step forward, but before you can speak one of the women holds her hands up and strides to meet you.%SPEECH_ON%Let me show you my true self, sellsword.%SPEECH_OFF%Her arms go to her sides and there they turn grey and shrivel like wet almond skin. Once bright and silken hair falls out in long wispy strands until her grotesque skull is bared, the last roots there holding a clumped assemblage of gnats and lice like final congregates upon a dying world. She bows, her face up toward you with a yellow grin shorn across it.%SPEECH_ON%We\'ve great power, sellsword, of this you surely see. I offer you a deal.%SPEECH_OFF%She produces a tiny vial in each hand, one carrying a drop of green liquid, the other blue. She smiles and spins them in her fingers as she talks.%SPEECH_ON%A drink for the body, or for the spirit. Men would kill for either. I offer you one in exchange for the firstborn\'s life. Or perhaps you would like to keep one of my slaves as a pet. What worth is the offspring of a stranger? You\'ve slaughtered your fair share, have you not? Stand aside, sellsword, and let us have this one. Or confront us, risk your men\'s lives, and your own, all for some runt who won\'t remember your face in due time. It\'s your choice.%SPEECH_OFF%}",
+	Text11 = "[img]gfx/ui/events/event_106.png[/img]{With a flip of her hand and a bump of her wrist the witch shunts the green and blue vials down her sleeve.%SPEECH_ON%A smart man you are, sellsword.%SPEECH_OFF%She snorts harshly, her fat nose shriveling into a maggot\'s girth before flopping back down.%SPEECH_ON%I do sense sharp-minded men in your blood, sellsword. I\'d almost want to have the blood for myself.%SPEECH_OFF%Her eyes stare at you like a cat upon a delimbed cricket, a cricket which still dares to move. But then her smile returns, more gum than teeth, more black than pink.%SPEECH_ON%Ah, well, a deal is a deal. Here you are.%SPEECH_OFF%As she speaks, a creature emerges from the shadows behind her and lowers its head at you. Distracted by it, you look back to find the witches gone. You hear the faint cry of horrific torture, its distance seemingly both near and far, and you\'ve little doubt that it is the demise of %employer%\'s firstborn.}",
+	Text12 = "[img]gfx/ui/events/event_106.png[/img]{A lone woman crosses your path and approaches through a gap in the trees.%SPEECH_ON%Let us not fight just yet, I have an offer for you. Surely you know who I am, don\'t you?%SPEECH_OFF%You gesture for her to continue.%SPEECH_ON%You see, I have great power. Don\'t you think power like this would be useful someday? Let me have the firstborn\'s life in exchange for my service. You won\'t regret letting me join your company, I can guarantee that. Think about it.%SPEECH_OFF%}",
+	Text13 = "[img]gfx/ui/events/event_106.png[/img]{The witch smiles.%SPEECH_ON%A man is nothing without an able body to maneuver him through the world. Thanks for letting me be a part of your company. Well then, please allow me to fetch my pay.%SPEECH_OFF%The witch walks briskly past you, then breaks into a sprint like a cat pouncing on its prey. A lone cry is all that\'s left, piping up somewhere nearby. No doubt it is the demise of %employer%\'s firstborn.}",
 };
 
 // mod_nggh\hooks\contracts\contracts\legend_hunting_coven_leader_contract.nut
@@ -2481,23 +2472,23 @@ Medium armor provides a sweet spot between movement and protection.
 	Title = "Near %townname%",
 	Text2 = "Too good a trade to refuse.",
 	Text3 = "Betrayed {1} and struck a deal with witches",
-	Text4 = "Being sold out by master",
+	Text4 = "Sold out by your master",
 	Tooltip = "{1} has joined your company",
 	Text5 = "I will never yield that boy to you hags. To arms!",
 	Text6 = "Welcome to the company, sister!",
 	Text7 = "Be quick! We don\'t have time to play around",
 	Text8 = "A witch has joined {1}",
-	Text9 = "Suspect you to be a heretic",
-	Text10 = "[img]gfx/ui/events/event_106.png[/img]{%randombrother% whistles and tips his cap at the beautiful ladies which have arrived seemingly out of nowhere to swoon before the company. You hold the sellsword back and step forward, but before you can speak one of the women holds her hands up and strides to meet you.%SPEECH_ON%Let me show you my true self, sellsword.%SPEECH_OFF%Her arms go to her sides and there turn grey and shrivel like wet almond skin. Once bright and silken hair falls out in long wispy strands until her grotesque skull is bared, the last roots there holding clumped assemblage of gnats and lice like final congregates upon a dying world. She bows, her face up toward you with a yellow grin shorn across it.%SPEECH_ON%We\'ve great power, sellsword, of this you surely see. I offer you a deal.%SPEECH_OFF%She produces a tiny vial in each hand, one carrying a drop of green liquid, the other blue. She smiles and spins them in her fingers as she talks.%SPEECH_ON%A drink for the body, or for the spirit. Men would kill for either. I offer you one in exchange for the firstborn\'s life. Or you want to keep one of my slave as a pet. What worth is the offspring of a stranger? You\'ve slaughtered your fair share, have you not? Stand aside, sellsword, and let us have this one. Or confront us, risk your men\'s lives, and your own, all for some runt who won\'t remember your face in due time. It\'s your choice.%SPEECH_OFF%}",
-	Text11 = "[img]gfx/ui/events/event_106.png[/img]{With a flip of her hand and a bump of her wrist the witch shunts the green and blue vial down her sleeve.%SPEECH_ON%A smart man you are, sellsword.%SPEECH_OFF%She snorts harshly, her fat nose shriveling into a maggot\'s girth before flopping back down.%SPEECH_ON%I do sense sharp minded men in your blood, sellsword. I\'d almost want to have the blood for myself.%SPEECH_OFF%Her eyes stare at you like a cat upon a delimbed cricket, a cricket which still dares to move. But then her smile returns, more gum than teeth, more black than pink.%SPEECH_ON%Ah, well, a deal is a deal. Here you are.%SPEECH_OFF% As she speaks a creature comes out of the shadow behind her, it lowers its head at you. Distracted by it when you look back the witches are gone. You hear the faint cry of horrific torture, its distance seemingly both near and far, and you\'ve little doubt that it is the demise of %employer%\'s firstborn.}",
-	Text12 = "[img]gfx/ui/events/event_106.png[/img]{A lone woman crosses your path and approaches between a gap of trees.%SPEECH_ON% Let us not fight immediately, I have an offer to tell you. You surely know who am i, don\'t you?%SPEECH_OFF%You gesture  her to continue.%SPEECH_ON%You see, I\'ve great power, don\'t you think power like this would be needed at some time. Let me have the firstborn\'s life in exchange of my service. You won\'t regret for allowing me joining your company, i can guarantee that. Think about.%SPEECH_OFF%}",
-	Text13 = "[img]gfx/ui/events/event_106.png[/img]{The witch smiles.%SPEECH_ON%A man is nothing without an able body to maneuver him through the world. Thanks for letting me be a part of your company. Well then please allow me to fetch my pay.%SPEECH_OFF%. The witch walks quickly through you then puts on a sprint likes a cat pounds at its prey. A lone cry is all that\'s left, piping up in else where near here. No doubt it is the demise of %employer%\'s firstborn.}",
+	Text9 = "Suspected of being a heretic",
+	Text10 = "[img]gfx/ui/events/event_106.png[/img]{%randombrother% whistles and tips his cap at the beautiful ladies which have arrived seemingly out of nowhere to swoon before the company. You hold the sellsword back and step forward, but before you can speak one of the women holds her hands up and strides to meet you.%SPEECH_ON%Let me show you my true self, sellsword.%SPEECH_OFF%Her arms go to her sides and there they turn grey and shrivel like wet almond skin. Once bright and silken hair falls out in long wispy strands until her grotesque skull is bared, the last roots there holding a clumped assemblage of gnats and lice like final congregates upon a dying world. She bows, her face up toward you with a yellow grin shorn across it.%SPEECH_ON%We\'ve great power, sellsword, of this you surely see. I offer you a deal.%SPEECH_OFF%She produces a tiny vial in each hand, one carrying a drop of green liquid, the other blue. She smiles and spins them in her fingers as she talks.%SPEECH_ON%A drink for the body, or for the spirit. Men would kill for either. I offer you one in exchange for the firstborn\'s life. Or perhaps you would like to keep one of my slaves as a pet. What worth is the offspring of a stranger? You\'ve slaughtered your fair share, have you not? Stand aside, sellsword, and let us have this one. Or confront us, risk your men\'s lives, and your own, all for some runt who won\'t remember your face in due time. It\'s your choice.%SPEECH_OFF%}",
+	Text11 = "[img]gfx/ui/events/event_106.png[/img]{With a flip of her hand and a bump of her wrist the witch shunts the green and blue vials down her sleeve.%SPEECH_ON%A smart man you are, sellsword.%SPEECH_OFF%She snorts harshly, her fat nose shriveling into a maggot\'s girth before flopping back down.%SPEECH_ON%I do sense sharp-minded men in your blood, sellsword. I\'d almost want to have the blood for myself.%SPEECH_OFF%Her eyes stare at you like a cat upon a delimbed cricket, a cricket which still dares to move. But then her smile returns, more gum than teeth, more black than pink.%SPEECH_ON%Ah, well, a deal is a deal. Here you are.%SPEECH_OFF%As she speaks, a creature emerges from the shadows behind her and lowers its head at you. Distracted by it, you look back to find the witches gone. You hear the faint cry of horrific torture, its distance seemingly both near and far, and you\'ve little doubt that it is the demise of %employer%\'s firstborn.}",
+	Text12 = "[img]gfx/ui/events/event_106.png[/img]{A lone woman crosses your path and approaches through a gap in the trees.%SPEECH_ON%Let us not fight just yet, I have an offer for you. Surely you know who I am, don\'t you?%SPEECH_OFF%You gesture for her to continue.%SPEECH_ON%You see, I have great power. Don\'t you think power like this would be useful someday? Let me have the firstborn\'s life in exchange for my service. You won\'t regret letting me join your company, I can guarantee that. Think about it.%SPEECH_OFF%}",
+	Text13 = "[img]gfx/ui/events/event_106.png[/img]{The witch smiles.%SPEECH_ON%A man is nothing without an able body to maneuver him through the world. Thanks for letting me be a part of your company. Well then, please allow me to fetch my pay.%SPEECH_OFF%The witch walks briskly past you, then breaks into a sprint like a cat pouncing on its prey. A lone cry is all that\'s left, piping up somewhere nearby. No doubt it is the demise of %employer%\'s firstborn.}",
 };
 
 // mod_nggh\hooks\events\events\dlc2\location\kraken_cult_enter_event.nut
 ::Nggh_MagicConcept.Strings.kraken_cult_enter_event <- {
 	Text = "Let\'s Duel!",
-	Text2 = "[img]gfx/ui/events/event_103.png[/img]{You watch as one of the helpers suddenly lifts into the air, and in the green light you see the slick tentacle drag him backward and it seems as though the earth itself opens up, and a thousand wet boughs and branches crinkle and drip, and rows upon rows of fangs bristle, clattering against one another as though shouldering for a slice, and the helper is thrown into it the maw and the gums twist and he is disrobed and defleshed and delimbed and destroyed. The woman chomps on another mushroom and then her hands caress bulbs of green, and you can see the tentacles slithering beneath each.%SPEECH_ON%Join us, sellsword! Let the Beast of Beasts have its feast!%SPEECH_OFF%}",
+	Text2 = "[img]gfx/ui/events/event_103.png[/img]{You watch as one of the helpers suddenly lifts into the air, and in the green light you see the slick tentacle drag him backward and it seems as though the earth itself opens up, and a thousand wet boughs and branches crinkle and drip, and rows upon rows of fangs bristle, clattering against one another as though shouldering for a slice, and the helper is thrown into the maw and the gums twist and he is disrobed and defleshed and delimbed and destroyed. The woman chomps on another mushroom and then her hands caress bulbs of green, and you can see the tentacles slithering beneath each.%SPEECH_ON%Join us, sellsword! Let the Beast of Beasts have its feast!%SPEECH_OFF%}",
 };
 
 // mod_nggh\hooks\factions\actions\patrol_roads_action.nut
@@ -2527,12 +2518,12 @@ Medium armor provides a sweet spot between movement and protection.
 	Description = "A noble house standard to take into battle. Held high, allies will rally around it with renewed resolve, and enemies will know well who is about to crush them.",
 	HouseName = "House Whatever",
 	Text = "Battle Standard of %s",
-	Tooltip = "Allies at a range of 4 tiles or less receive [color=%positive%]10%[/color] of the Resolve of the character holding this standard as a bonus, up to a maximum of the standard bearer\'s Resolve.",
+	Tooltip = "Allies within 4 tiles gain [color=%positive%]10%[/color] of the standard bearer\'s Resolve as a bonus, up to a maximum of the standard bearer\'s Resolve.",
 };
 
 // mod_nggh\hooks\items\weapons\greenskins\goblin_spiked_balls.nut
 ::Nggh_MagicConcept.Strings.goblin_spiked_balls <- {
-	Tooltip = "[color=%positive%]Ignores[/color] the ranged penalties of mounting",
+	Tooltip = "[color=%positive%]Ignores[/color] the ranged penalties of being mounted",
 };
 
 // mod_nggh\hooks\skills\actives\alp_teleport_skill.nut
@@ -2643,7 +2634,6 @@ Medium armor provides a sweet spot between movement and protection.
 ::Nggh_MagicConcept.Strings.horror_skill <- {
 	Description = "Fill the target's mind with horrific images, weakening their will to fight and even freezing them in place with fear.",
 	Tooltip1 = "Has a range of [color=%positive%]{1}[/color] tiles",
-	Tooltip2 = "Scares the target senseless",
 	Tooltip3 = "Can affect up to 7 targets",
 };
 
@@ -2802,9 +2792,9 @@ Medium armor provides a sweet spot between movement and protection.
 ::Nggh_MagicConcept.Strings.sleep_skill <- {
 	Tooltip1 = "Has a range of [color=%positive%]{1}[/color] tiles",
 	Tooltip2 = "Puts the target to [color=%status%]Sleep[/color]",
-	Log1 = "{1} can not be put to sleep.",
-	Log2 = "{1} resists the urge to sleep thanks to his resolve (Chance: {2}, Rolled: {3})",
-	Log3 = "{1} falls to sleep (Chance: {2}, Rolled: {3})",
+	Log1 = "{1} cannot be put to sleep.",
+	Log2 = "{1} resists the urge to sleep thanks to their Resolve (Chance: {2}, Rolled: {3})",
+	Log3 = "{1} falls asleep (Chance: {2}, Rolled: {3})",
 	Tooltip3 = "Extremely high magic resistance",
 	Tooltip4 = "Why?",
 	Tooltip5 = "Immune to Sleep",
@@ -2884,16 +2874,10 @@ Medium armor provides a sweet spot between movement and protection.
 	Tooltip3 = "Teleports instantly",
 };
 
-// mod_nggh\hooks\skills\actives\throw_balls.nut
-::Nggh_MagicConcept.Strings.throw_balls <- {
-	Tooltip = "Has a [color=%positive%]{1}%[/color] chance to [color=%status%]Stagger[/color] on a hit",
-	Log = "{1} has staggered {2} for 2 turns",
-};
 
 // mod_nggh\hooks\skills\actives\throw_dirt_skill.nut
 ::Nggh_MagicConcept.Strings.throw_dirt_skill <- {
 	Description = "Playing nice won't win you every fight; a dirty trick can easily boost your odds. Wild Nomad used Sand-Attack!",
-	Tooltip = "Throws dirt or sand in the enemy's face",
 };
 
 // mod_nggh\hooks\skills\actives\unstoppable_charge_skill.nut
@@ -2965,25 +2949,12 @@ Medium armor provides a sweet spot between movement and protection.
 	KilledString = "Mangled",
 };
 
-// mod_nggh\hooks\skills\effects\berserker_rage_effect.nut
-::Nggh_MagicConcept.Strings.berserker_rage_effect <- {
-	Tooltip1 = "Has [color=%negative%]{1}[/color] stack(s) of rage",
-	Tooltip2 = "[color=%positive%]+{1}[/color] Attack Damage",
-	Tooltip3 = "[color=%positive%]+{1}[/color] Resolve",
-	Tooltip4 = "[color=%positive%]+{1}[/color] Initiative",
-	Tooltip5 = "Takes [color=%positive%]{1}%[/color] less Hitpoint damage",
-};
 
 // mod_nggh\hooks\skills\effects\charmed_effect.nut
 ::Nggh_MagicConcept.Strings.charmed_effect <- {
 	Text = "%s (%i %s left)",
 };
 
-// mod_nggh\hooks\skills\effects\fake_charmed_effect.nut
-::Nggh_MagicConcept.Strings.fake_charmed_effect <- {
-	Text = "This character has been charmed by you. He no longer has any control over his actions and is a puppet that has no choice but to obey his e-girl overlord, your everyday simp no more no less.",
-	Tooltip = "[color=%positive%]+20[/color] Resolve",
-};
 
 // mod_nggh\hooks\skills\effects\gruesome_feast_effect.nut
 ::Nggh_MagicConcept.Strings.gruesome_feast_effect <- {
@@ -3026,7 +2997,7 @@ Medium armor provides a sweet spot between movement and protection.
 
 // mod_nggh\hooks\skills\racial\alp_racial.nut
 ::Nggh_MagicConcept.Strings.alp_racial <- {
-	Name = "Partly Exist In Dreams",
+	Name = "Partly Exists in Dreams",
 	Description = "Highly resistant to ranged and piercing attacks, as part of its real body only exists in a dream. It has a habit of haunting and stalking its prey.",
 	Tooltip1 = "[color=%negative%]-15%[/color] melee damage",
 	Tooltip2 = "[color=%negative%]-15%[/color] ranged damage",
@@ -3074,7 +3045,7 @@ Medium armor provides a sweet spot between movement and protection.
 	Description = "Unholds have unbelievable regeneration that no other creature can match, easily regrowing a missing limb within hours. This one carries the stink of the swamp.",
 	Tooltip1 = "Regenerates [color=%positive%]{1}%[/color] of maximum Hitpoints each turn",
 	Tooltip2 = "[color=%status%]Poisoned[/color] no longer stops Hitpoint regeneration",
-	Log = "{1} heals for {2} points",
+	Log = "{1} heals for {2} Hitpoints",
 };
 
 // mod_nggh\hooks\skills\racial\legend_greenwood_schrat_racial.nut
@@ -3106,8 +3077,8 @@ Medium armor provides a sweet spot between movement and protection.
 	Tooltip3 = "Hitpoint regeneration stops while [color=%status%]Poisoned[/color]",
 	Tooltip4 = "[color=%positive%]Resistant[/color] to piercing, cutting and burning damage",
 	Tooltip5 = "[color=%negative%]Vulnerable[/color] to blunt damage",
-	Log1 = "{1} regenerated {2} points of body armor",
-	Log2 = "{1} regenerated {2} points of head armor",
+	Log1 = "{1} regenerates {2} points of body armor",
+	Log2 = "{1} regenerates {2} points of head armor",
 };
 
 // mod_nggh\hooks\skills\racial\legend_werewolf_racial.nut
@@ -3143,7 +3114,7 @@ Medium armor provides a sweet spot between movement and protection.
 
 // mod_nggh\hooks\skills\racial\skeleton_racial.nut
 ::Nggh_MagicConcept.Strings.skeleton_racial <- {
-	Name = "Resistant against Ranged Attacks",
+	Name = "Resistant to Ranged Attacks",
 	Description = "Piercing and ranged attacks are not very effective against this character.",
 	Tooltip1 = "Is [color=%positive%]resistant[/color] against piercing, burning or ranged Damage",
 	Tooltip2 = "Takes [color=%positive%]25%[/color] less damage to Hitpoints",
@@ -3171,7 +3142,7 @@ Medium armor provides a sweet spot between movement and protection.
 	Description = "Unholds have unbelievable regeneration that no other creature can match, easily regrowing a missing limb within hours.",
 	Tooltip1 = "Regenerates [color=%positive%]{1}%[/color] of maximum Hitpoints each turn",
 	Tooltip2 = "Hitpoint regeneration stops while [color=%status%]Poisoned[/color]",
-	Log = "{1} heals for {2} points",
+	Log = "{1} heals for {2} Hitpoints",
 };
 
 // mod_nggh\hooks\skills\traits\legend_charming_trait.nut
@@ -3199,47 +3170,47 @@ Medium armor provides a sweet spot between movement and protection.
 // scripts\!mods_preload\nggh_mod_modsettings.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_modsettings <- {
 	Text1 = "Important",
-	Text2 = "This section contains settings for some of the most important mechanisms in this mod.",
+	Text2 = "This section contains settings for some of the most important mechanics in this mod.",
 	Text3 = "Nerfed Inhuman Players",
-	Text4 = "Determines whether the charmed units you get have original or nerfed stats, it also affects the effect and efficiency of certain skills when those skills are used by player.",
+	Text4 = "Determines whether the charmed units you get have their original or nerfed stats. This also affects the strength of certain skills when used by the player.",
 	Text5 = "Cosmetic Helmet",
-	Text6 = "Determines whether a beast-type player can make use of helmets or not. If enable, helmets only have decorative purpose for beast-type players.",
+	Text6 = "Determines whether beast-type characters can use helmets. If enabled, helmets are purely decorative for beast-type characters.",
 	Text7 = "Charm In Arena",
 	Text8 = "Determines whether you can use [color={1}]Captive Charm[/color] in the arena.",
 	Text9 = "Simp No More",
 	Text10 = "Determines whether simps will betray you if the right conditions are met.",
 	Text11 = "Skip Kraken vs Kraken",
-	Text12 = "If checked, allows you to skip the kraken vs kraken fight at the start of [color={1}]Beast of Beasts[/color] origin.",
+	Text12 = "If checked, lets you skip the Kraken vs Kraken fight at the start of the [color={1}]Beast of Beasts[/color] origin.",
 	Text13 = "Recruit Hexe Event Chance (%)",
-	Text14 = "The chance to meet an event where you have the option to recruit the hexe to your party while doing the \'Protect Firstborn From Witches\' Contract. The chance is double for legendary contract, playing \'Hexe\' origin can triple the chance. [color={1}]Only inputs an integer number. Words or symbols are not allowed.[/color]",
+	Text14 = "The chance of an event that lets you recruit the hexe while doing the \'Protect Firstborn From Witches\' contract. The chance is doubled for the legendary contract, and playing the \'Hexe\' origin triples it. [color={1}]Integers only. Words or symbols are not allowed.[/color]",
 	Text15 = "Max Number of Recruited Hexen per Campaign",
-	Text16 = "The maximum number of recruited hexen in your current roster (excluding the \'Elder Hexe\' backgound). As long as you haven't reach the maximun number, you can meet the recruitment event. Playing \'Hexe\' origin allows you to have 3 times more than usual.",
+	Text16 = "The maximum number of recruited hexen in your current roster (excluding the \'Elder Hexe\' background). As long as you haven\'t reached the maximum, you can still get the recruitment event. Playing the \'Hexe\' origin lets you have 3 times as many.",
 	Text17 = "Hexe Origin Ritual",
-	Text18 = "This section contains settings for the Ritual event that is tied with the [color={1}]Elder Hexe[/color] background from Hexe origin.",
-	Text19 = "Is Lose Simp Level When Failing",
-	Text20 = "If checked, when you fail this ritual event, all your charmed characters also lose [color={1}]1[/color] simp level. This level loss has [color={2}]60%[/color] to be reversed if you successfully perform the next ritual.",
+	Text18 = "This section contains settings for the ritual event tied to the [color={1}]Elder Hexe[/color] background of the Hexe origin.",
+	Text19 = "Lose Simp Level On Failure",
+	Text20 = "If checked, failing the ritual event also makes all your charmed characters lose [color={1}]1[/color] simp level. This loss has a [color={2}]60%[/color] chance to be reversed if you succeed at the next ritual.",
 	Text21 = "Cooldown",
-	Text22 = "Determines how many days till the next mandatory Hexe Origin Ritual comes up again.",
+	Text22 = "Determines how many days pass before the next mandatory Hexe Origin Ritual.",
 	Text23 = "Standard Modifier",
-	Text24 = "An important factor to determine the offerings value. The higher it is, the more you have to sacrifice for the event. [color={1}]Only inputs a postive float or integer number. Words or symbols are not allowed.[/color].\n\nExamples: \n• \'1.1\' is valid.\n• \'-1.1\' is invalid.\n• \'1\' is valid",
+	Text24 = "An important factor in determining the value of the offerings. The higher it is, the more you have to sacrifice. [color={1}]Positive decimals or integers only. Words or symbols are not allowed.[/color]\n\nExamples: \n• \'1.1\' is valid.\n• \'-1.1\' is invalid.\n• \'1\' is valid.",
 	Text25 = "Randomized Factor Min (%)",
-	Text26 = "The minimum range of the randomized factor. [color={1}]Only inputs an integer number. Words or symbols are not allowed.[/color]",
+	Text26 = "The minimum of the randomized factor. [color={1}]Integers only. Words or symbols are not allowed.[/color]",
 	Text27 = "Randomized Factor Max (%)",
-	Text28 = "The maximum range of the randomized factor. [color={1}]Only inputs an integer number and please do not exceed 500. Words or symbols are not allowed.[/color]",
+	Text28 = "The maximum of the randomized factor. [color={1}]Integers only, and do not exceed 500. Words or symbols are not allowed.[/color]",
 	Text29 = "Unlucky Chance (%)",
-	Text30 = "The chance for the Ritual event to ask for more sacrifice than usual. [color={1}]Only inputs an integer number. Words or symbols are not allowed.[/color]",
+	Text30 = "The chance for the ritual event to ask for more sacrifice than usual. [color={1}]Integers only. Words or symbols are not allowed.[/color]",
 	Text31 = "Unlucky Sacrifice Multiplier",
-	Text32 = "A multiplier factor for how much sacrifice are needed when you get the unlucky roll. [color={1}]Only inputs a postive float or integer number. Words or symbols are not allowed.[/color].\n\nExamples: \n• \'1.1\' is valid.\n• \'-1.1\' is invalid.\n• \'1\' is valid",
+	Text32 = "A multiplier for how much sacrifice is needed when you get the unlucky roll. [color={1}]Positive decimals or integers only. Words or symbols are not allowed.[/color]\n\nExamples: \n• \'1.1\' is valid.\n• \'-1.1\' is invalid.\n• \'1\' is valid.",
 	Text33 = "Randomized Stats",
-	Text34 = "This section contains settings for the randomized enemy stats system which will make any enemy to have chance to reroll its stats within a lower/upper (min/max) limit.\n\n[color=#4f1800][u]Affected Stats:[/u][/color]\n• [color={1}]Hitpoints[/color]\n• [color={2}]Resolve[/color]\n• [color={3}]Fatigue[/color]\n• [color={4}]Initiative[/color]\n• [color={5}]Melee Skill[/color]\n• [color={6}]Melee Defense[/color]\n• [color={7}]Ranged Skill[/color]\n• [color={8}]Ranged Defense[/color]",
+	Text34 = "This section contains settings for the randomized enemy stats system which gives enemies a chance to reroll their stats between a lower and upper (min/max) limit.\n\n[color=#4f1800][u]Affected Stats:[/u][/color]\n• [color={1}]Hitpoints[/color]\n• [color={2}]Resolve[/color]\n• [color={3}]Fatigue[/color]\n• [color={4}]Initiative[/color]\n• [color={5}]Melee Skill[/color]\n• [color={6}]Melee Defense[/color]\n• [color={7}]Ranged Skill[/color]\n• [color={8}]Ranged Defense[/color]",
 	Text35 = "Is Enabled",
-	Text36 = "Turns [color={1}]ON[/color]/[color={2}]OFF[/color] this Randomized Stats system.",
+	Text36 = "Turns this Randomized Stats system [color={1}]ON[/color]/[color={2}]OFF[/color].",
 	Text37 = "Chance (%)",
-	Text38 = "The chance for an enemy to get its stats randomized. [color={1}]Only inputs an integer number. Words or symbols are not allowed.[/color]",
+	Text38 = "The chance for an enemy to have its stats randomized. [color={1}]Integers only. Words or symbols are not allowed.[/color]",
 	Text39 = "Default Lower Limit (%)",
-	Text40 = "The percentage of the original stats to be used as the lower limit when randomizing stats. [color={1}]Only inputs an integer number. Words or symbols are not allowed.[/color]",
+	Text40 = "The percentage of the original stats used as the lower limit when randomizing. [color={1}]Integers only. Words or symbols are not allowed.[/color]",
 	Text41 = "Default Upper Limit (%)",
-	Text42 = "The percentage of the original stats to be used as the upper limit when randomizing stats. [color={1}]Only inputs an integer number. Words or symbols are not allowed.[/color]",
+	Text42 = "The percentage of the original stats used as the upper limit when randomizing. [color={1}]Integers only. Words or symbols are not allowed.[/color]",
 };
 
 // scripts\entity\tactical\enemies\nggh_mod_true_necromancer.nut
@@ -3252,7 +3223,7 @@ Medium armor provides a sweet spot between movement and protection.
 // scripts\entity\tactical\minions\nggh_mod_alp_shadow_demon.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_alp_shadow_demon <- {
 	Text = "Shadow Demon",
-	Tooltip = "Darkness reigns this place, be fear and be cautious.",
+	Tooltip = "Darkness reigns over this place. Be afraid and be cautious.",
 };
 
 // scripts\entity\tactical\minions\nggh_mod_legend_greenwood_schrat_small_minion.nut
@@ -3275,7 +3246,7 @@ Medium armor provides a sweet spot between movement and protection.
 ::Nggh_MagicConcept.Strings.nggh_mod_inhuman_player <- {
 	Tooltip = "Light Wounds ({1} day{2})",
 	KilledBy1 = "Devoured by a Nachzehrer",
-	KilledBy2 = "Committed Suicide",
+	KilledBy2 = "Committed suicide",
 	KilledBy3 = "Killed in battle",
 	Text = " by {1}",
 };
@@ -3315,7 +3286,7 @@ Medium armor provides a sweet spot between movement and protection.
 
 // scripts\entity\tactical\player_beast\nggh_mod_spider_eggs_player.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_spider_eggs_player <- {
-	Log1 = "Fails to spawn Webknecht due to insufficient space",
+	Log1 = "Failed to spawn a Webknecht due to insufficient space",
 	Log2 = "A Webknecht hatches from an egg",
 };
 
@@ -3330,20 +3301,20 @@ Medium armor provides a sweet spot between movement and protection.
 	Text1 = "Time to go back",
 	Text2 = "Found a new queen",
 	Text3 = "We always need one more Webknecht",
-	Text4 = "Webknecht Eggs are certainly useful",
+	Text4 = "Webknecht eggs are certainly useful",
 	Tooltip1 = "Your roster: [color=%positive%]{1}[/color]/[color=%negative%]{2}[/color]",
 	Tooltip2 = "Webknecht Eggs have joined the {1}",
 	Tooltip3 = "A Webknecht has joined the {1} ({2})",
-	Text5 = "[img]gfx/ui/events/event_110.png[/img]%guide% seems to know this forest, it's behavior suggesting you follow it. As %guide% stops, you can tell this place must be one of the darkest places in the forest. You can see in the dark distance giant spiders the same as %guide% scuttling all over the place. They don't come at you as if somehow recognizing you as one of their own. While most of them act like you don't even exist a few would seem to follow %guide%. They seem willing to join your company.",
+	Text5 = "[img]gfx/ui/events/event_110.png[/img]%guide% seems to know this forest, its behavior suggesting you follow it. When %guide% finally stops, you can tell this must be one of the darkest places in the forest. In the dark distance, giant spiders just like %guide% scuttle all over the place. They don't come at you, as if they somehow recognize you as one of their own. While most of them act like you don't even exist, a few begin to follow %guide%. They seem willing to join your company.",
 };
 
 // scripts\events\events\nggh_mod_hexe_origin_ritual_event.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event <- {
-	Title = "At some place...",
-	Text1 = "A price i have to pay.",
+	Title = "Somewhere...",
+	Text1 = "A price I have to pay.",
 	Tooltip1 = "You sacrifice [color=%negativeEvent%]{1}[/color] Crowns",
 	Tooltip2 = "You sacrifice {1}",
-	Tooltip3 = "{1} is lifted from the curse",
+	Tooltip3 = "{1} is freed from the curse",
 	Text2 = "The curse is lifted. I have regained my beauty",
 	Tooltip4 = "{1} regains the lost simp level",
 	Text3 = "Blessed",
@@ -3351,97 +3322,97 @@ Medium armor provides a sweet spot between movement and protection.
 	Text4 = "No! This can\'t be.",
 	Text5 = "Cursed for not collecting enough offerings",
 	Tooltip6 = "{1} is cursed",
-	Text6 = "Maybe at a later time.",
+	Text6 = "Maybe later.",
 	Tooltip7 = "[color=%damage%]--- Demanded Offerings ---[/color]",
 	Text7 = "To arms!",
 	Text8 = "{1} loves me",
 	Text9 = "{1} scares me",
 	Text10 = "Witch Hunters",
 	Text11 = "Brave men sent from [color={1}]{2}[/color] to vanquish heretics.",
-	Text12 = "[img]gfx/ui/events/event_36.png[/img]%hexe% finishes her preparation for the offerings. Her servants also stand in line, all that is left is a chant to start off the ritual.\n\nWhile speaking the unholy lines, a gust of pure blackness would engulf you and your thralls. It happens so quick, the offerings have already disappeared into the black void. And then a whisper could be heard from behind you %SPEECH_ON%Your offerings please me...%SPEECH_OFF%%hexe% let out a sigh of relief. So this is what must be done every week... Is such a price worth eternal beauty and power?",
-	Text13 = "[img]gfx/ui/events/event_12.png[/img]%hexe% hurriedly finishes her preparation for the offerings but things aren't right. %hexe% has the feeling she hasn't gathered enough offerings for the ritual. Her mind racing, she wonders what could happen if she arose the ire of her master.\n\nSuddenly, a black wind would come forth. A chill running through her spine as she can at first hear whisperings in her mind but without a moments notice the whispers would become screams of rage. %SPEECH_ON%Such a pitiful offering, you dare think this is worthy of my attention!%SPEECH_OFF%Pain can be felt all over %hexe%'s body, she screams out a cry of agony. %hexe% can feel her false youth being torn from her as she watches her hands wrinkle and age rapidly. Even her own power feels weaker and weaker. %hexe% breaks down and begs for forgiveness, she wishes her god to pity her and give her another chance.%SPEECH_ON%There won't be next time. I expect a worthy offering next time. If you fail me, death will be a blessing once I'm done with you. %SPEECH_OFF%Still shivering, %hexe% forces herself to stand up. Her true form has been revealed and her power has been sapped so gathering the offerings will be a little harder but she has no other choice. She must gather more offerings or eternal torment awaits her.",
-	Text14 = "[img]gfx/ui/events/event_140.png[/img] In addition to the blessing, you may offer some more to allow one of your chosen followers grants a gift of power. What is your answer? And who will you choose?",
-	Text15 = "[img]gfx/ui/events/event_43.png[/img]%SPEECH_START%That\'s it! We catch you red handed, witch. Burn her! Hang her! Don\'t let her bring her malice curse to our town.%SPEECH_OFF% A man shouts.\n\nWell-armed men starts to pour out from all side, they must be witch hunters hired by %town%. %hexe% silently thinks.%SPEECH_ON%Those bastards surely want me dead and at a time likes this.%SPEECH_OFF%",
+	Text12 = "[img]gfx/ui/events/event_36.png[/img]%hexe% finishes preparing the offerings. Her servants stand in line; all that is left is the chant to begin the ritual.\n\nAs she speaks the unholy lines, a gust of pure blackness engulfs you and your thralls. It happens so quickly that the offerings have vanished into the black void before you know it. Then a whisper comes from behind you.%SPEECH_ON%Your offerings please me...%SPEECH_OFF%%hexe% lets out a sigh of relief. So this is what must be done every week... Is such a price worth eternal beauty and power?",
+	Text13 = "[img]gfx/ui/events/event_12.png[/img]%hexe% hurriedly finishes preparing the offerings, but something isn't right. %hexe% has the feeling she hasn't gathered enough offerings for the ritual. Her mind racing, she wonders what might happen if she rouses the ire of her master.\n\nSuddenly, a black wind comes forth. A chill runs down her spine as she hears whispers in her mind, and without a moment\'s notice the whispers become screams of rage.%SPEECH_ON%Such a pitiful offering, you dare think this worthy of my attention!%SPEECH_OFF%Pain can be felt all over %hexe%'s body, she screams out a cry of agony. %hexe% can feel her false youth being torn from her as she watches her hands wrinkle and age rapidly. Even her own power feels weaker and weaker. %hexe% breaks down and begs for forgiveness, praying that her god will pity her and give her another chance.%SPEECH_ON%I expect a worthy offering next time. If you fail me again, death will be a blessing once I'm done with you.%SPEECH_OFF%Still shivering, %hexe% forces herself to stand up. Her true form has been revealed and her power has been sapped, so gathering the offerings will be harder, but she has no other choice. She must gather more offerings or eternal torment awaits her.",
+	Text14 = "[img]gfx/ui/events/event_140.png[/img]In addition to the blessing, you may offer a little more so that one of your followers is granted a gift of power. What is your answer? And who will you choose?",
+	Text15 = "[img]gfx/ui/events/event_43.png[/img]%SPEECH_START%That's it! We've caught you red-handed, witch. Burn her! Hang her! Don't let her bring her wicked curses to our town!%SPEECH_OFF%A man shouts.\n\nWell-armed men start to pour out from all sides. They must be witch hunters hired by %town%, %hexe% silently thinks.%SPEECH_ON%Those bastards surely want me dead, and at a time like this.%SPEECH_OFF%",
 };
 
 // scripts\events\events\nggh_mod_hexe_origin_witch_hunter_event.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_witch_hunter_event <- {
 	Title = "Along the way...",
-	Text1 = "You will regret for crossing my path.",
+	Text1 = "You will regret crossing my path.",
 	Text2 = "To arms!",
-	Tooltip = "{1} is hit by arrow, suffers {2}",
+	Tooltip = "{1} is hit by an arrow and suffers {2}",
 	Text3 = "Injured by an ambush",
 	Text4 = "Witch Hunters",
 	Text5 = "Brave men sent from [color={1}]{2}[/color] to vanquish heretics.",
-	Text6 = "[img]gfx/ui/events/event_07.png[/img]A man steps out onto the road. More start to materialize behind him. Well-armed with eyes focus on you. %SPEECH_ON%Foul witch! Your tricks can\'t fool us who serve as the Lord Hammer. Good men from %townname% have spoken about your devious deeds. Gossip or truth, everything is cleared now.%SPEECH_OFF%Dogs of the Church, such flith are corrupted no differ than myself dare to challenge me. The man speaks more.%SPEECH_ON%In the name of the Lord, we shall smite you heretics. Prepare to receive your divine jugdment.%SPEECH_OFF%",
-	Text7 = "[img]gfx/ui/events/event_12.png[/img]Arrows suddenly rain from nowhere. A band of men surround you from all side. They are screaming out.%SPEECH_ON%Kill the witch! Burn that heretic!%SPEECH_OFF%%SPEECH_START%For the safety of %townname%, let that witch be purged.%SPEECH_OFF%This is no doubt an ambush from witch hunters.",
+	Text6 = "[img]gfx/ui/events/event_07.png[/img]A man steps out onto the road. More start to appear behind him, well-armed, their eyes fixed on you.%SPEECH_ON%Foul witch! Your tricks can't fool those of us who serve the Lord Hammer. Good men from %townname% have spoken of your devious deeds. Gossip or truth, it is all clear now.%SPEECH_OFF%Dogs of the Church. Such filth, no less corrupt than I am, dare to challenge me. The man speaks again.%SPEECH_ON%In the name of the Lord, we shall smite you, heretic. Prepare to receive your divine judgment.%SPEECH_OFF%",
+	Text7 = "[img]gfx/ui/events/event_12.png[/img]Arrows suddenly rain down from nowhere. A band of men surrounds you from all sides, screaming.%SPEECH_ON%Kill the witch! Burn that heretic!%SPEECH_OFF%%SPEECH_START%For the safety of %townname%, let that witch be purged!%SPEECH_OFF%This is no doubt an ambush by witch hunters.",
 };
 
 // scripts\events\events\nggh_mod_simps_fight_each_other_event.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_simps_fight_each_other_event <- {
 	Title = "During camp...",
-	Text1 = "You\'re both wrong, i dislike both of you.",
-	Text2 = "%randomsimp1% is my favourite, everyone know that.",
+	Text1 = "You're both wrong. I dislike both of you.",
+	Text2 = "%randomsimp1% is my favourite, everyone knows that.",
 	Text3 = "Come here %randomsimp2%, my love!",
 	Tooltip1 = "{1} suffers {2}",
-	Text4 = "This\'s fun",
+	Text4 = "This is fun",
 	Tooltip2 = "{1}\'s simp level has increased",
 	Text5 = "{1} loves me",
-	Tooltip3 = "{1} is heart broken",
-	Text6 = "Heart broken by {1} words",
-	Text7 = "Have fun with the feelings of some fools",
+	Tooltip3 = "{1} is heartbroken",
+	Text6 = "Heartbroken by {1}'s words",
+	Text7 = "Had fun with the feelings of some fools",
 	Text8 = "Will they fight again?",
 	Text9 = "{1} dislikes me",
-	Text10 = "[img]gfx/ui/events/event_06.png[/img]A series of shouting followed by a loud noise likes some drunkard fighting in a tarven. At first you , %hexe%, pay no heed for such thing but as a few minutes past, you doubt this ruckus will end anytime soon or atleast there will be no death. You leave your tent to see that what is going on. %randomsimp1% and %randomsimp2% are fighting. A scene looks nothing but ferocious animals figthing for domination or so as you think. Some people try to intervene and fail, some are watching with great interest.%SPEECH_ON%What is the meaning of this? Stop this maddness right away, you morons!%SPEECH_OFF%Everyone quitely look at your direction, %randomsimp1% and %randomsimp2% stop fighting then stare at you with a look of children going to be scolded. The two start to explain the reason the fight, you keep on a stern look while listening to what they have to say. You silent think:%SPEECH_ON%These fools fight just because of that. Who is more adored by me? Such simple mind, no wonder why they fall for my charm so easily. What should i do now? Name one of them to end this?%SPEECH_OFF%%hexe% smiles.",
-	Text11 = "[img]gfx/ui/events/event_85.png[/img]%randomsimp1% has a smirk on his face, then goes as hard as he can to make fun of %randomsimp2%. Everyone quickly follow suit to have a part of this new game. Satisfied with the scene upon your eyes, you return to your tent with %randomsimp1% follow close by.",
-	Text12 = "[img]gfx/ui/events/event_85.png[/img]%randomsimp2% has a smirk on his face, then goes as hard as he can to make fun of %randomsimp1%. Everyone quickly follow suit to have a part of this new game. Satisfied with the scene upon your eyes, you return to your tent with %randomsimp2% follow close by.",
-	Text13 = "[img]gfx/ui/events/event_120.png[/img]%hexe% words like cold water splash at both %randomsimp1% and %randomsimp2% face. They look around and see only pity glares, humiliating themselves with such a fight.",
+	Text10 = "[img]gfx/ui/events/event_06.png[/img]A burst of shouting is followed by a loud crash, like drunkards brawling in a tavern. At first you, %hexe%, pay no heed to it, but after a few minutes you doubt the ruckus will end anytime soon, or at least without a death. You leave your tent to see what is going on. %randomsimp1% and %randomsimp2% are fighting, looking for all the world like ferocious animals fighting for dominance. Some people try to intervene and fail, while others watch with great interest.%SPEECH_ON%What is the meaning of this? Stop this madness right away, you morons!%SPEECH_OFF%Everyone quietly looks your way. %randomsimp1% and %randomsimp2% stop fighting and stare at you like children about to be scolded. The two start to explain the reason for the fight, and you keep a stern look while listening. You silently think:%SPEECH_ON%These fools are fighting over that? Over who I adore more? Such simple minds, no wonder they fell for my charm so easily. What should I do now? Name one of them to end this?%SPEECH_OFF%%hexe% smiles.",
+	Text11 = "[img]gfx/ui/events/event_85.png[/img]%randomsimp1% smirks, then goes as hard as he can at making fun of %randomsimp2%. Everyone quickly follows suit to join in on this new game. Satisfied with the scene before your eyes, you return to your tent with %randomsimp1% following close behind.",
+	Text12 = "[img]gfx/ui/events/event_85.png[/img]%randomsimp2% smirks, then goes as hard as he can at making fun of %randomsimp1%. Everyone quickly follows suit to join in on this new game. Satisfied with the scene before your eyes, you return to your tent with %randomsimp2% following close behind.",
+	Text13 = "[img]gfx/ui/events/event_120.png[/img]%hexe%'s words splash like cold water across the faces of %randomsimp1% and %randomsimp2%. They look around and see only pitying glares, humiliated by such a fight.",
 };
 
 // scripts\events\events\nggh_mod_witness_true_necromancer_event.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_witness_true_necromancer_event <- {
-	Title = "At some place...",
-	Text1 = "Of course! Let\'s me see what you can offer.",
-	Text2 = "It is a lovely offer. But i have to decline it.",
-	Text3 = "With a bright smile on his face, the old man speaks.%SPEECH_ON%Very well! Here have a look and make up your mind. You can pick one of these, and I shall take your %item% in return. A fair trade, right?%SPEECH_OFF%All of them are amazing items but so is your %item%, you wonder if it's truly worth this deal. Nevermind the fact that you still doubt if you could trust the man who reeked of death, but by the way his eyes lingered at your %item% you sensed he truly desired it.",
+	Title = "Somewhere...",
+	Text1 = "Of course! Let me see what you can offer.",
+	Text2 = "It is a lovely offer, but I have to decline.",
+	Text3 = "With a bright smile on his face, the old man speaks.%SPEECH_ON%Very well! Here, have a look and make up your mind. You may pick one of these, and I shall take your %item% in return. A fair trade, right?%SPEECH_OFF%All of them are amazing items, but so is your %item%, and you wonder if this deal is truly worth it. Never mind that you still doubt you can trust a man who reeks of death; by the way his eyes linger on your %item%, you sense he truly desires it.",
 	Tooltip1 = "[color={1}]--- Trade your ---[/color]",
 	Tooltip2 = "[color={1}]--- For one of these ---[/color]",
-	Text4 = "Let\' s trade for the ",
+	Text4 = "Let's trade for the ",
 	Text5 = "I shall take the ",
 	Text6 = "Certainly, the ",
-	Text7 = "I change my mind.",
+	Text7 = "I've changed my mind.",
 	Text8 = "Farewell!",
 	Tooltip3 = "You [color={1}]gain[/color] {2}",
 	Tooltip4 = "You [color={1}]lose[/color] {2}",
-	Text9 = "What has we gotten into!",
+	Text9 = "What have we gotten ourselves into!",
 	Text10 = "Pardon me! It was a tasteless joke.",
-	Text11 = "[img]gfx/ui/events/event_76.png[/img]As you're traveling a cloaked man would seem to appear from out of nowhere, greeting you with a crooked grin.%SPEECH_ON%Greeting sellswords, may I have but a moment of your time. I promise it's well worth it.%SPEECH_OFF%Silence follows for what seemed like an eternity as you and your brothers stared at the stranger in apprehension and fear. His apperance was in every sense of normal for that of a noble highborn, yet for some unknown reason everyone felt an undescribable dread. Your eyes constantly drifting towards the man's hand with a skull ring, its ruby eyes glistening like fire. Finally you'd break free from the silence inducing fear before speaking freely.%SPEECH_ON%What business do you have old man? %SPEECH_OFF%The decrept noble's grin would stretch further as he spoke.%SPEECH_ON%I'm a simple relic seeker, and you good sirs have something that I'm quite interested in. %SPEECH_OFF% Confused you would stare the man down. Normally you would be excited for a bargain but this man reaked of death. His words may of been sweet but his very being smelled of rot. Your eyes would shift around scanning for threats unsure if this was a trap or simply a misunderstanding. The old man would give a playful grin before speaking again.%SPEECH_ON%No need to be on guard good sirs, I do not seek conflict merely trade%SPEECH_OFF%You and your men would watch as the noble pulled several large items out of a small sack tied at his hip that physically had no possible way to dwell within.%SPEECH_ON%What trickery is this!%SPEECH_OFF%The old man wouldn't say a word but the smug grin on his face spoke a thousand. The items produced were nothing but masterpieces whose craftsmenship seemed unrivaled. As you and your men would stare in envy one of your own would whisper in your ear. %SPEECH_ON%Those look mighty expensive sir, should be butcher the noble and take it for ourselves? %SPEECH_OFF%The thought is appealing but still, the smell of death eminating from the supposed noble would suggestion perhaps caution is the best route.",
-	Text12 = "[img]gfx/ui/events/event_76.png[/img]You get what you chose and in return the old man takes your %item%. You would wait for a moment and look around as expecting a trap or some sort of curse to be cast upon you but in a sort of disappointing way it all went smoothly Maybe you were too cautious, he does seem like a friendly old man. With joyful tone the old man would speak.%SPEECH_ON%It's truly a pleasure to do business with you, sellswords! May some day we meet again.%SPEECH_OFF%Suddenly a gust of wind would blind you and your troop and as your vision cleared you'd find yourself standing alone with no trace of the interaction except the new item held in your hands.",
-	Text13 = "[img]gfx/ui/events/event_29.png[/img]The old man laughs as though he heard a joke.%SPEECH_ON%Perhaps your true calling in life sellswords is comedy. You truly are the greatest jester I've ever seen, suggesting something as ridiculous as that. Anyway, shall we continue this comedy act? If it makes you more comfortable, you's can all attack at once. I wouldn't want this to be unfair. %SPEECH_OFF%Your eyes widen as you didn't expect to see this kind of reaction from an old man. You've seen good bluffs before but this felt different, it felt like a sincere expression of power despite it coming from a mere old man. As if to confirm your fears one of your men would point out four shadows from afar. A chill runs through your spine as though a freezing wind blew by. You begin to regret this decision.",
+	Text11 = "[img]gfx/ui/events/event_76.png[/img]As you travel, a cloaked man appears seemingly out of nowhere, greeting you with a crooked grin.%SPEECH_ON%Greetings, sellswords. May I have but a moment of your time? I promise it's well worth it.%SPEECH_OFF%Silence follows for what seems like an eternity as you and your men stare at the stranger in apprehension and fear. His appearance is in every sense that of a highborn noble, yet for some unknown reason everyone feels an indescribable dread. Your eyes keep drifting to the skull ring on his hand, its ruby eyes glistening like fire. Finally, you break free of the fear-induced silence and speak.%SPEECH_ON%What business do you have here, old man?%SPEECH_OFF%The decrepit noble's grin stretches further as he speaks.%SPEECH_ON%I'm a simple relic seeker, and you good sirs have something I'm quite interested in.%SPEECH_OFF%Confused, you stare the man down. Normally you would be excited for a bargain, but this man reeks of death. His words may be sweet, but his very being smells of rot. Your eyes shift around, scanning for threats, unsure whether this is a trap or simply a misunderstanding. The old man gives a playful grin before speaking again.%SPEECH_ON%No need to be on guard, good sirs. I do not seek conflict, merely trade.%SPEECH_OFF%You and your men watch as the noble pulls several large items out of a small sack tied at his hip, one that could not possibly have held them.%SPEECH_ON%What trickery is this!%SPEECH_OFF%The old man doesn't say a word, but the smug grin on his face speaks a thousand. The items he produced are masterpieces of seemingly unrivaled craftsmanship. As you and your men stare in envy, one of your own whispers in your ear.%SPEECH_ON%Those look mighty expensive, sir. Should we butcher the noble and take them for ourselves?%SPEECH_OFF%The thought is appealing, but the smell of death emanating from the supposed noble suggests that caution is perhaps the best route.",
+	Text12 = "[img]gfx/ui/events/event_76.png[/img]You take what you chose, and in return the old man takes your %item%. You wait a moment and look around, expecting a trap or some sort of curse, but somewhat disappointingly, it all goes smoothly. Maybe you were too cautious; he does seem like a friendly old man. In a joyful tone, the old man speaks.%SPEECH_ON%It's truly a pleasure doing business with you, sellswords! May we meet again someday.%SPEECH_OFF%Suddenly a gust of wind blinds you and your troop, and as your vision clears you find yourself standing alone, with no trace of the encounter except the new item in your hands.",
+	Text13 = "[img]gfx/ui/events/event_29.png[/img]The old man laughs as though he has heard a joke.%SPEECH_ON%Perhaps your true calling in life is comedy, sellswords. You truly are the greatest jesters I've ever seen, suggesting something as ridiculous as that. Anyway, shall we continue this comedy act? If it makes you more comfortable, you can all attack at once. I wouldn't want this to be unfair.%SPEECH_OFF%Your eyes widen; you didn't expect this kind of reaction from an old man. You've seen good bluffs before, but this feels different, a sincere display of power despite coming from a mere old man. As if to confirm your fears, one of your men points out four shadows in the distance. A chill runs down your spine as though a freezing wind blew by. You begin to regret this decision.",
 };
 
 // scripts\events\events\scenario\nggh_mod_hexe_intro_event.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_hexe_intro_event <- {
-	Text1 = "Those fools! How dare you underestimate my power!",
+	Text1 = "Those fools! How dare they underestimate my power!",
 	Text2 = "The clock is ticking.",
 	Title = "The Hexe",
-	Text3 = "[img]gfx/ui/events/event_33.png[/img]Human greed is such the foulest thing. You can\'t never satisfy it, the more you obtain the more you want. Money, lust, authority is what a common human wants, but what if you want something else, Power. %witch% is an example of that greed, she want beauty, she want power. So she has learned about witchcraft and abandoned her own humanity to obtain this power. She is powerful, she knows no other hexe could have power as she is. But her last wish has never been fulfilled and so this grand ritual was prepared to grant her that wish. A beauty that can enthrall any women or men is what she would get once this ritual succeeds.\n\nEverything is going as she planned, or it should have been liked that. As %witch% looks to the right side, a rain of arrows fly through the night sky. %witch% blocks the arrows with her magic, she can no longer keep her calm, she is under attacked. Who are they? Mercenaries? Those lots from that noble house? The ritual mustn\'t be interrupted. But the reality is far from what she wanted, she starts wailing for all her plan has gone smoke or is it? %SPEECH_ON%No mercy! Let\'s their blood pay for their foolish actions. Kill every last one of them, my slaves!%SPEECH_OFF%Hearing their master order, countless beasts and human charge straight at enemy formation. A bloody battle starts now.",
-	Text4 = "[img]gfx/ui/events/event_132.png[/img]The battle was soon ended in the most bloodiest way and because of it, the ritual was incomplete. Though %witch% is still granted a charming beauty but she also be punished for failing the ritual. She has been cursed, her beauty isn\'t perfect and now a voice keeps whispering in her ear. %SPEECH_ON%Seven days, prepare the offerings or your life shall be damned!%SPEECH_OFF%Within %witch%\'s sight, there are nothing but a bloody battlefield. This is a curse, this is not what she want. After that battle, most of her slaves have fallen and with this curse her power is also weaken. %SPEECH_ON%No! No! No! How can this be? I have lost everything. How on earth I can  prepare another ritual?%SPEECH_OFF%She knew it is impossible to prepare the offerings without making a big fuss in some village. This isn\'t good, they will send troops if she makes a rash move. But with a fews hours past, %witch% finds a solution. Founding a mercenary company as a disguise, it will surely lessen the suspicious from outsider and with carefully planned move she can collect the offerings.",
+	Text3 = "[img]gfx/ui/events/event_33.png[/img]Human greed is the foulest of things. It can never be satisfied; the more you obtain, the more you want. Money, lust and authority are what common folk desire, but what if you want something else? Power. %witch% is an example of such greed. She wants beauty, she wants power. So she learned witchcraft and abandoned her own humanity to obtain it. She is powerful, and she knows no other hexe holds power like hers. But her last wish has never been fulfilled, and so this grand ritual was prepared to grant it: a beauty that can enthrall any woman or man.\n\nEverything is going as she planned, or it should have been. As %witch% looks to her right, a rain of arrows flies through the night sky. %witch% blocks the arrows with her magic, but she can no longer keep calm. She is under attack. Who are they? Mercenaries? That lot from the noble house? The ritual mustn't be interrupted. But reality is far from what she wanted, and she starts wailing as all her plans go up in smoke. Or have they?%SPEECH_ON%No mercy! Let their blood pay for their foolishness. Kill every last one of them, my slaves!%SPEECH_OFF%Hearing their master's order, countless beasts and humans charge straight at the enemy formation. A bloody battle begins.",
+	Text4 = "[img]gfx/ui/events/event_132.png[/img]The battle soon ended in the bloodiest way, and because of it, the ritual was left incomplete. %witch% was still granted a charming beauty, but she was also punished for failing the ritual. She has been cursed: her beauty isn't perfect, and now a voice keeps whispering in her ear.%SPEECH_ON%Seven days. Prepare the offerings or your life shall be damned!%SPEECH_OFF%All %witch% can see is a bloody battlefield. This is a curse, this is not what she wanted. Most of her slaves have fallen in the battle, and the curse has weakened her power.%SPEECH_ON%No! No! No! How can this be? I have lost everything. How on earth can I prepare another ritual?%SPEECH_OFF%She knows it is impossible to prepare the offerings without causing a big fuss in some village. That isn't good; they will send troops if she makes a rash move. But after a few hours, %witch% finds a solution: founding a mercenary company as a disguise. It will surely lessen the suspicion of outsiders, and with carefully planned moves she can collect the offerings.",
 };
 
 // scripts\events\events\scenario\nggh_mod_luft_intro_event.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_luft_intro_event <- {
 	Text1 = "No! I will pet you instead",
-	Text2 = "Ok! But just one",
+	Text2 = "OK! But just one",
 	Text3 = "Yes and bless me with your wisdom",
-	Text4 = "I heard you like to eat discord member for snack, is that true?",
+	Text4 = "I heard you like to eat Discord members as a snack. Is that true?",
 	Text5 = "Are you hungry, Luft?",
 	Text6 = "I\'ll set you free, Luft!",
 	Text7 = "How to use melee weapons",
 	Text8 = "How to use bow and arrow",
-	Text9 = "How to throw and sling stone",
+	Text9 = "How to throw stones and use a sling",
 	Text10 = "How to do nothing",
-	Text11 = "Yay!!! Become useless",
+	Text11 = "Yay!!! I've become useless",
 	Text12 = "I have",
 	Text13 = "Hope you like",
 	Text14 = "Just some",
@@ -3452,10 +3423,10 @@ Medium armor provides a sweet spot between movement and protection.
 	Text19 = "I know just the person for you,",
 	Text20 = "You can have",
 	Text21 = "No hard feelings, ",
-	Text22 = "To see to believe",
-	Tooltip1 = "{1} gains '{2}' trait",
-	Tooltip2 = "{1} gains '{2}' perk",
-	Tooltip3 = "{1} is fulled",
+	Text22 = "Seeing is believing",
+	Tooltip1 = "{1} gains the '{2}' trait",
+	Tooltip2 = "{1} gains the '{2}' perk",
+	Tooltip3 = "{1} is full",
 	Tooltip4 = "{1} gets a {2}",
 	Text23 = "Surprise!!!",
 	Text24 = "I got trolled",
@@ -3469,13 +3440,13 @@ Medium armor provides a sweet spot between movement and protection.
 	Text32 = "Got a head pat",
 	Tooltip5 = "{1} gains [color=%positiveEvent%]{2}[/color] experience",
 	Text33 = "Love it",
-	Text34 = "I just pat someone",
+	Text34 = "I just petted someone",
 	Text35 = "Please tell me more!",
-	Text36 = "How wise you\'re!",
+	Text36 = "How wise you are!",
 	Text37 = "%SPEECH_START%{1}%SPEECH_OFF% | ",
 	Text38 = "Someone asked for my wisdom",
 	Tooltip6 = "{1} gains [color=%positiveEvent%]+5[/color] Resolve",
-	Option_text1 = "You\'re welcome Luft",
+	Option_text1 = "You're welcome, Luft",
 	Text39 = "Have a good meal",
 	Tooltip7 = "{1} gains [color=%positiveEvent%]+5[/color] Fatigue",
 	Tooltip8 = "{1} gains [color=%positiveEvent%]+3[/color] Melee Skill",
@@ -3494,17 +3465,17 @@ Medium armor provides a sweet spot between movement and protection.
 	Tooltip20 = "{1} gains [color=%positiveEvent%]+2[/color] Ranged Skill",
 	Tooltip21 = "{1} gains [color=%positiveEvent%]+2[/color] Melee Defense",
 	Tooltip22 = "{1} gains [color=%positiveEvent%]+2[/color] Ranged Defense",
-	Text40 = "Someone fed me with rat meat",
+	Text40 = "Someone fed me rat meat",
 	Title = "The Skin Ghoul Mascot",
 	Text41 = "Warrior Alpha Male (Luke)",
-	Text42 = "[img]gfx/ui/events/event_12.png[/img]%SPEECH_START%Where am i? This is not my basement!%SPEECH_OFF%%SPEECH_START%Who are you? What do you mean i\'m in a game?%SPEECH_OFF%%SPEECH_START%My Gosh! Please don\'t hurt me, i\'m just a cute nacho with a rat fetish. Please don\'t force me to do weird stuffs%SPEECH_OFF%%SPEECH_START%By the way, can i pet you?%SPEECH_OFF%",
-	Text43 = "[img]gfx/ui/events/event_15.png[/img]%SPEECH_START%What??? Please don't hold high hope on me!%SPEECH_OFF%",
-	Text44 = "[img]gfx/ui/events/event_61.png[/img]%SPEECH_START%O' boy! Just in time for breakfast. What will you give me? Such a good boy you are!%SPEECH_OFF%%SPEECH_START%I\'ll give you a pet for that.%SPEECH_OFF%",
-	Text45 = "[img]gfx/ui/events/event_69.png[/img]%SPEECH_START%Of course! Magda often bans people without knowing they will be sent to my tummy by doing that. Don\'t tell Magda about that or you too will be my lunch.%SPEECH_OFF%%SPEECH_START%Do you want me to show you how i do it?%SPEECH_OFF%",
-	Text46 = "[img]gfx/ui/events/event_12.png[/img]%SPEECH_START%Delicious! No you know why i like vore so much. You see, this is a delicacy of Discord. The finest fast food restaurant i have ever known.%SPEECH_OFF%",
-	Text47 = "[img]gfx/ui/events/event_62.png[/img]%SPEECH_START%Today isn\'t my birthday, but i have a gift out of nowhere from a mysterious person on the other side of the monitor screen. Thanks! I want to pet you more.%SPEECH_OFF%",
-	Text48 = "[img]gfx/ui/events/event_61.png[/img]%SPEECH_START%Thanks, man! It\'s delicious%SPEECH_OFF%",
-	Text49 = "[img]gfx/ui/events/event_14.png[/img]%SPEECH_START%Hmm yes! I hope this is not rat meat%SPEECH_OFF%",
+	Text42 = "[img]gfx/ui/events/event_12.png[/img]%SPEECH_START%Where am I? This is not my basement!%SPEECH_OFF%%SPEECH_START%Who are you? What do you mean I'm in a game?%SPEECH_OFF%%SPEECH_START%My gosh! Please don't hurt me, I'm just a cute nacho with a rat fetish. Please don't force me to do weird stuff.%SPEECH_OFF%%SPEECH_START%By the way, can I pet you?%SPEECH_OFF%",
+	Text43 = "[img]gfx/ui/events/event_15.png[/img]%SPEECH_START%What??? Please don't get your hopes up about me!%SPEECH_OFF%",
+	Text44 = "[img]gfx/ui/events/event_61.png[/img]%SPEECH_START%Oh boy! Just in time for breakfast. What will you give me? Such a good boy you are!%SPEECH_OFF%%SPEECH_START%I'll give you a pet for that.%SPEECH_OFF%",
+	Text45 = "[img]gfx/ui/events/event_69.png[/img]%SPEECH_START%Of course! Magda often bans people without knowing that it sends them to my tummy. Don't tell Magda about that or you'll be my lunch too.%SPEECH_OFF%%SPEECH_START%Do you want me to show you how I do it?%SPEECH_OFF%",
+	Text46 = "[img]gfx/ui/events/event_12.png[/img]%SPEECH_START%Delicious! Now you know why I like vore so much. You see, this is a delicacy of Discord, the finest fast food restaurant I have ever known.%SPEECH_OFF%",
+	Text47 = "[img]gfx/ui/events/event_62.png[/img]%SPEECH_START%Today isn't my birthday, but I got a gift out of nowhere from a mysterious person on the other side of the monitor. Thanks! I want to pet you more.%SPEECH_OFF%",
+	Text48 = "[img]gfx/ui/events/event_61.png[/img]%SPEECH_START%Thanks, man! It's delicious!%SPEECH_OFF%",
+	Text49 = "[img]gfx/ui/events/event_14.png[/img]%SPEECH_START%Hmm yes! I hope this is not rat meat.%SPEECH_OFF%",
 	Tooltip23 = "{1} gains [color=%positiveEvent%]+3[/color] Melee Defense",
 };
 
@@ -3522,8 +3493,8 @@ Medium armor provides a sweet spot between movement and protection.
 ::Nggh_MagicConcept.Strings.nggh_mod_named_alp_trophy_item <- {
 	Name = "Alp Trophy Necklace",
 	DefaultName = "Trophy Necklace",
-	Description = "This necklace fashioned from trophies taken of the most powerful Alp declares the one wearing it a veteran of battle against supernatural nocturnal predators, and not easily daunted.",
-	Tooltip = "[color=%positive%]+{1}[/color] Resolve at morale checks against fear, panic or mind control effects.",
+	Description = "Fashioned from trophies taken from the most powerful of Alps, this necklace declares its wearer a veteran of battle against supernatural nocturnal predators, and not easily daunted.",
+	Tooltip = "[color=%positive%]+{1}[/color] Resolve at morale checks against fear, panic or mind control effects",
 };
 
 // scripts\items\accessory\named\nggh_mod_named_basilisk_trophy_item.nut
@@ -3532,7 +3503,7 @@ Medium armor provides a sweet spot between movement and protection.
 	DefaultName = "Trophy Necklace",
 	Description = "Fashioned from the eye and finest feathers of a fearsome basilisk, this necklace stares unblinking at whoever is next to fall. Its wearer has a knack for finding the weak spot under a helmet.",
 	Tooltip1 = "[color=%positive%]+{1}%[/color] chance to hit the head",
-	Tooltip2 = "Deal [color=%positive%]+{1}%[/color] more damage when hitting the head",
+	Tooltip2 = "[color=%positive%]+{1}%[/color] damage when hitting the head",
 };
 
 // scripts\items\legend_armor\armor_upgrades\nggh_mod_named_basilisk_cloak_legend_upgrade.nut
@@ -3550,7 +3521,7 @@ Medium armor provides a sweet spot between movement and protection.
 ::Nggh_MagicConcept.Strings.nggh_mod_named_redback_dagger <- {
 	Name = "{1}\'s {2}",
 	Description = "A wicked dagger fashioned from the fang and poison gland of an enormous redback spider. Its venom still drips from the tip, ready to be pushed into anyone unlucky enough to be pricked.",
-	Tooltip1 = "Applies redback poison on any hit, dealing [color=%damage%]10[/color] damage a turn for [color=%damage%]3[/color] turns. The poison leaves the target [color=%status%]Baffled[/color] on the first turn, [color=%status%]Dazed[/color] on the second and [color=%status%]Stunned[/color] on the third.",
+	Tooltip1 = "Applies redback poison on any hit, dealing [color=%damage%]10[/color] damage per turn for [color=%damage%]3[/color] turns. The poison leaves the target [color=%status%]Baffled[/color] on the first turn, [color=%status%]Dazed[/color] on the second and [color=%status%]Stunned[/color] on the third.",
 	Tooltip2 = "[color=%skill%]Puncture[/color] deals [color=%positive%]33%[/color] more damage against [color=%status%]Rooted[/color] targets",
 	Log = "{1} is poisoned",
 };
@@ -3559,14 +3530,14 @@ Medium armor provides a sweet spot between movement and protection.
 ::Nggh_MagicConcept.Strings.nggh_mod_named_ghoul_trophy_item <- {
 	Name = "Nachzehrer Trophy Necklace",
 	DefaultName = "Trophy Necklace",
-	Description = "This necklace fashioned from trophies taken of the strongest Nachzehrer declares the one wearing it a veteran of battle against feral beasts, and not easily daunted.",
+	Description = "Fashioned from trophies taken from the strongest of Nachzehrers, this necklace declares its wearer a veteran of battle against feral beasts, and not easily daunted.",
 	Tooltip = "Reduces the Resolve of any opponent engaged in melee by [color=%negative%]3[/color]",
 };
 
 // scripts\items\accessory\nggh_mod_accessory_spider.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_accessory_spider <- {
 	Name = "Webknecht",
-	Description = "A Spider, that\'s all.",
+	Description = "A spider, that\'s all.",
 	Tooltip = "Priceless",
 };
 
@@ -3574,12 +3545,12 @@ Medium armor provides a sweet spot between movement and protection.
 ::Nggh_MagicConcept.Strings.nggh_mod_named_bone_platings_legend_upgrade <- {
 	DefaultName = "Bone Plating",
 	Name1 = "Bone Plating",
-	Description = "Crafted from strong but surprisingly light bones, these ornate platings make for an ablative armor to be worn ontop of regular armor.",
+	Description = "Crafted from strong but surprisingly light bones, these ornate platings make for ablative armor to be worn on top of regular armor.",
 	ArmorDescription = "A layer of ornate bone plates is attached to this armor.",
 	Name2 = "{1}\'s {2}",
 	Text1 = "up to [color={1}]{2}[/color] hits",
 	Text2 = "[color={1}]1[/color] hit",
-	Tooltip = "Can Completely absorbs {1} of every combat encounter which doesn\'t ignore armor",
+	Tooltip = "Completely absorbs {1} per combat encounter that does not ignore armor",
 };
 
 // scripts\items\legend_armor\armor_upgrades\nggh_mod_named_direwolf_pelt_legend_upgrade.nut
@@ -3589,17 +3560,17 @@ Medium armor provides a sweet spot between movement and protection.
 	Description = "Pelts taken from ferocious direwolves, cured and sewn together to be worn as a beast hunter\'s trophy around the neck. Donning the skin of a beast like this can turn one into an imposing figure.",
 	ArmorDescription = "A mantle of direwolf pelts has been attached to this armor, which transforms the wearer into an imposing figure.",
 	Name2 = "{1}\'s {2}",
-	Tooltip = "Reduces the Resolve of any opponent engaged in melee by [color=%negative%]-{1}[/color]",
+	Tooltip = "Reduces the Resolve of any opponent engaged in melee by [color=%negative%]{1}[/color]",
 };
 
 // scripts\items\legend_armor\armor_upgrades\nggh_mod_named_horn_plate_legend_upgrade.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_named_horn_plate_legend_upgrade <- {
 	DefaultName = "Horn Plate",
 	Name1 = "Horn Plate",
-	Description = "These segments of horn plate are made from one of the hardest yet flexible materials nature has to offer. Worn over common armor, they can help to deflect incoming blows.",
+	Description = "These segments of horn plate are made from one of the hardest yet most flexible materials nature has to offer. Worn over common armor, they can help deflect incoming blows.",
 	ArmorDescription = "Segments of horn plate provide additional protection.",
 	Name2 = "{1}\'s {2}",
-	Tooltip = "Reduces any melee damage to the body by [color=%negative%]-{1}%[/color]",
+	Tooltip = "Reduces melee damage to the body by [color=%positive%]{1}%[/color]",
 };
 
 // scripts\items\legend_armor\armor_upgrades\nggh_mod_named_hyena_fur_legend_upgrade.nut
@@ -3617,9 +3588,9 @@ Medium armor provides a sweet spot between movement and protection.
 	DefaultName = "Silk Padding",
 	Name1 = "Light Padding Replacement",
 	Description = "Crafted from exotic materials, this replacement padding can provide the same amount of protection as regular padding at less weight.",
-	ArmorDescription = "This armor has its padding replaced by a lighter but no less durable one.",
+	ArmorDescription = "This armor has had its padding replaced with a lighter but no less durable one.",
 	Name2 = "{1}\'s {2}",
-	Tooltip = "Reduces an armor\'s penalty to Maximum Fatigue by [color=%negative%]{1}%[/color]",
+	Tooltip = "Reduces the armor\'s penalty to Maximum Fatigue by [color=%positive%]{1}%[/color]",
 };
 
 // scripts\items\legend_armor\armor_upgrades\nggh_mod_named_lindwurm_scales_legend_upgrade.nut
@@ -3646,10 +3617,10 @@ Medium armor provides a sweet spot between movement and protection.
 ::Nggh_MagicConcept.Strings.nggh_mod_named_stollwurm_scales_legend_upgrade <- {
 	DefaultName = "Scale Cloak",
 	Name1 = "Stollwurm Scale Cloak",
-	Description = "A cloak made out of the scales of a Stollwurm. Not only is it a rare and impressive trophy, it also offers additional protection",
+	Description = "A cloak made out of the scales of a Stollwurm. Not only is it a rare and impressive trophy, it also offers additional protection.",
 	ArmorDescription = "A cloak made out of Stollwurm scales is worn over this armor for additional protection.",
 	Name2 = "{1}\'s {2}",
-	Tooltip = "Immune to stun, knockback and grab, and acid",
+	Tooltip = "Immune to stun, knockback, grab and acid",
 };
 
 // scripts\items\legend_armor\armor_upgrades\nggh_mod_named_unhold_fur_legend_upgrade.nut
@@ -3659,7 +3630,7 @@ Medium armor provides a sweet spot between movement and protection.
 	Description = "A thick cloak made out of a Frost Unhold\'s majestic white fur. Can be worn atop any armor to make the wearer more resilient against ranged weapons.",
 	ArmorDescription = "A cloak of thick white fur has been attached to this armor to make it more resilient against ranged weapons.",
 	Name2 = "{1}\'s {2}",
-	Tooltip = "Reduces any ranged damage to the body by [color=%negative%]-{1}%[/color]",
+	Tooltip = "Reduces ranged damage to the body by [color=%positive%]{1}%[/color]",
 };
 
 // scripts\items\legend_armor\armor_upgrades\nggh_mod_named_white_wolf_pelt_legend_upgrade.nut
@@ -3667,37 +3638,37 @@ Medium armor provides a sweet spot between movement and protection.
 	DefaultName = "Pelt Mantle",
 	Name1 = "White Wolf Pelt Mantle",
 	Description = "A pelt taken from a white wolf, cured and sewn together to be worn as a beast hunter\'s trophy around the neck. Donning the skin of a beast like this can turn one into an imposing figure.",
-	ArmorDescription = "A mantle of the white wolf has been attached to this armor, which transforms the wearer into an imposing figure.",
+	ArmorDescription = "A mantle of white wolf pelt has been attached to this armor, which transforms the wearer into an imposing figure.",
 	Name2 = "{1}\'s {2}",
-	Tooltip = "Reduces the Resolve of any opponent engaged in melee by [color=%negative%]-{1}[/color]",
+	Tooltip = "Reduces the Resolve of any opponent engaged in melee by [color=%negative%]{1}[/color]",
 };
 
 // scripts\items\legend_armor\barbarians\nggh_mod_unhold_armor_heavy.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_unhold_armor_heavy <- {
 	Name = "Unhold Plated Battle Gear",
-	Description = "Crude armor made from metal plate for a giant creature, very durable.",
+	Description = "Crude, very durable armor made from metal plates for a giant creature.",
 };
 
 // scripts\items\legend_armor\barbarians\nggh_mod_unhold_armor_light.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_unhold_armor_light <- {
-	Name = "Unhold Restrainting Chain",
-	Description = "Barbarians of the north often use this to restraint their unholds like hounds.",
+	Name = "Unhold Restraining Chain",
+	Description = "Barbarians of the north often use this to restrain their unholds like hounds.",
 };
 
 // scripts\items\legend_armor\cloak\nggh_mod_ancient_lich_attire.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_ancient_lich_attire <- {
 	Name = "Ancient High Priest Cloak",
-	Description = "A well-crafted cloak with intricate decoration though time has brought a toll on it. Part of the high priest ceremonial attire in ancient time.",
-	ArmorDescription = "A ancient cloak offers extra protection",
+	Description = "A well-crafted cloak with intricate decoration, though time has taken its toll on it. Part of a high priest\'s ceremonial attire in ancient times.",
+	ArmorDescription = "An ancient cloak offers extra protection.",
 	Tooltip1 = "Makes enemies more likely to attack you",
 	Tooltip2 = "Grants immunity to being stunned",
-	Tooltip3 = "Doubles your Resolve if defending against fear and mind control abilities",
+	Tooltip3 = "Doubles your Resolve when defending against fear and mind control abilities",
 };
 
 // scripts\items\legend_armor\greenskins\nggh_mod_goblin_heavy_armor.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_goblin_heavy_armor <- {
 	Name = "Goblin Reinforced Leather Armor",
-	Description = "An armor made for the elite troops",
+	Description = "Armor made for elite troops.",
 };
 
 // scripts\items\legend_armor\greenskins\nggh_mod_goblin_leader_armor.nut
@@ -3709,45 +3680,45 @@ Medium armor provides a sweet spot between movement and protection.
 // scripts\items\legend_armor\greenskins\nggh_mod_goblin_light_armor.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_goblin_light_armor <- {
 	Name = "Goblin Light Scales Armor",
-	Description = "A simple leather scale armor, quite sturdy and light.",
+	Description = "Simple leather scale armor, quite sturdy and light.",
 };
 
 // scripts\items\legend_armor\greenskins\nggh_mod_goblin_medium_armor.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_goblin_medium_armor <- {
 	Name = "Goblin Leather Armor",
-	Description = "A thick small leather armor covered with additional leather patches.",
+	Description = "Thick, small leather armor covered with additional leather patches.",
 };
 
 // scripts\items\legend_armor\greenskins\nggh_mod_goblin_shaman_armor.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_goblin_shaman_armor <- {
 	Name = "Ritual Armor",
-	Description = "A ceremonial piece for shaman",
+	Description = "A ceremonial piece for a shaman.",
 	Tooltip1 = "[color=%positive%]+25[/color] Resolve at morale checks against fear, panic or mind control effects",
 	Tooltip2 = "[u][size=14]Set effect[/size][/u]",
-	Tooltip3 = "Grants [color=%positive%]{1}[/color] perk",
+	Tooltip3 = "Grants the [color=%positive%]{1}[/color] perk",
 };
 
 // scripts\items\legend_armor\greenskins\nggh_mod_goblin_skirmisher_armor.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_goblin_skirmisher_armor <- {
 	Name = "Goblin Camouflage Outfit",
-	Description = "A simple leather cloth that was fashioned to look like bushes.",
+	Description = "Simple leather cloth fashioned to look like bushes.",
 	Tooltip1 = "[color=%positive%]+5[/color] Ranged Defense",
 	Tooltip2 = "[u][size=14]Set effect[/size][/u]",
 	Tooltip3 = "[color=%positive%]+5[/color] Ranged Skill",
-	Tooltip4 = "Will always start combat inside a bush",
+	Tooltip4 = "Always starts combat inside a bush",
 };
 
 // scripts\items\legend_armor\greenskins\nggh_mod_legend_orc_behemoth_armor.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_legend_orc_behemoth_armor <- {
 	Name = "Looted Reinforced Mail",
-	Description = "A huge armor made for the champion of all orcs.",
+	Description = "Huge armor made for the champion of all orcs.",
 };
 
 // scripts\items\legend_armor\greenskins\nggh_mod_orc_berserker_light_armor.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_orc_berserker_light_armor <- {
 	Name = "Trophy Bones",
-	Description = "A harness made out of the bone of what is seemed as battle trophy. A token to honor its owner warrior skill.",
-	Tooltip1 = "No morale check triggered upon allies dying or fleeing",
+	Description = "A harness made from bones that appear to be battle trophies. A token honoring its owner\'s skill as a warrior.",
+	Tooltip1 = "No morale checks are triggered by allies dying or fleeing",
 	Tooltip2 = "[u][size=14]Set effect[/size][/u]",
 	Tooltip3 = "Cannot be reduced to [color=%negative%]{1}[/color] morale, only [color=%positive%]{2}[/color]",
 };
@@ -3755,7 +3726,7 @@ Medium armor provides a sweet spot between movement and protection.
 // scripts\items\legend_armor\greenskins\nggh_mod_orc_berserker_medium_armor.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_orc_berserker_medium_armor <- {
 	Name = "Bone Armor",
-	Description = "An armor made out of the bone of whatever thing it is. A valuable item to show its owner standing in the horde.",
+	Description = "Armor made out of the bones of whatever thing this was. A valuable item showing its owner\'s standing in the horde.",
 	Tooltip1 = "[color=%positive%]+50[/color] Resolve",
 	Tooltip2 = "[u][size=14]Set effect[/size][/u]",
 	Tooltip3 = "Cannot be reduced to [color=%negative%]{1}[/color] morale, only [color=%positive%]{2}[/color]",
@@ -3764,63 +3735,63 @@ Medium armor provides a sweet spot between movement and protection.
 // scripts\items\legend_armor\greenskins\nggh_mod_orc_elite_heavy_armor.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_orc_elite_heavy_armor <- {
 	Name = "Bloody Looted Plate Armor",
-	Description = "A makeshift armor made from various armor remains many battles. It has been dyed red by blood.",
+	Description = "Makeshift armor made from the remains of armor from many battles. It has been dyed red by blood.",
 };
 
 // scripts\items\legend_armor\greenskins\nggh_mod_orc_warlord_armor.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_orc_warlord_armor <- {
 	Name = "Warlord Battle Gear",
-	Description = "A makeshift armor made from the armors of his greatest trophy.",
+	Description = "Makeshift armor made from the armor of his greatest trophies.",
 	Tooltip = "[color=%positive%]+10%[/color] Resolve",
 };
 
 // scripts\items\legend_armor\greenskins\nggh_mod_orc_warrior_heavy_armor.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_orc_warrior_heavy_armor <- {
 	Name = "Looted Plate Armor",
-	Description = "A makeshift armor made from various armor remains from many battles.",
+	Description = "Makeshift armor made from the remains of armor from many battles.",
 };
 
 // scripts\items\legend_armor\greenskins\nggh_mod_orc_warrior_light_armor.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_orc_warrior_light_armor <- {
 	Name = "Looted Scale Armor",
-	Description = "A makeshift armor made from various armor remains from many battles. This armor is considered to be a light armor for orc.",
+	Description = "Makeshift armor made from the remains of armor from many battles. Considered light armor for an orc.",
 };
 
 // scripts\items\legend_armor\greenskins\nggh_mod_orc_warrior_medium_armor.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_orc_warrior_medium_armor <- {
 	Name = "Looted Reinforced Mail",
-	Description = "A makeshift armor made from various armor remains from many battles, offers decent protection.",
+	Description = "Makeshift armor made from the remains of armor from many battles. Offers decent protection.",
 };
 
 // scripts\items\legend_armor\greenskins\nggh_mod_orc_young_heavy_armor.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_orc_young_heavy_armor <- {
 	Name = "Metal Plated Hide Armor",
-	Description = "A makeshift hide armor with metal plate to offer better protection.",
+	Description = "Makeshift hide armor with metal plates for better protection.",
 };
 
 // scripts\items\legend_armor\greenskins\nggh_mod_orc_young_light_armor.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_orc_young_light_armor <- {
 	Name = "Hide Armor",
-	Description = "A makeshift hide armor. Crudely made but still pretty tough.",
+	Description = "Makeshift hide armor. Crudely made but still pretty tough.",
 };
 
 // scripts\items\legend_armor\greenskins\nggh_mod_orc_young_medium_armor.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_orc_young_medium_armor <- {
 	Name = "Tough Hide Armor",
-	Description = "A makeshift hide armor. But with hide at better quality.",
+	Description = "Makeshift hide armor, but made with better quality hide.",
 };
 
 // scripts\items\legend_armor\greenskins\nggh_mod_orc_young_very_light_armor.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_orc_young_very_light_armor <- {
 	Name = "Tattered Hide Armor",
-	Description = "A makeshift hide armor. It looks like garbage.",
+	Description = "Makeshift hide armor. It looks like garbage.",
 };
 
 // scripts\items\legend_armor\runes\nggh_mod_rune_repulsion.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_rune_repulsion <- {
 	Name = "Armor Rune Sigil: Repulsion",
 	Description = "An inscribed rock that can be attached to a character\'s armor.",
-	ArmorDescription = "Includes An inscribed rock that can see people flying for hitting you.",
+	ArmorDescription = "Includes an inscribed rock that sends people flying for hitting you.",
 	Tooltip = "This item has the power of the rune sigil of Repulsion:\nAttackers that damage your armor have a [color=%positive%]50%[/color] chance to be knocked back.\nImmune to knockback and grab.",
 };
 
@@ -3828,70 +3799,70 @@ Medium armor provides a sweet spot between movement and protection.
 ::Nggh_MagicConcept.Strings.nggh_mod_rune_thorns <- {
 	Name = "Armor Rune Sigil: Thorns",
 	Description = "An inscribed rock that can be attached to a character\'s armor.",
-	ArmorDescription = "Includes An inscribed rock that can punish those put a dent to your armor.",
+	ArmorDescription = "Includes an inscribed rock that punishes those who put a dent in your armor.",
 	Tooltip = "This item has the power of the rune sigil of Thorns:\n[color=%negative%]+25%[/color] armor damage taken.\nReflects [color=%positive%]35%[/color]-[color=%positive%]65%[/color] of the armor damage taken back to attackers within 2 tiles.",
 };
 
 // scripts\items\legend_helmets\barbarians\nggh_mod_unhold_helmet_heavy.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_unhold_helmet_heavy <- {
 	Name = "Unhold Metal Helmet",
-	Description = "Heavy metal helmet for a giant, offers great protection.",
+	Description = "A heavy metal helmet for a giant. Offers great protection.",
 };
 
 // scripts\items\legend_helmets\barbarians\nggh_mod_unhold_helmet_light.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_unhold_helmet_light <- {
-	Name = "Unhold Restrainting Headgear",
-	Description = "Barbarians of the north often use this to restraint captured unhold.",
+	Name = "Unhold Restraining Headgear",
+	Description = "Barbarians of the north often use this to restrain captured unholds.",
 };
 
 // scripts\items\legend_helmets\greenskins\nggh_mod_goblin_heavy_helmet.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_goblin_heavy_helmet <- {
 	Name = "Goblin Helm",
-	Description = "A helmet made for the elite troops",
+	Description = "A helmet made for elite troops.",
 };
 
 // scripts\items\legend_helmets\greenskins\nggh_mod_goblin_leader_helmet.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_goblin_leader_helmet <- {
 	Name = "Overseer Helm",
-	Description = "A helmet befits for an overseer",
+	Description = "A helmet befitting an overseer.",
 };
 
 // scripts\items\legend_helmets\greenskins\nggh_mod_goblin_light_helmet.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_goblin_light_helmet <- {
 	Name = "Goblin Leather Cap",
-	Description = "A sturdy leather cap that is only fitted for a child.",
+	Description = "A sturdy leather cap that would only fit a child.",
 };
 
 // scripts\items\legend_helmets\greenskins\nggh_mod_goblin_shaman_helmet.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_goblin_shaman_helmet <- {
 	Name = "Ritual Headpiece",
-	Description = "A ceremonial piece for the shaman",
+	Description = "A ceremonial piece for a shaman.",
 	Tooltip1 = "[color=%positive%]+25[/color] Resolve at morale checks against fear, panic or mind control effects",
 	Tooltip2 = "[u][size=14]Set effect[/size][/u]",
-	Tooltip3 = "Grants [color=%positive%]{1}[/color] perk",
+	Tooltip3 = "Grants the [color=%positive%]{1}[/color] perk",
 };
 
 // scripts\items\legend_helmets\greenskins\nggh_mod_goblin_skirmisher_helmet.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_goblin_skirmisher_helmet <- {
 	Name = "Camouflage Hood",
-	Description = "A hood that was made to help the wearer disguise as a bush.",
+	Description = "A hood made to help the wearer disguise themselves as a bush.",
 	Tooltip1 = "[color=%positive%]+5[/color] Ranged Defense",
 	Tooltip2 = "[u][size=14]Set effect[/size][/u]",
 	Tooltip3 = "[color=%positive%]+5[/color] Ranged Skill",
-	Tooltip4 = "Will always start combat inside a bush",
+	Tooltip4 = "Always starts combat inside a bush",
 };
 
 // scripts\items\legend_helmets\greenskins\nggh_mod_legend_orc_behemoth_helmet.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_legend_orc_behemoth_helmet <- {
 	Name = "Behemoth Helmet",
-	Description = "A giant helmet make for the toughest, the most badass champion.",
+	Description = "A giant helmet made for the toughest, most badass champion.",
 };
 
 // scripts\items\legend_helmets\greenskins\nggh_mod_orc_berserker_helmet.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_orc_berserker_helmet <- {
 	Name = "Bone Head Gear",
 	Description = "A helmet made out of bones. A precious trophy of a brave warrior.",
-	Tooltip1 = "Will always start combat at confident morale",
+	Tooltip1 = "Always starts combat at Confident morale",
 	Tooltip2 = "[u][size=14]Set effect[/size][/u]",
 	Tooltip3 = "Cannot be reduced to [color=%negative%]{1}[/color] morale, only [color=%positive%]{2}[/color]",
 };
@@ -3899,43 +3870,43 @@ Medium armor provides a sweet spot between movement and protection.
 // scripts\items\legend_helmets\greenskins\nggh_mod_orc_elite_heavy_helmet.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_orc_elite_heavy_helmet <- {
 	Name = "Bloody Metal Plate Helmet",
-	Description = "A makeshift helmet which is dyed in blood. It is stink but has exceptional durability.",
+	Description = "A makeshift helmet dyed in blood. It stinks, but it has exceptional durability.",
 };
 
 // scripts\items\legend_helmets\greenskins\nggh_mod_orc_warlord_helmet.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_orc_warlord_helmet <- {
 	Name = "Warlord Battle Helm",
-	Description = "A makeshift helmet made out of looted armors from the toughest opponents that the owner of this helmet has fought.",
+	Description = "A makeshift helmet made from armor looted from the toughest opponents its owner has fought.",
 };
 
 // scripts\items\legend_helmets\greenskins\nggh_mod_orc_warrior_heavy_helmet.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_orc_warrior_heavy_helmet <- {
 	Name = "Metal Plate Helmet",
-	Description = "A makeshift helmet made entirely from metal plates, offers great protection.",
+	Description = "A makeshift helmet made entirely from metal plates. Offers great protection.",
 };
 
 // scripts\items\legend_helmets\greenskins\nggh_mod_orc_warrior_light_helmet.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_orc_warrior_light_helmet <- {
 	Name = "Looted Nasal Helmet",
-	Description = "A makeshift helmet crafted from looted nasal helmet of his opponents, quite light.",
+	Description = "A makeshift helmet crafted from the nasal helmets looted from its owner\'s opponents. Quite light.",
 };
 
 // scripts\items\legend_helmets\greenskins\nggh_mod_orc_warrior_medium_helmet.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_orc_warrior_medium_helmet <- {
 	Name = "Looted Kettle Hat",
-	Description = "A makeshift helmet crafted from looted kettle hat of fallen foes in the past, quite durable.",
+	Description = "A makeshift helmet crafted from kettle hats looted from fallen foes. Quite durable.",
 };
 
 // scripts\items\legend_helmets\greenskins\nggh_mod_orc_young_heavy_helmet.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_orc_young_heavy_helmet <- {
 	Name = "Metal Plated Helmet",
-	Description = "A makeshift helmet made entirely from metal plates, offers decent protection.",
+	Description = "A makeshift helmet made entirely from metal plates. Offers decent protection.",
 };
 
 // scripts\items\legend_helmets\greenskins\nggh_mod_orc_young_light_helmet.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_orc_young_light_helmet <- {
 	Name = "Hide Helmet",
-	Description = "A hide helmet that offers minimum protection.",
+	Description = "A hide helmet that offers minimal protection.",
 };
 
 // scripts\items\legend_helmets\greenskins\nggh_mod_orc_young_medium_helmet.nut
@@ -3948,31 +3919,31 @@ Medium armor provides a sweet spot between movement and protection.
 ::Nggh_MagicConcept.Strings.nggh_mod_rune_night_vision <- {
 	Name = "Helmet Rune Sigil: Night Vision",
 	Description = "An inscribed rock that can be attached to a character\'s helmet.",
-	ArmorDescription = "You character is no longer affected by nighttime effect.",
-	Tooltip = "This item has the power of the rune sigil of Night Vision:\nNot affected by [color=%status%]Nighttime[/color] effect.",
+	ArmorDescription = "Your character is no longer affected by nighttime penalties.",
+	Tooltip = "This item has the power of the rune sigil of Night Vision:\nNot affected by [color=%status%]Nighttime[/color] penalties.",
 };
 
 // scripts\items\legend_helmets\runes\nggh_mod_rune_shielding.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_rune_shielding <- {
 	Name = "Helmet Rune Sigil: Shielding",
 	Description = "An inscribed rock that can be attached to a character\'s helmet.",
-	ArmorDescription = "Includes An inscribed rock that grants an invisible protective barrier around you.",
-	Tooltip = "This item has the power of the rune sigil of Shielding:\nGrant a [color=%status%]Protective Barrier[/color].",
+	ArmorDescription = "Includes an inscribed rock that surrounds you with an invisible protective barrier.",
+	Tooltip = "This item has the power of the rune sigil of Shielding:\nGrants a [color=%status%]Protective Barrier[/color] that repels physical attacks.",
 };
 
 // scripts\items\legend_helmets\vanity\nggh_mod_ancient_lich_headpiece.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_ancient_lich_headpiece <- {
 	Name = "Ancient High Priest Headpiece",
-	Description = "A well-crafted headpiece with intricate decoration. Part of the high priest ceremonial headdress in ancient time.",
-	ArmorDescription = "A Headpiece from ancient time offers both physical and mental protection.",
-	Tooltip1 = "Allows the wearer to see at night and negates any penalties due to nighttime.",
+	Description = "A well-crafted headpiece with intricate decoration. Part of a high priest\'s ceremonial headdress in ancient times.",
+	ArmorDescription = "A headpiece from ancient times that offers both physical and mental protection.",
+	Tooltip1 = "Allows the wearer to see at night and negates any nighttime penalties",
 	Tooltip2 = "Makes enemies more likely to attack you",
-	Tooltip3 = "Doubles your Resolve if defending against fear and mind control abilities",
+	Tooltip3 = "Doubles your Resolve when defending against fear and mind control abilities",
 };
 
 // scripts\items\shields\named\mod_nggh_named_schrat_shield.nut
 ::Nggh_MagicConcept.Strings.mod_nggh_named_schrat_shield <- {
-	Description = "This shield was used by a living tree to defend against your attacks. A great trophy from a great battle, and is also a bit lighter for its size. By holding it on your hand, you somehow feel safe and calm.",
+	Description = "This shield was used by a living tree to defend against your attacks. A great trophy from a great battle, and a bit lighter than its size suggests. Holding it in your hand, you somehow feel safe and calm.",
 	Name = "{1}\'s {2}",
 	Tooltip = "Takes [color=%positive%]33%[/color] less damage from piercing attacks",
 };
@@ -3980,34 +3951,34 @@ Medium armor provides a sweet spot between movement and protection.
 // scripts\items\weapons\barbarians\drum_item.nut
 ::Nggh_MagicConcept.Strings.drum_item <- {
 	Name = "War Drum",
-	Description = "Instrument in battle of those from the north, only those who has honor can use this.",
+	Description = "A battle instrument of the northerners. Only those with honor may use it.",
 };
 
 // scripts\items\weapons\legendary\nggh_mod_ancient_lich_book.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_ancient_lich_book <- {
 	Name = "The Black Book",
-	Description = "An old and eerie looking tome with a fleshen cover. Its pages are filled with inscrutable writing and mysterious drawings that you can\'t begin to understand. The longer you look at the book, the more uneasy it makes you feel. Perhaps someone with more knowledge in ancient languages could make some sense of it.",
-	Tooltip = "Contains forbidden knowledge of the ancient",
+	Description = "An old and eerie-looking tome with a fleshen cover. Its pages are filled with inscrutable writing and mysterious drawings that you can\'t begin to understand. The longer you look at the book, the more uneasy it makes you feel. Perhaps someone with more knowledge of ancient languages could make some sense of it.",
+	Tooltip = "Contains the forbidden knowledge of the ancients",
 };
 
 // scripts\items\weapons\named\nggh_mod_named_staff.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_named_staff <- {
-	Description = "This Staff is especially well-crafted. You can feel a mythical aura around it, an unnatural power is within it.",
-	Tooltip = "Grants [color=#0b0084]{1}[/color] skill",
+	Description = "This staff is especially well-crafted. You can feel a mythical aura around it, as if an unnatural power dwells within.",
+	Tooltip = "Grants the [color=#0b0084]{1}[/color] skill",
 };
 
 // scripts\items\weapons\nggh707_skull_of_the_dead.nut
 ::Nggh_MagicConcept.Strings.nggh707_skull_of_the_dead <- {
-	Name = "Skull of The Dead",
-	Description = "An eerie skull carved from a single large crystal. No scratch or other mark can be seen on its surface. Just being near it kills the fire of determination in almost any man, breaks hope and lets sprout doubts.",
-	Tooltip1 = "Worn in Offhand",
+	Name = "Skull of the Dead",
+	Description = "An eerie skull carved from a single large crystal. Not a scratch or mark can be seen on its surface. Just being near it snuffs out the fire of determination in almost any man, breaking hope and letting doubts sprout.",
+	Tooltip1 = "Worn in the offhand",
 	Tooltip2 = "Maximum Fatigue [color={1}]{2}[/color]",
 };
 
 // scripts\items\weapons\nggh_mod_picked_up_rock.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_picked_up_rock <- {
 	Name = "A Huge Ass Rock",
-	Description = "A rock you just picked up moment ago. It\'s quite heavy too.",
+	Description = "A rock you picked up a moment ago. It\'s quite heavy, too.",
 	Tooltip = "Disappears after being used",
 };
 
@@ -4018,16 +3989,16 @@ Medium armor provides a sweet spot between movement and protection.
 	Log3 = "[color=#1e468f]{1}[/color] is killed",
 	Log4 = "{1} is dazed for one turn due to falling from your mount",
 	Log5 = "{1} is staggered for one turn due to falling from your mount",
-	Text = "My mount, [color=#1e468f]{1}[/color] died in battle",
-	Log6 = "[color=#1e468f]{1}[/color] heals for {2} points",
+	Text = "My mount, [color=#1e468f]{1}[/color], died in battle",
+	Log6 = "[color=#1e468f]{1}[/color] heals for {2} Hitpoints",
 };
 
 // scripts\scenarios\world\nggh_mod_hexe_scenario.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_hexe_scenario <- {
 	Name = "Hexe",
-	Description = "[p=c][img]gfx/ui/events/event_106.png[/img][/p][p]A Hexe founds a mercenary company to secretly collect offerings for a ritual.\n\n[color=#bcad8c]Witch:[/color] Start with a hexe and some simps.\n[color=#bcad8c]Gotta catch 'em all:[/color] Charm the enemy and add them to your roster.\n[color=#bcad8c]Simps:[/color] Those fell for your charm don\'t need money, they only need love.",
-	Text1 = "{1}\n[color=#bcad8c]The Price For Beauty:[/color] Have to perform a ritual every 7 days or face the consequences.\n[color=#bcad8c]Avatar:[/color] If your Hexe dies, the campaign ends.[/p]",
-	Text2 = "Horrified by knowing the true nature of this company",
+	Description = "[p=c][img]gfx/ui/events/event_106.png[/img][/p][p]A Hexe founds a mercenary company to secretly collect offerings for a ritual.\n\n[color=#bcad8c]Witch:[/color] Start with a hexe and some simps.\n[color=#bcad8c]Gotta catch 'em all:[/color] Charm the enemy and add them to your roster.\n[color=#bcad8c]Simps:[/color] Those who fall for your charm don\'t need money, they only need love.",
+	Text1 = "{1}\n[color=#bcad8c]The Price For Beauty:[/color] You must perform a ritual every 7 days or face the consequences.\n[color=#bcad8c]Avatar:[/color] If your Hexe dies, the campaign ends.[/p]",
+	Text2 = "Horrified to learn the true nature of this company",
 	Text3 = "I\'m hungry",
 	Text4 = "Eggs! Eggs! Eggs!",
 	Text5 = "the Eggscellent",
@@ -4054,7 +4025,7 @@ Medium armor provides a sweet spot between movement and protection.
 	Text26 = "the Beauty",
 	Text27 = "Bodyguarding for my fairy godmother",
 	Text28 = "the Fairy",
-	Text29 = "Pet lindwurm",
+	Text29 = "Pet Lindwurm",
 	Text30 = "the Dragon Queen",
 	Text31 = "the Wicked",
 	Text32 = "I\'m a bear",
@@ -4067,10 +4038,10 @@ Medium armor provides a sweet spot between movement and protection.
 	Text39 = "the Dominator",
 	Text40 = "Amouranth\'s loyal simp",
 	Text41 = "Donated {1} crowns to Amouranth",
-	Text42 = "I'm broke, but feel good for supporting Amouranth",
-	Text43 = "Feel good for supporting Amouranth",
+	Text42 = "I'm broke, but I feel good for supporting Amouranth",
+	Text43 = "Feels good to support Amouranth",
 	Text44 = "Finished a stream",
-	Text45 = "Received {1} crowns of donation from gullible simps",
+	Text45 = "Received {1} crowns in donations from gullible simps",
 	Text46 = "@Amouranth",
 	Text47 = "ASMR streamer",
 	Text48 = "The ",
@@ -4094,8 +4065,8 @@ Medium armor provides a sweet spot between movement and protection.
 // scripts\scenarios\world\nggh_mod_kraken_scenario.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_kraken_scenario <- {
 	Name = "Beast of Beasts",
-	Description = "[p=c][img]gfx/ui/events/event_103.png[/img][/p][p]What if you can play as a kraken?.\n\n[color=#bcad8c]Only You:[/color] Start with only one starter and the campaign will end if said starter dies.\n[color=#bcad8c]Beast of Beasts:[/color] As you can see you are a fearsome Kraken.\n[color=#bcad8c]Stranger Thing:[/color] Your food spoils at much slower rate, also gains strange meat whenever you kill an enemy, don\'t ask why.\n[color=#c90000]Kaiju Fight:[/color] Have an epic battle with another Kraken at start, it\'s not optional thou.[/p]",
-	RawDescription = "A true terror of the depth has decided to start its hunt on the land of human. Time to hunt and kill, let your hunger be satiated with fresh prey.",
+	Description = "[p=c][img]gfx/ui/events/event_103.png[/img][/p][p]What if you could play as a Kraken?\n\n[color=#bcad8c]Only You:[/color] Start with a single character. The campaign ends if they die.\n[color=#bcad8c]Beast of Beasts:[/color] As you can see, you are a fearsome Kraken.\n[color=#bcad8c]Stranger Things:[/color] Your food spoils at a much slower rate, and you gain strange meat whenever you kill an enemy. Don\'t ask why.\n[color=#c90000]Kaiju Fight:[/color] Fight an epic battle against another Kraken at the start. It\'s not optional, though.[/p]",
+	RawDescription = "A true terror of the depths has decided to begin its hunt on the land of humans. Time to hunt and kill. Let your hunger be satiated with fresh prey.",
 };
 
 // scripts\skills\actives\nggh_mod_alp_hellfire_skill.nut
@@ -4257,7 +4228,7 @@ Medium armor provides a sweet spot between movement and protection.
 	Tooltip4 = "Deals [color=%damage%]fall damage[/color] depending on the height difference",
 	Log1 = "{1} can\'t grab {2}",
 	Log2 = "{1} fails to grab {2} (Chance: {3}, Rolled: {4})",
-	Log3 = "{1} grabs {2} and starts to smacking around (Chance: {3}, Rolled: {4})",
+	Log3 = "{1} grabs {2} and starts smacking them around (Chance: {3}, Rolled: {4})",
 	Log4 = "{1} has stunned {2} for one turn",
 	Log5 = "{1} has staggered {2} for one turn",
 	Log6 = "{1} has debilitated {2} for one turn",
@@ -4447,7 +4418,7 @@ Medium armor provides a sweet spot between movement and protection.
 	Description = "Time to look back at what I ate this morning. Uwwwww Owhwhwhwh! Looks better than I thought.",
 	Tooltip1 = "[color=%negative%]Your belly is empty[/color]",
 	Tooltip2 = "[color=%negative%]Can be used again after {1} turn(s)[/color]",
-	Log = "{1} throws up {2} out.",
+	Log = "{1} throws up {2}",
 };
 
 // scripts\skills\actives\nggh_mod_patting_skill.nut
@@ -4457,7 +4428,7 @@ Medium armor provides a sweet spot between movement and protection.
 	Tooltip1 = "Has a [color=%positive%]100%[/color] chance to hit the head",
 	Tooltip2 = "Has a [color=%positive%]50%[/color] chance to [color=%status%]Distract[/color] on a hit",
 	Tooltip3 = "Has a [color=%positive%]{1}%[/color] chance to [color=%status%]Distract[/color] on a hit",
-	Log = "{1} is distracted due to the pet",
+	Log = "{1} is distracted by the pet",
 	Text1 = "They dodged all my head pats",
 	Text2 = "Can\'t give any head pat in this battle",
 	Text3 = "Just petted someone in the last battle",
@@ -4467,7 +4438,7 @@ Medium armor provides a sweet spot between movement and protection.
 // scripts\skills\actives\nggh_mod_possess_all_undead.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_possess_all_undead <- {
 	Name = "Possess Undead",
-	Log = "{1} possesses his creations",
+	Log = "{1} possesses their creations",
 };
 
 // scripts\skills\actives\nggh_mod_raise_all_undead.nut
@@ -4506,7 +4477,7 @@ Medium armor provides a sweet spot between movement and protection.
 	Tooltip3 = "Destroys [color=%damage%]20%[/color] of the target's armor each turn for 3 turns",
 	Tooltip4 = "Has a [color=%damage%]45%[/color] chance to also hit bystanders at the same or a lower height level",
 	Tooltip5 = "[color=%negative%]Your health is too low[/color]",
-	Log = "The acidic blood splashes to {1}\'s face",
+	Log = "The acidic blood splashes into {1}\'s face",
 };
 
 // scripts\skills\actives\nggh_mod_stomp.nut
@@ -4546,7 +4517,7 @@ Medium armor provides a sweet spot between movement and protection.
 	KilledString = "Smashed",
 	Tooltip1 = "Has [color=%negative%]-15%[/color] chance to hit",
 	Tooltip2 = "Can hit up to 3 targets",
-	Log1 = "{1} has lost balance and stumble",
+	Log1 = "{1} loses their balance and stumbles",
 	Log2 = "{1} has staggered {2} for one turn",
 };
 
@@ -4557,7 +4528,7 @@ Medium armor provides a sweet spot between movement and protection.
 	Tooltip1 = "Has a [color=%positive%]100%[/color] chance to [color=%status%]Daze[/color] the target on a hit",
 	Tooltip2 = "Throws a huge [color=%status%]Boulder[/color] at the enemy",
 	Tooltip3 = "[color=%negative%]Cannot be used while engaged in melee[/color]",
-	Log = "{1} struck a hit that leaves {2} dazed",
+	Log = "{1} lands a hit that leaves {2} dazed",
 };
 
 // scripts\skills\actives\nggh_mod_unhold_grapple.nut
@@ -4570,7 +4541,7 @@ Medium armor provides a sweet spot between movement and protection.
 	Tooltip4 = "Deals damage instead of grappling if the target is not immune to knockback and grab",
 	Tooltip5 = "Can uproot trees or lift rocks",
 	Log1 = "{1} tears down a tree and uses it as a makeshift weapon",
-	Log2 = "{1} lift a rock up",
+	Log2 = "{1} lifts up a rock",
 	Log3 = "{1} uses {2} and misses {3} (Chance: {4}, Rolled: {5})",
 	Log4 = "{1} has grappled {2} for two turns (Chance: {3}, Rolled: {4})",
 	Log5 = "{1} grabs {2} and starts thrashing wildly around (Chance: {3}, Rolled: {4})",
@@ -4627,7 +4598,7 @@ Medium armor provides a sweet spot between movement and protection.
 
 // scripts\skills\backgrounds\nggh_mod_charmed_background.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_charmed_background <- {
-	BackgroundDescription = "A victim who has fallen for your wicked charm, now is no less than a slave for the mistress's desire.",
+	BackgroundDescription = "A victim who has fallen for your wicked charm and is now no less than a slave to the mistress's desires.",
 	Tooltip1 = "All melee attack skills cost [color=%positive%]1[/color] less AP",
 	Tooltip2 = "Receives [color=%negative%]penalties[/color] if the combined Maximum Fatigue penalty of body and head armor is above {1}",
 };
@@ -4706,14 +4677,6 @@ Medium armor provides a sweet spot between movement and protection.
 	Log = "Damage absorbed by Bone Plating",
 };
 
-// scripts\skills\effects\nggh_mod_favoured_night_effect.nut
-::Nggh_MagicConcept.Strings.nggh_mod_favoured_night_effect <- {
-	Name = "Nocturnal",
-	Description = "This character is comfortable in the dark and fights better at night.",
-	Tooltip1 = "[color=%positive%]+5%[/color] Attack Damage",
-	Tooltip2 = "[color=%positive%]+10%[/color] Melee Defense",
-	Tooltip3 = "[color=%positive%]+10%[/color] Ranged Defense",
-};
 
 // scripts\skills\effects\nggh_mod_frenzy_effect.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_frenzy_effect <- {
@@ -4740,7 +4703,7 @@ Medium armor provides a sweet spot between movement and protection.
 	Text1 = "{1} by {2}",
 	Name = "Possessed",
 	Text2 = "This character has been possessed and no longer has any control over their actions. They are a puppet with no choice but to obey their master. Wears off in [color={1}]{2}[/color] turn(s).",
-	Log = "{1} has been banished out of {2}\'s body",
+	Log = "{1} has been banished from {2}\'s body",
 };
 
 // scripts\skills\effects\nggh_mod_ghost_possessed_player_effect.nut
@@ -4748,7 +4711,7 @@ Medium armor provides a sweet spot between movement and protection.
 	Text1 = "{1} by {2}",
 	Name = "Possessed",
 	Text2 = "This character has been possessed and no longer has any control over their actions. They are a puppet with no choice but to follow your will.",
-	Log = "{1} has been expelled out of {2}\'s body",
+	Log = "{1} has been expelled from {2}\'s body",
 };
 
 // scripts\skills\effects\nggh_mod_intimidated_effect.nut
@@ -4794,7 +4757,7 @@ Medium armor provides a sweet spot between movement and protection.
 
 // scripts\skills\effects\nggh_mod_reign_of_darkness_effect.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_reign_of_darkness_effect <- {
-	Name = "Engulfed By Darkness",
+	Name = "Engulfed by Darkness",
 	Text = "This character is consumed by unnatural darkness and is showing signs of fear. As the horrors eat away at their sanity, they will soon break.",
 	Tooltip1 = "[color=%negative%]-5%[/color] Resolve",
 	Tooltip2 = "[color=%negative%]-10%[/color] Initiative",
@@ -4809,7 +4772,7 @@ Medium armor provides a sweet spot between movement and protection.
 // scripts\skills\effects\nggh_mod_true_possessing_undead_effect.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_true_possessing_undead_effect <- {
 	Name = "Possessing Undead",
-	Log = "{1} lost concentration",
+	Log = "{1} loses concentration",
 };
 
 // scripts\skills\effects\nggh_mod_well_fed_effect.nut
@@ -4853,7 +4816,7 @@ Medium armor provides a sweet spot between movement and protection.
 
 // scripts\skills\eggs\nggh_mod_add_egg.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_add_egg <- {
-	Name = "More Egg",
+	Name = "More Eggs",
 	Description = "Spawns more eggs.",
 	Tooltip = "[color=%negative%]Can be used again after {1} turn(s)[/color]",
 };
@@ -4920,8 +4883,8 @@ Medium armor provides a sweet spot between movement and protection.
 	Tooltip4 = "[color=%negative%]You are not allowed to use this in the arena[/color]",
 	Tooltip5 = "[color=%negative%]You cannot charm any more foes[/color]",
 	Tooltip6 = "Can charm [color=%negative%]{1}[/color] foe(s) in this battle",
-	Log1 = "{1} resists being charmed thanks to his resolve (Chance: {2}, Rolled: {3})",
-	Log2 = "{1} has been captive by your charm (Chance: {2}, Rolled: {3})",
+	Log1 = "{1} resists being charmed thanks to their Resolve (Chance: {2}, Rolled: {3})",
+	Log2 = "{1} has been captivated by your charm (Chance: {2}, Rolled: {3})",
 	Text1 = "Found a new purpose in life. To serve {1}! Of course!",
 	Tooltip7 = "Limit reached",
 	Tooltip8 = "Extremely high resistance",
@@ -4968,8 +4931,8 @@ Medium armor provides a sweet spot between movement and protection.
 	Tooltip4 = "Can also remove [color=%status%]Charmed[/color] from a target",
 	Tooltip5 = "[color=%negative%]Can be used again after {1} turn(s)[/color]",
 	Tooltip6 = "[color=%negative%]You can only temporarily charm one target at a time[/color]",
-	Log1 = "{1} dispels charmed effect from {2}",
-	Log2 = "{1} resists being charmed thanks to his resolve (Chance: {2}, Rolled: {3})",
+	Log1 = "{1} removes Charmed from {2}",
+	Log2 = "{1} resists being charmed thanks to their Resolve (Chance: {2}, Rolled: {3})",
 	Log3 = "{1} is charmed (Chance: {2}, Rolled: {3})",
 	Tooltip7 = "Extremely high magic resistance",
 	Tooltip8 = "Immune to Charm",
@@ -5036,7 +4999,7 @@ Medium armor provides a sweet spot between movement and protection.
 	Tooltip3 = "Can be used to remove [color=%status%]Hex[/color] from an ally",
 	Tooltip4 = "[color=%negative%]Can be used again after {1} turn(s)[/color]",
 	Log1 = "{1} fails to hex {2}",
-	Log2 = "{1} hex {2}",
+	Log2 = "{1} hexes {2}",
 };
 
 // scripts\skills\hexe\nggh_mod_hexe_whip.nut
@@ -5060,8 +5023,8 @@ Medium armor provides a sweet spot between movement and protection.
 	Tooltip1 = "Has a range of [color=%positive%]{1}[/color] tiles",
 	Tooltip2 = "Has [color=%positive%]+{1}%[/color] chance to succeed",
 	Tooltip3 = "Puts the target to [color=%status%]Sleep[/color]",
-	Log1 = "{1} resists the urge to sleep thanks to his resolve (Chance: {2}, Rolled: {3})",
-	Log2 = "{1} falls to sleep (Chance: {2}, Rolled: {3})",
+	Log1 = "{1} resists the urge to sleep thanks to their Resolve (Chance: {2}, Rolled: {3})",
+	Log2 = "{1} falls asleep (Chance: {2}, Rolled: {3})",
 	Tooltip4 = "Extremely high magic resistance",
 	Tooltip5 = "Immune to Sleep",
 	Tooltip6 = "Stunned",
@@ -5121,12 +5084,12 @@ Medium armor provides a sweet spot between movement and protection.
 
 // scripts\skills\perks\perk_nggh_alp_nightmare_mastery.nut
 ::Nggh_MagicConcept.Strings.perk_nggh_alp_nightmare_mastery <- {
-	Log = "{1} heals for {2} points",
+	Log = "{1} heals for {2} Hitpoints",
 };
 
 // scripts\skills\perks\perk_nggh_basilisk_aim_head.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_basilisk_poison_effect <- {
-	Name = "Poisoned (basilisk)",
+	Name = "Poisoned (Basilisk)",
 	Description = "A paralysing poison is running through %their% veins. It takes hold a little more every turn: first it leaves %them% Baffled, then Dazed, and finally Stunned.",
 	KilledString = "Died from basilisk poison",
 	Tooltip1 = "[color=%negative%]%_damage%[/color] Hitpoint damage received every turn",
@@ -5249,7 +5212,7 @@ Medium armor provides a sweet spot between movement and protection.
 // scripts\skills\rune_sigils\nggh_mod_RSA_thorns.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_RSA_thorns <- {
 	Description = "Rune Sigil: Thorns",
-	Log = "{1}\'s [b]rune sigil of Thorns[/b] returns its favor back to {2}",
+	Log = "{1}\'s [b]rune sigil of Thorns[/b] returns the favor to {2}",
 };
 
 // scripts\skills\rune_sigils\nggh_mod_RSH_night_vision.nut
@@ -5263,7 +5226,7 @@ Medium armor provides a sweet spot between movement and protection.
 	Tooltip = "The barrier needs [color=%positive%]{1}[/color] turn(s) to start repairing itself",
 	Log1 = "{1} absorbs [b]{2}[/b] damage",
 	Log2 = "{1} is broken",
-	Log3 = "{1} restores {2} hitpoints",
+	Log3 = "{1} restores {2} points",
 };
 
 // scripts\skills\rune_sigils\nggh_mod_RSS_brimstone.nut
@@ -5279,15 +5242,15 @@ Medium armor provides a sweet spot between movement and protection.
 // scripts\skills\rune_sigils\nggh_mod_RSW_lucky.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_RSW_lucky <- {
 	Description = "Rune Sigil: Fortune",
-	Log1 = "Hope you get lucky next time  (Chance: {1}, Rolled: {2})",
-	Log2 = "[color={1}]Wow!!![/color] you get [color=#0b0084]{2}[/color] as a drop from {3}\'s Fortune rune",
+	Log1 = "Better luck next time (Chance: {1}, Rolled: {2})",
+	Log2 = "[color={1}]Wow!!![/color] You get [color=#0b0084]{2}[/color] as a drop from {3}\'s Fortune rune",
 };
 
 // scripts\skills\rune_sigils\nggh_mod_RSW_unstable.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_RSW_unstable <- {
 	Description = "Rune Sigil: Unstable",
 	Log1 = "It\'s a devastating strike thanks to the rune on your weapon",
-	Log2 = "It\'s a pathetic strike all due to the rune on your weapon",
+	Log2 = "It\'s a pathetic strike, all thanks to the rune on your weapon",
 };
 
 // scripts\skills\special\nggh_mod_champion_loot.nut
@@ -5340,7 +5303,7 @@ Medium armor provides a sweet spot between movement and protection.
 	Tooltip = "The barrier needs [color=%positive%]{1}[/color] turn(s) to start repairing itself",
 	Log1 = "{1} absorbs {2} damage",
 	Log2 = "{1} is broken",
-	Log3 = "{1} restores {2} hitpoints",
+	Log3 = "{1} restores {2} points",
 };
 
 // scripts\skills\special\nggh_mod_mounted_charge_effect.nut

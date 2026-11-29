@@ -7,9 +7,9 @@
 		m.IconDisabled = "skills/active_217_sw.png";
 	}
 
-	q.getTooltip <- function()
+	q.getTooltip = @(__original) function()
 	{
-		local ret = getDefaultUtilityTooltip();
+		local ret = __original();
 		ret.extend([
 			{
 				id = 7,

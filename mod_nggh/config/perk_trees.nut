@@ -206,7 +206,7 @@
 		],
 		[],
 		[
-			::Const.Perks.PerkDefs.NggHMiscNighttime,
+			::Const.Perks.PerkDefs.LegendNightRaider,
 			::Const.Perks.PerkDefs.NggHMiscFairGame
 		],
 		[],

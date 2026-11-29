@@ -1002,7 +1002,6 @@ foreach (def in ::Const.Perks.PerkDefObjects) {
 		::Const.Perks.PerkDefs.NineLives,
 		::Const.Perks.PerkDefs.FastAdaption,
 		::Const.Perks.PerkDefs.Adrenaline,
-		::Const.Perks.PerkDefs.BagsAndBelts,
 		::Const.Perks.PerkDefs.Recover,
 		::Const.Perks.PerkDefs.Backstabber,
 		::Const.Perks.PerkDefs.SteelBrow,

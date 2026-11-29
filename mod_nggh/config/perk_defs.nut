@@ -748,14 +748,6 @@ if (!::Is_PTR_Exist)
 		Icon = "skills/nggh_status_effect_daytime.png",
 		IconDisabled = "ui/perks/nggh_perk_daytime_sw.png"
 	},
-	NggHMiscNighttime = {
-		ID = "perk.nighttime",
-		Script = "scripts/skills/perks/perk_nggh_misc_nighttime",
-		Name = ::Const.Strings.PerkName.NggHMiscNighttime,
-		Tooltip = ::Const.Strings.PerkDescription.NggHMiscNighttime,
-		Icon = "skills/status_effect_35.png",
-		IconDisabled = "skills/status_effect_35.png"
-	},
 	NggHMiscFairGame = {
 		ID = "perk.fair_game",
 		Script = "scripts/skills/perks/perk_nggh_misc_fair_game",

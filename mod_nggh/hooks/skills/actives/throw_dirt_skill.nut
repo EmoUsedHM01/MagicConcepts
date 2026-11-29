@@ -9,18 +9,6 @@
 		m.IsUsingHitchance = false;
 	}
 
-	q.getTooltip <- function()
-	{
-		local ret = getDefaultUtilityTooltip();
-		ret.push({
-			id = 7,
-			type = "text",
-			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.Strings.throw_dirt_skill.Tooltip
-		});
-		return ret;
-	}
-
 	q.isUsable = @() function()
 	{
 		return skill.isUsable();

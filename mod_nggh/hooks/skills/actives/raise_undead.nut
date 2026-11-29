@@ -7,8 +7,4 @@
 		m.IconDisabled = "skills/active_26_sw.png";
 	}
 
-	q.getTooltip <- function()
-	{
-		return getDefaultUtilityTooltip();
-	}
 });

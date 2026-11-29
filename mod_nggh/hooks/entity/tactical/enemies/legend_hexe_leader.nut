@@ -165,9 +165,9 @@
 		::Tactical.spawnParticleEffect(false, effect.Brushes, getTile(), effect.Delay, effect.Quantity, effect.LifeTimeQuantity, effect.SpawnRate, effect.Stages, ::createVec(0, 40));
 	}
 
-	q.makeMiniboss <- function()
+	q.makeMiniboss = @(__original) function()
 	{
-		if (!actor.makeMiniboss())
+		if (!__original())
 			return false;
 
 		local b = m.BaseProperties;

@@ -16,21 +16,15 @@
 		m.IsVisibleTileNeeded = ::MSU.isKindOf(getContainer().getActor(), "player");
 	}
 
-	q.getTooltip <- function()
+	q.getTooltip = @(__original) function()
 	{
-		local ret = getDefaultUtilityTooltip();
+		local ret = __original();
 		ret.extend([
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
 				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.horror_skill.Tooltip1, getMaxRange())
-			},
-			{
-				id = 7,
-				type = "text",
-				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.Strings.horror_skill.Tooltip2
 			},
 			{
 				id = 7,

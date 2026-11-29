@@ -69,9 +69,9 @@
 		m.Name = _name;
 	}
 
-	q.getTooltip <- function()
+	q.getTooltip = @(__original) function()
 	{
-		local result = weapon.getTooltip();
+		local result = __original();
 		result.push({
 			id = 10,
 			type = "text",

@@ -23,7 +23,7 @@ if (!("PerksCharmedUnit" in ::Const)) {
 	],
 	[
 		::Const.Perks.PerkDefs.Overwhelm,
-		::Const.Perks.PerkDefs.NggHMiscNighttime,
+		::Const.Perks.PerkDefs.LegendNightRaider,
 		::Const.Perks.PerkDefs.NggHAlpAfterWake,
 	],
 	[
@@ -63,7 +63,7 @@ if (!("PerksCharmedUnit" in ::Const)) {
 		::Const.Perks.PerkDefs.FortifiedMind,
 		::Const.Perks.PerkDefs.Overwhelm,
 		::Const.Perks.PerkDefs.NggHAlpHellishFlame,
-		::Const.Perks.PerkDefs.NggHMiscNighttime,
+		::Const.Perks.PerkDefs.LegendNightRaider,
 	],
 	[
 		::Const.Perks.PerkDefs.LegendReturnFavor,
@@ -128,7 +128,7 @@ if (!("PerksCharmedUnit" in ::Const)) {
 	[
 		::Const.Perks.PerkDefs.Backstabber,
 		::Const.Perks.PerkDefs.BattleForged,
-		::Const.Perks.PerkDefs.NggHMiscNighttime,
+		::Const.Perks.PerkDefs.LegendNightRaider,
 		::Const.Perks.PerkDefs.LegendGruesomeFeast,
 	],
 	[
@@ -172,7 +172,7 @@ if (!("PerksCharmedUnit" in ::Const)) {
 	[
 		::Const.Perks.PerkDefs.Backstabber,
 		::Const.Perks.PerkDefs.LegendGruesomeFeast,
-		::Const.Perks.PerkDefs.NggHMiscNighttime,
+		::Const.Perks.PerkDefs.LegendNightRaider,
 	],
 	[
 		::Const.Perks.PerkDefs.Relentless,
@@ -223,7 +223,7 @@ if (!("PerksCharmedUnit" in ::Const)) {
 	],
 	[
 		::Const.Perks.PerkDefs.NggHNacho,
-		::Const.Perks.PerkDefs.NggHMiscNighttime,
+		::Const.Perks.PerkDefs.LegendNightRaider,
 	],
 	[
 		::Const.Perks.PerkDefs.NggHNachoEat,
@@ -254,7 +254,7 @@ if (!("PerksCharmedUnit" in ::Const)) {
 	[
 		::Const.Perks.PerkDefs.CoupDeGrace,
 		::Const.Perks.PerkDefs.Backstabber,
-		::Const.Perks.PerkDefs.NggHMiscNighttime,
+		::Const.Perks.PerkDefs.LegendNightRaider,
 	],
 	[
 		::Const.Perks.PerkDefs.Relentless,
@@ -439,7 +439,7 @@ if (!("PerksCharmedUnit" in ::Const)) {
 	[
 		::Const.Perks.PerkDefs.Backstabber,
 		::Const.Perks.PerkDefs.LegendLeap,
-		::Const.Perks.PerkDefs.NggHMiscNighttime,
+		::Const.Perks.PerkDefs.LegendNightRaider,
 	],
 	[
 		::Const.Perks.PerkDefs.Dodge,
@@ -575,7 +575,7 @@ if (!("PerksCharmedUnit" in ::Const)) {
 	[
 		::Const.Perks.PerkDefs.Backstabber,
 		::Const.Perks.PerkDefs.Underdog,
-		::Const.Perks.PerkDefs.NggHMiscNighttime,
+		::Const.Perks.PerkDefs.LegendNightRaider,
 	],
 	[
 		::Const.Perks.PerkDefs.Dodge,
@@ -688,7 +688,7 @@ if (!("PerksCharmedUnit" in ::Const)) {
 	],
 	[
 		::Const.Perks.PerkDefs.Backstabber,
-		::Const.Perks.PerkDefs.NggHMiscNighttime,
+		::Const.Perks.PerkDefs.LegendNightRaider,
 	],
 	[
 		::Const.Perks.PerkDefs.Relentless,

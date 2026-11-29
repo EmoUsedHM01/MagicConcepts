@@ -1,11 +1,10 @@
 ::Nggh_MagicConcept.HooksMod.hook("scripts/skills/actives/legend_skin_ghoul_swallow_whole_skill", function ( q )
 {
-	q.m.IsArena <- false;
-	q.m.Cooldown <- 0;
-
 	q.create = @(__original) function()
 	{
 		__original();
+		m.IsArena <- false;
+		m.Cooldown <- 0;
 		m.Description = ::Nggh_MagicConcept.Strings.legend_skin_ghoul_swallow_whole_skill.Description;
 		m.Icon = "skills/active_103.png";
 		m.IconDisabled = "skills/nggh_active_103_sw.png";

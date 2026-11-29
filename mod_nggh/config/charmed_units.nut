@@ -910,7 +910,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	}
 
 	function onfillTalentsValues( _talents ) {
-		if (_talents[::Const.Attributes.MeleeDefense] < 3 && _talents[::Const.Attributes.MeleeDefense] > 0) _talents[::Const.Attributes.MeleeSkill] += 1;
+		if (_talents[::Const.Attributes.MeleeDefense] < 3 && _talents[::Const.Attributes.MeleeDefense] > 0 && _talents[::Const.Attributes.MeleeSkill] < 3) _talents[::Const.Attributes.MeleeSkill] += 1;
 	}
 
 	function onAddEquipment() {
@@ -2462,7 +2462,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	}
 
 	function onfillTalentsValues( _talents ) {
-		if (_talents[::Const.Attributes.MeleeDefense] < 3 && _talents[::Const.Attributes.MeleeDefense] > 0) _talents[::Const.Attributes.MeleeSkill] += 1;
+		if (_talents[::Const.Attributes.MeleeDefense] < 3 && _talents[::Const.Attributes.MeleeDefense] > 0 && _talents[::Const.Attributes.MeleeSkill] < 3) _talents[::Const.Attributes.MeleeSkill] += 1;
 	}
 
 	function onAddEquipment() {
@@ -2516,7 +2516,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	}
 
 	function onfillTalentsValues( _talents ) {
-		if (_talents[::Const.Attributes.MeleeDefense] < 3 && _talents[::Const.Attributes.MeleeDefense] > 0) _talents[::Const.Attributes.MeleeSkill] += 1;
+		if (_talents[::Const.Attributes.MeleeDefense] < 3 && _talents[::Const.Attributes.MeleeDefense] > 0 && _talents[::Const.Attributes.MeleeSkill] < 3) _talents[::Const.Attributes.MeleeSkill] += 1;
 	}
 
 	function onAddEquipment() {
@@ -3024,7 +3024,7 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 	},
 
 	function onfillTalentsValues( _talents ) {
-		if (_talents[::Const.Attributes.MeleeDefense] < 3) _talents[::Const.Attributes.MeleeSkill] += 1;
+		if (_talents[::Const.Attributes.MeleeDefense] < 3 && _talents[::Const.Attributes.MeleeSkill] < 3) _talents[::Const.Attributes.MeleeSkill] += 1;
 	}
 });
 

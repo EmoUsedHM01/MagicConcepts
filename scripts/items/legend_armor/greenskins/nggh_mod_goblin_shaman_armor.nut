@@ -93,7 +93,7 @@ this.nggh_mod_goblin_shaman_armor <- ::inherit("scripts/items/legend_armor/legen
 					id = 12,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_goblin_shaman_armor.Tooltip3, ::Const.Strings.PerkName.LegendMindOverBody)
+					text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_goblin_shaman_armor.Tooltip3, ::Const.Perks.PerkDefObjects[::Const.Perks.PerkDefs.LegendMindOverBody].Name)
 				}
 			]);
 		}

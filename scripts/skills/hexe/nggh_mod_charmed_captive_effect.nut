@@ -169,6 +169,14 @@ this.nggh_mod_charmed_captive_effect <- ::inherit("scripts/skills/skill", {
 
 		if (this.m.Self != null)
 		{
+			local background = this.m.Self.getBackground();
+
+			if (background != null && background.m.IsItemTransferDeferred)
+			{
+				background.m.IsItemTransferDeferred = false;
+				actor.getItems().transferTo(this.m.Self.getItems());
+			}
+
 			this.m.Self.setHitpoints(actor.getHitpoints());
 			
 			local injury = this.getContainer().getAllSkillsOfType(::Const.SkillType.Injury);

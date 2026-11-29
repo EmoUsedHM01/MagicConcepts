@@ -9,6 +9,7 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 		Modifiers = null,
 
 		TempData = null,
+		IsItemTransferDeferred = false,
 		CharmID = null,
 		AttMods = null,
 		Race = 0,
@@ -151,7 +152,7 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 		local data = this.getCharmDataByID(this.m.CharmID);
 		local items = this.getContainer().getActor().getItems();
 		
-		if (this.m.TempData != null && ("Items" in this.m.TempData) && this.m.TempData.Items != null) this.m.TempData.Items.transferTo(items);
+		if (!this.m.IsItemTransferDeferred && this.m.TempData != null && ("Items" in this.m.TempData) && this.m.TempData.Items != null) this.m.TempData.Items.transferTo(items);
 		
 		if (data != null && ("onAddEquipment" in data) && typeof data.onAddEquipment == "function") data.onAddEquipment.call(this);
 	}

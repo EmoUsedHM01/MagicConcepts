@@ -3,6 +3,7 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 		BonusXP = 100,
 		Killer = null
 		LootScript = null,
+		EssenceType = null,
 		ChampionType = null,	
 	},
 	function create()
@@ -39,6 +40,7 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 		
 	    this.m.ChampionType = actor.getType();
 	    this.pickLoot();
+	    this.m.EssenceType = ::Nggh_MagicConcept.Essence.getTypeForChampion(actor);
 	}
 
 	function pickLoot()
@@ -49,8 +51,7 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 		{
 	    case ::Const.EntityType.Ghoul:
 	        this.m.LootScript.extend([
-	        	[2, ["loot/growth_pearls_item"]],
-	        	[1, ["accessory/named/nggh_mod_named_ghoul_trophy_item"]]
+	        	[2, ["loot/growth_pearls_item"]]
 	        ]);
 	        break;
 
@@ -59,7 +60,6 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 	    	{
 		    	this.m.LootScript.extend([
 	    			[1, ["accessory/legend_skin_ghoul_blood_flask_item"]],
-	    			[1, ["accessory/named/nggh_mod_named_ghoul_trophy_item"]],
 	        		[1, ["misc/legend_ancient_scroll_item"]]
 	       		]);
 	    	}
@@ -67,7 +67,6 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 	    	{
 	    		this.m.LootScript.extend([
 	    			[2, ["loot/growth_pearls_item"]],
-	    			[1, ["accessory/named/nggh_mod_named_ghoul_trophy_item"]],
 	        		[1, ["misc/legend_ancient_scroll_item"]]
 	       		]);
 	    	}
@@ -75,36 +74,31 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 
 	    case ::Const.EntityType.Hyena:
 	    	this.m.LootScript.extend([
-	    		[1, ["loot/sabertooth_item"]],
-        		[1, ["legend_armor/armor_upgrades/nggh_mod_named_hyena_fur_legend_upgrade"]]
+	    		[1, ["loot/sabertooth_item"]]
         	]);
 	        break;
 
 	    case ::Const.EntityType.Direwolf:
 	    	this.m.LootScript.extend([
-	    		[1, ["loot/sabertooth_item"]],
-        		[1, ["legend_armor/armor_upgrades/nggh_mod_named_direwolf_pelt_legend_upgrade"]]
+	    		[1, ["loot/sabertooth_item"]]
         	]);
 	        break;
 
 	    case ::Const.EntityType.LegendWhiteDirewolf:
 	    	this.m.LootScript.extend([
-	    		[2, ["loot/sabertooth_item"]],
-	    		[1, ["legend_armor/armor_upgrades/nggh_mod_named_white_wolf_pelt_legend_upgrade"]]
+	    		[2, ["loot/sabertooth_item"]]
         	]);
 	        break;
 
 	    case ::Const.EntityType.Lindwurm:
 			this.m.LootScript.extend([
-				[1, ["tools/acid_flask_item"]],
-    			[1, ["legend_armor/armor_upgrades/nggh_mod_named_lindwurm_scales_legend_upgrade", "shields/named/named_lindwurm_shield"]]
+				[1, ["tools/acid_flask_item"]]
        		]);
 	        break;
 
 	    case ::Const.EntityType.LegendStollwurm:
 	    	this.m.LootScript.extend([
-	    		[1, ["tools/acid_flask_item"]],
-	    		[1, ["legend_armor/armor_upgrades/nggh_mod_named_stollwurm_scales_legend_upgrade", "shields/named/named_lindwurm_shield"]]
+	    		[1, ["tools/acid_flask_item"]]
         	]);
 	        break;
 
@@ -122,8 +116,7 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 	    case ::Const.EntityType.UnholdFrost:
 	   	case ::Const.EntityType.BarbarianUnholdFrost:
 	    	this.m.LootScript.extend([
-	    		[1, ["loot/deformed_valuables_item"]],
-        		[1, ["legend_armor/armor_upgrades/nggh_mod_named_unhold_fur_legend_upgrade"]]
+	    		[1, ["loot/deformed_valuables_item"]]
         	]);
 	        break;
 
@@ -140,29 +133,26 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 	    	this.m.BonusXP += 125;
 	        this.m.LootScript.extend([
 	        	[1, ["loot/legend_bear_fur_item"]],
-	        	[1, ["special/bodily_reward_item", "special/spiritual_reward_item"]],
+	        	[1, ["special/bodily_reward_item", "special/spiritual_reward_item"]]
 	        ]);
 	        break;
 
 	    case ::Const.EntityType.Spider:
 	    	this.m.LootScript.extend([
-	    		[1, ["loot/webbed_valuables_item"]],
-        		[1, ["legend_armor/armor_upgrades/nggh_mod_named_light_padding_replacement_legend_upgrade"]]
+	    		[1, ["loot/webbed_valuables_item"]]
         	]);
 	        break;
 
 	    case ::Const.EntityType.LegendRedbackSpider:
 	    	this.m.LootScript.extend([
-	    		[2, ["loot/webbed_valuables_item"]],
-        		[1, ["weapons/named/nggh_mod_named_redback_dagger"]]
+	    		[2, ["loot/webbed_valuables_item"]]
         	]);
 	        break;
 
 	    case ::Const.EntityType.Alp:
 	    	this.m.BonusXP += 25;
 	        this.m.LootScript.extend([
-	        	[1, ["loot/soul_splinter_item", "misc/petrified_scream_item"]],
-	        	[1, ["accessory/named/nggh_mod_named_alp_trophy_item"]]
+	        	[1, ["loot/soul_splinter_item", "misc/petrified_scream_item"]]
 	        ]);
 	        break;
 
@@ -177,8 +167,7 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 	    case ::Const.EntityType.Schrat:
 	    	this.m.BonusXP += 50;
 	        this.m.LootScript.extend([
-	        	[1, ["misc/heart_of_the_forest_item"]],
-	        	[1, ["shields/named/mod_nggh_named_schrat_shield"]]
+	        	[1, ["misc/heart_of_the_forest_item"]]
 	        ]);
 	        break;
 
@@ -186,8 +175,7 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 	    	this.m.BonusXP += 100;
 	        this.m.LootScript.extend([
 	        	[1, ["misc/heart_of_the_forest_item"]],
-	        	[1, ["misc/legend_ancient_green_wood_item"]],
-	        	[1, ["shields/named/mod_nggh_named_schrat_shield"]]
+	        	[1, ["misc/legend_ancient_green_wood_item"]]
 	        ]);
 	        break;
 
@@ -195,7 +183,6 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 	    	this.m.BonusXP += 400;
 	        this.m.LootScript.extend([
 	        	[2, ["misc/kraken_tentacle_item", "misc/kraken_horn_plate_item"]],
-	        	[1, ["legend_armor/armor_upgrades/nggh_mod_named_horn_plate_legend_upgrade"]],
 	        	[1, ["shields/special/craftable_kraken_shield"]]
 	        ]);
 	        break;
@@ -204,22 +191,20 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 	    	this.m.BonusXP += 900;
 	    	this.m.LootScript.extend([
 	    		[1, ["legend_armor/legendary/legend_ijirok_armor"]],
-	    		[1, ["helmets/legendary/ijirok_helmet"]],
+	    		[1, ["helmets/legendary/ijirok_helmet"]]
 	    	]);
 	        break;
 
 	    case ::Const.EntityType.LegendBasiliskDrone:
 	    case ::Const.EntityType.LegendBasiliskSentry:
 	    	this.m.LootScript.extend([
-	    		[1, ["misc/legend_basilisk_feathers_item", "loot/legend_basilisk_talon_item"]],
-	    		[1, ["accessory/named/nggh_mod_named_basilisk_trophy_item", "legend_armor/armor_upgrades/nggh_mod_named_basilisk_cloak_legend_upgrade"]]
+	    		[1, ["misc/legend_basilisk_feathers_item", "loot/legend_basilisk_talon_item"]]
 	    	]);
 	        break;
 
 	    case ::Const.EntityType.Serpent:
 	    	this.m.LootScript.extend([
-	    		[2, ["loot/rainbow_scale_item"]],
-        		[1, ["legend_armor/armor_upgrades/nggh_mod_named_serpent_skin_legend_upgrade"]]
+	    		[2, ["loot/rainbow_scale_item"]]
         	]);
 	        break;
 
@@ -267,6 +252,15 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 					myTile.IsContainingItems = true;
 					item.m.Tile = myTile;
 				}
+			}
+
+			if (this.m.EssenceType != null)
+			{
+				local essence = ::new("scripts/items/misc/nggh_mod_essence_item");
+				essence.setEssenceType(this.m.EssenceType, actor.getName());
+				myTile.Items.push(essence);
+				myTile.IsContainingItems = true;
+				essence.m.Tile = myTile;
 			}
 		}
 

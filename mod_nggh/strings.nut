@@ -5257,6 +5257,67 @@ Medium armor provides a sweet spot between movement and protection.
 	Name = "{1}\'s Scale",
 };
 
+// scripts\items\misc\nggh_mod_essence_item.nut
+::Nggh_MagicConcept.Strings.nggh_mod_essence_item <- {
+	Name = "{1} Essence",
+	Description = "A vial holding the distilled essence of a mighty {1}. Poured over gear made from such a beast, it awakens the power still lingering within.",
+	Champion = "Drawn from {1}",
+	Usage = "Drag onto gear made from this beast, or an armor or helmet with such a layer, either in the stash or on the selected character. Regular gear becomes named, named gear has its stats rerolled. This item will be consumed in the process.",
+	Generic = "Beast",
+	Beasts = {
+		alps = "Alp",
+		alps_demon = "Demon Alp",
+		basilisks = "Basilisk",
+		basilisks_sentry = "Basilisk Sentry",
+		direwolves = "Direwolf",
+		direwolves_white = "White Direwolf",
+		ghouls = "Nachzehrer",
+		ghouls_skin = "Skin Ghoul",
+		hyenas = "Hyena",
+		hyenas_raging = "Raging Hyena",
+		kraken = "Kraken",
+		lindwurms = "Lindwurm",
+		lindwurms_stoll = "Stollwurm",
+		schrats = "Schrat",
+		schrats_greenwood = "Greenwood Schrat",
+		serpents = "Serpent",
+		spiders = "Webknecht",
+		spiders_redback = "Redback Webknecht",
+		unholds = "Unhold",
+		unholds_rock = "Rock Unhold",
+	},
+};
+
+// scripts\items\accessory\named\nggh_mod_named_demonalp_trophy_item.nut
+::Nggh_MagicConcept.Strings.nggh_mod_named_demonalp_trophy_item <- {
+	Name = "Demon Alp Trophy Necklace",
+	DefaultName = "Demon Alp Trophy",
+	Description = "Fashioned from trophies taken from the most powerful of demon alps, this necklace declares its wearer a veteran of battle against supernatural nocturnal predators, and not easily daunted.",
+	Tooltip1 = "[color=%positive%]+{1}%[/color] Experience Gain",
+	Tooltip2 = "[color=%positive%]+1[/color] Vision",
+	Tooltip3 = "Mitigates [color=%positive%]50%[/color] of night penalties",
+};
+
+// scripts\items\legend_armor\armor_upgrades\nggh_mod_named_kraken_pauldrons_legend_upgrade.nut
+::Nggh_MagicConcept.Strings.nggh_mod_named_kraken_pauldrons_legend_upgrade <- {
+	DefaultName = "Kraken Pauldrons",
+};
+
+// scripts\items\legend_helmets\named\nggh_mod_named_mountain_helmet.nut
+::Nggh_MagicConcept.Strings.nggh_mod_named_mountain_helmet <- {
+	DefaultName = "Mountain Helm",
+};
+
+// scripts\items\legend_helmets\named\nggh_mod_named_demon_alp_helmet.nut
+::Nggh_MagicConcept.Strings.nggh_mod_named_demon_alp_helmet <- {
+	DefaultName = "Demon Alp Helm",
+};
+
+// scripts\items\legend_helmets\named\nggh_mod_named_nach_helm.nut
+::Nggh_MagicConcept.Strings.nggh_mod_named_nach_helm <- {
+	DefaultName = "Skin Ghoul Helmet",
+};
+
 // scripts\skills\special\nggh_mod_cosmetic.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_cosmetic <- {
 	Name = "Cosmetic",

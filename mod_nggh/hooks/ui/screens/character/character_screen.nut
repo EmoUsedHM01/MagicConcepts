@@ -46,6 +46,21 @@
 		}
 	}
 
+	// dropping an essence on a stash item applies it instead of swapping the two
+	q.onSwapInventoryItem = @(__original) function( _data )
+	{
+		local stash = ("State" in ::Tactical && ::Tactical.State != null && ::Tactical.State.isScenarioMode()) ? ::Stash : ::World.Assets.getStash();
+		local source = stash != null && _data[1] != null ? stash.getItemAtIndex(_data[0]) : null;
+
+		if (source != null && source.item != null && ::isKindOf(source.item, "nggh_mod_essence_item") && ::Nggh_MagicConcept.Essence.applyToStashItem(source.item, stash, _data[1]))
+		{
+			stash.removeByIndex(_data[0]);
+			return this.UIDataHelper.convertStashAndEntityToUIData(null, null, false, this.m.InventoryFilter);
+		}
+
+		return __original(_data);
+	}
+
 	q.tactical_onQueryBrothersList = @() function()
 	{
 		local entities = ::Tactical.Entities.getInstancesOfFaction(::Const.Faction.Player);

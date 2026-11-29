@@ -109,6 +109,13 @@ this.nggh_mod_inhuman_player <- ::inherit("scripts/entity/tactical/player", {
 		this.m.IsOnInitiating = true;
 		this.player.onInit();
 		this.m.IsOnInitiating = false;
+		this.removeHumanOnlySkills();
+	}
+
+	function removeHumanOnlySkills()
+	{
+		::Legends.Actives.remove(this, ::Legends.Active.LegendGrapple);
+		::Legends.Actives.remove(this, ::Legends.Active.LegendKick);
 	}
 
 	function onAfterInit()
@@ -337,6 +344,7 @@ this.nggh_mod_inhuman_player <- ::inherit("scripts/entity/tactical/player", {
 	{
 		this.player.onDeserialize(_in);
 		this.m.Variant = _in.readU8();
+		this.removeHumanOnlySkills();
 
 		// update stuffs
 		this.updateVariant();

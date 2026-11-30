@@ -5,6 +5,11 @@
 		"actives.spit_acid",
 		"actives.mind_break",
 		"actives.nggh_basilisk_stomp",
+		"actives.grab_and_smack",
+		"actives.unhold_grapple",
+		"actives.patting",
+		"actives.legend_banshee_scream",
+		"actives.throw_rock",
 		//"actives.death",
 	]);
 

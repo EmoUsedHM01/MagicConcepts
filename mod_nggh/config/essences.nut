@@ -100,10 +100,24 @@ local lindwurmShield = { From = ["shield.craftable_lindwurm"], Script = "shields
 			return found;
 		}
 
-		if (_item == null || !("Upgrades" in _item.m) || typeof _item.m.Upgrades != "array")
+		if (_item == null)
 			return null;
 
-		foreach (slot, layer in _item.m.Upgrades)
+		// "in" misses fields from parent classes, so read it directly
+		local layers = null;
+		try
+		{
+			layers = _item.m.Upgrades;
+		}
+		catch (error)
+		{
+			return null;
+		}
+
+		if (typeof layers != "array")
+			return null;
+
+		foreach (slot, layer in layers)
 		{
 			found = this.getRule(_type, layer);
 			if (found != null)

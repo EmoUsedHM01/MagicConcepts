@@ -3,6 +3,7 @@ this.nggh_mod_spiritual_reward_blueprint <- ::inherit("scripts/crafting/blueprin
 	function create()
 	{
 		this.blueprint.create();
+		this.m.Category <- ::Legends.Profession.LegendAlchemy;
 		this.m.ID = "blueprint.spiritual_reward";
 		this.m.PreviewCraftable = ::new("scripts/items/special/spiritual_reward_item");
 		this.m.Cost = 1000;

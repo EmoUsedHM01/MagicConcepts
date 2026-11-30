@@ -3,6 +3,7 @@ this.nggh_mod_bodily_reward_blueprint <- ::inherit("scripts/crafting/blueprint",
 	function create()
 	{
 		this.blueprint.create();
+		this.m.Category <- ::Legends.Profession.LegendAlchemy;
 		this.m.ID = "blueprint.bodily_reward";
 		this.m.PreviewCraftable = ::new("scripts/items/special/bodily_reward_item");
 		this.m.Cost = 1000;

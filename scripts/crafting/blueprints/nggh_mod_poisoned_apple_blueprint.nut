@@ -3,6 +3,7 @@ this.nggh_mod_poisoned_apple_blueprint <- ::inherit("scripts/crafting/blueprint"
 	function create()
 	{
 		this.blueprint.create();
+		this.m.Category <- ::Legends.Profession.LegendAlchemy;
 		this.m.ID = "blueprint.poisoned_apple";
 		this.m.PreviewCraftable = ::new("scripts/items/misc/poisoned_apple_item");
 		this.m.Cost = 100;

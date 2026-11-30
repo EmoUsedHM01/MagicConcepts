@@ -3,6 +3,7 @@ this.nggh_mod_mysterious_herbs_blueprint <- ::inherit("scripts/crafting/blueprin
 	function create()
 	{
 		this.blueprint.create();
+		this.m.Category <- ::Legends.Profession.LegendHerbcraft;
 		this.m.ID = "blueprint.mysterious_herbs";
 		this.m.PreviewCraftable = ::new("scripts/items/misc/mysterious_herbs_item");
 		this.m.Cost = 100;

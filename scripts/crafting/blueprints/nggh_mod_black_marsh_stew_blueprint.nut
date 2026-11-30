@@ -3,6 +3,7 @@ this.nggh_mod_black_marsh_stew_blueprint <- ::inherit("scripts/crafting/legend_f
 	function create()
 	{
 		this.legend_food_blueprint.create();
+		this.m.Category <- ::Legends.Profession.LegendMealPreparation;
 		this.m.ID = "blueprint.black_marsh_stew";
 		this.m.PreviewCraftable = ::new("scripts/items/supplies/black_marsh_stew_item");
 		this.init([

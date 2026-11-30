@@ -89,7 +89,7 @@
 
 			foreach( entity in pets )
 			{
-				if (entity.isPlayerControlled())
+				if (entity.isPlayerControlled() && ::MSU.isKindOf(entity, "player"))
 				{
 					if (entity.getID() == activeEntity.getID())
 					{

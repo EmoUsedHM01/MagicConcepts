@@ -8,7 +8,7 @@
 		}
 
 		if (_damageHitpoints > 0)
-			m.Slave.applyDamage(_damageHitpoints, getContainer().getActor());
+			m.Slave.applyDamageFrom(_damageHitpoints, getContainer().getActor());
 
 		if (::MSU.isNull(m.Slave) || !m.Slave.isAlive())
 			removeSelf();

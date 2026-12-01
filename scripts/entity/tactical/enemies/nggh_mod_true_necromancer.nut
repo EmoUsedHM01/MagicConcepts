@@ -34,8 +34,8 @@ this.nggh_mod_true_necromancer <- this.inherit("scripts/entity/tactical/human", 
 		{
 			if (!e.isAlliedWith(this))
 			{
-				e.getSkills().add(this.new("scripts/skills/effects/mummy_curse_effect"));
-				e.getSkills().add(this.new("scripts/skills/effects/mummy_curse_effect"));
+				e.getSkills().add(this.new("scripts/skills/effects/legend_curse_of_the_mummy_effect"));
+				e.getSkills().add(this.new("scripts/skills/effects/legend_curse_of_the_mummy_effect"));
 			}
 		}
 

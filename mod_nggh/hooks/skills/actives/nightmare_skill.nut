@@ -48,7 +48,13 @@
 		return skill.softReset();
 	}
 
-	q.getDamage = @() function( _actor, _attackerProperties = null, _defenderProperties = null )
+	q.getDamage = @() function( _actor )
+	{
+		return _actor == null ? null : getDamageInfo(_actor).Result;
+	}
+
+	// Result is the damage dealt, Expected the damage before the target's resolve takes Loss off, Min the least it can deal
+	q.getDamageInfo <- function( _actor, _attackerProperties = null, _defenderProperties = null )
 	{
 		if (_defenderProperties == null)
 			_defenderProperties = _actor.getCurrentProperties();
@@ -92,7 +98,7 @@
 		local target = _tag.TargetTile.getEntity();
 		local properties = this.getContainer().buildPropertiesForUse(this, target);
 		local defenderProperties = target.getSkills().buildPropertiesForDefense(_tag.User, this);
-		local damage = this.getDamage(target, properties, defenderProperties);
+		local damage = this.getDamageInfo(target, properties, defenderProperties);
 		local total_damage = ::Math.rand(::Math.max(5, damage.Result / 2), damage.Result) * properties.DamageTotalMult;
 		local hitInfo = clone ::Const.Tactical.HitInfo;
 		hitInfo.DamageRegular = total_damage;
@@ -136,7 +142,7 @@
 		//local damMod = properties.DamageTotalMult;
 		//local defMod = defenderProperties.DamageReceivedTotalMult * defenderProperties.DamageReceivedDirectMult;
 
-		local expectedDamage = getDamage(_targetEntity, defenderProperties);
+		local expectedDamage = getDamageInfo(_targetEntity, properties, defenderProperties);
 		local bonusDamage = expectedDamage.Expected - m.BaseDamage;
 		local totaldamage = ::Math.max(5, expectedDamage.Result / 2); //::Math.floor((expectedDamage.Result) * damMod * defMod);
 		local totaldamageMax = expectedDamage.Result;//::Math.floor((expectedDamage.Result + bonusDamage) * damMod * defMod);

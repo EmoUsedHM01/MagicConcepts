@@ -59,10 +59,12 @@
 		if (_layerID == "body") {
 			local custom = null;
 
-			if (bro.getFlags().has("serpent"))
+			if (bro.getFlags().has("serpent")) {
 				custom = {Variant = [1, 2, 2, 1]};
-			else
+			}
+			else {
 				custom = {Variant = bro.getVariant()};
+			}
 
 			local result = changeIndexNonHuman(bro.getPossibleSprites(_layerID), temp.getSprite(_layerID), _change, custom);
 
@@ -73,13 +75,15 @@
 			local custom = null;
 			local isNacho = bro.getFlags().has("ghoul") && bro.getSize() >= 2;
 
-			if (bro.getFlags().has("frenzy") && bro.getFlags().get("Type") == ::Const.EntityType.Direwolf)
+			if (bro.getFlags().has("frenzy") && bro.getFlags().get("Type") == ::Const.EntityType.Direwolf) {
 				custom = {
 					isFrenzy = true,
 					Sprite = temp.getSprite("head_frenzy"),
 				};
-			else if (isNacho)
+			}
+			else if (isNacho) {
 				custom = {Variant = [1, 2, 3, 1, 2, 3]};
+			}
 
 			local result = changeIndexNonHuman(bro.getPossibleSprites(_layerID), temp.getSprite(_layerID), _change, custom);
 

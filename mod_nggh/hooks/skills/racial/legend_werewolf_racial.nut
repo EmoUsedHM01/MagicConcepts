@@ -32,14 +32,14 @@
 				id = 10,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_werewolf_racial.Tooltip, getBonus(getContainer().getActor()))
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_werewolf_racial.Tooltip, getBonus())
 			}
 		];
 	}
 
 	q.onUpdate = @() function( _properties )
 	{
-		local additionalDamage = getBonus(getContainer().getActor());
+		local additionalDamage = getBonus();
 
 		if (additionalDamage > 0) {
 			_properties.DamageRegularMin += additionalDamage;
@@ -47,8 +47,9 @@
 		}
 	}
 
-	q.getBonus <- function( _actor )
+	q.getBonus = @() function()
 	{
+		local _actor = getContainer().getActor();
 		local healthPct = _actor.getHitpointsPct();
 
 		if (healthPct >= 1.0) return 0;

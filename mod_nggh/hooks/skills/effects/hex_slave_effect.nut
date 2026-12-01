@@ -1,6 +1,12 @@
 ::Nggh_MagicConcept.HooksMod.hook("scripts/skills/effects/hex_slave_effect", function(q) 
 {
-	q.applyDamage = @() function(_damage , _caster = null)
+	q.applyDamage = @() function( _damage )
+	{
+		applyDamageFrom(_damage, null);
+	}
+
+	// the damage counts as dealt by _caster, or by the hexed actor itself when there is none
+	q.applyDamageFrom <- function( _damage, _caster )
 	{
 		if (m.SoundOnUse.len() != 0)
 			::Sound.play(::MSU.Array.rand(m.SoundOnUse), ::Const.Sound.Volume.RacialEffect * 1.25, getContainer().getActor().getPos());

@@ -31,6 +31,7 @@ this.nggh_mod_alp_shadow_demon <- ::inherit("scripts/entity/tactical/nggh_mod_mi
 		if (_l != null)
 		{
 			this.m.Link = typeof _l == "instance" ? _l : ::WeakTableRef(_l);
+			return;
 		}
 
 		this.m.Link = null;
@@ -42,10 +43,6 @@ this.nggh_mod_alp_shadow_demon <- ::inherit("scripts/entity/tactical/nggh_mod_mi
 		{
 		case 1:
 			this.addNineLivesCount();
-			break;
-
-		case 2:
-			this.m.Skills.add(::new("scripts/skills/effects/blessed_shadow_demon_effect"));
 			break;
 
 		case 3:

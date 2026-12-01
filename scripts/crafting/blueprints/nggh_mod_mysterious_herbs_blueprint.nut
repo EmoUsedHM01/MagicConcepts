@@ -29,9 +29,10 @@ this.nggh_mod_mysterious_herbs_blueprint <- ::inherit("scripts/crafting/blueprin
 		_stash.add(::new("scripts/items/misc/mysterious_herbs_item"));
 	}
 	
+	// only the Hexe origin knows these
 	function isQualified()
 	{
-		return true;
+		return ::Nggh_MagicConcept.isHexeOrigin();
 	}
 
 });

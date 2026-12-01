@@ -28,9 +28,10 @@ this.nggh_mod_poisoned_apple_blueprint <- ::inherit("scripts/crafting/blueprint"
 		_stash.add(::new("scripts/items/misc/poisoned_apple_item"));
 	}
 
+	// only the Hexe origin knows these
 	function isQualified()
 	{
-		return true;
+		return ::Nggh_MagicConcept.isHexeOrigin();
 	}
 
 });

@@ -28,9 +28,10 @@ this.nggh_mod_bodily_reward_blueprint <- ::inherit("scripts/crafting/blueprint",
 		_stash.add(::new("scripts/items/special/bodily_reward_item"));
 	}
 	
+	// only the Hexe origin knows these
 	function isQualified()
 	{
-		return true;
+		return ::Nggh_MagicConcept.isHexeOrigin();
 	}
 
 });

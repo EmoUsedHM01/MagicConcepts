@@ -22,9 +22,10 @@ this.nggh_mod_black_marsh_stew_blueprint <- ::inherit("scripts/crafting/legend_f
 		_stash.add(::new("scripts/items/supplies/black_marsh_stew_item"));
 	}
 	
+	// only the Hexe origin knows these
 	function isQualified()
 	{
-		return true;
+		return ::Nggh_MagicConcept.isHexeOrigin();
 	}
 
 });

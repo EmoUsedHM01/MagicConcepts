@@ -993,8 +993,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 
 });
 
-//GreenskinCatapult = 52,
-
 //Cultist = 53,
 ::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.Cultist, {
 	StatMod = { Hitpoints = [0, 0], Bravery = [0, 0], Stamina = [0, 0], MeleeSkill = [0, 0], RangedSkill = [0, 0], MeleeDefense = [0, 0], RangedDefense = [0, 0], Initiative = [0, 0] },
@@ -3038,8 +3036,6 @@ for (local i = 0; i < ::Const.EntityIcon.len(); ++i)
 
 //BanditOutrider
 		
-//LegendCatapult
-	
 //LegendHorse
 	
 //SkeletonGladiator

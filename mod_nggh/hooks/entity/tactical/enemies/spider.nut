@@ -21,27 +21,9 @@
 		if (!actor.makeMiniboss())
 			return false;
 
-		local b = m.BaseProperties;
-		b.ActionPoints += 1;
-		b.Hitpoints += 40;
-		b.MeleeSkill += 10;
-		b.MeleeDefense += 10;
-		b.RangedDefense += 10;
 		getSkills().add(::new("scripts/skills/perks/perk_nggh_spider_tough_carapace"));
 		getSkills().add(::new("scripts/skills/perks/perk_nggh_spider_venom"));
 		getSkills().add(::new("scripts/skills/perks/perk_nggh_spider_bite"));
-		getSkills().add(::new("scripts/skills/perks/perk_dodge"));
-		getSkills().add(::new("scripts/skills/perks/perk_nimble"));
-
-		if (!::Tactical.State.isScenarioMode()) {
-			if (::World.getTime().Days >= 75)
-				getSkills().add(::new("scripts/skills/perks/perk_legend_push_the_advantage"));
-
-			if (::World.getTime().Days >= 150)
-				getSkills().add(::new("scripts/skills/perks/perk_legend_unburdened"));
-		}
-
-		setHitpointsPct(1.0);
 		return true;
 	}
 	

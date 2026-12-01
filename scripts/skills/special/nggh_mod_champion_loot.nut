@@ -3,7 +3,6 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 		BonusXP = 100,
 		Killer = null
 		LootScript = null,
-		EssenceType = null,
 		ChampionType = null,	
 	},
 	function create()
@@ -40,7 +39,6 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 		
 	    this.m.ChampionType = actor.getType();
 	    this.pickLoot();
-	    this.m.EssenceType = ::Nggh_MagicConcept.Essence.getTypeForChampion(actor);
 	}
 
 	function pickLoot()
@@ -252,15 +250,6 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 					myTile.IsContainingItems = true;
 					item.m.Tile = myTile;
 				}
-			}
-
-			if (this.m.EssenceType != null)
-			{
-				local essence = ::new("scripts/items/misc/nggh_mod_essence_item");
-				essence.setEssenceType(this.m.EssenceType, actor.getName());
-				myTile.Items.push(essence);
-				myTile.IsContainingItems = true;
-				essence.m.Tile = myTile;
 			}
 		}
 

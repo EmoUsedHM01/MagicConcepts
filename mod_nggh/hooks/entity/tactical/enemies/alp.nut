@@ -27,22 +27,10 @@
 		if (!actor.makeMiniboss())
 			return false;
 
-		local b = m.BaseProperties;
-		b.MeleeDefense += 10;
-		b.RangedDefense += 15;
-		b.DamageReceivedRegularMult *= 0.85;
+		m.BaseProperties.DamageReceivedRegularMult *= 0.85;
 		m.Skills.add(::new("scripts/skills/perks/perk_nggh_alp_nightmare_mastery"));
 		m.Skills.add(::new("scripts/skills/perks/perk_nggh_alp_sleep_mastery"));
 		getAIAgent().addBehavior(::new("scripts/ai/tactical/behaviors/ai_darkflight"));
-
-		if (!::Tactical.State.isScenarioMode()) {
-			if (::World.getTime().Days >= 125)
-				this.m.Skills.add(::new("scripts/skills/perks/perk_nimble"));
-
-			if (::World.getTime().Days >= 250)
-				this.m.Skills.add(::new("scripts/skills/perks/perk_fortified_mind"));
-		}
-
 		return true;
 	}
 });

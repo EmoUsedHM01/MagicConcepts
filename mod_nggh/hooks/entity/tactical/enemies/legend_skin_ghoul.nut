@@ -69,12 +69,8 @@
 		if (!actor.makeMiniboss())
 			return false;
 
-		local b = m.BaseProperties;
-		b.MeleeSkill += 5;
-		b.RangedDefense += 5;
 		getSkills().add(::new("scripts/skills/perks/perk_nggh_nacho"));
 		getSkills().add(::new("scripts/skills/perks/perk_nggh_nacho_frenzy"));
-		getSkills().add(::new("scripts/skills/perks/perk_sundering_strikes"));
 		getSkills().add(::new("scripts/skills/actives/charge"));
 		return true;
 	}

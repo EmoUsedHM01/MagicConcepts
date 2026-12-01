@@ -181,6 +181,14 @@
 
 		m.Items.unequip(m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand));
 		m.Items.equip(::new("scripts/items/weapons/named/nggh_mod_named_staff"));
+		local trophy = m.Items.getItemAtSlot(::Const.ItemSlot.Accessory);
+		if (trophy != null)
+		{
+			// the named trophy Legends gives champion hexen makes room for the pet, and still drops
+			m.Items.unequip(trophy);
+			m.OnDeathLootTable.push([100, @() trophy]);
+		}
+
 		m.Items.equip(::new("scripts/items/accessory/wolf_item"));
 		getSkills().add(::new("scripts/skills/perks/perk_nimble"));
 		getSkills().add(::new("scripts/skills/actives/legend_magic_missile_skill"));

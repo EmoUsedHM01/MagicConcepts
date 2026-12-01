@@ -20,25 +20,10 @@
 		if (!actor.makeMiniboss())
 			return false;
 
-		local b = m.BaseProperties;
-		b.ActionPoints += 2;
-		b.MeleeSkill += 10;
-		b.MeleeDefense += 10;
-		b.Bravery += 25;
 		getSkills().add(::new("scripts/skills/perks/perk_nggh_hyena_bite"));
 		getSkills().add(::new("scripts/skills/perks/perk_nggh_wolf_thick_hide"));
 		getSkills().add(::new("scripts/skills/perks/perk_nggh_wolf_enrage"));
-		//getSkills().add(::new("scripts/skills/perks/perk_fearsome"));
 		getSkills().add(::new("scripts/skills/actives/line_breaker"));
-
-		if (!::Tactical.State.isScenarioMode()) {
-			if (::World.getTime().Days >= 75)
-				getSkills().add(::new("scripts/skills/perks/perk_overwhelm"));
-
-			if (::World.getTime().Days >= 100)
-				getSkills().add(::new("scripts/skills/perks/perk_nimble"));
-		}
-
 		return true;
 	}
 });

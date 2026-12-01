@@ -21,19 +21,11 @@
 		if (!actor.makeMiniboss())
 			return false;
 
-		m.BaseProperties.MeleeDefense += 5;
 		getSkills().add(::new("scripts/skills/perks/perk_nggh_spider_tough_carapace"));
 		getSkills().add(::new("scripts/skills/perks/perk_nggh_spider_web"));
-		getSkills().add(::new("scripts/skills/perks/perk_legend_push_the_advantage"));
-		getSkills().add(::new("scripts/skills/perks/perk_fearsome"));	
 
-		if (!getSkills().hasSkill("perk.spider_bite")) {
-			if (::Math.rand(1, 10) <= 5)
-				getSkills().add(::new("scripts/skills/perks/perk_nggh_spider_bite"));
-			else
-				getSkills().add(::new("scripts/skills/perks/perk_dodge"));
-		}
-
+		if (!getSkills().hasSkill("perk.spider_bite") && ::Math.rand(1, 10) <= 5)
+			getSkills().add(::new("scripts/skills/perks/perk_nggh_spider_bite"));
 		return true;
 	}
 	

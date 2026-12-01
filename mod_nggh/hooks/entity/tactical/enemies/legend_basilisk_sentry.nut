@@ -21,17 +21,11 @@
 		if (!actor.makeMiniboss())
 			return false;
 
-		local b = m.BaseProperties;
-		b.MeleeSkill += 10;
-		b.RangedDefense += 10;
-		b.Bravery += 20;
-
 		foreach (perk in ["perk_nggh_basilisk_paralysing_poison", "perk_nggh_basilisk_aim_head", "perk_nggh_basilisk_preening"])
 		{
 			local p = ::new("scripts/skills/perks/" + perk);
 			if (!getSkills().hasSkill(p.getID())) getSkills().add(p);
 		}
-
 		return true;
 	}
 });

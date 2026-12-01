@@ -19,20 +19,11 @@
 		if (!actor.makeMiniboss())
 			return false;
 
-		m.BaseProperties.ActionPoints = 8;
 		getSkills().add(::new("scripts/skills/perks/perk_nggh_lindwurm_body"));
 		getSkills().add(::new("scripts/skills/perks/perk_nggh_lindwurm_acid"));
-		getSkills().add(::new("scripts/skills/perks/perk_legend_bloody_harvest"));
 
-		if (!::MSU.isNull(m.Tail)) {
-			m.Tail.makeMiniboss();
+		if (!::MSU.isNull(m.Tail))
 			m.Tail.getSkills().add(::new("scripts/skills/perks/perk_nggh_lindwurm_body"));
-			m.Tail.getSkills().add(::new("scripts/skills/perks/perk_legend_bloody_harvest"));
-		}
-
-		if (!::Tactical.State.isScenarioMode() && ::World.getTime().Days >= 150)
-			getSkills().add(::new("scripts/skills/perks/perk_colossus"));
-
 		return true;
 	}
 });

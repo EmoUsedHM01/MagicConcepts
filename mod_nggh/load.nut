@@ -1,5 +1,17 @@
 // these files need to be loaded in a specific order
 ::include("mod_nggh/config/config.nut")
+
+// champion beasts and essences come with Legends 19.6, until then Magic Concept carries them.
+// Remove mod_nggh/legends_backport and the files it lists in readme.txt once Magic Concept needs 19.6.
+if (!("Champions" in ::Legends))
+{
+	foreach (file in ["champion_beasts", "items_named_beast", "essences", "blueprints"])
+		::include("mod_nggh/legends_backport/" + file);
+
+	foreach (file in ::IO.enumerateFiles("mod_nggh/legends_backport/hooks"))
+		::include(file);
+}
+
 ::include("mod_nggh/config/champions.nut")
 ::include("mod_nggh/config/essences.nut")
 ::include("mod_nggh/config/projectiles.nut")

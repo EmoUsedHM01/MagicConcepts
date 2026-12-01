@@ -19,8 +19,8 @@
 			if (_tile == null)
 				_tile = getTile();
 
-			local loot = ::new("scripts/items/legend_armor/armor_upgrades/nggh_mod_named_bone_platings_legend_upgrade");
-		    loot.setName(getName());
+			local loot = ::new("scripts/items/legend_armor/named/legend_named_bone_platings_upgrade");
+		    loot.setName(getName() + "\'s ");
 		    loot.m.Tile = _tile;
 		    _tile.Items.push(loot);
 			_tile.IsContainingItems = true;

@@ -633,3 +633,234 @@ if (!("CharmedUtilities" in ::Const))
 	"arms_icon",
 	"status_rooted",
 ];
+
+//Database of default entries (Legends version)
+::Const.CharmedUnits <- {
+	// Default database
+	Data = [],
+
+	// Database for new entries registered by ::nggh_registerCharmedEntries(_array)
+	CustomEntries = [],
+
+	// Database of all background icon directories, used to confirm if a background icon exists or not
+	BackgroundIcons = [],
+
+	// Names of all orientation icons, the portraits of the charmed background icons
+	OrientationIcons = [],
+
+	function getIndex( _index )
+	{
+		if (_index < 0 || _index > this.Data.len() - 1)
+			return null;
+
+		return _index;
+	}
+
+	function getData( _type )
+	{
+		local find = this.getIndex(_type);
+
+		if (find != null)
+			return this.Data[find];
+
+		find = ::nggh_findThisInArray(_type, this.CustomEntries, "Type");
+		return find != null ? this.CustomEntries[find] : null;
+	}
+
+	function getBackgroundIcon( _type )
+	{
+		local find = ::nggh_findThisInArray(_type, this.CustomEntries, "Type");
+
+		if (find != null && this.CustomEntries[find].rawin("Icon"))
+			return this.CustomEntries[find].Icon;
+
+		// the UI puts the orientation icon behind the ring, see ui/mods/nggh_hooks/charmed_background_icon.js
+		if (_type >= 0 && _type < ::Const.EntityIcon.len() && this.OrientationIcons.find(::Const.EntityIcon[_type]) != null)
+			return "nggh_background_charmed.png#" + ::Const.EntityIcon[_type];
+
+		return "nggh_background_charmed.png";
+	}
+
+	function addBasicData( _data , _entity = null )
+	{
+		if (typeof _data != "table" || !("Type" in _data))
+			return _data;
+
+		local isHuman = _entity != null ? _entity.getFlags().has("human") : this.isHuman(_data.Type);
+
+		if (!("Script" in _data))
+			_data.Script <- this.getScript(_data.Type);
+
+		if (!("Background" in _data))
+			_data.Background <- this.getBackground(_data.Type);
+
+		if (!("Requirements" in _data))
+			_data.Requirements <- this.getRequirements(_data.Type, isHuman);
+
+		if (!("IsHuman" in _data))
+			_data.IsHuman <- isHuman;
+
+		return _data;
+	}
+
+	function addAdditionalData( _data , _entity = null )
+	{
+		if (typeof _data != "table" || !("Type" in _data))
+			return _data;
+
+		if (("Entity" in _data) && ::MSU.isNull(_entity))
+			_entity = _data.Entity;
+		else if (!::MSU.isNull(_entity))
+			_data.Entity = _entity;
+
+		if (!("IsMiniboss" in _data))
+			_data.IsMiniboss <- _entity == null ? false : _entity.getSkills().hasSkill("racial.champion");
+
+		if (!("Custom" in _data))
+			_data.Custom <- this.getCustom(_data.Type);
+
+		if (::MSU.isNull(_entity))
+			return _data;
+
+		if (!("Items" in _data))
+			_data.Items <- _entity.getItems();
+
+		if (!("Stats" in _data))
+			_data.Stats <- _entity.getBaseProperties();
+
+		if (!("Appearance" in _data))
+			_data.Appearance <- this.getAppearance(_entity);
+
+		return _data;
+	}
+
+	function isHuman( _type )
+	{
+		return this.getScript(_type) == "player";
+	}
+
+	function isKeyExist( _key, _data )
+	{
+		return _data != null && _data.rawin(_key) && _data[_key] != null;
+	}
+
+	function getDataByKey( _type, _key, _defaultReturnValue = null )
+	{
+		local database = this.getData(_type);
+
+		if (!this.isKeyExist(_key, database))
+			return _defaultReturnValue;
+
+		switch(typeof database[_key])
+		{
+		case "table":
+		case "array":
+			return ::nggh_deepCopy(database[_key]);
+
+		default:
+			return database[_key];
+		}
+	}
+
+	function getScript( _type )
+	{
+		return this.getDataByKey(_type, "Script", "player");
+	}
+
+	function getRequirements( _type , _isFindingHuman = false )
+	{
+		return this.getDataByKey(_type, "Requirements", _isFindingHuman ? [] : null);
+	}
+	
+	function getStatMod( _type )
+	{
+		return this.getDataByKey(_type, "StatMod", { Hitpoints = [-5, -5], Bravery = [-5, -5], Stamina = [-5, -5], MeleeSkill = [-5, -5], RangedSkill = [-5, -5], MeleeDefense = [-5, -5], RangedDefense = [-5, -5], Initiative = [-5, -5] });
+	}
+
+	function getBackground( _type )
+	{
+		return this.isHuman(_type) ? this.getDataByKey(_type, "Background") : null;
+	}
+	
+	function getPerks( _type )
+	{
+		return this.getDataByKey(_type, "Perks", []);
+	}
+
+	function getSkills( _type )
+	{
+		return this.getDataByKey(_type, "Skills", []);
+	}
+
+	function getCustom( _type )
+	{
+		return this.getDataByKey(_type, "Custom", {});
+	}
+	
+	function getDifficulty( _type )
+	{
+		return this.getDataByKey(_type, "Difficulty", 0);
+	}
+	
+	function getPerkTree( _type )
+	{
+		local perkTreeName = this.getDataByKey(_type, "PerkTree");
+		return perkTreeName != null && (perkTreeName in ::Const.PerksCharmedUnit) ? ::nggh_deepCopy(::Const.PerksCharmedUnit[perkTreeName]) : null;
+	}
+
+	function getNames( _type )
+	{
+		local key = this.getDataByKey(_type, "Names");
+		return key != null && (key in ::Const.Strings) ? ::nggh_deepCopy(::Const.Strings[key]) : null;
+	}
+
+	function getEntityType( _type )
+	{
+		foreach (k, value in ::Const.EntityType)
+		{
+			if (typeof value == "integer" && value == _type)
+				return k;
+		}
+
+		return "NULL";
+	}
+	
+	function getAppearance( _entity )
+	{
+		local ret = [];
+		::logInfo(format(::Nggh_MagicConcept.Strings.charmed_units.Text1, _entity.ClassName, this.getEntityType(_entity.getType()), ::Const.Strings.EntityName[_entity.getType()]));
+		::logInfo("Processing sprites need to be copied...");
+		foreach (id in ::Const.CharmedUtilities.SpritesToClone)
+		{
+		    if (!_entity.hasSprite(id))
+		    	continue;
+
+		    ret.push(id);
+		    ::logInfo("Sprite " + ret.len() + ": " + id);
+		}
+
+		return ret;
+	}
+	
+	function addDefaultEntry( _index, _data )
+	{
+		if (_index >= this.Data.len()) {
+			_data.Type <- _index;
+			this.CustomEntries.push(_data);
+			return;
+		}
+
+		this.Data[_index] = _data;
+	}
+
+};
+
+::isThisBackgroundIconExist <- function( _directory )
+{
+	local find = _directory.find("backgrounds/");
+
+	if (find != null)
+		_directory = _directory.slice(find, 12);
+
+	return ::Const.CharmedUnits.BackgroundIcons.find(_directory) != null;
+};

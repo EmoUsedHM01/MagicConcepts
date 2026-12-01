@@ -124,10 +124,9 @@
 		}];
 	}
 
-	q.isPlayerControlled = @() function()
+	q.isPlayerControlled = @(__original) function()
 	{
-		local f = getFaction();
-		return m.IsControlledByPlayer && (f == ::Const.Faction.Player || f == ::Const.Faction.PlayerAnimals);
+		return __original() || (m.IsControlledByPlayer && getFaction() == ::Const.Faction.PlayerAnimals);
 	}
 
 	q.retreat = @(__original) function()

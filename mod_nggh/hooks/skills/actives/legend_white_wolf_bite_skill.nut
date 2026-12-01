@@ -11,24 +11,9 @@
 		m.IconDisabled = "skills/active_71_bw.png";
 	}
 
-	q.setRestrained = @() function( _f )
-	{
-		m.IsRestrained = _f;
-	}
-
 	q.isIgnoredAsAOO <- function()
 	{
 		return !m.IsRestrained ? m.IsIgnoredAsAOO : !getContainer().getActor().isArmedWithRangedWeapon();
-	}
-
-	q.isUsable = @() function()
-	{
-		return skill.isUsable() && !m.IsSpent;
-	}
-
-	q.onTurnStart = @() function()
-	{
-		m.IsSpent = false;
 	}
 
 	q.isHidden <- function()

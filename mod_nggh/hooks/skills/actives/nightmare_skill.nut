@@ -88,11 +88,6 @@
 		return getContainer().getActor().isPlayerControlled() ?  skill.isUsable() : __original();
 	}
 
-	q.onVerifyTarget = @() function( _originTile, _targetTile )
-	{
-		return skill.onVerifyTarget(_originTile, _targetTile) && _targetTile.getEntity().getSkills().hasSkill("effects.sleeping");
-	}
-
 	q.onDelayedEffect = @() function( _tag )
 	{
 		local target = _tag.TargetTile.getEntity();

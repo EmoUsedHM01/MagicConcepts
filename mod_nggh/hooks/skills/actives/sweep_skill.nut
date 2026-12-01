@@ -9,9 +9,9 @@
 		m.Overlay = "active_112";
 	}
 
-	q.getTooltip = @() function()
+	q.getTooltip = @(__original) function()
 	{
-		local ret = this.getDefaultTooltip();
+		local ret = __original();
 		ret.extend([
 			{
 				id = 6,

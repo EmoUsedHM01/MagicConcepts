@@ -1,7 +1,7 @@
 ::Nggh_MagicConcept <- {
 	ID = "mod_nggh_magic_concept",
 	Name = "NgGH\'s Magic Concept",
-	Version = "3.1.0",
+	Version = "3.1.1",
 	ForceWhipPerk = false,
 	Class = {},
 };
@@ -17,7 +17,7 @@
 	::Nggh_MagicConcept.Mod <- ::MSU.Class.Mod(::Nggh_MagicConcept.ID, ::Nggh_MagicConcept.Version, ::Nggh_MagicConcept.Name);
 
 	// add GitHub mod source
-	::Nggh_MagicConcept.Mod.Registry.addModSource(::MSU.System.Registry.ModSourceDomain.GitHub, "https://github.com/NgGH707/NgGH-Magic-Origins-Mod");
+	::Nggh_MagicConcept.Mod.Registry.addModSource(::MSU.System.Registry.ModSourceDomain.GitHub, "https://github.com/EmoUsedHM01/MagicConcepts");
 	::Nggh_MagicConcept.Mod.Registry.setUpdateSource(::MSU.System.Registry.ModSourceDomain.GitHub);
 
 	// add NexusMods mod source (for an easy link)

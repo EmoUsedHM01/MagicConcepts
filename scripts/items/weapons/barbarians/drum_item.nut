@@ -3,7 +3,7 @@ this.drum_item <- this.inherit("scripts/items/weapons/weapon", {
 	function create()
 	{
 		this.weapon.create();
-		this.m.ID = "weapon.legend_drum";
+		this.m.ID = "weapon.barbarian_drum";
 		this.m.Name = ::Nggh_MagicConcept.Strings.drum_item.Name;
 		this.m.Description = ::Nggh_MagicConcept.Strings.drum_item.Description;
 		this.m.IconLarge = "accessory/nggh_wildmen_10.png";
@@ -12,7 +12,7 @@ this.drum_item <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.WeaponType = this.Const.Items.WeaponType.Musical | this.Const.Items.WeaponType.Mace;
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
 		this.m.BlockedSlotType = this.Const.ItemSlot.Offhand;
-		this.m.ItemType = this.Const.Items.ItemType.Weapon | this.Const.Items.ItemType.MeleeWeapon | this.Const.Items.ItemType.TwoHanded;
+		this.m.ItemType = this.Const.Items.ItemType.Weapon | this.Const.Items.ItemType.RangedWeapon | this.Const.Items.ItemType.TwoHanded | this.Const.Items.ItemType.Misc; // as in vanilla, the AI swaps it for a melee weapon in the bag otherwise
 		this.m.IsDoubleGrippable = false;
 		this.m.IsDroppedAsLoot = false;
 		this.m.AddGenericSkill = true;

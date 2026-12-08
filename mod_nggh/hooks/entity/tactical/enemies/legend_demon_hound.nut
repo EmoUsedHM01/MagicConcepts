@@ -1,16 +1,5 @@
 ::Nggh_MagicConcept.HooksMod.hook("scripts/entity/tactical/enemies/legend_demon_hound", function ( q )
 {
-	q.onFactionChanged = @() function()
-	{
-		actor.onFactionChanged();
-		local flip = isAlliedWithPlayer();
-		getSprite("body").setHorizontalFlipping(flip);
-		getSprite("head").setHorizontalFlipping(flip);
-		getSprite("injury").setHorizontalFlipping(flip);
-		getSprite("blur_1").setHorizontalFlipping(flip);
-		getSprite("blur_2").setHorizontalFlipping(flip);
-	}
-
 	q.onDeath = @(__original) function( _killer, _skill, _tile, _fatalityType )
 	{
 		__original(_killer, _skill, _tile, _fatalityType);

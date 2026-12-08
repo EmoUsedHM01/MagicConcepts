@@ -380,7 +380,7 @@ this.nggh_mod_player_orc <- ::inherit("scripts/entity/tactical/nggh_mod_player_g
 		this.getSprite("armor").setHorizontalFlipping(this.m.IsWearingOrcArmor ? flip : !flip);
 		this.getSprite("armor_layer_chain").setHorizontalFlipping(!flip);
 		this.getSprite("armor_layer_plate").setHorizontalFlipping(!flip);
-		this.getSprite("armor_layer_tabbard").setHorizontalFlipping(!flip);
+		this.getSprite("armor_layer_tabard").setHorizontalFlipping(!flip);
 		this.getSprite("armor_layer_cloak").setHorizontalFlipping(!flip);
 		this.getSprite("armor_upgrade_back").setHorizontalFlipping(!flip);
 		this.getSprite("armor_upgrade_front").setHorizontalFlipping(!flip);

@@ -108,7 +108,9 @@
 
 				if (m.IsPlayer && ::Math.rand(1, 100) > m.ChanceToSpawn + bonus) return;
 
-				local sapling = ::Tactical.spawnEntity("scripts/entity/tactical/" + m.Script, ::MSU.Array.rand(candidates).Coords);
+				// Legends gives greenwood saplings this racial too, those grow plain saplings instead of more of themselves
+				local script = !m.IsPlayer && !m.SpawnSchratling ? "enemies/schrat_small" : m.Script;
+				local sapling = ::Tactical.spawnEntity("scripts/entity/tactical/" + script, ::MSU.Array.rand(candidates).Coords);
 				sapling.setFaction(m.IsPlayer ? ::Const.Faction.PlayerAnimals : actor.getFaction());
 
 				if (m.IsPlayer && perk) {

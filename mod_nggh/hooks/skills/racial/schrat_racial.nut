@@ -92,6 +92,10 @@
 
 	q.onDamageReceived = @() function( _attacker, _damageHitpoints, _damageArmor )
 	{
+		// Legends gives saplings this racial too, with the spawning turned off
+		if (!m.SpawnSchratling)
+			return;
+
 		local actor = getContainer().getActor();
 
 		if (_damageHitpoints >= actor.getHitpointsMax() * m.HPThresholdToProc) {

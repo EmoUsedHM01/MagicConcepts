@@ -154,6 +154,12 @@
 				screen.Text = ::Nggh_MagicConcept.Strings.hunting_hexen_contract.Text10;
 				screen.start <- function()
 				{
+					foreach (option in this.Options)
+					{
+						if (option.Text == ::Nggh_MagicConcept.Strings.hunting_hexen_contract.Text1)
+							return;
+					}
+
 					if (::World.getPlayerRoster().getSize() < ::World.Assets.getBrothersMax())
 					{
 						this.Options.push({

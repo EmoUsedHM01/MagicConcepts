@@ -31,29 +31,23 @@
 					local r = ::Math.rand(1, 100);
 					local hexeCount = this.countHexe();
 
-					if (::World.Assets.getOrigin().getID() == "scenario.hexe")
+					local isHexeOrigin = ::World.Assets.getOrigin().getID() == "scenario.hexe";
+					local hireMult = isHexeOrigin ? 3 : 1;
+					local variants = ["IsSpiderQueen", "IsEnchantedVillager", "IsSinisterDeal", null];
+
+					if (!isHexeOrigin)
+						variants.push("IsCurse");
+
+					if (hexeCount < ::Nggh_MagicConcept.Mod.ModSettings.getSetting("hired_hexe_num_max").getValue() * hireMult && r <= ::Nggh_MagicConcept.ChanceToHireHexe * hireMult * 2)
 					{
-						if (hexeCount < ::Nggh_MagicConcept.Mod.ModSettings.getSetting("hired_hexe_num_max").getValue() * 3 && r <= ::Nggh_MagicConcept.ChanceToHireHexe * 3 * 2)
-							this.Flags.set("IsHiringHexe", true);
-						else if (r <= 20)
-							this.Flags.set("IsSpiderQueen", true);
-						else if (r <= 37)
-							this.Flags.set("IsEnchantedVillager", true);
-						else if (r <= 60)
-							this.Flags.set("IsSinisterDeal", true);
+						this.Flags.set("IsHiringHexe", true);
 					}
 					else
 					{
-						if (hexeCount < ::Nggh_MagicConcept.Mod.ModSettings.getSetting("hired_hexe_num_max").getValue() && r <= ::Nggh_MagicConcept.ChanceToHireHexe * 2)
-							this.Flags.set("IsHiringHexe", true);
-						else if (r <= 20)
-							this.Flags.set("IsSpiderQueen", true);
-						else if (r <= 20)
-							this.Flags.set("IsCurse", true);
-						else if (r <= 35)
-							this.Flags.set("IsEnchantedVillager", true);
-						else if (r <= 50)
-							this.Flags.set("IsSinisterDeal", true);
+						local variant = ::MSU.Array.rand(variants);
+
+						if (variant != null)
+							this.Flags.set(variant, true);
 					}
 
 					this.Flags.set("StartTime", ::Time.getVirtualTimeF());
@@ -157,6 +151,12 @@
 				screen.Text = ::Nggh_MagicConcept.Strings.legend_hunting_coven_leader_contract.Text10;
 				screen.start <- function()
 				{
+					foreach (option in this.Options)
+					{
+						if (option.Text == ::Nggh_MagicConcept.Strings.legend_hunting_coven_leader_contract.Text1)
+							return;
+					}
+
 					if (::World.getPlayerRoster().getSize() < ::World.Assets.getBrothersMax())
 					{
 						this.Options.push({

@@ -75,13 +75,13 @@ this.nggh_mod_named_staff <- ::inherit("scripts/items/weapons/named/named_weapon
 	{
 		this.named_weapon.onEquip();
 		local skill = ::new("scripts/skills/actives/bash");
-		//skill.m.IsStaffBash = true;
+		skill.m.IsStaffBash = true;
 		skill.m.Icon = "skills/staff_bash_vala.png";
 		skill.m.IconDisabled = "skills/staff_bash_vala_bw.png";
 		this.addSkill(skill);
 
 		skill = ::new("scripts/skills/actives/knock_out");
-		//skill.m.IsStaffKnockOut = true;
+		skill.m.IsStaffKnockOut = true;
 		skill.m.Icon = "skills/staff_knock_out_vala.png";
 		skill.m.IconDisabled = "skills/staff_knock_out_vala_bw.png";
 		this.addSkill(skill);

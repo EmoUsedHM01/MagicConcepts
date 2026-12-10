@@ -2703,6 +2703,8 @@ Medium armor provides a sweet spot between movement and protection.
 	Text40 = "The percentage of the original stats used as the lower limit when randomizing. [color={1}]Integers only. Words or symbols are not allowed.[/color]",
 	Text41 = "Default Upper Limit (%)",
 	Text42 = "The percentage of the original stats used as the upper limit when randomizing. [color={1}]Integers only. Words or symbols are not allowed.[/color]",
+	Text43 = "Hires Aren't Simps",
+	Text44 = "If checked, only units you charm become simps in the Hexe origin. Characters hired in towns or gained from events join as regular company members, without the Simp status effect or perk group. Only affects characters who join after the setting is changed.",
 };
 
 // scripts\entity\tactical\enemies\nggh_mod_true_necromancer.nut

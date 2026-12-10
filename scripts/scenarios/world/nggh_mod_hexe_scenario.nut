@@ -170,6 +170,9 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 			return;
 		}
 
+		if (::Nggh_MagicConcept.Mod.ModSettings.getSetting("hires_not_simps").getValue() && !::MSU.isKindOf(_bro.getBackground(), "nggh_mod_charmed_background"))
+			return;
+
 		if (!_bro.getSkills().hasSkill("effects.simp") && [
 			"background.hexe",
 			"background.hexe_commander",

@@ -102,6 +102,11 @@
 	canBetray.setPersistence(true);
 
 	//- option
+	local hiresNotSimps = page.addBooleanSetting("hires_not_simps", false, ::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text43);
+	hiresNotSimps.setDescription(::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text44);
+	hiresNotSimps.setPersistence(true);
+
+	//- option
 	local kraken = page.addBooleanSetting("kraken_vs_kraken", false, ::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text11);
 	kraken.setDescription(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_modsettings.Text12, ::Const.UI.Color.NegativeValue));
 	kraken.setPersistence(true);

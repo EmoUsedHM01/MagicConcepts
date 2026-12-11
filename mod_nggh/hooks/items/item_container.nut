@@ -44,7 +44,10 @@
 		if (_item == null || _item == -1)
 			return false;
 
-		if (::MSU.isNull(getActor()) || !getActor().isAbleToUnequip(_item))
+		if (::MSU.isNull(getActor()))
+			return __original(_item);
+
+		if (!getActor().isAbleToUnequip(_item))
 			return false;
 
 		local ret = __original(_item);

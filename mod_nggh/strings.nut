@@ -2554,10 +2554,9 @@ Medium armor provides a sweet spot between movement and protection.
 	Name = "Redback Venom",
 	Description = "An even more dangerous giant spider. Its venom is the deadliest of all and can cause paralysis.",
 	Tooltip1 = "Has an extremely potent venom",
-	Tooltip2 = "Has a [color=%positive%]{1}%[/color] chance to [color=%status%]Stun[/color] on a hit",
+	Tooltip2 = "Its venom takes hold over the following turns, leaving the target [color=%status%]Baffled[/color], then [color=%status%]Dazed[/color] and finally [color=%status%]Stunned[/color]",
 	Tooltip3 = "Deals [color=%positive%]100%[/color] more armor-ignoring damage against [color=%status%]Rooted[/color] targets, or [color=%positive%]50%[/color] more against [color=%status%]Stunned[/color] targets",
 	Log1 = "{1} is poisoned",
-	Log2 = "{1} is stunned",
 };
 
 // mod_nggh\hooks\skills\racial\legend_rock_unhold_racial.nut

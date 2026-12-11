@@ -1,12 +1,6 @@
 ::Nggh_MagicConcept.HooksMod.hook("scripts/skills/racial/legend_redback_spider_racial", function(q) 
 {
-	//obj.m.StunChance <- 100;
 	q.m.IsPlayer <- false;
-
-	q.getStunChance <- function()
-	{
-		return !m.IsPlayer || !::Nggh_MagicConcept.Mod.ModSettings.getSetting("balance_mode").getValue() ? 100 : 50;
-	}
 
 	q.create = @(__original) function()
 	{
@@ -15,7 +9,6 @@
 		m.Description = ::Nggh_MagicConcept.Strings.legend_redback_spider_racial.Description;
 		m.Icon = "skills/status_effect_54.png";
 		m.IconMini = "status_effect_54_mini";
-		//m.StunChance = !::Nggh_MagicConcept.Mod.ModSettings.getSetting("balance_mode").getValue() ? 100 : 50;
 		m.Type = ::Const.SkillType.Racial | ::Const.SkillType.StatusEffect;
 		m.Order = ::Const.SkillOrder.First + 1;
 		m.IsActive = false;
@@ -51,7 +44,7 @@
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_redback_spider_racial.Tooltip2, getStunChance())
+				text = ::Nggh_MagicConcept.Strings.legend_redback_spider_racial.Tooltip2
 			},
 			{
 				id = 9,
@@ -83,13 +76,6 @@
 		
 		local properties = getContainer().getActor().getCurrentProperties();
 		
-		if (!_targetEntity.getSkills().hasSkill("effects.stunned") && !_targetEntity.getCurrentProperties().IsImmuneToStun && ::Math.rand(1, 100) <= getStunChance()) {
-			_targetEntity.getSkills().add(::new("scripts/skills/effects/stunned_effect"));
-
-			if (!_targetEntity.isHiddenToPlayer())
-				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.legend_redback_spider_racial.Log2, ::Const.UI.getColorizedEntityName(_targetEntity)));
-		}
-
 		local poison = _targetEntity.getSkills().getSkillByID("effects.legend_redback_spider_poison");
 
 		if (poison == null) {

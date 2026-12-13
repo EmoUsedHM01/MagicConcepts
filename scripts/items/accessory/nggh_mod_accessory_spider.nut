@@ -88,6 +88,7 @@ this.nggh_mod_accessory_spider <- ::inherit("scripts/items/item", {
 
 	function create()
 	{
+		this.item.create();
 		this.m.SlotType = ::Const.ItemSlot.Accessory;
 		this.m.ItemType = ::Const.Items.ItemType.Accessory;
 		this.m.ID = "accessory.temp_spider";

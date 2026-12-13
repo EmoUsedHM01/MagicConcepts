@@ -195,15 +195,13 @@
 
 		local rune = ::new("scripts/skills/rune_sigils/nggh_mod_RSH_shielding");
 		rune.m.IsForceEnabled = true;
-		rune.m.HitpointsThreshold = 100;
-		getSkills().add(rune);
-		rune.m.Hitpoints = 100;
-		rune.m.HitpointsMax = 150;
+		rune.m.HitsMax = 2;
 
 		if("Assets" in ::World && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Legendary) {
-			rune.m.Hitpoints = 150;
-			rune.m.HitpointsMax = 250;
+			rune.m.HitsMax = 3;
 		}
+
+		getSkills().add(rune);
 
 		local AI = getAIAgent();
 		AI.addBehavior(::new("scripts/ai/tactical/behaviors/ai_attack_bow"));

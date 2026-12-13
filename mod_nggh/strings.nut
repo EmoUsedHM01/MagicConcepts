@@ -1912,9 +1912,9 @@ Medium armor provides a sweet spot between movement and protection.
 	ShortTooltip4 = "This item has the power of the rune sigil of Night Vision:\nNot affected by [color=%status%]Nighttime[/color] penalties.",
 	RuneTooltip4 = "This item has the power of the rune sigil of Night Vision:\nNot affected by [color=%status%]Nighttime[/color] penalties.",
 	Name13 = "Helmet Rune Sigil: Shielding",
-	Tooltip5 = "This item has the power of the rune sigil of Shielding:\nGrants a [color=%status%]Protective Barrier[/color] that repels physical attacks.",
-	ShortTooltip5 = "This item has the power of the rune sigil of Shielding:\nGrants a [color=%status%]Protective Barrier[/color] that repels physical attacks.",
-	RuneTooltip5 = "This item has the power of the rune sigil of Shielding:\nGrants a [color=%status%]Protective Barrier[/color] that repels physical attacks.",
+	Tooltip5 = "This item has the power of the rune sigil of Shielding:\nGrants a [color=%status%]Protective Barrier[/color] that completely absorbs the first [color=%positive%]%bonus1%[/color] hit(s) each battle.",
+	ShortTooltip5 = "This item has the power of the rune sigil of Shielding:\nGrants a [color=%status%]Protective Barrier[/color] that completely absorbs the first [color=%positive%]%bonus1%[/color] hit(s) each battle.",
+	RuneTooltip5 = "This item has the power of the rune sigil of Shielding:\nGrants a [color=%status%]Protective Barrier[/color] that completely absorbs the first [color=%positive%]%min1%[/color] to [color=%positive%]%max1%[/color] hit(s) each battle.",
 	Name14 = "Armor Rune Sigil: Repulsion",
 	Description3 = "An inscribed rock that can be attached to a character\'s armor.",
 	Tooltip6 = "This item has the power of the rune sigil of Repulsion:\nAttackers that damage your armor have a [color=%positive%]50%[/color] chance to be knocked back.\nImmune to knockback and grab.",
@@ -3421,7 +3421,6 @@ Medium armor provides a sweet spot between movement and protection.
 	Name = "Helmet Rune Sigil: Shielding",
 	Description = "An inscribed rock that can be attached to a character\'s helmet.",
 	ArmorDescription = "Includes an inscribed rock that surrounds you with an invisible protective barrier.",
-	Tooltip = "This item has the power of the rune sigil of Shielding:\nGrants a [color=%status%]Protective Barrier[/color] that repels physical attacks.",
 };
 
 // scripts\items\legend_helmets\vanity\nggh_mod_ancient_lich_headpiece.nut
@@ -4715,10 +4714,9 @@ Medium armor provides a sweet spot between movement and protection.
 // scripts\skills\rune_sigils\nggh_mod_RSH_shielding.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_RSH_shielding <- {
 	Description = "An invisible magical barrier that can protect you from most physical attacks.",
-	Tooltip = "The barrier needs [color=%positive%]{1}[/color] turn(s) to start repairing itself",
-	Log1 = "{1} absorbs [b]{2}[/b] damage",
 	Log2 = "{1} is broken",
-	Log3 = "{1} restores {2} points",
+	Log4 = "{1} absorbs the hit, {2} hit(s) left",
+	Tooltip2 = "Completely absorbs the next [color=%positive%]{1}[/color] hit(s)",
 };
 
 // scripts\skills\rune_sigils\nggh_mod_RSS_brimstone.nut

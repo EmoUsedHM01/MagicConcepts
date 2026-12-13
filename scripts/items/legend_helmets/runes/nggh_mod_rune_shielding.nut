@@ -22,28 +22,6 @@ this.nggh_mod_rune_shielding <- ::inherit("scripts/items/legend_helmets/legend_h
 	{
 	}
 
-	function getTooltip()
-	{
-		local result = this.legend_helmet_upgrade.getTooltip();
-		result.push({
-			id = 7,
-			type = "text",
-			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.Strings.nggh_mod_rune_shielding.Tooltip
-		});
-		return result;
-	}
-
-	function onArmorTooltip( _result )
-	{
-		_result.push({
-			id = 7,
-			type = "text",
-			icon = "ui/icons/special.png",
-			text = ::Nggh_MagicConcept.Strings.nggh_mod_rune_shielding.Tooltip
-		});
-	}
-
 	function onEquip()
 	{
 		this.legend_helmet_upgrade.onEquip();

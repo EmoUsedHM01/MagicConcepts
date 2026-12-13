@@ -133,13 +133,6 @@ table.loot_table = [
 	"special/trade_jug_02_item",
 	"special/fountain_of_youth_item",
 ];
-table.loot_table.extend(tools.enumerateScripts("misc/anatomist/", [
-	//"anatomist_potion_item",
-	"research_notes_beasts_item",
-	"research_notes_greenskins_item",
-	"research_notes_legendary_item",
-	"research_notes_undead_item",
-]));
 table.lucky_pool.push([2, table.loot_table]);
 
 

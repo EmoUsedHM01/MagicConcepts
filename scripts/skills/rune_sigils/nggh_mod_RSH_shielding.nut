@@ -1,44 +1,16 @@
 nggh_mod_RSH_shielding <- ::inherit("scripts/skills/skill", {
 	m = {
-		Hitpoints = 25,
-		HitpointsMax = 75,
-		HitpointsThreshold = 25,
-		IsActivated = true,
-		IsRegenerate = false,
-		Cooldown = 2,
+		Hits = 0,
+		HitsMax = 1,
 		IsForceEnabled = false
 	},
-	
-	function getCooldown()
+
+	function getHitsMax()
 	{
-		return m.Cooldown;
-	}
-	
-	function getHitpoints()
-	{
-		return m.Hitpoints;
+		local item = this.getItem();
+		return item != null ? ::Math.max(1, item.getRuneBonus1()) : m.HitsMax;
 	}
 
-	function getHitpointsMax()
-	{
-		return m.HitpointsMax;
-	}
-
-	function getHitpointsPct()
-	{
-		return ::Math.minf(1.0, this.getHitpoints() / ::Math.maxf(1.0, this.getHitpointsMax()));
-	}
-
-	function setHitpoints( _h )
-	{
-		m.Hitpoints = ::Math.min(::Math.round(_h), this.getHitpointsMax());
-	}
-
-	function setHitpointsPct( _h )
-	{
-		m.Hitpoints = ::Math.round(this.getHitpointsMax() * _h);
-	}
-	
 	function create()
 	{
 		::Legends.Effects.onCreate(this, ::Legends.Effect.NgGHRshShielding);
@@ -54,7 +26,7 @@ nggh_mod_RSH_shielding <- ::inherit("scripts/skills/skill", {
 
 	function getTooltip()
 	{
-		local ret = [
+		return [
 			{
 				id = 1,
 				type = "title",
@@ -69,24 +41,18 @@ nggh_mod_RSH_shielding <- ::inherit("scripts/skills/skill", {
 				id = 7,
 				type = "progressbar",
 				icon = "ui/icons/sturdiness.png",
-				value = this.getHitpoints(),
-				valueMax = this.getHitpointsMax(),
-				text = "" + this.getHitpoints() + " / " + this.getHitpointsMax() + "",
+				value = m.Hits,
+				valueMax = this.getHitsMax(),
+				text = "" + m.Hits + " / " + this.getHitsMax() + "",
 				style = "armor-body-slim"
+			},
+			{
+				id = 10,
+				type = "text",
+				icon = "ui/icons/special.png",
+				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_RSH_shielding.Tooltip2, m.Hits)
 			}
 		];
-		
-		if (m.IsRegenerate)
-		{
-			ret.push({
-				id = 5,
-				type = "text",
-				icon = "ui/tooltips/warning.png",
-				text = ::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_RSH_shielding.Tooltip, m.Cooldown)
-			});
-		}
-		
-		return ret;
 	}
 
 	function isHidden()
@@ -99,7 +65,7 @@ nggh_mod_RSH_shielding <- ::inherit("scripts/skills/skill", {
 
 	function isActivated()
 	{
-		return !this.isHidden() && this.getHitpoints() > 0;
+		return !this.isHidden() && m.Hits > 0;
 	}
 	
 	function onAfterUpdate( _properties )
@@ -116,70 +82,20 @@ nggh_mod_RSH_shielding <- ::inherit("scripts/skills/skill", {
 	function onBeforeDamageReceived( _attacker, _skill, _hitInfo, _properties )
 	{
 		if (!this.isActivated() || (_hitInfo.DamageRegular == 0 && _hitInfo.DamageArmor == 0))
-		{
-			if (m.IsRegenerate) m.Cooldown = 3;
 			return;
-		}
-		
-		local damage = ::Math.max(1, _hitInfo.DamageRegular);
-		local shieldBreak = false;
 
-		local overflow = damage - this.getHitpoints();
 		this.spawnIcon("status_effect_322a", this.getContainer().getActor().getTile());
 		this.spawnEffect();
-			
-		if (overflow <= 0) {
-			_properties.DamageReceivedTotalMult = 0.0;
-			_hitInfo.DamageRegular = 0;
-			_hitInfo.DamageArmor = 0;
-			_hitInfo.DamageFatigue = 0;
-			_hitInfo.DamageDirect = 0.0;
-			this.setHitpoints(-overflow);
-			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_RSH_shielding.Log1, this.getName(), damage));
-		}
-		else {
-			_hitInfo.DamageRegular = ::Math.max(1, overflow);
-			_hitInfo.DamageArmor = _hitInfo.DamageRegular;
+		_properties.DamageReceivedTotalMult = 0.0;
+		_hitInfo.DamageRegular = 0;
+		_hitInfo.DamageArmor = 0;
+		_hitInfo.DamageFatigue = 0;
+		_hitInfo.DamageDirect = 0.0;
+		--m.Hits;
+		::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_RSH_shielding.Log4, this.getName(), m.Hits));
 
-			if (this.getHitpoints() > 0)
-				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_RSH_shielding.Log1, this.getName(), this.getHitpoints()));
-
-			shieldBreak = true;
-		}
-
-		if (this.getHitpoints() <= 0 || shieldBreak)
-			this.onShieldBreak();
-	}
-
-	function onShieldBreak()
-	{
-		this.setHitpoints(0);
-		m.IsRegenerate = true;
-		m.Cooldown = 3;
-		::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_RSH_shielding.Log2, this.getName()));
-	}
-	
-	function onTurnEnd()
-	{
-		local actor = this.getContainer().getActor();
-		local HitpointsMissing = this.getHitpointsMax() - this.getHitpoints();
-		local HitPointsAdded = m.IsRegenerate ? ::Math.min(HitpointsMissing, 25) : ::Math.min(HitpointsMissing, 10);
-
-		if (HitPointsAdded <= 0)
-			return;
-		
-		if (--m.Cooldown <= 0) {
-			m.Cooldown = ::Math.rand(1, 3);
-			this.setHitpoints(this.getHitpoints() + HitPointsAdded);
-			
-			if (m.IsRegenerate)
-				m.IsRegenerate = false;
-			
-			if (!actor.isHiddenToPlayer() && HitPointsAdded != 0) {
-				this.spawnIcon("status_effect_322a", this.getContainer().getActor().getTile());
-				::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_RSH_shielding.Log3, this.getName(), HitPointsAdded));
-			}
-		}
+		if (m.Hits <= 0)
+			::Tactical.EventLog.log(::Nggh_MagicConcept.text(::Nggh_MagicConcept.Strings.nggh_mod_RSH_shielding.Log2, this.getName()));
 	}
 	
 	function spawnEffect()
@@ -250,17 +166,19 @@ nggh_mod_RSH_shielding <- ::inherit("scripts/skills/skill", {
 		::Tactical.spawnParticleEffect(false, effect.Brushes, owntile, effect.Delay, effect.Quantity, effect.LifeTimeQuantity, effect.SpawnRate, effect.Stages, ::createVec(0, 40));
 	}
 
+	function onAdded()
+	{
+		m.Hits = this.getHitsMax();
+	}
+
 	function onCombatStarted()
 	{
-		m.Cooldown = 2;
-		this.setHitpoints(m.HitpointsThreshold);
+		m.Hits = this.getHitsMax();
 	}
 	
 	function onCombatFinished()
 	{
-		m.IsRegenerate = false;
-		this.setHitpoints(m.HitpointsThreshold);
+		m.Hits = this.getHitsMax();
 	}
 
 });
-

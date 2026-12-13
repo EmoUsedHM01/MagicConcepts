@@ -119,7 +119,9 @@
 	Tooltip = ::Nggh_MagicConcept.Strings.runes.Tooltip5,
 	ShortTooltip = ::Nggh_MagicConcept.Strings.runes.ShortTooltip5,
 	RuneTooltip = ::Nggh_MagicConcept.Strings.runes.RuneTooltip5,
-	EffectValues = []
+	EffectValues = [
+		[1, 2]
+	]
 });
 
 ::Legends.Rune.NgGHRsaRepulsion <- ::Legends.Runes.add({
@@ -184,4 +186,20 @@
 	];
 	_blueprint.m.RequireAll <- false;
 	_blueprint.m.Crafts <- 1;
+}
+
+if ("Runechosen" in ::Legends.Runes)
+{
+	::Legends.Runes.Runechosen.Weapon.extend([
+		::Legends.Rune.NgGHRswCorrosion,
+		::Legends.Rune.NgGHRswUnstable
+	]);
+	::Legends.Runes.Runechosen.Body.extend([
+		::Legends.Rune.NgGHRsaRepulsion,
+		::Legends.Rune.NgGHRsaThorns
+	]);
+	::Legends.Runes.Runechosen.Head.extend([
+		::Legends.Rune.NgGHRshNightVision,
+		::Legends.Rune.NgGHRshShielding
+	]);
 }

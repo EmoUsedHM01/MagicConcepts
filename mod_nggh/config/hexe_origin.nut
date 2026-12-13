@@ -503,7 +503,7 @@ if (!("HexeOrigin" in ::Const))
 	"armor",
 	"armor_layer_chain",
 	"armor_layer_plate",
-	"armor_layer_tabbard",
+	"armor_layer_tabard",
 	"armor_layer_cloak",
 	"armor_upgrade_back",
 	"armor_upgrade_front",

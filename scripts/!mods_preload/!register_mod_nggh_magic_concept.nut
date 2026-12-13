@@ -1,7 +1,7 @@
 ::Nggh_MagicConcept <- {
 	ID = "mod_nggh_magic_concept",
 	Name = "NgGH\'s Magic Concept",
-	Version = "3.1.7",
+	Version = "3.1.8",
 	ForceWhipPerk = false,
 	Class = {},
 };

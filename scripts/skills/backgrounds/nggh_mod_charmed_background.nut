@@ -138,7 +138,7 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 			}
 		}
 		
-		if (data != null) this.m.AttMods = ::nggh_deepCopy(data.StatMod);
+		if (data != null) this.m.AttMods = ::Const.CharmedUnits.getStatMod(this.m.CharmID);
 
 		if (!this.isHuman()) this.addBackgroundType(::Const.BackgroundType.Combat);
 

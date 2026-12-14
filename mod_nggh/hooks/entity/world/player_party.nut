@@ -4,6 +4,9 @@
 	{
 		__original();
 
+		if (::World.Assets.getOrigin() == null)
+			return;
+
 		local count = 0;
 		local enableCosmetic = ::Nggh_MagicConcept.Mod.ModSettings.getSetting("cosmetic_helmet").getValue();
 		foreach( bro in ::World.getPlayerRoster().getAll() )

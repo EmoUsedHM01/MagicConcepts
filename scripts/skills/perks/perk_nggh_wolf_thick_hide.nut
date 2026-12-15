@@ -15,6 +15,11 @@ this.perk_nggh_wolf_thick_hide <- ::inherit("scripts/skills/skill", {
 		this.m.IsHidden = false;
 	}
 
+	function isFromMount()
+	{
+		return !this.m.IsSerialized && !::MSU.isNull(this.getItem());
+	}
+
 	function onAdded()
 	{
 		if (!this.m.IsNew)
@@ -24,6 +29,9 @@ this.perk_nggh_wolf_thick_hide <- ::inherit("scripts/skills/skill", {
 		local actor = this.getContainer().getActor();
 
 		if (::MSU.isKindOf(actor, "player") && !actor.getFlags().has("nggh_character"))
+			return;
+
+		if (this.isFromMount())
 			return;
 
 		local b = this.getContainer().getActor().getBaseProperties();
@@ -38,6 +46,9 @@ this.perk_nggh_wolf_thick_hide <- ::inherit("scripts/skills/skill", {
 		local actor = this.getContainer().getActor();
 
 		if (::MSU.isKindOf(actor, "player") && !actor.getFlags().has("nggh_character"))
+			return;
+
+		if (this.isFromMount())
 			return;
 
 		local b = this.getContainer().getActor().getBaseProperties();

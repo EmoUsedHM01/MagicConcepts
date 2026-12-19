@@ -3440,12 +3440,6 @@ Medium armor provides a sweet spot between movement and protection.
 	Tooltip = "Takes [color=%positive%]33%[/color] less damage from piercing attacks",
 };
 
-// scripts\items\weapons\barbarians\drum_item.nut
-::Nggh_MagicConcept.Strings.drum_item <- {
-	Name = "War Drum",
-	Description = "A battle instrument of the northerners. Only those with honor may use it.",
-};
-
 // scripts\items\weapons\legendary\nggh_mod_ancient_lich_book.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_ancient_lich_book <- {
 	Name = "The Black Book",

@@ -30,6 +30,7 @@
 					::World.Assets.addMoney(this.Contract.m.Payment.getInAdvance());
 					local r = ::Math.rand(1, 100);
 					local hexeCount = this.countHexe();
+					local isFirstOffer = !::World.Statistics.getFlags().get("NgghHexeHireOffered");
 
 					local isHexeOrigin = ::World.Assets.getOrigin().getID() == "scenario.hexe";
 					local hireMult = isHexeOrigin ? 3 : 1;
@@ -38,7 +39,7 @@
 					if (!isHexeOrigin)
 						variants.push("IsCurse");
 
-					if (hexeCount < ::Nggh_MagicConcept.Mod.ModSettings.getSetting("hired_hexe_num_max").getValue() * hireMult && r <= ::Nggh_MagicConcept.ChanceToHireHexe * hireMult * 2)
+					if (hexeCount < ::Nggh_MagicConcept.Mod.ModSettings.getSetting("hired_hexe_num_max").getValue() * hireMult && (isFirstOffer || r <= ::Nggh_MagicConcept.ChanceToHireHexe * hireMult * 2))
 					{
 						this.Flags.set("IsHiringHexe", true);
 					}
@@ -119,7 +120,10 @@
 						this.TempFlags.set("IsEncounterShown", true);
 
 						if (this.Flags.get("IsHiringHexe") && ::World.getPlayerRoster().getSize() < ::World.Assets.getBrothersMax())
+						{
+							::World.Statistics.getFlags().set("NgghHexeHireOffered", true);
 							this.Contract.setScreen("HiringHexe");
+						}
 						else if (this.Flags.get("IsSpiderQueen"))
 							this.Contract.setScreen("SpiderQueen");
 						else if (this.Flags.get("IsSinisterDeal") && ::World.Assets.getStash().hasEmptySlot())

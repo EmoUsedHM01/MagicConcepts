@@ -29,8 +29,7 @@ local items = [
 	"scripts/items/tools/catapult_item",
 	"scripts/items/tools/mortar_item",
 	"scripts/items/ammo/bomb_bag",
-	"scripts/items/accessory/nggh_mod_accessory_spider",
-	"scripts/items/accessory/named/nggh_mod_named_accessory"
+	"scripts/items/accessory/nggh_mod_accessory_spider"
 ];
 
 if (!("Invalid" in ::Const))

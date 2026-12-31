@@ -2972,168 +2972,11 @@ Medium armor provides a sweet spot between movement and protection.
 	Tooltip23 = "{1} gains [color=%positiveEvent%]+3[/color] Melee Defense",
 };
 
-// scripts\items\accessory\named\nggh_mod_named_accessory.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_accessory <- {
-	Tooltip1 = "[color=%positive%]+{1}%[/color] Damage to Hitpoints",
-	Tooltip2 = "[color=%positive%]+{1}%[/color] Damage to Armor",
-	Tooltip3 = "[color=%positive%]+{1}[/color] Initiative",
-	Tooltip4 = "[color=%positive%]+{1}[/color] Resolve",
-	Text = "{1}\'s {2}",
-	Name = "{1}\'s {2}",
-};
-
-// scripts\items\accessory\named\nggh_mod_named_alp_trophy_item.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_alp_trophy_item <- {
-	Name = "Alp Trophy Necklace",
-	DefaultName = "Trophy Necklace",
-	Description = "Fashioned from trophies taken from the most powerful of Alps, this necklace declares its wearer a veteran of battle against supernatural nocturnal predators, and not easily daunted.",
-	Tooltip = "[color=%positive%]+{1}[/color] Resolve at morale checks against fear, panic or mind control effects",
-};
-
-// scripts\items\accessory\named\nggh_mod_named_basilisk_trophy_item.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_basilisk_trophy_item <- {
-	Name = "Basilisk Trophy Necklace",
-	DefaultName = "Trophy Necklace",
-	Description = "Fashioned from the eye and finest feathers of a fearsome basilisk, this necklace stares unblinking at whoever is next to fall. Its wearer has a knack for finding the weak spot under a helmet.",
-	Tooltip1 = "[color=%positive%]+{1}%[/color] chance to hit the head",
-	Tooltip2 = "[color=%positive%]+{1}%[/color] damage when hitting the head",
-};
-
-// scripts\items\legend_armor\armor_upgrades\nggh_mod_named_basilisk_cloak_legend_upgrade.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_basilisk_cloak_legend_upgrade <- {
-	DefaultName = "Feathered Cloak",
-	Name1 = "Basilisk Cloak",
-	Description = "A heavy cloak of glossy basilisk feathers taken from a truly monstrous specimen. The weave offers additional padding, protects the wearer from poison, and lends them some of the beast\'s uncanny eye for a weak spot.",
-	ArmorDescription = "A cloak of basilisk feathers protects the wearer from poison and sharpens their aim.",
-	Name2 = "{1}\'s {2}",
-	Tooltip1 = "[color=%positive%]+{1}%[/color] chance to hit the head",
-	Tooltip2 = "Unaffected by poison",
-};
-
-// scripts\items\weapons\named\nggh_mod_named_redback_dagger.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_redback_dagger <- {
-	Name = "{1}\'s {2}",
-	Description = "A wicked dagger fashioned from the fang and poison gland of an enormous redback spider. Its venom still drips from the tip, ready to be pushed into anyone unlucky enough to be pricked.",
-	Tooltip1 = "Applies redback poison on any hit, dealing [color=%damage%]10[/color] damage per turn for [color=%damage%]3[/color] turns. The poison leaves the target [color=%status%]Baffled[/color] on the first turn, [color=%status%]Dazed[/color] on the second and [color=%status%]Stunned[/color] on the third.",
-	Tooltip2 = "[color=%skill%]Puncture[/color] deals [color=%positive%]33%[/color] more damage against [color=%status%]Rooted[/color] targets",
-	Log = "{1} is poisoned",
-};
-
-// scripts\items\accessory\named\nggh_mod_named_ghoul_trophy_item.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_ghoul_trophy_item <- {
-	Name = "Nachzehrer Trophy Necklace",
-	DefaultName = "Trophy Necklace",
-	Description = "Fashioned from trophies taken from the strongest of Nachzehrers, this necklace declares its wearer a veteran of battle against feral beasts, and not easily daunted.",
-	Tooltip = "Reduces the Resolve of any opponent engaged in melee by [color=%negative%]3[/color]",
-};
-
 // scripts\items\accessory\nggh_mod_accessory_spider.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_accessory_spider <- {
 	Name = "Webknecht",
 	Description = "A spider, that\'s all.",
 	Tooltip = "Priceless",
-};
-
-// scripts\items\legend_armor\armor_upgrades\nggh_mod_named_bone_platings_legend_upgrade.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_bone_platings_legend_upgrade <- {
-	DefaultName = "Bone Plating",
-	Name1 = "Bone Plating",
-	Description = "Crafted from strong but surprisingly light bones, these ornate platings make for ablative armor to be worn on top of regular armor.",
-	ArmorDescription = "A layer of ornate bone plates is attached to this armor.",
-	Name2 = "{1}\'s {2}",
-	Text1 = "up to [color={1}]{2}[/color] hits",
-	Text2 = "[color={1}]1[/color] hit",
-	Tooltip = "Completely absorbs {1} per combat encounter that does not ignore armor",
-};
-
-// scripts\items\legend_armor\armor_upgrades\nggh_mod_named_direwolf_pelt_legend_upgrade.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_direwolf_pelt_legend_upgrade <- {
-	DefaultName = "Pelt Mantle",
-	Name1 = "Direwolf Pelt Mantle",
-	Description = "Pelts taken from ferocious direwolves, cured and sewn together to be worn as a beast hunter\'s trophy around the neck. Donning the skin of a beast like this can turn one into an imposing figure.",
-	ArmorDescription = "A mantle of direwolf pelts has been attached to this armor, which transforms the wearer into an imposing figure.",
-	Name2 = "{1}\'s {2}",
-	Tooltip = "Reduces the Resolve of any opponent engaged in melee by [color=%negative%]{1}[/color]",
-};
-
-// scripts\items\legend_armor\armor_upgrades\nggh_mod_named_horn_plate_legend_upgrade.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_horn_plate_legend_upgrade <- {
-	DefaultName = "Horn Plate",
-	Name1 = "Horn Plate",
-	Description = "These segments of horn plate are made from one of the hardest yet most flexible materials nature has to offer. Worn over common armor, they can help deflect incoming blows.",
-	ArmorDescription = "Segments of horn plate provide additional protection.",
-	Name2 = "{1}\'s {2}",
-	Tooltip = "Reduces melee damage to the body by [color=%positive%]{1}%[/color]",
-};
-
-// scripts\items\legend_armor\armor_upgrades\nggh_mod_named_hyena_fur_legend_upgrade.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_hyena_fur_legend_upgrade <- {
-	DefaultName = "Fur Mantle",
-	Name1 = "Hyena Fur Mantle",
-	Description = "Furs taken from ferocious hyenas, cured and sewn together to be worn as a beast hunter\'s trophy around the neck. Donning the skin of a beast like this bolsters one\'s drive to action.",
-	ArmorDescription = "A mantle of hyena furs has been attached to this armor, which bolsters the wearer\'s drive to action.",
-	Name2 = "{1}\'s {2}",
-	Tooltip = "[color=%positive%]+{1}[/color] Initiative",
-};
-
-// scripts\items\legend_armor\armor_upgrades\nggh_mod_named_light_padding_replacement_legend_upgrade.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_light_padding_replacement_legend_upgrade <- {
-	DefaultName = "Silk Padding",
-	Name1 = "Light Padding Replacement",
-	Description = "Crafted from exotic materials, this replacement padding can provide the same amount of protection as regular padding at less weight.",
-	ArmorDescription = "This armor has had its padding replaced with a lighter but no less durable one.",
-	Name2 = "{1}\'s {2}",
-	Tooltip = "Reduces the armor\'s penalty to Maximum Fatigue by [color=%positive%]{1}%[/color]",
-};
-
-// scripts\items\legend_armor\armor_upgrades\nggh_mod_named_lindwurm_scales_legend_upgrade.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_lindwurm_scales_legend_upgrade <- {
-	DefaultName = "Scale Cloak",
-	Name1 = "Lindwurm Scale Cloak",
-	Description = "A cloak made out of the scales of a Lindwurm. Not only is it a rare and impressive trophy, it also offers additional protection and is untouchable by corroding Lindwurm blood.",
-	ArmorDescription = "A cloak made out of Lindwurm scales is worn over this armor for additional protection, including from the corrosive effects of Lindwurm blood.",
-	Name2 = "{1}\'s {2}",
-	Tooltip = "Unaffected by acidic Lindwurm blood",
-};
-
-// scripts\items\legend_armor\armor_upgrades\nggh_mod_named_serpent_skin_legend_upgrade.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_serpent_skin_legend_upgrade <- {
-	DefaultName = "Skin Mantle",
-	Name1 = "Serpent Skin Mantle",
-	Description = "A mantle crafted from the thin and shimmering scales of desert serpents, especially resistant to heat and flames.",
-	ArmorDescription = "A mantle of serpent skin has been attached to this armor, which makes it more resistant to heat and flames.",
-	Name2 = "{1}\'s {2}",
-	Tooltip = "Reduces damage from fire and firearms by [color=%positive%]33%[/color]",
-};
-
-// scripts\items\legend_armor\armor_upgrades\nggh_mod_named_stollwurm_scales_legend_upgrade.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_stollwurm_scales_legend_upgrade <- {
-	DefaultName = "Scale Cloak",
-	Name1 = "Stollwurm Scale Cloak",
-	Description = "A cloak made out of the scales of a Stollwurm. Not only is it a rare and impressive trophy, it also offers additional protection.",
-	ArmorDescription = "A cloak made out of Stollwurm scales is worn over this armor for additional protection.",
-	Name2 = "{1}\'s {2}",
-	Tooltip = "Immune to stun, knockback, grab and acid",
-};
-
-// scripts\items\legend_armor\armor_upgrades\nggh_mod_named_unhold_fur_legend_upgrade.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_unhold_fur_legend_upgrade <- {
-	DefaultName = "Fur Cloak",
-	Name1 = "Unhold Fur Cloak",
-	Description = "A thick cloak made out of a Frost Unhold\'s majestic white fur. Can be worn atop any armor to make the wearer more resilient against ranged weapons.",
-	ArmorDescription = "A cloak of thick white fur has been attached to this armor to make it more resilient against ranged weapons.",
-	Name2 = "{1}\'s {2}",
-	Tooltip = "Reduces ranged damage to the body by [color=%positive%]{1}%[/color]",
-};
-
-// scripts\items\legend_armor\armor_upgrades\nggh_mod_named_white_wolf_pelt_legend_upgrade.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_white_wolf_pelt_legend_upgrade <- {
-	DefaultName = "Pelt Mantle",
-	Name1 = "White Wolf Pelt Mantle",
-	Description = "A pelt taken from a white wolf, cured and sewn together to be worn as a beast hunter\'s trophy around the neck. Donning the skin of a beast like this can turn one into an imposing figure.",
-	ArmorDescription = "A mantle of white wolf pelt has been attached to this armor, which transforms the wearer into an imposing figure.",
-	Name2 = "{1}\'s {2}",
-	Tooltip = "Reduces the Resolve of any opponent engaged in melee by [color=%negative%]{1}[/color]",
 };
 
 // scripts\items\legend_armor\barbarians\nggh_mod_unhold_armor_heavy.nut
@@ -3431,13 +3274,6 @@ Medium armor provides a sweet spot between movement and protection.
 	Tooltip1 = "Allows the wearer to see at night and negates any nighttime penalties",
 	Tooltip2 = "Makes enemies more likely to attack you",
 	Tooltip3 = "Doubles your Resolve when defending against fear and mind control abilities",
-};
-
-// scripts\items\shields\named\mod_nggh_named_schrat_shield.nut
-::Nggh_MagicConcept.Strings.mod_nggh_named_schrat_shield <- {
-	Description = "This shield was used by a living tree to defend against your attacks. A great trophy from a great battle, and a bit lighter than its size suggests. Holding it in your hand, you somehow feel safe and calm.",
-	Name = "{1}\'s {2}",
-	Tooltip = "Takes [color=%positive%]33%[/color] less damage from piercing attacks",
 };
 
 // scripts\items\weapons\legendary\nggh_mod_ancient_lich_book.nut
@@ -4740,36 +4576,6 @@ Medium armor provides a sweet spot between movement and protection.
 // scripts\skills\special\nggh_mod_champion_loot.nut
 ::Nggh_MagicConcept.Strings.nggh_mod_champion_loot <- {
 	Name = "{1}\'s Scale",
-};
-
-// scripts\items\accessory\named\nggh_mod_named_demonalp_trophy_item.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_demonalp_trophy_item <- {
-	Name = "Demon Alp Trophy Necklace",
-	DefaultName = "Demon Alp Trophy",
-	Description = "Fashioned from trophies taken from the most powerful of demon alps, this necklace declares its wearer a veteran of battle against supernatural nocturnal predators, and not easily daunted.",
-	Tooltip1 = "[color=%positive%]+{1}%[/color] Experience Gain",
-	Tooltip2 = "[color=%positive%]+1[/color] Vision",
-	Tooltip3 = "Mitigates [color=%positive%]50%[/color] of night penalties",
-};
-
-// scripts\items\legend_armor\armor_upgrades\nggh_mod_named_kraken_pauldrons_legend_upgrade.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_kraken_pauldrons_legend_upgrade <- {
-	DefaultName = "Kraken Pauldrons",
-};
-
-// scripts\items\legend_helmets\named\nggh_mod_named_mountain_helmet.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_mountain_helmet <- {
-	DefaultName = "Mountain Helm",
-};
-
-// scripts\items\legend_helmets\named\nggh_mod_named_demon_alp_helmet.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_demon_alp_helmet <- {
-	DefaultName = "Demon Alp Helm",
-};
-
-// scripts\items\legend_helmets\named\nggh_mod_named_nach_helm.nut
-::Nggh_MagicConcept.Strings.nggh_mod_named_nach_helm <- {
-	DefaultName = "Skin Ghoul Helmet",
 };
 
 // scripts\skills\special\nggh_mod_cosmetic.nut

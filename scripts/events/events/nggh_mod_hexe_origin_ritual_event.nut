@@ -775,7 +775,7 @@ this.nggh_mod_hexe_origin_ritual_event <- ::inherit("scripts/events/event", {
 			faction = ::World.FactionManager.getFaction(this.m.Town.getFaction());
 		
 		local party = faction.spawnEntity(_tile, ::Nggh_MagicConcept.Strings.nggh_mod_hexe_origin_ritual_event.Text10, false, null, 0);
-		local template = ::Const.World.Common.buildDynamicTroopList(::Const.World.Spawn.Nggh_WitchHunter, this.getResources());
+		local template = ("DynamicTroops" in ::Legends ? ::Legends.DynamicTroops : ::Const.World.Common).buildDynamicTroopList(::Const.World.Spawn.Nggh_WitchHunter, this.getResources());
 		local troopMbMap = {};
 
 		party.getSprite("banner").setBrush(this.m.Town.getBanner());

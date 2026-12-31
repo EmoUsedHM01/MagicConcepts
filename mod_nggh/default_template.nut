@@ -54,6 +54,6 @@ local Necromancer = {
 	Difficulty = 33,
 
 	function onBuildPerkTree() {
-		this.addPerkGroup(::Const.Perks[::MSU.Array.rand(["ZombieMagicTree", "SkeletonMagicTree", "VampireMagicTree"])].Tree);
+		this.addPerkGroup(::Const.Perks[::MSU.Array.rand([("FleshShapingMagicTree" in ::Const.Perks) ? "FleshShapingMagicTree" : "ZombieMagicTree", "SkeletonMagicTree", "VampireMagicTree"])].Tree);
 	}
 };

@@ -12,6 +12,7 @@ if (!("Champions" in ::Legends))
 		::include(file);
 }
 
+::include("mod_nggh/config/beast_names.nut")
 ::include("mod_nggh/config/champions.nut")
 ::include("mod_nggh/config/essences.nut")
 ::include("mod_nggh/config/projectiles.nut")

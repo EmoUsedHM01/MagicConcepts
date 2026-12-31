@@ -8,7 +8,7 @@
 	Difficulty = 33,
 
 	function onBuildPerkTree() {
-		addPerkGroup(::Const.Perks[::MSU.Array.rand(["ZombieMagicTree", "SkeletonMagicTree", "VampireMagicTree"])].Tree);
+		addPerkGroup(::Const.Perks[::MSU.Array.rand([("FleshShapingMagicTree" in ::Const.Perks) ? "FleshShapingMagicTree" : "ZombieMagicTree", "SkeletonMagicTree", "VampireMagicTree"])].Tree);
 	}
 
 });

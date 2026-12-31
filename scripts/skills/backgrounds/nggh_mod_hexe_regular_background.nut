@@ -32,7 +32,10 @@ this.nggh_mod_hexe_regular_background <- ::inherit("scripts/skills/backgrounds/n
 		};
 
 		if (::Math.rand(0, 1) == 0) {
-			this.m.PerkTreeDynamic.Magic.push(::Const.Perks.BardMagicTree);
+			if ("BardClassTree" in ::Const.Perks)
+				this.m.PerkTreeDynamic.Class.push(::Const.Perks.BardClassTree);
+			else
+				this.m.PerkTreeDynamic.Magic.push(::Const.Perks.BardMagicTree);
 		}
 	}
 

@@ -169,7 +169,9 @@ this.nggh_mod_inhuman_player <- ::inherit("scripts/entity/tactical/player", {
 	function isReallyKilled( _fatalityType )
 	{
 		// can never raise as undead
-		this.m.CurrentProperties.SurvivesAsUndead = false;
+		if ("SurvivesAsUndead" in this.m.CurrentProperties)
+			this.m.CurrentProperties.SurvivesAsUndead = false;
+
 		return this.player.isReallyKilled(_fatalityType);
 	}
 

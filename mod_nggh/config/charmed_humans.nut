@@ -979,26 +979,8 @@
 
 //LegendVampireLord
 
-//LegendPeasantButcher
-::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendPeasantButcher, {
-	StatMod = { Hitpoints = [0, 0], Bravery = [0, 0], Stamina = [0, 0], MeleeSkill = [0, 0], RangedSkill = [0, 0], MeleeDefense = [0, 0], RangedDefense = [0, 0], Initiative = [0, 0] },
-	Perks = ["LegendSpecialistButcher"],
-	Background = "butcher_background",
-	Difficulty = 0,
-
-});
-
-//LegendPeasantBlacksmith
-::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendPeasantBlacksmith, {
-	StatMod = { Hitpoints = [-20, -10], Bravery = [-5, 0], Stamina = [-40, -25], MeleeSkill = [-20, -10], RangedSkill = [10, 10], MeleeDefense = [-10, -10], RangedDefense = [-10, -5], Initiative = [-5, 0] },
-	Perks = ["LegendSpecialistBlacksmith"],
-	Background = "legend_blacksmith_background",
-	Difficulty = 0,
-
-});
-
-//LegendPeasantMonk
-::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendPeasantMonk, {
+//LegendMonk
+::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendMonk, {
 	StatMod = { Hitpoints = [-5, 0], Bravery = [-35, -10], Stamina = [-5, -5], MeleeSkill = [0, 0], RangedSkill = [0, 0], MeleeDefense = [-12, -10], RangedDefense = [-10, 0], Initiative = [0, 0] },
 	Perks = [],
 	Background = "monk_background",
@@ -1006,17 +988,8 @@
 
 });
 
-//LegendPeasantFarmhand
-::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendPeasantFarmhand, {
-	StatMod = { Hitpoints = [-5, -5], Bravery = [0, 0], Stamina = [0, 0], MeleeSkill = [0, 0], RangedSkill = [0, 0], MeleeDefense = [-5, 0], RangedDefense = [0, 0], Initiative = [0, 0] },
-	Perks = ["LegendSpecialistFarmhand"],
-	Background = "farmhand_background",
-	Difficulty = 10,
-
-});
-
-//LegendPeasantMinstrel
-::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendPeasantMinstrel, {
+//LegendMinstrel
+::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendMinstrel, {
 	StatMod = { Hitpoints = [0, 0], Bravery = [0, 0], Stamina = [0, 0], MeleeSkill = [0, 0], RangedSkill = [0, 0], MeleeDefense = [0, 0], RangedDefense = [0, 0], Initiative = [0, 0] },
 	Perks = ["LegendCheerOn", "LegendSpecialistMusician"],
 	Background = "minstrel_background",
@@ -1024,45 +997,8 @@
 
 });
 
-//LegendPeasantPoacher
-::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendPeasantPoacher, {
-	StatMod = { Hitpoints = [0, 0], Bravery = [0, 0], Stamina = [0, 0], MeleeSkill = [0, 0], RangedSkill = [0, 0], MeleeDefense = [0, 0], RangedDefense = [0, 0], Initiative = [0, 0] },
-	Perks = ["LegendSpecialistPoacher"],
-	Background = "poacher_background",
-	Difficulty = 0,
-
-});
-
-//LegendPeasantWoodsman
-::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendPeasantWoodsman, {
-	StatMod = { Hitpoints = [-40, -30], Bravery = [0, 0], Stamina = [0, 0], MeleeSkill = [0, 0], RangedSkill = [0, 0], MeleeDefense = [0, 0], RangedDefense = [0, 0], Initiative = [0, 0] },
-	Perks = ["LegendSpecialistWoodsman"],
-	Background = "lumberjack_background",
-	Difficulty = 22,
-
-});
-
-//LegendPeasantMiner
-::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendPeasantMiner, {
-	StatMod = { Hitpoints = [0, 0], Bravery = [0, 0], Stamina = [0, 0], MeleeSkill = [0, 0], RangedSkill = [0, 0], MeleeDefense = [0, 0], RangedDefense = [0, 0], Initiative = [0, 0] },
-	Perks = ["LegendSpecialistMiner"],
-	Background = "miner_background",
-	Difficulty = 13,
-
-});
-
-//LegendPeasantSquire
-::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendPeasantSquire, {
-	StatMod = { Hitpoints = [-30, -10], Bravery = [-25, -15], Stamina = [0, 0], MeleeSkill = [-20, -15], RangedSkill = [0, 0], MeleeDefense = [-15, -10], RangedDefense = [-10, -5], Initiative = [-20, -20] },
-	Perks = ["LegendBackToBasics"],
-	Requirements = ["NggHCharmWords"],
-	Background = "squire_background",
-	Difficulty = 21,
-
-});
-
-//LegendPeasantWitchHunter
-::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendPeasantWitchHunter, {
+//LegendWitchHunter
+::Const.CharmedUnits.addDefaultEntry(::Const.EntityType.LegendWitchHunter, {
 	StatMod = { Hitpoints = [-25, -10], Bravery = [-15, -10], Stamina = [-5, -5], MeleeSkill = [-2, 0], RangedSkill = [-10, -5], MeleeDefense = [-10, -10], RangedDefense = [-10, -5], Initiative = [-10, -10] },
 	Perks = ["LegendBallistics"],
 	Requirements = ["NggHCharmAppearance"],

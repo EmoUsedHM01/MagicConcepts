@@ -29,7 +29,7 @@ inquisitor_titles.extend(::Const.Strings.PilgrimTitles);
 			MinCount = 1,
 			MaxCount = 2,
 			Weight = 100 
-			Type = ::Const.World.Spawn.Troops.LegendPeasantWitchHunter,
+			Type = ::Const.World.Spawn.Troops.LegendWitchHunter,
 			Cost = 0
 		}
 	],
@@ -52,7 +52,7 @@ inquisitor_titles.extend(::Const.Strings.PilgrimTitles);
 			Weight = 40,
 			Types = [
 				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantWitchHunter,
+					Type = ::Const.World.Spawn.Troops.LegendWitchHunter,
 					Cost = 20
 				}
 			]
@@ -66,7 +66,7 @@ inquisitor_titles.extend(::Const.Strings.PilgrimTitles);
 				},
 				{
 					MaxCount = 2,
-					Type = ::Const.World.Spawn.Troops.LegendPeasantMonk,
+					Type = ::Const.World.Spawn.Troops.LegendMonk,
 					Cost = 20
 				}
 			]
@@ -119,7 +119,7 @@ inquisitor_titles.extend(::Const.Strings.PilgrimTitles);
 			Weight = 50,
 			Types = [
 				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantWitchHunter,
+					Type = ::Const.World.Spawn.Troops.LegendWitchHunter,
 					Cost = 18
 				}
 			]
@@ -133,7 +133,7 @@ inquisitor_titles.extend(::Const.Strings.PilgrimTitles);
 				},
 				{
 					MaxCount = 1,
-					Type = ::Const.World.Spawn.Troops.LegendPeasantMonk,
+					Type = ::Const.World.Spawn.Troops.LegendMonk,
 					Cost = 20
 				},
 			]

@@ -161,34 +161,13 @@
 ::Const.NecroCorpseType[::Const.EntityType.LegendRobberBaron] = {
 	Description = "",
 };
-::Const.NecroCorpseType[::Const.EntityType.LegendPeasantButcher] = {
+::Const.NecroCorpseType[::Const.EntityType.LegendMonk] = {
 	Description = "",
 };
-::Const.NecroCorpseType[::Const.EntityType.LegendPeasantBlacksmith] = {
+::Const.NecroCorpseType[::Const.EntityType.LegendMinstrel] = {
 	Description = "",
 };
-::Const.NecroCorpseType[::Const.EntityType.LegendPeasantMonk] = {
-	Description = "",
-};
-::Const.NecroCorpseType[::Const.EntityType.LegendPeasantFarmhand] = {
-	Description = "",
-};
-::Const.NecroCorpseType[::Const.EntityType.LegendPeasantMinstrel] = {
-	Description = "",
-};
-::Const.NecroCorpseType[::Const.EntityType.LegendPeasantPoacher] = {
-	Description = "",
-};
-::Const.NecroCorpseType[::Const.EntityType.LegendPeasantWoodsman] = {
-	Description = "",
-};
-::Const.NecroCorpseType[::Const.EntityType.LegendPeasantMiner] = {
-	Description = "",
-};
-::Const.NecroCorpseType[::Const.EntityType.LegendPeasantSquire] = {
-	Description = "",
-};
-::Const.NecroCorpseType[::Const.EntityType.LegendPeasantWitchHunter] = {
+::Const.NecroCorpseType[::Const.EntityType.LegendWitchHunter] = {
 	Description = "",
 };
 ::Const.NecroCorpseType[::Const.EntityType.LegendHalberdier] = {

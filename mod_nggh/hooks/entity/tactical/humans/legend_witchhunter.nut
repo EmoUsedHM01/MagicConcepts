@@ -1,4 +1,4 @@
-::Nggh_MagicConcept.HooksMod.hook("scripts/entity/tactical/humans/legend_peasant_witchhunter", function(q) {
+::Nggh_MagicConcept.HooksMod.hook("scripts/entity/tactical/humans/legend_witchhunter", function(q) {
 	q.m.IsMeleeWitchHunter <- false;
 
 	q.create = @(__original) function()

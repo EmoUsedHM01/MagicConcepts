@@ -19,7 +19,7 @@
 ::Const.Tactical.Actor.LegendGreenwoodSchratSmall.RangedSkill = 70;
 
 // change witch hunter strength rating
-::Const.World.Spawn.Troops.LegendPeasantWitchHunter.Strength = 30;
+::Const.World.Spawn.Troops.LegendWitchHunter.Strength = 30;
 
 
 

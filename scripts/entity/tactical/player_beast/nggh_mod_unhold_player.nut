@@ -386,10 +386,10 @@ this.nggh_mod_unhold_player <- ::inherit("scripts/entity/tactical/nggh_mod_playe
 	       	type = ::Const.EntityType.LegendRockUnhold;
 			b.setValues(::Const.Tactical.Actor.LegendRockUnhold);
 			b.DamageTotalMult += 0.15;
-			body.setBrush("bust_unhold_rock_body_02");
-			head.setBrush("bust_unhold_rock_head_02");
+			body.setBrush("bust_unhold_rock_grass_body_01");
+			head.setBrush("bust_unhold_rock_grass_head_01");
 			injury_body.Visible = false;
-			injury_body.setBrush("bust_unhold_rock_02_injured");
+			injury_body.setBrush("bust_unhold_rock_grass_injured");
 	        break;
 		
 		default:
@@ -539,7 +539,7 @@ this.nggh_mod_unhold_player <- ::inherit("scripts/entity/tactical/nggh_mod_playe
 	        	"bust_unhold_body_02",
 	        	"bust_unhold_body_03",
 	        	"bust_unhold_body_04",
-	        	"bust_unhold_rock_body_02",
+	        	"bust_unhold_rock_grass_body_01",
 	        	//"bear_01",
 	        ];
 
@@ -551,7 +551,7 @@ this.nggh_mod_unhold_player <- ::inherit("scripts/entity/tactical/nggh_mod_playe
 	        	"bust_unhold_head_04",
 	        	"bust_unhold_head_05",
 	        	"bust_unhold_head_06",
-	        	"bust_unhold_rock_head_02",
+	        	"bust_unhold_rock_grass_head_01",
 	        	//"bear_head_01",
 	        ];
 		}
